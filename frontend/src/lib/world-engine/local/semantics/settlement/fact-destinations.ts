@@ -53,6 +53,9 @@ export function matchLocation(state: WorldState, text: string): { id: Id; at: nu
 /** Wording that asserts a movement happened or was attempted. */
 export const MOVEMENT_WORDS = ['走进', '走入', '走到', '走向', '走过', '走出', '走回', '进入', '来到', '回到', '退回', '退到', '跑到', '冲向', '赶到', '爬上', '走下', '走上', '上楼', '下楼', '钻出', '穿过', '递给', '交给', '塞给', '递到', '放进', '放到', '放在', '塞进', '送到'] as const;
 
+/** `往/朝/向 + 地点 + 走` 句式；地点名仍需 matchLocation 校验。 */
+export const TOWARD_MOVE = /(?:往|朝|向)[^，。；,！？]{1,10}?(?:走|跑|移动|挪动)/u;
+
 /** Wording that says the attempt did not take effect; such a fact is a
  * confirmed no-change, not an uncertain one. */
 export const FAILURE_WORDS = ['没有', '没能', '未能', '未', '被阻止', '拦住', '拦下', '被挡住', '失败', '落空', '无法',

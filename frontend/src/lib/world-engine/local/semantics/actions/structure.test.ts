@@ -39,6 +39,11 @@ describe('action structure', () => {
     expect(s.category).toBe('move');
     expect(s.destination).toEqual({ entityId: 'lu', containerId: 'yard', slotId: null });
   });
+  it('reads 往/朝/向 + 地点 + 走 as a move even when observation words follow', () => {
+    const s = buildActionStructure('我贴着服务巷的低墙往庭院走，进门后先看有没有人。', scene, state, 2);
+    expect(s.subActions[0].category).toBe('move');
+    expect(s.subActions[0].destination).toEqual({ entityId: 'lu', containerId: 'yard', slotId: null });
+  });
   it('reads an observation-seat walk inside a compound action', () => {
     const withControl = {
       ...state,

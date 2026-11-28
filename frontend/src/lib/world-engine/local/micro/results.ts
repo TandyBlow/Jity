@@ -5,7 +5,7 @@ import type { WorldState } from '../../types';
 import { roomOf } from '../prompt';
 import { environmentHint, environmentPhrase } from '../semantics/settlement/fact-environments';
 import { decideInformation, informationHint, type InformationDecider } from '../semantics/settlement/fact-informations';
-import { matchLocation } from '../semantics/settlement/fact-destinations';
+import { matchLocation, TOWARD_MOVE } from '../semantics/settlement/fact-destinations';
 import { getMicroTokenizer } from './shared';
 import { createMicroRuntime } from './runtime';
 import type { MicroExistenceScores } from './existence';
@@ -115,6 +115,10 @@ export function destinationHint(action: string, state: MicroResultsRequest['stat
   if (walk) {
     const location = byName(walk[1]);
     if (location && state.initial.locations[location]) return `${memberId}:${location}`;
+  }
+  if (TOWARD_MOVE.test(action)) {
+    const matched = matchLocation(state, action);
+    if (matched && state.initial.locations[matched.id]) return `${memberId}:${matched.id}`;
   }
   return null;
 }

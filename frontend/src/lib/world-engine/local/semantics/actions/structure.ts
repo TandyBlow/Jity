@@ -7,7 +7,7 @@
 import type { Id, WorldState } from '../../../types';
 import type { ActionScene } from './scene';
 import { resolveRuleTargets } from '../../micro/targets';
-import { matchLocation } from '../settlement/fact-destinations';
+import { matchLocation, TOWARD_MOVE } from '../settlement/fact-destinations';
 
 export type ActionCategory = 'move' | 'observe' | 'communicate' | 'assist' | 'guard' | 'hide' | 'use' | 'wait' | 'other';
 
@@ -98,6 +98,7 @@ export function matchItems(text: string, names: Array<{ id: Id; name: string }>,
 }
 
 function categoryOf(text: string): ActionCategory {
+  if (TOWARD_MOVE.test(text)) return 'move';
   for (const [category, words] of CATEGORY_RULES) {
     if (words.some((word) => text.includes(word))) return category;
   }
@@ -157,7 +158,7 @@ function fieldsFor(text: string, scene: ActionScene, state: WorldState, maxTarge
   }
   if (!destination) {
     const matched = matchLocation(state, text);
-    const moves = CATEGORY_RULES[0][1].some((word) => text.includes(word));
+    const moves = TOWARD_MOVE.test(text) || CATEGORY_RULES[0][1].some((word) => text.includes(word));
     if (matched && moves) {
       destination = { entityId: scene.actorId, containerId: matched.id, slotId: slotFor(state, matched.id, text) };
     }
