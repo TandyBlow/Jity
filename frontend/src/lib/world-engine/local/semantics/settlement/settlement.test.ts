@@ -1846,6 +1846,27 @@ describe('six-stage updates', () => {
       .toEqual([{ entityId: 'a', reason: 'personality_names_entity' }]);
   });
 
+  it('drops a personality text that keeps template angle brackets', async () => {
+    // 09-turns20-pi g8-t2 actually committed "<自信且喜欢让计划听起来…>" as a trait.
+    const engine = new ScriptedEngine([
+      JSON.stringify({ changes: [] }),
+      JSON.stringify({ operations: [] }),
+      JSON.stringify({ achieved: [{ characterId: 'a', tasks: [{ taskId: 't1', basis: 'f1' }] }], subtasks: [] }),
+      JSON.stringify({ judgments: [{ characterId: 'a', taskId: 'a1', satisfied: 'yes', reason: '目标已达成。' }] }),
+      JSON.stringify({ subtasks: [] }),
+      JSON.stringify({ changes: [{ entityId: 'a', op: 'add', recordIds: [], text: '<自信且喜欢让计划听起来毫不费力>' }] }),
+    ]);
+    const outcome = await createSettlementHandlers({ engine, options: { requireTaskSupport: true } })
+      .updates('g1', updatesInput());
+    const calls = outcome.value as UpdatesCall[];
+    expect(Object.keys(calls.find((call) => call.stage === 'personality')!.changes)).toEqual([]);
+    const detail = outcome.evidence.detail as {
+      stages?: { stage: string; rejectedPersonality?: { reason: string }[] }[];
+    };
+    expect(detail.stages?.find((row) => row.stage === 'personality')?.rejectedPersonality ?? [])
+      .toEqual([{ entityId: 'a', reason: 'personality_placeholder_text' }]);
+  });
+
   it('does not ask the subtask stage on a time-scan point with no settled fact', async () => {
     // With no facts the grounding check had nothing to compare against, so the
     // only possible outcome on an automatic point was an invented goal. The

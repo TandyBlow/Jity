@@ -2225,6 +2225,11 @@ function readDescriptionOperations(
           rejections?.push({ entityId, reason: 'personality_names_entity' });
           continue;
         }
+        if (kind === 'personality' && op.text && /[<>]/u.test(op.text as string)) {
+          // 0.6B 曾把 "<...>" 占位符文本入库；尖括号即占位残留。
+          rejections?.push({ entityId, reason: 'personality_placeholder_text' });
+          continue;
+        }
         const supersedes = op.op === 'remove' || op.op === 'replace' ? [...op.recordIds] : [];
         const change: Change = {
           id: allocator.changeId(kind, entityId, used),
