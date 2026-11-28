@@ -67,6 +67,13 @@
      正文问题 0；离线 3 回合 2/3；移动仿真 3 回合 **0/3**（194.7–264.8 s，首段 3/3）。
    原始文件未跟踪，sha256/bytes 在 `artifacts/goal/platform/n27-audit/manifest.json`。
 
+6. **S12 语义 micro-only（语义分支）。** `smoke-micro-only-pj-turns20-20261129.json`：
+   20/20、0 failures；只请求 1.7B 一个权重；语义 LLM 提示 **0**、semantic 引擎 absent；
+   语义阶段 **2.78 s/回合**（max 3.87），首段 max 4.47 s、accepted max 11.69 s、控制权
+   max 33.27 s（20/20 ≤60）。混合臂同输入：305 条语义提示、120.0 s/回合、控制权
+   0/20 ≤60（max 199.95 s）。这把“语义去 LLM”推进到有 20 输入证据；叙事仍是 1.7B，
+   S13 额外 6 条输入已冻结但因低内存未跑。
+
 **Status.**
 
 | 验收项 | 状态 | 证据 |
@@ -79,12 +86,13 @@
 | 移动模拟 | 3/3 完成，**0/3 过 60 s**（194.7–264.8 s） | `n27-mobile3-dedupe` |
 | 真机 | 未执行（需用户手机） | `phone-acceptance.md` |
 | 10 回合稳定性 | rules 20/20、0 problems；1.7B 1 problem | `n27-audit/manifest.json` |
+| 语义 micro-only（S12） | **20/20、0 语义 LLM、控制权 20/20 ≤60 s** | `n27-audit/s12.json` |
 
-**Verdict.** 零参数 rules 臂在冻结八场景上保持了状态与任务回归，可作为“叙事无 LLM”的
-对照臂；但它是程序正文，不能替代模型叙事。1.7B 默认臂已在 N27 复跑：20/20 完成但控制权
-15/20、s06 合法失败未执行，仍未过。移动 0/3 过 60 s；语义仍有 250–252 条 LLM 提示/20
-回合。自建冻结构建的首回合挂起是当前产品路径的阻塞缺陷，驱动看门狗与页面首回合超时
-必须在驱动侧修复后才能给出完整验收。
+**Verdict.** 语义 micro-only 在 S12 二十输入上 20/20、0 语义 LLM、控制权 20/20 ≤60 s，
+D-145 第一阶段有证据；但叙事仍是 1.7B（N27 15/20 过 60 s、s06 1 problem、14 个编造
+数字），规则的叙事无 LLM 只是程序对照臂，不能替代模型。移动 0/3 过 60 s；S13 六条独立
+输入未跑。自建冻结构建的首回合挂起仍是当前产品路径的阻塞缺陷，驱动看门狗与页面首回合
+超时必须在驱动侧修复后才能给出完整验收。
 
 **Artifacts.** `artifacts/goal/platform/eval/{rules8-scenario-report.json,
 rules8-timing.json,rules8-soak.json}`、`artifacts/goal/platform/{verify-rules8.json,

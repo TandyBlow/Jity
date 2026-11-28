@@ -542,5 +542,56 @@
     "duplicateSentences": 2
    }
   }
+ },
+ "s12": {
+  "schema": "jity-s12-audit/1",
+  "evidence": "results/product/evidence/smoke-micro-only-pj-turns20-20261129.json",
+  "branch": "semantic-micro-only",
+  "commit": "476e666cff611029697142fd107831fbd2b415e5 2026-11-29T00:57:42+08:00",
+  "bytes": 49085491,
+  "sha256": "e3681ce2cb15d17d20103315fed3ee050d16b3a63a81a3e7c0cdcd0d4991658a",
+  "runId": "2026-11-28T1642-bc3f",
+  "status": "COMPLETED",
+  "turns": 20,
+  "failures": [],
+  "models": {
+   "requests": 1,
+   "ok": 1,
+   "failed": []
+  },
+  "arm": {
+   "narrationModel": "qwen3-1.7b-narr-lora",
+   "semanticArm": "micro-only",
+   "micro": true,
+   "runtime": "wllama"
+  },
+  "sources": {
+   "model": 20
+  },
+  "narrationModels": {
+   "qwen3-1.7b-narr-lora": 20
+  },
+  "engines": [
+   "narration"
+  ],
+  "semanticPrompts": 0,
+  "semanticMsPerTurn": {
+   "mean": 2781.6,
+   "max": 3866
+  },
+  "acceptedMs": {
+   "mean": 7431.9,
+   "max": 11690,
+   "over60": []
+  },
+  "doneMs": {
+   "mean": 22017.8,
+   "max": 33265,
+   "over60": []
+  },
+  "firstReadableMs": {
+   "mean": 2987.2,
+   "max": 4470
+  }
  }
 }
