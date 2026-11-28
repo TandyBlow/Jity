@@ -30,6 +30,13 @@
 3. 混合臂叙事均值 22.7 s/次明显高于 micro-only 的 6.5 s，疑似 0.6B 与 1.7B 同时驻留造成的显存/带宽竞争；需在相同输入、相同模型加载顺序下复测后才能把这项差异归因于去掉 0.6B。
 4. 回合级问题：混合臂有 1 个回合 `accepted_over_60s`（g8-t2），micro-only 0 个；两臂失败数都为 0。
 
+**权重与内存（桌面）**
+
+- 0.6B 语义 GGUF：`Qwen3-0.6B-Q4_K_M.gguf` 378.3 MB；micro-only 不请求它。
+- micro-only 实际使用的微型头（按端口推断）：`behavior-head`、`judge-heads`、`pair-scorer`、`task-heads`、`continuation-heads`，每个约 10.06 MB，合计约 50.3 MB；验收驱动已改为记录 `/micro/*.onnx` 请求，重跑后可给出确切清单。
+- 加载时间：ready 13.0 s（含 1.7B 首次加载）；刷新恢复 36.3 s（1.7B 重载）。
+- JS 堆：20 回合 124–236 MB，最高 236 MB（g8-t4），中途回落到 124–135 MB，未见单调增长；GPU/VRAM 未记录。
+
 **下一步**
 
 - 同条件复测两臂（同一时段、清空缓存、记录 VRAM）；移动端语义阶段与加载时间待测。

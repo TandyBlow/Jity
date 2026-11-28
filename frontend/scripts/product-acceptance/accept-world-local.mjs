@@ -247,7 +247,7 @@ try {
   page.on('pageerror', (error) => noteFailure('page', `pageerror: ${error.message}`));
   page.on('response', (response) => {
     const url = response.url();
-    if (/\/models\/.*\.(gguf|bin|json)/.test(url) || /api\/.*(progress|save|session)/.test(url)) {
+    if (/\/models\/.*\.(gguf|bin|json)/.test(url) || /\/micro\/.*\.onnx/.test(url) || /api\/.*(progress|save|session)/.test(url)) {
       evidence.modelRequests.push({
         url,
         status: response.status(),
@@ -1373,6 +1373,7 @@ try {
   evidence.network = {
     persistenceRequests: evidence.modelRequests.filter((request) => /api\//.test(request.url)),
     modelRequests: evidence.modelRequests.filter((request) => /\/models\/.*\.gguf/.test(request.url)),
+    microAssets: evidence.modelRequests.filter((request) => /\/micro\/.*\.onnx/.test(request.url)),
   };
   if (!evidence.controls.cancelButtonDuringTurn && !evidence.controls.cancelButton) noteFailure('controls', 'no visible cancel/stop control while a turn was running');
 
