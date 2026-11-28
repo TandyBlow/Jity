@@ -105,3 +105,4 @@ Artifacts     evidence files, manifests, commits
 | N25 | Edit-rule prototype: projection + attribute order reaches 0.839 vs gold, verbatim 0.523 | done (9 clauses) |
 | N26 | End-to-end program arm: grouping + projection cuts edit distance 0.260→0.233 at gold sentence count | done (20 points) |
 | N27 | Edit layer v3 wired into the rules arm: all 14 projections grammatical, page text clean, edit distance 0.224 | done (1-turn page evidence) |
+| N28 | Blind evaluation packet for the program arm vs gold vs 1.7B, identities shuffled | ready, awaiting human scores |

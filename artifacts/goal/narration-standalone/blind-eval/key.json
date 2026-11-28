@@ -1,0 +1,110 @@
+{
+ "P01": {
+  "甲": "prose17",
+  "乙": "gold",
+  "丙": "rules",
+  "pointId": "09-turns20-pi:s03-act-talk:point_round_45_2"
+ },
+ "P02": {
+  "甲": "rules",
+  "乙": "prose17",
+  "丙": "gold",
+  "pointId": "09-turns20-pi:s08-joint-move:point_round_auto_mx08r0yv_6_1"
+ },
+ "P03": {
+  "甲": "gold",
+  "乙": "prose17",
+  "丙": "rules",
+  "pointId": "09-turns20-pi:g8-t2-move-shed:point_round_auto_mx09aokp_10_1"
+ },
+ "P04": {
+  "甲": "gold",
+  "乙": "rules",
+  "丙": "prose17",
+  "pointId": "10-scenarios-pi-2026-11-28T1041-fbe4:sc05-move-hatch:point_round_86_2"
+ },
+ "P05": {
+  "甲": "prose17",
+  "乙": "rules",
+  "丙": "gold",
+  "pointId": "10-scenarios-pi-2026-11-28T1041-fbe4:sc07-move-foyer:point_round_127_2"
+ },
+ "P06": {
+  "甲": "prose17",
+  "乙": "rules",
+  "丙": "gold",
+  "pointId": "10-scenarios-pi-2026-11-28T1041-fbe4:sc02-conflict-yard-cover:point_round_auto_mx0a95pd_4_1"
+ },
+ "P07": {
+  "甲": "prose17",
+  "乙": "rules",
+  "丙": "gold",
+  "pointId": "10-scenarios-pi-2026-11-28T1041-fbe4:sc06-env-hatch-route:point_round_106_2"
+ },
+ "P08": {
+  "甲": "rules",
+  "乙": "gold",
+  "丙": "prose17",
+  "pointId": "10-scenarios-pi-2026-11-28T1041-fbe4:sc08-env-foyer-table:point_round_147_2"
+ },
+ "P09": {
+  "甲": "rules",
+  "乙": "gold",
+  "pointId": "10-scenarios-pi-2026-11-28T1041-fbe4:sc02-conflict-yard-cover:0"
+ },
+ "P10": {
+  "甲": "rules",
+  "乙": "gold",
+  "pointId": "10-scenarios-pi-2026-11-28T1041-fbe4:sc05-move-hatch:0"
+ },
+ "P11": {
+  "甲": "gold",
+  "乙": "rules",
+  "pointId": "09-turns20-pi:g8-t2-move-shed:1"
+ },
+ "P12": {
+  "甲": "rules",
+  "乙": "gold",
+  "pointId": "10-scenarios-pi-2026-11-28T1041-fbe4:sc03-move-shed:0"
+ },
+ "P13": {
+  "甲": "rules",
+  "乙": "gold",
+  "pointId": "09-turns20-pi:s08-joint-move:0"
+ },
+ "P14": {
+  "甲": "rules",
+  "乙": "gold",
+  "pointId": "09-turns20-pi:g8-t2-move-shed:2"
+ },
+ "P15": {
+  "甲": "gold",
+  "乙": "rules",
+  "pointId": "10-scenarios-pi-2026-11-28T1041-fbe4:sc07-move-foyer:0"
+ },
+ "P16": {
+  "甲": "rules",
+  "乙": "gold",
+  "pointId": "09-turns20-pi:g8-t2-move-shed:0"
+ },
+ "P17": {
+  "甲": "rules",
+  "乙": "gold",
+  "pointId": "09-turns20-pi:g8-t4-joint-move:0"
+ },
+ "P18": {
+  "甲": "gold",
+  "乙": "rules",
+  "pointId": "12-scenarios-q4kv:sc07-move-foyer:0"
+ },
+ "P19": {
+  "甲": "gold",
+  "乙": "rules",
+  "pointId": "09-turns20-pi:s08-joint-move:2"
+ },
+ "P20": {
+  "甲": "gold",
+  "乙": "rules",
+  "pointId": "09-turns20-pi:s09-confront:1"
+ }
+}
