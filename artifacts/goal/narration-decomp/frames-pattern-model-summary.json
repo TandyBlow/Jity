@@ -1,0 +1,8 @@
+{
+ "test": 61,
+ "trainRows": 247,
+ "patternAcc": 0.639,
+ "pipelineCharF1": 0.421,
+ "lenRatio": 0.7,
+ "oraclePatternCharF1": 0.417
+}

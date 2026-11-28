@@ -119,3 +119,5 @@ Artifacts     evidence files, manifests, commits
 | N38 | Result-line separator when settlement splits one action into two facts; semantic handoff noted | done (unit test + 1-turn page check) |
 | N39 | Rubric eval on eight scenarios: rules bind 0.966 of results and keep 0.902 of negation; 1.7B binds 0.092 and keeps 0.006 | done |
 | N40 | Real clauses fit the frozen frame inventory 97.4% (0.818), but automatic selection+filling stays at 0.534 vs 0.845 verbatim | done |
+| N41 | Learned frame choice on teacher data: 0.639 accuracy, but the filler only realizes 0.417 | done |
+| N42 | Slot ranker trained on teacher slots: charF1 0.569, best automatic number on real clauses, still below 0.845 verbatim | done |
