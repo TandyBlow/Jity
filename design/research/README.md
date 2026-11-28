@@ -93,7 +93,7 @@ Artifacts     evidence files, manifests, commits
 | N13 | Annotation schema pilot: selection+groups render deterministically; join punctuation and selection policy are the gaps | done (2 points) |
 | N14 | Boundary model asset: 31KB, 1,974 non-zero weights, independent recompute 267/267 | done (not wired, per review) |
 | N15 | Naturalness gap: aspect, connectives, entity-attribute rewriting and ellipsis, not grouping | done (analysis) |
-| N16 | Natural reference + grounding checks: 6 points, 46 clauses, 0 problems; per-result clause binding | done (6 scenes) |
+| N16 | Natural reference + grounding checks: 8 points, 63 clauses, 0 problems; per-result and per-attribute checks | done (8 scenes) |
 | N17 | Edit operations: all 25 single-source clauses edited, median 16.7% chars | done |
 | N18 | Fact projection: 47.4% of fact sentences split into entity + attributes (mean 2.14) | done |
 | N19 | Acceptance matrix: 8/8 scenarios, 20/20 inputs, offline and regeneration pass; mobile 229-298 s/turn | done |
