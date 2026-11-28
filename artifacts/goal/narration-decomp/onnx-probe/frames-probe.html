@@ -1,0 +1,49 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>frame model probe</title>
+<style>body{font-family:Consolas,monospace;padding:20px;white-space:pre-wrap}</style>
+<body>loading…</body>
+<script type="module">
+import * as ort from './ort.bundle.min.mjs';
+ort.env.wasm.wasmPaths = './';
+const out = (msg) => { document.body.textContent = msg; window.__result = msg; };
+try {
+  const expected = await (await fetch('./frames-probe-input.json')).json();
+  const session = await ort.InferenceSession.create('./frames-neural-small.onnx', { executionProviders: ['wasm'] });
+  const ids = expected.ids;
+  const len = ids.length;
+  const x = new BigInt64Array(384);
+  const mask = new Uint8Array(384);
+  for (let i = 0; i < len; i += 1) { x[i] = BigInt(ids[i]); mask[i] = 1; }
+  const feeds = {
+    x: new ort.Tensor('int64', x, [1, 384]),
+    mask: new ort.Tensor('bool', mask, [1, 384]),
+  };
+  const res = await session.run(feeds);
+  const p = res.pattern.data;
+  const s = res.start.data;
+  const e = res.end.data;
+  const argmax = (arr, offset, size) => {
+    let best = 0;
+    for (let i = 1; i < size; i += 1) if (arr[offset + i] > arr[offset + best]) best = i;
+    return best;
+  };
+  const patternDim = res.pattern.dims[1];
+  const roles = expected.roles.length;
+  const lenDim = res.start.dims[2];
+  const pattern = argmax(p, 0, patternDim);
+  const starts = [];
+  const ends = [];
+  for (let j = 0; j < roles; j += 1) {
+    starts.push(argmax(s, j * lenDim, len));
+    ends.push(argmax(e, j * lenDim, len));
+  }
+  const ok = pattern === expected.pattern
+    && JSON.stringify(starts) === JSON.stringify(expected.start)
+    && JSON.stringify(ends) === JSON.stringify(expected.end);
+  out(JSON.stringify({ ok, pattern, expectedPattern: expected.pattern, starts, ends,
+    expectedStart: expected.start, expectedEnd: expected.end, executionProviders: session.executionProviders }, null, 1));
+} catch (error) {
+  out('ERROR ' + String(error));
+}
+</script>

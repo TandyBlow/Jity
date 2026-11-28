@@ -17,6 +17,7 @@ ONNX Runtime CPU 执行；在 10 条留出真实子句上比较 PyTorch 与 ORT 
 | ONNX 模型 | 456 KB |
 | PyTorch/ORT 判定一致 | **80/80** |
 | CPU 推理（384 字输入） | PyTorch 2.50 ms / ORT **1.13 ms** |
+| 浏览器（onnxruntime-web, wasm）一致性 | **ok**：pattern 37/37，4 个槽位的 start/end 与 PyTorch 全等 |
 
 - 质量（本次保存的模型实测）：oracle 句式 charF1 0.600、自由句式 0.602、句式准确率
   0.672（N43 早先一次运行是 0.618/0.614/0.656，单种子下有约 ±0.02 的波动）。
@@ -28,8 +29,11 @@ ONNX Runtime CPU 执行；在 10 条留出真实子句上比较 PyTorch 与 ORT 
 - 质量差距不在部署，而在标注（N40–N43）。这份资产是后续“覆盖约束下的句式选择”
   实验的起点，不是产品候选。
 
-**Caveats.** 单种子、61 条留出测试；ONNX 只验证了 CPU ExecutionProvider；浏览器内
-（wllama/onnxruntime-web）部署未做。
+**Caveats.** 单种子、61 条留出测试；浏览器验证用 onnxruntime-web 的 wasm 后端、
+单条输入；未接产品路径。
 
 **Artifacts.** `artifacts/goal/narration-decomp/{frames-neural-small.pt,
-frames-neural-small.onnx, export_frames_onnx.py, frames-onnx-summary.json}`。N48。
+frames-neural-small.onnx, export_frames_onnx.py, frames-onnx-summary.json}`；
+浏览器探针源文件 `artifacts/goal/narration-decomp/onnx-probe/{frames-probe.html,
+frames-probe-input.json}`；使用时把探针、输入与 `frames-neural-small.onnx` 复制到
+`frontend/public/ort/`（该目录是构建生成物、被 gitignore），访问 `/ort/frames-probe.html`。N48。
