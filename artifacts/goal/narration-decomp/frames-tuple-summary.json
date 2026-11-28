@@ -1,0 +1,14 @@
+{
+ "tuples": 176,
+ "attrs": 176,
+ "pairCoverage": 1.0,
+ "pairChars": 2220,
+ "pairClauses": 116,
+ "autoCoverage": 0.182,
+ "singleCoverage": 1.0,
+ "verbatimChars": 1972,
+ "autoChars": 1260,
+ "singleChars": 2564,
+ "autoClauses": 108,
+ "singleClauses": 176
+}

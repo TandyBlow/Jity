@@ -124,4 +124,5 @@ Artifacts     evidence files, manifests, commits
 | N43 | E52-style 99K char-pointer model retrained with teacher clauses: 0.618 free-pattern charF1, best automatic number | done |
 | N44 | Routing frames by source count scores 0.628 vs 0.851 for verbatim; clause-shaped input should never use frames | done |
 | N45 | Narration component latency: 0-1 ms per point on desktop and mobile emulation; the 60 s gate is semantic-bound | done |
+| N46 | Tuple-shaped input: automatic frame selection keeps only 18.2% of attributes; coverage-first chaining keeps 100% | done |
 | status 2026-11-29 | Goal completion checklist with evidence and open items | done |
