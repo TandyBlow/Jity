@@ -117,3 +117,4 @@ Artifacts     evidence files, manifests, commits
 | N36 | Inter-clause relations: marker rules recover 57%; the rest is authorial choice, not fact text | done |
 | N37 | Frame pipeline on independent gold clauses: 0.51 charF1 vs 0.851 verbatim; use frames for tuple facts, not clause-like input | done |
 | N38 | Result-line separator when settlement splits one action into two facts; semantic handoff noted | done (unit test + 1-turn page check) |
+| N39 | Rubric eval on eight scenarios: rules bind 0.966 of results and keep 0.902 of negation; 1.7B binds 0.092 and keeps 0.006 | done |
