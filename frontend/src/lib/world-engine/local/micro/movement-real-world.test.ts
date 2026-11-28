@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { buildInitialState } from '../state';
 import { buildScene } from '../semantics/actions';
 import { buildActionStructure } from '../semantics/actions/structure';
+import { informationHint } from '../semantics/settlement/fact-informations';
+import { createProgramSubtasks } from './subtasks';
 import { destinationHint, programMoveAllowed } from './results';
 
 const raw = JSON.parse(readFileSync(resolve('public/worlds/dragon-raja-free-day.world.json'), 'utf8')) as {
@@ -44,5 +46,20 @@ describe('program movement on the real world (S10 pre-flight)', () => {
   it('confirms the joint move to the west arcade even though it ends with 停住', () => {
     expect(buildActionStructure('我跟诺诺说一起走，两人沿着器材棚外侧低姿快走到西回廊，贴着廊柱停住。', scene, state, 2).destination?.containerId).toBe('west_arcade');
     expect(moveGate('我跟诺诺说一起走，两人沿着器材棚外侧低姿快走到西回廊，贴着廊柱停住。')).toBe(true);
+  });
+
+  it('extracts a route fact from the real map for the extra scenario', () => {
+    const info = informationHint('我翻看赛区路线图，找出从服务巷到西回廊的替代路线，记下跨溪小桥的位置。', ['map'], state, 'achieved', 'lu', 'lane');
+    expect(info?.entityId).toBe('map');
+    expect(info?.text).toContain('跨溪小桥');
+  });
+
+  it('turns a real map info fact into a related program subgoal', async () => {
+    const out = await createProgramSubtasks({
+      state, ownerIds: ['lu'],
+      facts: [{ id: 'f1', memberId: 'lu', text: '路明非翻看赛区路线图（达到目的）；信息=map:图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路。' }],
+    });
+    expect(out?.subtasks.length).toBeGreaterThan(0);
+    expect(out?.subtasks[0]?.parentTaskId).toBe('task_lu_route');
   });
 });

@@ -76,7 +76,10 @@ export const createProgramSubtasks: MicroSubtasksFn = (request) => {
       if (fact.memberId !== row.ownerId && !fact.text.includes(row.name)) continue;
       const candidates = candidatesFor(request.state, fact.memberId, fact.text);
       for (const candidate of candidates) {
-        if (!related(request.state, candidate, row.task.goal)) continue;
+        // 候选只带物品名；信息正文里的已注册实体也算与父任务相关。
+        const relevant = related(request.state, candidate, row.task.goal)
+          || related(request.state, fact.text, row.task.goal);
+        if (!relevant) continue;
         const key = normalize(candidate);
         if (existing.has(key) || seen.has(key)) continue;
         if (!best.has(row.task.id)) {
