@@ -116,3 +116,4 @@ Artifacts     evidence files, manifests, commits
 | N35 | Same-input 8-scenario comparison: 1.7B covers 0.125 of fact bigrams vs 0.827 for rules; blind packet built | done |
 | N36 | Inter-clause relations: marker rules recover 57%; the rest is authorial choice, not fact text | done |
 | N37 | Frame pipeline on independent gold clauses: 0.51 charF1 vs 0.851 verbatim; use frames for tuple facts, not clause-like input | done |
+| N38 | Result-line separator when settlement splits one action into two facts; semantic handoff noted | done (unit test + 1-turn page check) |

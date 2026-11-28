@@ -26,6 +26,15 @@ describe('rules narration candidate', () => {
     expect(text).toContain('现在在走廊');
   });
 
+  it('keeps a separator when a settlement splits one action into two lines', () => {
+    const text = rulesNarration({
+      sentences: [],
+      resultsText: '路明非：停在服务巷的墙边，先把规则牌看清楚（达到目的）抬头打量巷口和器材棚方向。（达到目的）',
+      names: ['路明非'], protagonist: '路明非',
+    });
+    expect(text).toContain('路明非停在服务巷的墙边，先把规则牌看清楚，抬头打量巷口和器材棚方向');
+  });
+
   it('turns a mid-sentence first person into the protagonist name', () => {
     const text = rulesNarration({
       sentences: ['玩家这回合让路明非做的事：等这一轮结束后，我再往前走一步。'],

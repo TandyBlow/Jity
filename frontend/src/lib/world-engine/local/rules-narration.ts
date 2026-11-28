@@ -31,7 +31,9 @@ function resultLine(raw: string): string | null {
   const actor = match[1].trim();
   const body = match[2].trim();
   const outcome = Object.keys(OUTCOME_PHRASE).find((key) => body.includes(key)) ?? '';
-  const action = body.replace(/[（(][^）)]*[）)]/gu, '').replace(/[。；（(]+$/u, '').trim();
+  // 结算把一条行动拆成多条时，括号标记之间没有标点；换成逗号再接。
+  const action = body.replace(/[（(][^）)]*[）)]/gu, '，')
+    .replace(/[，,]{2,}/gu, '，').replace(/^[，,]+|[。；，]+$/gu, '').trim();
   if (!action) return null;
   return `${actor}${action}${outcome ? OUTCOME_PHRASE[outcome] : ''}`;
 }
