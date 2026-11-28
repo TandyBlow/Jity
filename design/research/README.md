@@ -99,3 +99,4 @@ Artifacts     evidence files, manifests, commits
 | N19 | Acceptance matrix: 8/8 scenarios, 20/20 inputs, offline and regeneration pass; mobile 229-298 s/turn | done |
 | N20 | Selection policy v0: results and actor facts mandatory; only 2 lookup facts omitted in 8 golds | done |
 | N21 | Gold-clause grouping model: leave-one-point-out 0.847 vs 0.439 always-join | feasibility (8 points) |
+| N22 | Three-arm comparison: 1.7B covers 40% of gold at 0.523 edit; program covers 100% at 0.254 | done |
