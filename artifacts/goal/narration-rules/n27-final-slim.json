@@ -1,0 +1,71 @@
+{
+ "runId": "2026-11-28T1814-e847",
+ "updatedAt": "2026-11-28T18:16:00.806Z",
+ "gitHead": "71016c7583311c2714c6c8fc50fbdec2867e953a",
+ "narrationModel": "rules",
+ "problems": [],
+ "timings": {
+  "waitMs": 40781,
+  "firstStageMs": 65
+ },
+ "text": "路明非沿着服务巷的墙根往器材棚方向走，脚步放轻，注意前面的门口，只完成了一部分，现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区。右墙贴着赛区图，器材棚门敞开；巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕。路明非的护目镜挂在胸前，而不是戴在眼前，镜片没有裂纹，镜带松着。背心前襟完好，没有演习弹痕；胸袋能放一只弹匣，肩上没有阵营识别带。赛区路线图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路；地下检修通道用虚线标注，未标。诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂；右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面。时间到了15:21，过去1分钟。凯撒留在红方集结点等待，却没有成功。楚子航守住顶层。顾岚查看医护空床。芬格尔在器材棚内检查了相机备用电池和相关配件，准备拍摄有辨识度的争旗场面。林亦舟在西回廊的第三根柱子旁，向能听见的人说明是实际扭伤，不是弗里嘉弹造成的暂时失能。曼施坦因查看旗台状态面板，只完成了一部分。秦越向对方求助。沈澄查看休息区饮水杯，只完成了一部分。苏茜拿起演习长枪。唐骁拿起南端石花槽。富山雅史把红色识别带递给对方，只完成了一部分。周映查看中立白旗。时间到了15:21，过去0秒。时间到了15:22，过去1分钟。时间到了15:23，过去1分钟。",
+ "pointTexts": [
+  {
+   "pointId": "point_round_3_1",
+   "text": "路明非沿着服务巷的墙根往器材棚方向走，脚步放轻，注意前面的门口，只完成了一部分，现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区。右墙贴着赛区图，器材棚门敞开；巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕。路明非的护目镜挂在胸前，而不是戴在眼前，镜片没有裂纹，镜带松着。背心前襟完好，没有演习弹痕；胸袋能放一只弹匣，肩上没有阵营识别带。赛区路线图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路；地下检修通道用虚线标注，未标。诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂；右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面。时间到了15:21，过去1分钟。"
+  },
+  {
+   "pointId": "point_round_3_2",
+   "text": "凯撒留在红方集结点等待，却没有成功。楚子航守住顶层。顾岚查看医护空床。芬格尔在器材棚内检查了相机备用电池和相关配件，准备拍摄有辨识度的争旗场面。林亦舟在西回廊的第三根柱子旁，向能听见的人说明是实际扭伤，不是弗里嘉弹造成的暂时失能。曼施坦因查看旗台状态面板，只完成了一部分。秦越向对方求助。沈澄查看休息区饮水杯，只完成了一部分。苏茜拿起演习长枪。唐骁拿起南端石花槽。富山雅史把红色识别带递给对方，只完成了一部分。周映查看中立白旗。时间到了15:21，过去0秒。"
+  },
+  {
+   "pointId": "point_round_auto_mx0qdkfd_1_1",
+   "text": "时间到了15:22，过去1分钟。"
+  },
+  {
+   "pointId": "point_round_auto_mx0qdl0t_2_1",
+   "text": "时间到了15:23，过去1分钟。"
+  }
+ ],
+ "modelRequests": [
+  [
+   "http://127.0.0.1:3177/models/Qwen3-0.6B-Q4_K_M.gguf",
+   200
+  ],
+  [
+   "http://127.0.0.1:3177/models/Qwen3-0.6B-Q4_K_M.gguf",
+   200
+  ]
+ ],
+ "adapter": {
+  "available": true,
+  "vendor": "nvidia",
+  "architecture": "lovelace",
+  "device": "",
+  "description": "",
+  "isFallback": null,
+  "features": [
+   "depth32float-stencil8",
+   "rg11b10ufloat-renderable",
+   "texture-formats-tier1",
+   "bgra8unorm-storage",
+   "chromium-experimental-multi-draw-indirect",
+   "texture-compression-bc",
+   "dual-source-blending",
+   "chromium-experimental-sampling-resource-table",
+   "core-features-and-limits",
+   "chromium-experimental-timestamp-query-inside-passes",
+   "float32-filterable",
+   "indirect-first-instance",
+   "float32-blendable",
+   "atomic-vec2u-min-max",
+   "subgroup-size-control",
+   "texture-compression-unaligned",
+   "depth-clip-control",
+   "texture-compression-bc-sliced-3d",
+   "timestamp-query",
+   "texture-formats-tier2"
+  ]
+ },
+ "crossOriginIsolated": true
+}

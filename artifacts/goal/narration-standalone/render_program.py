@@ -41,8 +41,61 @@ def strip_end(text):
     return text.rstrip('。')
 
 
-def render(frags, joins, project=False):
-    if project:
+NAMES = ['路明非', '诺诺', '芬格尔', '秦越', '林亦舟', '楚子航', '凯撒', '顾岚', '唐骁',
+         '夏弥', '绘梨衣', '曼施坦因', '苏茜', '沈澄', '周映', '富山雅史', '阿豹', '对方']
+LOC = '上内里下外中'
+HEAD_V3 = re.compile(HEAD.pattern + '|落在')
+VERB_START = re.compile(r'^(?:挂在|挂|扣在|扣|系着|系|压在|压|贴着|贴|挡着|挡|放在|放|落在|落|抽|朝)')
+
+
+def project_v3(text, names):
+    """N27 edit layer: frame drop, repeated-noun handling, attribute order,
+    possessor ellipsis for named owners, narrow surface polish."""
+    m = EXIST.match(text)
+    if not m:
+        return None
+    entity = m.group('entity')
+    attrs = [a for a in (m.group('attrs') or '').split('，') if a]
+    if not attrs:
+        return None
+    head = next((i for i, a in enumerate(attrs) if HEAD_V3.search(a)), None)
+    order = ([head] + [i for i in range(len(attrs)) if i != head]) if head is not None else list(range(len(attrs)))
+    owner = entity.split('的')[0] if '的' in entity else ''
+    tail = next((entity[-n:] for n in (4, 3, 2) if len(entity) > n and attrs[0].startswith(entity[-n:])), '')
+    rendered = []
+    for pos, idx in enumerate(order):
+        attr = re.sub(r'^现(?=挂在|放在|戴在|扣在|系着|挡着|贴着|压在|斜挡|落在)', '', attrs[idx])
+        if pos == 0:
+            if head is not None:
+                cut = next((n for n in (4, 3, 2) if len(attr) > n and attr.startswith(entity[-n:])), 0)
+                rendered.append(entity + attr[cut:])
+            elif owner in names and tail:
+                rendered.append(attr)
+            elif len(attr) >= 2 and attr[0] == entity[-1] and attr[1] in LOC:
+                rendered.append(entity + attr[1:])
+            elif len(attr) >= 3 and attr[1] == entity[-1]:
+                rendered.append(entity + attr[2:])
+            elif tail:
+                rendered.append(entity + '，' + attr[len(tail):])
+            else:
+                rendered.append(entity + '，' + attr)
+        else:
+            rest = attr
+            for n in (4, 3, 2):
+                if len(attr) > n and attr.startswith(entity[-n:]) and VERB_START.match(attr[n:]):
+                    rest = attr[n:]
+                    break
+            rendered.append(rest)
+    out = '，'.join(r for r in rendered if r)
+    out = out.replace('而非', '，而不是')
+    out = re.sub(r'无(?=[^，。]{1,4}(?:，|。|$))', '没有', out)
+    return out
+
+
+def render(frags, joins, project=False, names=None):
+    if project == 'v3':
+        frags = [(k, project_v3(t, names or NAMES) or t) if k == 'fact' else (k, t) for k, t in frags]
+    elif project:
         frags = [(k, project_v2(t) or t) if k == 'fact' else (k, t) for k, t in frags]
     clauses, cur = [], [frags[0]]
     for frag, join in zip(frags[1:], joins):
@@ -103,7 +156,7 @@ def main():
         model = LogisticRegression(max_iter=2000, C=0.5, class_weight='balanced').fit(trainX, trainy)
         d['joins'] = [int(v) for v in model.predict(Xf[d['id']])]
 
-    arms = {'A': [], 'B': [], 'C': []}
+    arms = {'A': [], 'B': [], 'C': [], 'D': []}
     per_point = []
     for d in data:
         frags = d['frags']
@@ -112,6 +165,7 @@ def main():
             'A': render(frags, [0] * (len(frags) - 1)),
             'B': render(frags, d['joins']),
             'C': render(frags, d['joins'], project=True),
+            'D': render(frags, d['joins'], project='v3'),
         }
         row = {'id': d['id'], 'prose': d['prose'], 'fragments': len(frags)}
         for arm, (text, sentences) in outs.items():
@@ -122,7 +176,7 @@ def main():
     summary = {'points': len(data)}
     for subset, filt in (('all', lambda r: True), ('prose8', lambda r: r['prose'])):
         ids = [r['id'] for r in per_point if filt(r)]
-        for arm in ('A', 'B', 'C'):
+        for arm in ('A', 'B', 'C', 'D'):
             vals = [r[arm] for r in per_point if filt(r)]
             summary[f'{subset}-{arm}'] = {
                 'editMean': round(sum(v[0] for v in vals) / len(vals), 3),

@@ -1,5 +1,6 @@
 /** 零参数叙事候选：玩家行动开场 + 只写增量事实 + 全部结算结果 + 时间收尾。
  *  输入是页面已经算好的事实句数组与结算原文，不调用任何模型。 */
+import { projectFact } from './fact-projection';
 
 const OUTCOME_PHRASE: Record<string, string> = {
   没有成功: '，却没有成功',
@@ -74,7 +75,7 @@ function mergeSameHead(parts: string[], names: string[]): string[] {
   for (const part of parts) {
     const last = out[out.length - 1];
     const name = head(part, names);
-    if (last && name && head(last, names) === name) {
+    if (last && name && head(last, names) === name && !part.slice(name.length).startsWith('的')) {
       out[out.length - 1] = `${last}，${part.slice(name.length)}`;
     } else {
       out.push(part);
@@ -91,12 +92,13 @@ export function rulesNarration(input: RulesNarrationInput): string {
     .filter((part) => !skip.has(part));
   for (const part of facts) skip.add(part);
   const results = input.resultsText.split(/[；]/u).map(resultLine).filter((line): line is string => Boolean(line));
+  const written = facts.map((part) => projectFact(part, input.names) ?? part);
   const time = input.sentences.find((part) => TIME.test(part)) ?? '';
   const declared = openingOf(input.sentences);
   const opening = declared && results.some((line) => covers(line, declared)) ? null : declared;
   const body: string[] = [];
   if (opening) body.push(opening);
-  body.push(...results, ...facts);
+  body.push(...results, ...written);
   const merged = mergeSameHead(body.map((part) => part.replace(/。$/u, '')), input.names);
   const paragraphs: string[] = [];
   if (merged.length) paragraphs.push(`${merged.join('。')}。`);
