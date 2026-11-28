@@ -1,0 +1,9 @@
+{
+ "arm": "rule-pattern-selection",
+ "train": 132,
+ "test": 28,
+ "patternAcc": 0.393,
+ "renderAcc": 0.393,
+ "charF1": 0.811,
+ "lenRatio": 1.14
+}

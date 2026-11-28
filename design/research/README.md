@@ -109,3 +109,4 @@ Artifacts     evidence files, manifests, commits
 | N29 | Fragment addresses cover 81% of hand slots; deterministic filling reaches charF1 0.680 vs E52 oracle 0.706 | done (28 grouped test rows) |
 | N30 | Filler v1 adds template pairing and clause-source constraints: charF1 0.786, slot exact 0.722, 18/28 rows exact | done |
 | N31 | Learned fragment-candidate ranker (24k candidates) scores 0.696, below the 0-parameter filler: supervision is the limit | done |
+| N32 | Rule-based pattern selection scores 0.393 pattern accuracy, above the E52 small model (0.250); charF1 0.811 without oracle pattern | done |
