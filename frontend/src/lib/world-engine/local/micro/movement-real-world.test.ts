@@ -5,6 +5,7 @@ import { buildInitialState } from '../state';
 import { buildScene } from '../semantics/actions';
 import { buildActionStructure } from '../semantics/actions/structure';
 import { informationHint } from '../semantics/settlement/fact-informations';
+import { decomposeTask, strictConditionHits } from './task-progress';
 import { createProgramSubtasks } from './subtasks';
 import { resolveRuleTargets } from './targets';
 import { destinationHint, programMoveAllowed } from './results';
@@ -66,5 +67,12 @@ describe('program movement on the real world (S10 pre-flight)', () => {
 
   it('resolves the present NPC named in the extra ask-for-help input', () => {
     expect(resolveRuleTargets('我请诺诺帮我找一条安全的器材路线，顺便问她器材棚里还有没有备用电池。', scene, 2)).toEqual(['nono']);
+  });
+
+  it('counts 戴上 as the 戴好 goal action, but not 摘下', () => {
+    const conditions = decomposeTask('把胸前护目镜戴好并确认镜片没有裂纹', state, '路明非');
+    expect(strictConditionHits(conditions, '路明非把护目镜戴上，确认镜片没有裂纹（达到目的）'))
+      .toEqual(expect.arrayContaining(['动作=戴好', '确认=确认']));
+    expect(strictConditionHits(conditions, '路明非把护目镜摘下来（达到目的）')).not.toContain('动作=戴好');
   });
 });

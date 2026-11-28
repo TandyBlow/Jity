@@ -167,6 +167,10 @@ export function taskConditionLabels(conditions: TaskConditions): string[] {
  * action/confirmation word must appear, not just any verb from the lexicon.
  * One fact need not cover the whole goal; the ledger accumulates. */
 export function strictConditionHits(conditions: TaskConditions, factText: string): string[] {
+  // 「戴好」类目标动作允许同根的完成说法（戴上/戴完/戴住）。
+  const completes = conditions.action?.endsWith('好') ? conditions.action.slice(0, -1) : null;
+  const actionHit = Boolean(conditions.action) && (factText.includes(conditions.action!)
+    || (completes != null && ['上', '完', '住'].some((tail) => factText.includes(completes + tail))));
   const checks: Array<[string, boolean]> = [
     ...(conditions.time ? [[`时间=${conditions.time}`, factText.includes(conditions.time)] as [string, boolean]] : []),
     ...(conditions.location ? [[`地点=${conditions.location}`, factText.includes(conditions.location)] as [string, boolean]] : []),
@@ -174,7 +178,7 @@ export function strictConditionHits(conditions: TaskConditions, factText: string
     ...(conditions.target ? [[`对象=${conditions.target}`, factText.includes(conditions.target)] as [string, boolean]] : []),
     ...(conditions.decision ? [[`决策=${conditions.decision}`, /决定|选择|选定|选了|就走|走这/u.test(factText)] as [string, boolean]] : []),
     ...(conditions.confirmation ? [[`确认=${conditions.confirmation}`, factText.includes(conditions.confirmation)] as [string, boolean]] : []),
-    ...(conditions.action ? [[`动作=${conditions.action}`, factText.includes(conditions.action)] as [string, boolean]] : []),
+    ...(conditions.action ? [[`动作=${conditions.action}`, actionHit] as [string, boolean]] : []),
   ];
   return checks.filter(([, hit]) => hit).map(([label]) => label);
 }
