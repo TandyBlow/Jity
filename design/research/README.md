@@ -103,3 +103,4 @@ Artifacts     evidence files, manifests, commits
 | N23 | Grouping model asset: 33.5KB, 2,389 weights, Python 247/247 and TS 20/20 parity | asset only, not wired |
 | N24 | Mobile attribution: emulation runs CPU-only (phone default) and reloads the model 6x in 3 turns | done |
 | N25 | Edit-rule prototype: projection + attribute order reaches 0.839 vs gold, verbatim 0.523 | done (9 clauses) |
+| N26 | End-to-end program arm: grouping + projection cuts edit distance 0.260→0.233 at gold sentence count | done (20 points) |
