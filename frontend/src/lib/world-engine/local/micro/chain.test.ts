@@ -150,6 +150,8 @@ describe('program move gate', () => {
   });
   it('does not confirm an obstructed walk', () => {
     expect(programMoveAllowed({ ...base, text: '我走进庭院，但被拦住了。' })).toBe(false);
+    expect(programMoveAllowed({ ...base, text: '我往庭院走，停在门外。' })).toBe(false);
+    expect(programMoveAllowed({ ...base, text: '我往庭院走，但不进庭院。' })).toBe(false);
   });
   it('does not confirm a non-location destination', () => {
     expect(programMoveAllowed({ ...base, isLocation: false })).toBe(false);
