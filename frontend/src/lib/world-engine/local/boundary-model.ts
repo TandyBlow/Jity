@@ -14,7 +14,7 @@ export interface BoundaryPair {
 const HASH_DIM = 4096;
 const WEIGHTS = asset.weights as number[];
 
-function murmurhash3_32(key: string, seed = 0): number {
+export function murmurhash3_32(key: string, seed = 0): number {
   const bytes = new TextEncoder().encode(key);
   const c1 = 0xcc9e2d51;
   const c2 = 0x1b873593;

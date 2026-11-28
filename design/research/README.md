@@ -100,3 +100,4 @@ Artifacts     evidence files, manifests, commits
 | N20 | Selection policy v0: results and actor facts mandatory; lookup facts optional; markers never written | done (10 golds) |
 | N21 | Gold-clause grouping model: leave-one-point-out 0.840 vs 0.445 always-join | feasibility (10 points) |
 | N22 | Three-arm comparison: 1.7B covers 40% of gold at 0.523 edit; program covers 100% at 0.254 | done |
+| N23 | Grouping model asset: 32.7KB, 2,231 weights, Python 119/119 and TS 20/20 parity | asset only, not wired |
