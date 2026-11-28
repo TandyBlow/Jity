@@ -1403,12 +1403,18 @@ try {
     });
     const before = await readText();
     const beforeEvents = await narrationCount();
+    const regenerationCount = () => page.evaluate(() => Number(globalThis.__worldRegenerations ?? 0));
+    const beforeRegenerations = await regenerationCount();
     const startedAt = Date.now();
     let clicked = false;
     let after = before;
+    const consoleErrors = [];
+    const onConsole = (message) => { if (message.type() === 'error') consoleErrors.push(message.text().slice(0, 300)); };
+    page.on('console', onConsole);
     try {
       const button = page.getByRole('button', { name: '重新生成当前正文' }).first();
       if (await button.count()) {
+        evidence.regenerationButtonDisabled = await button.isDisabled();
         await button.click();
         clicked = true;
         const deadline = Date.now() + 120000;
@@ -1421,20 +1427,36 @@ try {
       }
     } catch (error) {
       evidence.regeneration = { clicked, error: error instanceof Error ? error.message : String(error) };
+    } finally {
+      page.off('console', onConsole);
     }
     const afterEvents = await narrationCount();
+    const afterRegenerations = await regenerationCount();
+    const bodyTail = await page.evaluate(() => document.body.innerText.slice(-2000));
+    const errorShown = /(Error|错误|失败|异常)/.test(bodyTail) ? bodyTail.slice(-400) : null;
+    // 重新生成必须保住结果极性：before 里出现过的失败/部分完成线索，after 不能消失。
+    const CUES = /没有成功|只完成了一部分|没能完成|失败了|只完成|部分完成/gu;
+    const lostCues = [...new Set((before.match(CUES) ?? []))].filter((cue) => !after.includes(cue));
     evidence.regeneration = {
       clicked,
       narrationEventsBefore: beforeEvents,
       narrationEventsAfter: afterEvents,
+      regenerationsBefore: beforeRegenerations,
+      regenerationsAfter: afterRegenerations,
       textChanged: Boolean(after && after !== before),
       ms: Date.now() - startedAt,
       before: before.slice(0, 2000),
       after: after.slice(0, 2000),
+      consoleErrors: consoleErrors.slice(-10),
+      errorShown,
+      lostOutcomeCues: lostCues,
     };
     if (!clicked) noteFailure('regeneration', 'no 重新生成当前正文 button');
-    else if (afterEvents <= beforeEvents && !evidence.regeneration.textChanged) {
+    else if (afterRegenerations <= beforeRegenerations && afterEvents <= beforeEvents && !evidence.regeneration.textChanged) {
       noteFailure('regeneration', 'narration did not rerun and text did not change');
+    }
+    if (lostCues.length) {
+      noteFailure('regeneration', `regenerated text lost outcome cues: ${lostCues.join(',')}`, lostCues);
     }
     save();
   }

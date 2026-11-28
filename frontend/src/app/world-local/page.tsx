@@ -1995,6 +1995,8 @@ export default function WorldLocalPage() {
     if (!session) return;
     try {
       await session.regenerateNarration(pointId);
+      const w = window as unknown as { __worldRegenerations?: number };
+      w.__worldRegenerations = (w.__worldRegenerations ?? 0) + 1;
       await refresh();
       setEntries(restoredEntries(session.snapshot));
     } catch (e) {
