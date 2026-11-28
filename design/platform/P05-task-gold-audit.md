@@ -68,6 +68,11 @@ clause/outcome 判“这条事实是否支持目标”，task 判“任务是否
   requiredIds、否定/前置条件；`insufficient` 与 `no` 分开，不做三路多数投票。
 - `independent-labels-v1.jsonl` / `blind-agreement-v1.json`：三路盲评原始标签、理由、
   置信度与一致率计算；不再由构建脚本写死一致数。
+- `bench-v1-platform-labels.jsonl` / `.summary.json`：语义 Agent 请求的 **120 行回映射**。
+  6 条空目标 `skip`、114 条 judged、78 个唯一 `(task,goal,fact)`、36 条重复；支持轴
+  逐行一致 **101/114（0.886）**，去重后 69/78（0.885）；完成轴逐行 103 `insufficient`
+  / 7 partial / 4 yes。`platform_verdict` 只指支持轴，`completion_verdict` 单独一列，
+  不做多数投票。gitignored 交付副本在 `experiments/semantic-micro/bench-v1-platform.jsonl`。
 - `task-multifact-v1.jsonl`：从规则臂八场景的**原始 `taskLedger.seenFacts` 与状态快照**
   抽出的 **584 条多事实/跨回合**任务案例（73 个任务、14 个 owner、平均 21.4 条事件、最多
   27 条、平均跨 4.5 个回合）。每条事件保留回合、时间、人物、结果标签、去向/环境/信息等
@@ -104,6 +109,7 @@ clause/outcome 判“这条事实是否支持目标”，task 判“任务是否
 **Next（需要用户或语义 Agent 动作）.**
 
 1. 语义 Agent 从冻结的 114 条重跑 E57 报告，消除 108/114 差异；解释 6 条空目标样本。
+   平台已交付 120 行回映射（`bench-v1-platform-labels.jsonl`），可直接并排比较。
 2. 条件任务加 `not_triggered` 状态（平台规格已加；语义 Agent 的训练负例需同步排除未触发样本）。
 3. 以 `task-gold-v1.tasks.json` 的 required 子句重写候选生成与裁决；bench 单事实只作
    负例或 `insufficient`，不作为“达成”正例来源。
@@ -115,4 +121,5 @@ clause/outcome 判“这条事实是否支持目标”，task 判“任务是否
 `artifacts/goal/platform/task-gold/{bench-v1.semantic-branch.jsonl,task-gold-v1.tasks.json,
 task-gold-v1.cases.jsonl,task-gold-v1.cases.jsonl.manifest.json,task-gold-v1.bundles.jsonl,
 task-gold-v1.report.json,old-commit-eval.json,old-commit-completion-eval.json,
+bench-v1-platform-labels.jsonl,bench-v1-platform-labels.summary.json,
 task-multifact-v1.jsonl,task-multifact-v1.summary.json,task-multifact-v1.jsonl.manifest.json}`。P05。

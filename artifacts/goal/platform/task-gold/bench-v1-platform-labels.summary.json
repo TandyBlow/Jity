@@ -1,0 +1,23 @@
+{
+ "schema": "jity-bench-platform-labels/1",
+ "benchRows": 120,
+ "skipped": 6,
+ "judged": 114,
+ "uniqueCases": 78,
+ "duplicateRows": 36,
+ "missing": 0,
+ "supportDistribution": {
+  "partial": 6,
+  "no": 92,
+  "insufficient": 13,
+  "yes": 3
+ },
+ "completionDistribution": {
+  "partial": 7,
+  "insufficient": 103,
+  "yes": 4
+ },
+ "supportAgree": 101,
+ "supportAgreeRate": 0.886,
+ "note": "platform_verdict is the support axis; completion_verdict is separate and must not be majority-voted into it"
+}
