@@ -71,6 +71,14 @@
    一样把断言做成 scenario JSON 并交给 `scenario_report.py`。平台复核时另一 lane 已启动
    这次运行（输出写到 semantic worktree），平台未启动第二份、未取结果。
 
+8. **`blind-8` 盲评包 8/8 都把 rules 放在“甲”。** `artifacts/goal/narration-rules/blind-8/key.json`
+   的 8 条全部是 `甲=rules, 乙=17b`；N35 文档说按回合 id 的 sha256 洗牌，但结果没有
+   位置平衡。`packet.json` 本身只有 id/input/texts，`blind-scoring.html` 不含
+   `rules/1.7b/qwen/key.json` 字样，匿名文件分离成立；但固定“甲”会给评分者位置/身份
+   暗示，8 条全同向时尤其明显。打分前应逐条随机甲乙，或至少交替；`tuple-blind/key.json`
+   已经交替（T01 pair/verbatim、T02 verbatim/pair），可复用其做法。另：`blind-8` 只有
+   8 条，人工评分未收，不能当已评分结论。
+
 **Verdicts.** E58：数字成立，评价集降级为 dev。E60：数字成立，意图开场与输入污染是
 两个未闭合风险。E61：数字成立，产物字段有重复计数陷阱，名字表漏报 5/14 人物。
 rules 接线：可接受，仅限显式 `narrationCandidate=rules`。
