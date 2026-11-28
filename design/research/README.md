@@ -93,11 +93,11 @@ Artifacts     evidence files, manifests, commits
 | N13 | Annotation schema pilot: selection+groups render deterministically; join punctuation and selection policy are the gaps | done (2 points) |
 | N14 | Boundary model asset: 31KB, 1,974 non-zero weights, independent recompute 267/267 | done (not wired, per review) |
 | N15 | Naturalness gap: aspect, connectives, entity-attribute rewriting and ellipsis, not grouping | done (analysis) |
-| N16 | Natural reference + grounding checks: 15 points, 113 clauses, 0 problems; per-result and per-attribute checks | done (15 scenes) |
+| N16 | Natural reference + grounding checks: 20 points, 151 clauses, 0 problems; per-result and per-attribute checks | done (20 points) |
 | N17 | Edit operations: all 25 single-source clauses edited, median 16.7% chars | done |
 | N18 | Fact projection: 47.4% of fact sentences split into entity + attributes (mean 2.14) | done |
 | N19 | Acceptance matrix: 8/8 scenarios, 20/20 inputs, offline and regeneration pass; mobile 229-298 s/turn | done |
-| N20 | Selection policy v0: results and actor facts mandatory; lookup facts optional; markers never written | done (15 golds) |
-| N21 | Gold-clause grouping model: leave-one-point-out 0.946 vs 0.481 always-join | feasibility (15 points) |
+| N20 | Selection policy v0: results and actor facts mandatory; lookup facts optional; markers never written | done (20 golds) |
+| N21 | Gold-clause grouping model: leave-one-point-out 0.964 vs 0.478 always-join | feasibility (20 points) |
 | N22 | Three-arm comparison: 1.7B covers 40% of gold at 0.523 edit; program covers 100% at 0.254 | done |
-| N23 | Grouping model asset: 33KB, 2,299 weights, Python 185/185 and TS 20/20 parity | asset only, not wired |
+| N23 | Grouping model asset: 33.5KB, 2,389 weights, Python 247/247 and TS 20/20 parity | asset only, not wired |
