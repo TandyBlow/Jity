@@ -49,8 +49,12 @@ LLM 提示，`timing_gates.py` 把每回合 `timings.doneMs` 作为控制权交�
   `source=program`、`narrationModel=rules`，`verify_run --forbid-program` 全部拒绝；只能
   记“叙事无 LLM 对照臂”，不能记模型能力。1.7B 臂是 model 20/20、0 程序回合。
 - **1.7B 臂仍未过门。** 20 输入控制权 15/20（turns 2/8/9/18/20，60.4–80.7 s），八场景
-  7/8；s06 合法失败没有执行（`legal_failure_not_enforced`）。N35 的规则臂 0.993 vs 1.7B
-  0.018 结果绑定是叙事 Agent 的指标，本轮未独立重算，只记来源。
+  7/8；s06 合法失败没有执行（`legal_failure_not_enforced`）。平台用同一 rubric 从
+  N27 原始证据重算 20 输入：结果绑定规则 **0.993** vs 1.7B **0.018**，事实覆盖 0.843 vs
+  0.099，否定保留 0.948 vs 0.015；1.7B 另有 **14 个编造数字、3 句重复**，规则 0/0。
+  八场景固定参考 0.966 vs 0.092，dedupe 参考 0.968 vs 0.119。rubric 仍是叙事 Agent 的
+  `eval_scenarios8.py`；平台复算的是数字，不是独立定义。`problems` 只有 1 条，不能当
+  质量已过。
 - **移动仿真的失败点是整回合，不是首段。** 首段 3/3（最差 35.6 s），控制权 0/3
   （194.7–264.8 s）；iPhone UA 只是模拟，同一 NVIDIA adapter，不是真机。
 - **语义 LLM 依赖仍在。** 20 输入 250–252 条、八场景 104–119 条、移动 33 条、离线 58 条

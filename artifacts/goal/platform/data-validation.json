@@ -1,6 +1,6 @@
 {
  "schema": "jity-data-validation/1",
- "headCommit": "da83277ab98f19b0e66584f6879112a7b9cdd6e8",
+ "headCommit": "909873dd6e6a53c4396845133582e9aa5335b885",
  "checks": {
   "malformed": {
    "level": "fail",
@@ -71,15 +71,6 @@
   "duplicate_content": {
    "level": "warn",
    "findings": [
-    {
-     "sha256": "8bee03516eeb99bc9aefd198f2f358fbbf2a4f9172bf01596e9ffb5d2a6c7923",
-     "bytes": 6697873,
-     "count": 2,
-     "paths": [
-      "artifacts/goal/narration-rules/offline-rules-attempt1.json",
-      "artifacts/goal/narration-rules/offline-rules.json"
-     ]
-    },
     {
      "sha256": "9bce7ca41c5b800775562536cef22daa0361e1347fba813bfef5cccb0a847c59",
      "bytes": 1655849,
@@ -166,6 +157,15 @@
      ]
     },
     {
+     "sha256": "263bd65be8b0951ebd02c408e4e3dbb75e36fcbc84102000d99f5cef48b339fd",
+     "bytes": 12329,
+     "count": 2,
+     "paths": [
+      "artifacts/goal/narration-decomp/frames-filler-detail.json",
+      "artifacts/goal/narration-decomp/frames-filler-v1-detail.json"
+     ]
+    },
+    {
      "sha256": "6dd991828fa33684c489b0e69e04077072e5344cbee8faa84fa1c213af78ff74",
      "bytes": 8348,
      "count": 2,
@@ -238,6 +238,16 @@
      "paths": [
       "experiments/world-components/narration-dataset-v1/archive/104/row-scene-only.jsonl",
       "experiments/world-components/narration-dataset-v1/row-scene-only.jsonl"
+     ]
+    },
+    {
+     "sha256": "5225d8ae8d3ae5d3aab14a28cc02f6fb7ad84817afab57b304e39be65a3c5562",
+     "bytes": 4599,
+     "count": 3,
+     "paths": [
+      "artifacts/goal/narration-decomp/frames-filler-table.json",
+      "artifacts/goal/narration-decomp/frames-filler-v1-table.json",
+      "artifacts/goal/narration-decomp/frames-filler-v2-table.json"
      ]
     },
     {
@@ -2009,12 +2019,30 @@
      ]
     },
     {
+     "sha256": "0d707737c90ffdfa1759f3ad8beac44fa987ac92b306dd4f9d19f3b3876d0ecf",
+     "bytes": 244,
+     "count": 2,
+     "paths": [
+      "artifacts/goal/narration-rules/turns-1.json",
+      "artifacts/goal/narration-rules/turns-t1.json"
+     ]
+    },
+    {
      "sha256": "44bd4629c909eaf16bd96cf968676b47ced33741b454a6152230488a4915d24a",
      "bytes": 206,
      "count": 2,
      "paths": [
       "experiments/world-components/parallel/fact_wording/artifacts/fact-wording/diagnostic-r1/20261108T150002-a0ed91d4/env.json",
       "experiments/world-components/parallel/fact_wording/artifacts/fact-wording/diagnostic-r2-cand-t1/20261108T152314-d8c16de6/env.json"
+     ]
+    },
+    {
+     "sha256": "43aa3eab82a2aa0cfe91c0d218b9a674619dd66411e991f4154978990bf1b8fc",
+     "bytes": 183,
+     "count": 2,
+     "paths": [
+      "artifacts/goal/narration-decomp/frames-filler-summary.json",
+      "artifacts/goal/narration-decomp/frames-filler-v1-summary.json"
      ]
     },
     {
@@ -2057,7 +2085,7 @@
      ]
     }
    ],
-   "count": 219,
+   "count": 222,
    "status": "warn"
   },
   "large_tracked": {
@@ -3796,7 +3824,7 @@
   },
   "duplicate_content": {
    "status": "warn",
-   "count": 219
+   "count": 222
   },
   "large_tracked": {
    "status": "warn",

@@ -1,0 +1,78 @@
+{
+ "schema": "jity-n27-rubric/1",
+ "rubric": "artifacts/goal/narration-rules/eval_scenarios8.py",
+ "runs": {
+  "20@rules": {
+   "arm": "rules",
+   "evidence": "n27-turns20-dedupe.json",
+   "reference": "n27-turns20-dedupe.json",
+   "results": 275,
+   "resultBound": 0.993,
+   "outcomeCue": 1.0,
+   "factCoverage": 0.843,
+   "negationKept": 0.948,
+   "inventedNumbers": 0,
+   "duplicateSentences": 0
+  },
+  "20@1.7b": {
+   "arm": "1.7b",
+   "evidence": "n27-turns20-17b.json",
+   "reference": "n27-turns20-dedupe.json",
+   "results": 275,
+   "resultBound": 0.018,
+   "outcomeCue": 0.0,
+   "factCoverage": 0.099,
+   "negationKept": 0.015,
+   "inventedNumbers": 14,
+   "duplicateSentences": 3
+  },
+  "8fixed@rules": {
+   "arm": "rules",
+   "evidence": "n27-scenarios8-fixed.json",
+   "reference": "n27-scenarios8-fixed.json",
+   "results": 119,
+   "resultBound": 0.966,
+   "outcomeCue": 1.0,
+   "factCoverage": 0.837,
+   "negationKept": 0.902,
+   "inventedNumbers": 0,
+   "duplicateSentences": 10
+  },
+  "8fixed@1.7b": {
+   "arm": "1.7b",
+   "evidence": "n27-scenarios8-17b.json",
+   "reference": "n27-scenarios8-fixed.json",
+   "results": 119,
+   "resultBound": 0.092,
+   "outcomeCue": 0.0,
+   "factCoverage": 0.107,
+   "negationKept": 0.006,
+   "inventedNumbers": 0,
+   "duplicateSentences": 2
+  },
+  "8dedupe@rules": {
+   "arm": "rules",
+   "evidence": "n27-scenarios8-dedupe.json",
+   "reference": "n27-scenarios8-dedupe.json",
+   "results": 126,
+   "resultBound": 0.968,
+   "outcomeCue": 1.0,
+   "factCoverage": 0.843,
+   "negationKept": 0.892,
+   "inventedNumbers": 0,
+   "duplicateSentences": 0
+  },
+  "8dedupe@1.7b": {
+   "arm": "1.7b",
+   "evidence": "n27-scenarios8-17b.json",
+   "reference": "n27-scenarios8-dedupe.json",
+   "results": 126,
+   "resultBound": 0.119,
+   "outcomeCue": 0.0,
+   "factCoverage": 0.102,
+   "negationKept": 0.005,
+   "inventedNumbers": 0,
+   "duplicateSentences": 2
+  }
+ }
+}
