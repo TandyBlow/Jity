@@ -1,0 +1,17 @@
+{
+ "rows": 160,
+ "train": 132,
+ "test": 28,
+ "distribution": {
+  "coordination": 85,
+  "negation": 13,
+  "contrast": 22,
+  "dialogue": 24,
+  "causal": 12,
+  "sequence": 4
+ },
+ "majority": "coordination",
+ "majorityAcc": 0.393,
+ "ruleAcc": 0.571,
+ "modelAcc": 0.429
+}
