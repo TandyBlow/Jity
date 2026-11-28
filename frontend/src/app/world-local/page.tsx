@@ -1100,7 +1100,7 @@ export default function WorldLocalPage() {
           ? createMicroTaskProposer({ onStats: (record) => recordMicro('task-proposer', record) })
           : undefined;
         const microGoalTasks = (useModelPorts && taskStageGoal) || microOnly
-          ? createMicroGoalTasks({ requireProgramCoverage: true, ...(taskJudgeProgram ? { programJudge: true } : {}), onStats: (record) => recordMicro('goal-tasks', record) })
+          ? createMicroGoalTasks({ requireProgramCoverage: true, ...(taskJudgeProgram || microOnly ? { programJudge: true } : {}), onStats: (record) => recordMicro('goal-tasks', record) })
           : undefined;
         const microSubtasks = useModelPorts && (subtasksProgram || microOnly) ? createProgramSubtasks : undefined;
         {
