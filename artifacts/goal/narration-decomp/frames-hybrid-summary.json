@@ -1,0 +1,13 @@
+{
+ "clauses": 152,
+ "single": 59,
+ "multi": 93,
+ "verbatimAll": 0.851,
+ "frameAll": 0.51,
+ "verbatimSingle": 0.869,
+ "frameSingle": 0.564,
+ "verbatimMulti": 0.839,
+ "frameMulti": 0.475,
+ "hybridByCount": 0.628,
+ "oracleRoute": 0.851
+}
