@@ -6,6 +6,7 @@ import { buildScene } from '../semantics/actions';
 import { buildActionStructure } from '../semantics/actions/structure';
 import { informationHint } from '../semantics/settlement/fact-informations';
 import { createProgramSubtasks } from './subtasks';
+import { resolveRuleTargets } from './targets';
 import { destinationHint, programMoveAllowed } from './results';
 
 const raw = JSON.parse(readFileSync(resolve('public/worlds/dragon-raja-free-day.world.json'), 'utf8')) as {
@@ -61,5 +62,9 @@ describe('program movement on the real world (S10 pre-flight)', () => {
     });
     expect(out?.subtasks.length).toBeGreaterThan(0);
     expect(out?.subtasks[0]?.parentTaskId).toBe('task_lu_route');
+  });
+
+  it('resolves the present NPC named in the extra ask-for-help input', () => {
+    expect(resolveRuleTargets('我请诺诺帮我找一条安全的器材路线，顺便问她器材棚里还有没有备用电池。', scene, 2)).toEqual(['nono']);
   });
 });

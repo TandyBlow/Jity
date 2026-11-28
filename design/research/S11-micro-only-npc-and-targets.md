@@ -40,7 +40,7 @@
 **改动.**
 
 - `semantics/actions/index.ts`：`targetsNoLlm` 分支先调用 `resolveRuleTargets`；规则给出非空且 `checkTargets` 无 error 时保留为程序目标，记录新 issue `rule_targets_kept`（source `program`）；无点名仍回退空目标。
-- `micro/targets.ts`：否定/假设词表补 `不要|不用|不必|别把|别让|别告诉|别再|如果|要是|若`，避免「别告诉阿宁」这类句子被规则误判为目标。
+- `micro/targets.ts`：否定/假设词表补 `不要|不用|不必|别把|别让|别告诉|别再|如果|要是|若`，并改为只拦「否定动作」——裸「没有/没」会误伤「有没有备用电池」这类问句；`我没有犹豫，把钥匙递给阿宁` 仍保留阿宁。
 - 单测（`actions.test.ts`）：点名递物 → `{targets:[ally]}`、source program、含 `rule_targets_kept`；无点名和「别告诉阿宁钥匙在哪」→ 空目标 fallback。
 
 **预期.** 二十输入里的点名型目标（tomi→shen 等）恢复；最终效果待 S10 的二十输入重跑一并验证。

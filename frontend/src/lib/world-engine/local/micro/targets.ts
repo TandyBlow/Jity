@@ -34,7 +34,8 @@ export function resolveRuleTargets(
   maxTargets: number,
 ): Id[] | null {
   // Negation changes who was actually touched; rules cannot tell, so abstain.
-  if (/没有|没|未|谁也没|不要|不用|不必|别把|别让|别告诉|别再|如果|要是|若/u.test(actionText)) return null;
+  // 裸「没有」会误伤「有没有备用电池」这类问句，只拦否定动作本身。
+  if (/没有[^，。；,！？]{0,4}(?:把|拿|递|给|去|动|碰|叫|喊|告诉|问|说|看|找)|没[^，。；,！？]{0,4}(?:把|拿|递|给|去|动|碰|叫|喊|告诉|问|找)|未[^，。；,！？]{0,4}(?:把|拿|递|给|去|动)|谁也没|没有人|不要|不用|不必|别把|别让|别告诉|别再|如果|要是|若/u.test(actionText)) return null;
   const named = scene.visible.filter((character) => actionText.includes(character.name));
   if (named.length) return named.slice(0, maxTargets).map((character) => character.id);
   if (scene.absent.some((character) => actionText.includes(character.name))) return null;
