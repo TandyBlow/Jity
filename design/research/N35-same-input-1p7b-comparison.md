@@ -25,6 +25,7 @@
 
 **Blind packet.** `artifacts/goal/narration-rules/blind-8/`：每回合两段正文（甲/乙），
 按回合 id 的 sha256 洗牌，`key.json` 单独存放，`scores-template.json` 给评分表。
+交互版 `blind-scoring.html`（本地打开即可打分，完成后生成可回传的 JSON；页内不显示身份）。
 
 **Interpretation.**
 - 在相同输入上，1.7B 的主要失败是**漏写与编造**，不是流畅度；这与 N22 的 gold 覆盖
