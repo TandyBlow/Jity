@@ -16,6 +16,10 @@ const PHRASE: Record<string, string> = {
 };
 const OBSTRUCTION = ['被阻止', '拦住', '拦下', '被挡住', '锁', '关着', '紧闭', '无法', '没有', '不能', '失败',
   '拉不开', '打不开', '推不开', '掀不开', '卡住', '卡死', '纹丝不动', '不进', '没进', '未进'];
+// 移动专用：裸「没有」会误伤「有没有人」这类问句，只拦否定移动本身。
+const MOVE_BLOCKERS = ['被阻止', '拦住', '拦下', '被挡住', '锁', '关着', '紧闭', '无法', '不能', '失败',
+  '拉不开', '打不开', '推不开', '掀不开', '卡住', '卡死', '纹丝不动', '不进', '没进', '未进'];
+const MOVE_NEGATED = /没有[^，。；,！？]{0,4}(?:进|走|到|动)|没[^，。；,！？]{0,3}(?:进|走|到)|进不去|去不了|走不动/u;
 const ARRIVAL = /走进|走入|走到|走向|进入|来到|回到|退回|退到|跑到|冲向|赶到|爬上|走下|走上|上楼|下楼|穿过/u;
 const STOP_BEFORE = /停在|停住/u;
 /** A declared walk is program-confirmed only when nothing in its text
@@ -30,7 +34,8 @@ export function programMoveAllowed(input: {
     && input.memberId === input.protagonistId
     && input.isLocation
     && input.currentContainer !== input.destination.containerId
-    && !OBSTRUCTION.some((word) => input.text.includes(word))
+    && !MOVE_BLOCKERS.some((word) => input.text.includes(word))
+    && !MOVE_NEGATED.test(input.text)
     && !(STOP_BEFORE.test(input.text) && !ARRIVAL.test(input.text));
 }
 

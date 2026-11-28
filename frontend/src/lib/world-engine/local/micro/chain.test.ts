@@ -152,6 +152,10 @@ describe('program move gate', () => {
     expect(programMoveAllowed({ ...base, text: '我走进庭院，但被拦住了。' })).toBe(false);
     expect(programMoveAllowed({ ...base, text: '我往庭院走，停在门外。' })).toBe(false);
     expect(programMoveAllowed({ ...base, text: '我往庭院走，但不进庭院。' })).toBe(false);
+    expect(programMoveAllowed({ ...base, text: '我没有走进庭院，只在门外等。' })).toBe(false);
+  });
+  it('does not read a question about people as an obstruction', () => {
+    expect(programMoveAllowed({ ...base, text: '我走进庭院，看看有没有人。' })).toBe(true);
   });
   it('still confirms an arrival that stops at the destination', () => {
     expect(programMoveAllowed({ ...base, text: '我快步走到庭院，贴着廊柱停住。' })).toBe(true);

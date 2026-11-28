@@ -11,7 +11,8 @@
 **实现（2026-11-29）**
 
 - `fact-destinations.ts` 新增 `TOWARD_MOVE`：`往|朝|向 + 1–10 个非标点字符 + 走|跑|移动|挪动`；地点名仍由 `matchLocation` 校验。带「方向」的短语（`往庭院方向走`）是朝向不是到达，排除。
-- `micro/results.ts` 的阻挡词补充 `不进|没进|未进`；`停在|停住` 只在没有到达动词（走进/走到/…）时阻塞：`往庭院走，停在门外` 不移动，`走到庭院，贴着廊柱停住` 仍算到达。
+- `micro/results.ts`：移动专用阻挡词与环境/外貌分开。裸「没有」只用于环境判断；移动只拦否定移动（`没有走进/没进去/进不去`）和 `不进|没进|未进`；`停在|停住` 只在没有到达动词时阻塞：`往庭院走，停在门外` 不移动，`走到庭院，贴着廊柱停住` 仍算到达。
+- 真实世界预检 `micro/movement-real-world.test.ts`：用 `public/worlds/dragon-raja-free-day.world.json` 验证四条夹具原文——g8-t2 的「有没有人」不再被当成阻挡（原文 → `shed` 且程序确认移动）、`往…方向走` 不移动、`停在门外` 不移动、`走到西回廊…停住` 移动。
 - `actions/structure.ts`：`categoryOf` 先识别该句式返回 `move`；`fieldsFor` 的 `moves` 判断也接受它，destination 仍要求命中注册地点。
 - `micro/results.ts` `destinationHint`：同一句式 → `matchLocation` → `${memberId}:${location}`，供结算事实写 `去向=`。
 - 程序链：动作结构 destination → `programMoveAllowed` 确认（主角、注册地点、当前不在该地、无阻挡词）→ 事实 `（达到目的）；去向=lu:shed` → `programScenePositions` 直接更新位置；全程无模型。
