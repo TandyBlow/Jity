@@ -1422,7 +1422,8 @@ try {
           await page.waitForTimeout(500);
           after = await readText();
           const events = await narrationCount();
-          if (events > beforeEvents || (after && after !== before)) break;
+          const reruns = await regenerationCount();
+          if (reruns > beforeRegenerations || events > beforeEvents || (after && after !== before)) break;
         }
       }
     } catch (error) {
