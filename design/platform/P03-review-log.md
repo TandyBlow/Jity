@@ -64,6 +64,13 @@
    检查（主语/领属词/位置短语），否则会把环境写成人物的外观。N15/N17 的结论不受影响，
    但 N18 的“可结构化”比例不能当成“可安全重排”比例。
 
+7. **S13 额外六条输入的“判定”还不是机器可读断言。** `turns-extra-6.json` 只有
+   `id/input/purpose`，没有 `checks`；x04 位置、x05 到场、x02 子任务等判定写在
+   `design/research/S13-extra-free-interaction.md` 的散文里。`accept-world-local.mjs`
+   只记录证据，不会自动判 PASS/FAIL；要作为验收，需要像 `scenarios-independent.json`
+   一样把断言做成 scenario JSON 并交给 `scenario_report.py`。平台复核时另一 lane 已启动
+   这次运行（输出写到 semantic worktree），平台未启动第二份、未取结果。
+
 **Verdicts.** E58：数字成立，评价集降级为 dev。E60：数字成立，意图开场与输入污染是
 两个未闭合风险。E61：数字成立，产物字段有重复计数陷阱，名字表漏报 5/14 人物。
 rules 接线：可接受，仅限显式 `narrationCandidate=rules`。
