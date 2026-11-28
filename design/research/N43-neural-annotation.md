@@ -34,8 +34,8 @@ oracle 句式、自由选句式。
   (b) 混合管线：可填充句式走规则、其余交给 99K 模型；(c) 用教师数据蒸馏到更小的
   多任务头（句式 + 槽位联合）。
 
-**Caveats.** 61 条测试；单种子；charF1 奖励复制；教师帧由搜索得到、含噪声；句式库仍
-是 E51 的 39 个在用句式。
+**Caveats.** 61 条测试；单种子，复跑有约 ±0.02 的波动（N48 保存的模型为 0.600/0.602）；
+charF1 奖励复制；教师帧由搜索得到、含噪声；句式库仍是 E51 的 39 个在用句式。
 
 **Artifacts.** `artifacts/goal/narration-decomp/{frames_neural_annotation.py,
 frames-neural-oracle-summary.json, frames-neural-free-summary.json}`。N43。

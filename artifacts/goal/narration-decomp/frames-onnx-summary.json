@@ -1,0 +1,8 @@
+{
+ "onnxBytes": 456308,
+ "torchBytes": 416377,
+ "parity": "80/80",
+ "torchMs": 2.5,
+ "ortMs": 1.13,
+ "params": 98994
+}

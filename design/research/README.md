@@ -126,4 +126,5 @@ Artifacts     evidence files, manifests, commits
 | N45 | Narration component latency: 0-1 ms per point on desktop and mobile emulation; the 60 s gate is semantic-bound | done |
 | N46 | Tuple-shaped input: automatic frame selection keeps only 18.2% of attributes; coverage-first chaining keeps 100%; dataset materialized | done |
 | N47 | Cross-point result dedupe: duplicate sentences 10→0 with result binding unchanged at 0.968 | done |
+| N48 | Frame model asset: 98,994 params, 456 KB ONNX, 80/80 parity, 1.13 ms CPU | done |
 | status 2026-11-29 | Goal completion checklist with evidence and open items | done |
