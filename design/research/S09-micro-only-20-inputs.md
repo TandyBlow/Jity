@@ -17,15 +17,19 @@
 
 **状态对照（与 `09-turns20-pi.json`）**
 
-- 最终位置：**0 差异**；
-- 任务集合：双方都是 73 条，无新增/缺失；
-- 任务状态差异 3 条：`nono/task_nono_squad`、`fingel/task_fingel_camera`、`fingel/task_fingel_help` 在混合臂 achieved、micro-only pending。三条都是条件弱/含目的从句的目标；严格台账没有覆盖全部条件，按 S01 保守不达成。是否属于“被跳过的合法达成”需逐条事实核查（进入金标复核队列）。
+- 最终位置：两臂终态相同；第 18–19 回合混合臂把 `lu` 移到 `shed`、micro-only 保持 `west_arcade`，第 20 回合两臂都回 `west_arcade`。micro-only 跳过了一条合法移动（position `micro_only_no_change`；「往…走」句式未被程序解析，见 S08/S10）。
+- 任务定义：双方都是 73 条，无新增/缺失；
+- 达成任务：混合臂 7 条、micro-only 4 条（这 4 条在世界文件初始状态已 achieved）；差异 3 条：`nono/task_nono_squad`、`fingel/task_fingel_camera`、`fingel/task_fingel_help`。事实级复核（S08）确认混合臂这三条的达成理由都是无关事实或子任务提案文本，程序裁决拒绝正确。
 
 **Caveats**
 
-- NPC 行动为模板闭集；targets 有弃权空目标；position/appearance/personality/sanity 保守无变化（本次未逐条读评合法变化）；
-- 任务最终裁决仍是行为克隆模型（S01 control）；严格金标模型未训练；
+- NPC 行动为模板闭集；targets 有弃权空目标；position/appearance/personality/sanity 保守无变化（本次只定位到 1 条合法移动被跳过，其余未逐条读评）；
+- 任务最终裁决默认已是程序条件（S08），10M 行为克隆模型只作 `taskStage=goal` 对照；严格金标模型未训练；
 - 叙事仍用 1.7B（S06 范围）。
+
+## 程序裁决复验（micro-only 默认 `taskJudge=program`）
+
+证据 `smoke-micro-only-pj-turns20-20261129.json`：20/20 COMPLETED、0 failures；等待 17.9–33.2 s（全部 <60 s）；刷新恢复 20→20（`pageSaysRestored=true`，36.7 s）；模型请求只有 1.7B；任务终态与上面的模型臂完全一致（4 条 achieved，0 差异），goal-verifier ONNX 0 次。
 
 ## 离线（2 回合）
 

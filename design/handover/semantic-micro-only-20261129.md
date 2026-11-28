@@ -31,7 +31,8 @@ node scripts/product-acceptance/accept-world-local.mjs \
 | 夹具 | 结果 | 证据 |
 |---|---|---|
 | 冻结八场景 | 8/8 COMPLETED、0 failures、16.5–37.8 s；仅 1.7B 请求，0.6B 0 次；位置与混合臂 0 差异；任务仅少严格标准下误判的 `lu_kit` | `smoke-micro-only-frozen8-20261129.json` |
-| 冻结二十输入 | 20/20、0 failures、18.6–43.3 s；刷新恢复 20→20、pageSaysRestored=true；仅 1.7B 请求；位置 0 差异；3 条 NPC 任务严格 pending | `smoke-micro-only-turns20-20261129.json` |
+| 冻结二十输入（模型裁决） | 20/20、0 failures、18.6–43.3 s；刷新恢复 20→20、pageSaysRestored=true；仅 1.7B 请求；终态位置相同（第 18–19 回合跳过 1 条合法移动）；混合臂多出的 3 条 NPC 任务经复核为误判 | `smoke-micro-only-turns20-20261129.json` |
+| 冻结二十输入（程序裁决，默认） | 20/20、0 failures、17.9–33.2 s；刷新恢复 20→20；任务终态与模型臂 0 差异；goal-verifier ONNX 0 次 | `smoke-micro-only-pj-turns20-20261129.json` |
 | 离线两回合 | 运行中，见 `smoke-micro-only-offline-20261129.json` | — |
 
 ## 端口与代码
