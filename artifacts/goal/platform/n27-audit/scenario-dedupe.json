@@ -1,0 +1,27 @@
+{
+ "evidence": "n27-scenarios8-dedupe.json",
+ "status": "COMPLETED",
+ "turns": 8,
+ "runSuccess": true,
+ "stateAssertions": "48/48",
+ "stateAssertionRate": 1.0,
+ "taskAssertions": "14/14",
+ "taskAccuracy": 1.0,
+ "achievementChecks": "3/3",
+ "achievementRate": 1.0,
+ "missedAchievements": 0,
+ "falseAchievements": 0,
+ "uniqueExpectedTasks": [
+  "task_lu_route"
+ ],
+ "uniqueAchievedTasks": [
+  "task_lu_route"
+ ],
+ "uniqueMissedTasks": [],
+ "uniqueFalseTasks": [],
+ "uniqueAchievementRate": 1.0,
+ "proseIssueTurns": 0,
+ "proseIssues": 0,
+ "meanWaitS": 45.0,
+ "maxWaitS": 87.3
+}

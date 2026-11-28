@@ -1,0 +1,468 @@
+{
+ "schema": "jity-n27-audit/1",
+ "generatedAt": "2026-11-29",
+ "runs": {
+  "rules20": {
+   "raw": "artifacts\\goal\\narration-rules\\n27-turns20-dedupe.json",
+   "rawBytes": 53852234,
+   "rawSha256": "ca60035b128e2941496399f278125594a341ce37c22b782e8160cf1defbdfdf9",
+   "slim": "artifacts\\goal\\narration-rules\\n27-turns20-dedupe-slim.json",
+   "slimSha256": "8304bb5ac34f3a5a018398b6ba546333e2701ddfa87ee6f538bace61f2b14d4a",
+   "rawTracked": false,
+   "runId": "2026-11-28T2018-1e2f",
+   "status": "COMPLETED",
+   "turns": 20,
+   "expectedTurns": 20,
+   "failures": [],
+   "problems": [],
+   "programNarrationAccepted": true,
+   "arm": {
+    "narrationModel": "rules",
+    "narrationFile": null,
+    "narrationBytes": 0,
+    "micro": true,
+    "runtime": "wllama",
+    "semanticArm": null
+   },
+   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "verify": {
+    "pass": false,
+    "failures": [
+     "program narration accepted or present in 20 turns"
+    ],
+    "engines": {
+     "semantic": {
+      "loads": 20,
+      "generations": 2576,
+      "contextSize": [
+       8192
+      ]
+     }
+    },
+    "llmSemanticPrompts": 252,
+    "programTurns": 20
+   },
+   "timing": {
+    "schema": "jity-timing-gates/2",
+    "points": 20,
+    "expectedTurns": 20,
+    "observedTurns": 20,
+    "turnCountPass": true,
+    "missingTurnNumbers": [],
+    "incompleteTurns": [],
+    "firstReadable": {
+     "pass": 20,
+     "worstMs": 10982
+    },
+    "pointText": {
+     "pass": 20,
+     "worstMs": 82631
+    },
+    "controlReturned": {
+     "pass": 19,
+     "worstMs": 82631
+    },
+    "firstEqualsNarrationStart": 0,
+    "overallPass": false,
+    "status": "FAIL"
+   }
+  },
+  "model20": {
+   "raw": "artifacts\\goal\\narration-rules\\n27-turns20-17b.json",
+   "rawBytes": 54203991,
+   "rawSha256": "65581d5a5608c79f8e27f0c025ef0ffb58c63e3c69fc8c349beb11da01244922",
+   "slim": "artifacts\\goal\\narration-rules\\n27-turns20-17b-slim.json",
+   "slimSha256": "83f0a0fff2ed539af4463b390f795ec96806f876d2007a4c955afdff84ef6918",
+   "rawTracked": false,
+   "runId": "2026-11-28T2150-728b",
+   "status": "COMPLETED",
+   "turns": 20,
+   "expectedTurns": 20,
+   "failures": [],
+   "problems": [
+    {
+     "turn": 6,
+     "id": "s06-legal-failure",
+     "problems": [
+      "legal_failure_not_enforced"
+     ]
+    }
+   ],
+   "programNarrationAccepted": false,
+   "arm": {
+    "narrationModel": "qwen3-1.7b-narr-lora",
+    "narrationFile": "/models/qwen3-1.7b-narr-lora-Q4_K_M.gguf",
+    "narrationBytes": 1107408768,
+    "micro": true,
+    "runtime": "wllama",
+    "semanticArm": null
+   },
+   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "verify": {
+    "pass": true,
+    "failures": [],
+    "engines": {
+     "semantic": {
+      "loads": 20,
+      "generations": 2737,
+      "contextSize": [
+       8192
+      ]
+     },
+     "narration": {
+      "loads": 20,
+      "generations": 639,
+      "contextSize": [
+       2048
+      ]
+     }
+    },
+    "llmSemanticPrompts": 250,
+    "programTurns": 0
+   },
+   "timing": {
+    "schema": "jity-timing-gates/2",
+    "points": 20,
+    "expectedTurns": 20,
+    "observedTurns": 20,
+    "turnCountPass": true,
+    "missingTurnNumbers": [],
+    "incompleteTurns": [],
+    "firstReadable": {
+     "pass": 20,
+     "worstMs": 29342
+    },
+    "pointText": {
+     "pass": 20,
+     "worstMs": 80670
+    },
+    "controlReturned": {
+     "pass": 15,
+     "worstMs": 80670
+    },
+    "firstEqualsNarrationStart": 19,
+    "overallPass": false,
+    "status": "FAIL"
+   }
+  },
+  "rules8": {
+   "raw": "artifacts\\goal\\narration-rules\\n27-scenarios8-dedupe.json",
+   "rawBytes": 20035160,
+   "rawSha256": "e1accd4a943376ff70bca464ef52f88914b7572cd52b3ca876d3c14e714d7050",
+   "slim": "artifacts\\goal\\narration-rules\\n27-scenarios8-dedupe-slim.json",
+   "slimSha256": "3a0760c4d035f5f56605d2fbcc798493a7e6c3a4a74de084084c5caf69eab64d",
+   "rawTracked": false,
+   "runId": "2026-11-28T2009-80b7",
+   "status": "COMPLETED",
+   "turns": 8,
+   "expectedTurns": 8,
+   "failures": [],
+   "problems": [],
+   "programNarrationAccepted": true,
+   "arm": {
+    "narrationModel": "rules",
+    "narrationFile": null,
+    "narrationBytes": 0,
+    "micro": true,
+    "runtime": "wllama",
+    "semanticArm": null
+   },
+   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "verify": {
+    "pass": false,
+    "failures": [
+     "program narration accepted or present in 8 turns"
+    ],
+    "engines": {
+     "semantic": {
+      "loads": 8,
+      "generations": 559,
+      "contextSize": [
+       8192
+      ]
+     }
+    },
+    "llmSemanticPrompts": 119,
+    "programTurns": 8
+   },
+   "timing": {
+    "schema": "jity-timing-gates/2",
+    "points": 8,
+    "expectedTurns": 8,
+    "observedTurns": 8,
+    "turnCountPass": true,
+    "missingTurnNumbers": [],
+    "incompleteTurns": [],
+    "firstReadable": {
+     "pass": 8,
+     "worstMs": 10741
+    },
+    "pointText": {
+     "pass": 8,
+     "worstMs": 87302
+    },
+    "controlReturned": {
+     "pass": 7,
+     "worstMs": 87302
+    },
+    "firstEqualsNarrationStart": 0,
+    "overallPass": false,
+    "status": "FAIL"
+   },
+   "scenario": {
+    "evidence": "n27-scenarios8-dedupe.json",
+    "status": "COMPLETED",
+    "turns": 8,
+    "runSuccess": true,
+    "stateAssertions": "48/48",
+    "stateAssertionRate": 1.0,
+    "taskAssertions": "14/14",
+    "taskAccuracy": 1.0,
+    "achievementChecks": "3/3",
+    "achievementRate": 1.0,
+    "missedAchievements": 0,
+    "falseAchievements": 0,
+    "uniqueExpectedTasks": [
+     "task_lu_route"
+    ],
+    "uniqueAchievedTasks": [
+     "task_lu_route"
+    ],
+    "uniqueMissedTasks": [],
+    "uniqueFalseTasks": [],
+    "uniqueAchievementRate": 1.0,
+    "proseIssueTurns": 0,
+    "proseIssues": 0,
+    "meanWaitS": 45.0,
+    "maxWaitS": 87.3
+   }
+  },
+  "model8": {
+   "raw": "artifacts\\goal\\narration-rules\\n27-scenarios8-17b.json",
+   "rawBytes": 19845245,
+   "rawSha256": "e0554b7973ce6517fe2c8c4c45712a1e5ed112099120f4c858fd14b5e6f95fba",
+   "slim": "artifacts\\goal\\narration-rules\\n27-scenarios8-17b-slim.json",
+   "slimSha256": "0e6743ea837ebbf3fc42d36e216d95969a0100c0b0eef88198fa988c5cd1f200",
+   "rawTracked": false,
+   "runId": "2026-11-28T1903-8c7b",
+   "status": "COMPLETED",
+   "turns": 8,
+   "expectedTurns": 8,
+   "failures": [],
+   "problems": [],
+   "programNarrationAccepted": false,
+   "arm": {
+    "narrationModel": "qwen3-1.7b-narr-lora",
+    "narrationFile": "/models/qwen3-1.7b-narr-lora-Q4_K_M.gguf",
+    "narrationBytes": 1107408768,
+    "micro": true,
+    "runtime": "wllama",
+    "semanticArm": null
+   },
+   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "verify": {
+    "pass": true,
+    "failures": [],
+    "engines": {
+     "semantic": {
+      "loads": 8,
+      "generations": 487,
+      "contextSize": [
+       8192
+      ]
+     },
+     "narration": {
+      "loads": 8,
+      "generations": 141,
+      "contextSize": [
+       2048
+      ]
+     }
+    },
+    "llmSemanticPrompts": 104,
+    "programTurns": 0
+   },
+   "timing": {
+    "schema": "jity-timing-gates/2",
+    "points": 8,
+    "expectedTurns": 8,
+    "observedTurns": 8,
+    "turnCountPass": true,
+    "missingTurnNumbers": [],
+    "incompleteTurns": [],
+    "firstReadable": {
+     "pass": 8,
+     "worstMs": 14722
+    },
+    "pointText": {
+     "pass": 8,
+     "worstMs": 63449
+    },
+    "controlReturned": {
+     "pass": 7,
+     "worstMs": 63449
+    },
+    "firstEqualsNarrationStart": 8,
+    "overallPass": false,
+    "status": "FAIL"
+   },
+   "scenario": {
+    "evidence": "n27-scenarios8-17b.json",
+    "status": "COMPLETED",
+    "turns": 8,
+    "runSuccess": true,
+    "stateAssertions": "48/48",
+    "stateAssertionRate": 1.0,
+    "taskAssertions": "14/14",
+    "taskAccuracy": 1.0,
+    "achievementChecks": "3/3",
+    "achievementRate": 1.0,
+    "missedAchievements": 0,
+    "falseAchievements": 0,
+    "uniqueExpectedTasks": [
+     "task_lu_route"
+    ],
+    "uniqueAchievedTasks": [
+     "task_lu_route"
+    ],
+    "uniqueMissedTasks": [],
+    "uniqueFalseTasks": [],
+    "uniqueAchievementRate": 1.0,
+    "proseIssueTurns": 0,
+    "proseIssues": 0,
+    "meanWaitS": 51.9,
+    "maxWaitS": 63.4
+   }
+  },
+  "mobile3": {
+   "raw": "artifacts\\goal\\narration-rules\\n27-mobile3-dedupe.json",
+   "rawBytes": 6020679,
+   "rawSha256": "c594fe07bf7f793bab5c6d2358fd1e81f8acf7051ebfd785dcc5dde2616d95d5",
+   "slim": "artifacts\\goal\\narration-rules\\n27-mobile3-dedupe-slim.json",
+   "slimSha256": "87ac58dda46fa518dbc30b5560e5dec177d8e3a2257d044337671d3e647b0a6a",
+   "rawTracked": false,
+   "runId": "2026-11-28T2108-cc43",
+   "status": "COMPLETED",
+   "turns": 3,
+   "expectedTurns": 3,
+   "failures": [],
+   "problems": [],
+   "programNarrationAccepted": true,
+   "arm": {
+    "narrationModel": "rules",
+    "narrationFile": null,
+    "narrationBytes": 0,
+    "micro": true,
+    "runtime": "wllama",
+    "semanticArm": null
+   },
+   "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+   "verify": {
+    "pass": false,
+    "failures": [
+     "program narration accepted or present in 3 turns"
+    ],
+    "engines": {
+     "semantic": {
+      "loads": 11,
+      "generations": 65,
+      "contextSize": [
+       8192
+      ]
+     }
+    },
+    "llmSemanticPrompts": 33,
+    "programTurns": 3
+   },
+   "timing": {
+    "schema": "jity-timing-gates/2",
+    "points": 3,
+    "expectedTurns": 3,
+    "observedTurns": 3,
+    "turnCountPass": true,
+    "missingTurnNumbers": [],
+    "incompleteTurns": [],
+    "firstReadable": {
+     "pass": 3,
+     "worstMs": 35559
+    },
+    "pointText": {
+     "pass": 3,
+     "worstMs": 264806
+    },
+    "controlReturned": {
+     "pass": 0,
+     "worstMs": 264806
+    },
+    "firstEqualsNarrationStart": 0,
+    "overallPass": false,
+    "status": "FAIL"
+   }
+  },
+  "offline3": {
+   "raw": "artifacts\\goal\\narration-rules\\n27-offline3-dedupe.json",
+   "rawBytes": 6878568,
+   "rawSha256": "08f9425bc5bfc58892cca13410e4a40e27e4a8ac09719cba98c808f41f4c9eeb",
+   "slim": "artifacts\\goal\\narration-rules\\n27-offline3-dedupe-slim.json",
+   "slimSha256": "8822b66927b87f6f73a182c946278293afcfba52894ebb886d8076f06aa24616",
+   "rawTracked": false,
+   "runId": "2026-11-28T2034-2bc2",
+   "status": "COMPLETED",
+   "turns": 3,
+   "expectedTurns": 3,
+   "failures": [],
+   "problems": [],
+   "programNarrationAccepted": true,
+   "arm": {
+    "narrationModel": "rules",
+    "narrationFile": null,
+    "narrationBytes": 0,
+    "micro": true,
+    "runtime": "wllama",
+    "semanticArm": null
+   },
+   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+   "verify": {
+    "pass": false,
+    "failures": [
+     "program narration accepted or present in 3 turns"
+    ],
+    "engines": {
+     "semantic": {
+      "loads": 3,
+      "generations": 98,
+      "contextSize": [
+       8192
+      ]
+     }
+    },
+    "llmSemanticPrompts": 58,
+    "programTurns": 3
+   },
+   "timing": {
+    "schema": "jity-timing-gates/2",
+    "points": 3,
+    "expectedTurns": 3,
+    "observedTurns": 3,
+    "turnCountPass": true,
+    "missingTurnNumbers": [],
+    "incompleteTurns": [],
+    "firstReadable": {
+     "pass": 3,
+     "worstMs": 10903
+    },
+    "pointText": {
+     "pass": 3,
+     "worstMs": 83791
+    },
+    "controlReturned": {
+     "pass": 2,
+     "worstMs": 83791
+    },
+    "firstEqualsNarrationStart": 0,
+    "overallPass": false,
+    "status": "FAIL"
+   }
+  }
+ }
+}

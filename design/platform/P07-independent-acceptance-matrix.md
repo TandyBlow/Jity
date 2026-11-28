@@ -1,4 +1,4 @@
-# P07 独立产品验收矩阵：6 项通过、2 项部分、2 项失败、1 项阻塞、1 项未复跑
+# P07 独立产品验收矩阵：历史 6/2/2/1/1；N27 当前构建模型门仍未过
 
 **Question.** 不重跑重型实验的前提下，用仓库里的冻结证据独立复算，产品验收的每一项到底是
 通过、失败、还是没测？
@@ -22,8 +22,42 @@
 | 移动代理（4× CPU + gpu-lite） | **首段 PASS，整回合未达 60 s** | `evidence-mobile-proxy-1/2.json` | 2/2 完成；首段 22.1–33.1 s；整回合等待 218.6–278.1 s |
 | 移动默认档刷新恢复（历史构建） | **FAIL** | `smoke-mobile-defaults{,-rerun}-20261127.json` | 4 回合后刷新：history 4→0、tasks 空、overallRestored=false；当前版本未复验 |
 | 真机手机 | **FAIL** | `evidence-phone-1..6.json` | 全部 FAILED/无状态；click 30 s 超时、page_error、empty_text、no_entry_added |
-| 1.7B 默认臂 20 输入/八场景 | **未复跑** | — | 本轮没有窗口；旧证据只作历史 |
+| 1.7B 默认臂 20 输入/八场景 | **部分（N27）** | `n27-turns20-17b`、`n27-scenarios8-17b` | 20/20、8/8 完成；控制权 **15/20、7/8**；s06 1 problem |
 | 平台冻结构建 4+2+10 | **阻塞** | P06/`acceptance-attempts.json` | 首回合挂起两次；后台 waiter 因低内存被停止 |
+
+**N27 当前构建复核（2026-11-29）.** 叙事侧在 3177 的新构建留下 6 份运行：规则臂 20/8、
+1.7B 20/8、离线 3、移动仿真 3。平台只读复算：`verify_run.py` 查模型/引擎/程序正文/语义
+LLM 提示，`timing_gates.py` 把每回合 `timings.doneMs` 作为控制权交还、`product.firstReadableAtMs`
+作为首段；单点正文用 `doneMs` 作 300 s 上界。原始文件 52/20/6 MB 不入库，sha256/bytes 在
+`artifacts/goal/platform/n27-audit/manifest.json`。
+
+| 运行 | 回合 | 完成/问题 | 叙事来源 | 语义 LLM 提示 | 首段 ≤60 s | 控制权 ≤60 s | `--forbid-program` |
+|---|---|---|---|---|---|---|---|
+| rules 20 输入 `n27-turns20-dedupe` | 20/20 | 0 problems | program 20/20（rules） | 252 | 20/20（最差 10,982 ms） | **19/20**（最差 82,631 ms，turn18） | **拒** |
+| 1.7B 20 输入 `n27-turns20-17b` | 20/20 | **1 problem**（s06 `legal_failure_not_enforced`） | model 20/20（`qwen3-1.7b-narr-lora`） | 250 | 20/20（最差 29,342 ms） | **15/20**（最差 80,670 ms；turns 2/8/9/18/20） | 过 |
+| rules 八场景 `n27-scenarios8-dedupe` | 8/8 | 0 problems | program 8/8 | 119 | 8/8（最差 10,741 ms） | **7/8**（最差 87,302 ms） | **拒** |
+| 1.7B 八场景 `n27-scenarios8-17b` | 8/8 | 0 problems | model 8/8 | 104 | 8/8（最差 14,722 ms） | **7/8**（最差 63,449 ms） | 过 |
+| 移动仿真 3 `n27-mobile3-dedupe` | 3/3 | 0 problems | program 3/3 | 33 | 3/3（最差 35,559 ms） | **0/3**（194.7–264.8 s） | **拒** |
+| 离线 3 `n27-offline3-dedupe` | 3/3 | 0 problems | program 3/3 | 58 | 3/3（最差 10,903 ms） | **2/3**（最差 83,791 ms） | **拒** |
+
+- **八场景状态/任务两臂都过。** 平台重算 `n27-scenarios8-{dedupe,17b}`：各 48/48 状态、
+  14/14 任务、3/3 达成、0 正文问题；规则臂耗时 31.8–87.3 s、1.7B 48.8–63.4 s。这是
+  regression，不证明泛化。
+- **“20/20、0 problems”不是 60 秒门通过。** 规则臂仍有 turn18 82.6 s；八场景 87.3 s；
+  离线 83.8 s。状态文档自己列的是 29.5–82.6 s，和 60 s 门槛不是同一件事。
+- **规则臂不是模型叙事。** 六个程序臂全部 `programNarrationAccepted=true`，20/8/3 回合
+  `source=program`、`narrationModel=rules`，`verify_run --forbid-program` 全部拒绝；只能
+  记“叙事无 LLM 对照臂”，不能记模型能力。1.7B 臂是 model 20/20、0 程序回合。
+- **1.7B 臂仍未过门。** 20 输入控制权 15/20（turns 2/8/9/18/20，60.4–80.7 s），八场景
+  7/8；s06 合法失败没有执行（`legal_failure_not_enforced`）。N35 的规则臂 0.993 vs 1.7B
+  0.018 结果绑定是叙事 Agent 的指标，本轮未独立重算，只记来源。
+- **移动仿真的失败点是整回合，不是首段。** 首段 3/3（最差 35.6 s），控制权 0/3
+  （194.7–264.8 s）；iPhone UA 只是模拟，同一 NVIDIA adapter，不是真机。
+- **语义 LLM 依赖仍在。** 20 输入 250–252 条、八场景 104–119 条、移动 33 条、离线 58 条
+  语义提示；semantic 引擎每个运行加载/生成数千次。D-145 第一阶段（语义去 LLM）未达成。
+- **Provenance 缺口。** N27 证据没有写 `gitHead`；原始文件未跟踪，只有 slim 文件入库；
+  manifest 记了 raw/slim 的 sha256 与 bytes。设备是桌面 HeadlessChrome/Edge + NVIDIA
+  lovelace；移动是 UA 仿真。
 
 **Provenance（按证据分别记录）.**
 
@@ -74,15 +108,17 @@
    仍有 106 条（13.3/回合）、semantic 引擎 497 次生成。叙事侧 rules 臂是程序正文
    （`verify_run --forbid-program` 拒绝），不能记模型叙事通过。
 
-**Verdict.** 产品验收**未通过**：6 项通过、2 项部分（20 输入三门槛只过首段与单点，
-控制权交还 0/20；移动代理首段过、整回合 218.6–278.1 s）、2 项失败（历史移动默认档刷新、
-真机）、1 项阻塞（自建冻结构建）、1 项未复跑（1.7B 默认臂的 20 输入/八场景）。通过项
-来自单模型/移动预算臂或历史构建；1.7B 默认叙事臂的完整门、控制权交还 60 s 与当前版本
-移动刷新仍是空缺。要把状态改成“通过”，至少需要：修控制权交还、修移动默认档刷新、真机
-跑通 2 回合并留证据、自建冻结构建修掉首回合挂起后跑完 4+2+10。
+**Verdict.** 产品验收**未通过**。历史矩阵仍是 6 项通过、2 项部分、2 项失败、1 项阻塞；
+N27 当前构建新增：规则臂 20/20 完成但程序正文（`--forbid-program` 拒绝）且 1/20 控制权
+82.6 s，1.7B 臂 15/20 控制权 ≤60 s、s06 合法失败未执行，移动 0/3 过 60 s，语义仍发
+250–252 条 LLM 提示。要把状态改成“通过”，至少需要：模型/微模型叙事零硬错且 20/20
+控制权 ≤60 s；移动档按裁定口径达标；真机 2 回合；语义去 LLM 的第一阶段完成；自建冻结
+构建修掉首回合挂起后跑完 4+2+10。规则臂只能作“叙事无 LLM”对照臂，不能替代模型能力
+（goal §2）。
 
 **Artifacts.** `artifacts/goal/platform/eval/{turns20-pi-timing.json,turns20-gates-v2.json,
 scenarios11-micro-report.json,rules8-scenario-report.json,mobile-proxy-summary.json,
 mobile-defaults-refresh-summary.json,phone-failures-summary.json}`；
-`artifacts/goal/platform/verify-rules8*.json`；原始大文件见各摘要里的 sha256/bytes 与
-本地路径。P07。
+`artifacts/goal/platform/verify-rules8*.json`；N27 复核
+`artifacts/goal/platform/n27-audit/{manifest.json,timing.json,verify-*.json}`；
+原始大文件见各摘要/ manifest 里的 sha256/bytes 与本地路径。P07。

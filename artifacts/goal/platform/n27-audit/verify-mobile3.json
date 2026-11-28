@@ -1,0 +1,33 @@
+{
+ "schema": "jity-run-verify/1",
+ "reports": [
+  {
+   "runId": "2026-11-28T2108-cc43",
+   "status": "COMPLETED",
+   "turns": 3,
+   "models": {
+    "requests": 1,
+    "ok": 1,
+    "failed": []
+   },
+   "engines": {
+    "semantic": {
+     "loads": 11,
+     "generations": 65,
+     "contextSize": [
+      8192
+     ]
+    }
+   },
+   "llmSemanticPrompts": 33,
+   "programNarrationAccepted": true,
+   "programTurns": 3,
+   "failures": [
+    "program narration accepted or present in 3 turns"
+   ],
+   "pass": false,
+   "file": "artifacts/goal/narration-rules/n27-mobile3-dedupe.json"
+  }
+ ],
+ "failed": 1
+}

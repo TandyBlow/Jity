@@ -1,0 +1,38 @@
+{
+ "schema": "jity-run-verify/1",
+ "reports": [
+  {
+   "runId": "2026-11-28T2150-728b",
+   "status": "COMPLETED",
+   "turns": 20,
+   "models": {
+    "requests": 2,
+    "ok": 2,
+    "failed": []
+   },
+   "engines": {
+    "semantic": {
+     "loads": 20,
+     "generations": 2737,
+     "contextSize": [
+      8192
+     ]
+    },
+    "narration": {
+     "loads": 20,
+     "generations": 639,
+     "contextSize": [
+      2048
+     ]
+    }
+   },
+   "llmSemanticPrompts": 250,
+   "programNarrationAccepted": false,
+   "programTurns": 0,
+   "failures": [],
+   "pass": true,
+   "file": "artifacts/goal/narration-rules/n27-turns20-17b.json"
+  }
+ ],
+ "failed": 0
+}

@@ -1,0 +1,33 @@
+{
+ "schema": "jity-run-verify/1",
+ "reports": [
+  {
+   "runId": "2026-11-28T2018-1e2f",
+   "status": "COMPLETED",
+   "turns": 20,
+   "models": {
+    "requests": 1,
+    "ok": 1,
+    "failed": []
+   },
+   "engines": {
+    "semantic": {
+     "loads": 20,
+     "generations": 2576,
+     "contextSize": [
+      8192
+     ]
+    }
+   },
+   "llmSemanticPrompts": 252,
+   "programNarrationAccepted": true,
+   "programTurns": 20,
+   "failures": [
+    "program narration accepted or present in 20 turns"
+   ],
+   "pass": false,
+   "file": "artifacts/goal/narration-rules/n27-turns20-dedupe.json"
+  }
+ ],
+ "failed": 1
+}

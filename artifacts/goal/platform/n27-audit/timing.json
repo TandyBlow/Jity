@@ -1,0 +1,1060 @@
+{
+ "dedupe20": {
+  "file": "artifacts/goal/narration-rules/n27-turns20-dedupe.json",
+  "runId": "2026-11-28T2018-1e2f",
+  "status": "COMPLETED",
+  "turns": 20,
+  "sources": {
+   "program": 20
+  },
+  "models": {
+   "rules": 20
+  },
+  "semanticPrompts": 252,
+  "microTurns": 20,
+  "programNarrationAccepted": true,
+  "failures": [],
+  "gates": {
+   "schema": "jity-timing-gates/2",
+   "points": 20,
+   "expectedTurns": 20,
+   "observedTurns": 20,
+   "turnCountPass": true,
+   "missingTurnNumbers": [],
+   "incompleteTurns": [],
+   "firstReadable": {
+    "pass": 20,
+    "worstMs": 10982
+   },
+   "pointText": {
+    "pass": 20,
+    "worstMs": 82631
+   },
+   "controlReturned": {
+    "pass": 19,
+    "worstMs": 82631
+   },
+   "firstEqualsNarrationStart": 0,
+   "overallPass": false,
+   "status": "FAIL",
+   "rows": [
+    {
+     "id": "s01-act-move",
+     "turn": 1,
+     "firstReadableMs": 1555,
+     "firstPass": true,
+     "pointTextMs": 39989,
+     "pointPass": true,
+     "controlReturnedMs": 39989,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s02-act-observe",
+     "turn": 2,
+     "firstReadableMs": 3508,
+     "firstPass": true,
+     "pointTextMs": 43609,
+     "pointPass": true,
+     "controlReturnedMs": 43609,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s03-act-talk",
+     "turn": 3,
+     "firstReadableMs": 5586,
+     "firstPass": true,
+     "pointTextMs": 40013,
+     "pointPass": true,
+     "controlReturnedMs": 40013,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s04-act-wait",
+     "turn": 4,
+     "firstReadableMs": 1822,
+     "firstPass": true,
+     "pointTextMs": 36577,
+     "pointPass": true,
+     "controlReturnedMs": 36577,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s05-act-inventory",
+     "turn": 5,
+     "firstReadableMs": 612,
+     "firstPass": true,
+     "pointTextMs": 35160,
+     "pointPass": true,
+     "controlReturnedMs": 35160,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s06-legal-failure",
+     "turn": 6,
+     "firstReadableMs": 8234,
+     "firstPass": true,
+     "pointTextMs": 43195,
+     "pointPass": true,
+     "controlReturnedMs": 43195,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s07-partial",
+     "turn": 7,
+     "firstReadableMs": 2584,
+     "firstPass": true,
+     "pointTextMs": 35833,
+     "pointPass": true,
+     "controlReturnedMs": 35833,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s08-joint-move",
+     "turn": 8,
+     "firstReadableMs": 2913,
+     "firstPass": true,
+     "pointTextMs": 40258,
+     "pointPass": true,
+     "controlReturnedMs": 40258,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s09-confront",
+     "turn": 9,
+     "firstReadableMs": 10982,
+     "firstPass": true,
+     "pointTextMs": 52030,
+     "pointPass": true,
+     "controlReturnedMs": 52030,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s10-strike",
+     "turn": 10,
+     "firstReadableMs": 5598,
+     "firstPass": true,
+     "pointTextMs": 37511,
+     "pointPass": true,
+     "controlReturnedMs": 37511,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s11-task-ask",
+     "turn": 11,
+     "firstReadableMs": 6529,
+     "firstPass": true,
+     "pointTextMs": 35980,
+     "pointPass": true,
+     "controlReturnedMs": 35980,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s12-climb",
+     "turn": 12,
+     "firstReadableMs": 735,
+     "firstPass": true,
+     "pointTextMs": 29522,
+     "pointPass": true,
+     "controlReturnedMs": 29522,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s13-already-acted",
+     "turn": 13,
+     "firstReadableMs": 6130,
+     "firstPass": true,
+     "pointTextMs": 34840,
+     "pointPass": true,
+     "controlReturnedMs": 34840,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s14-auto-chain",
+     "turn": 14,
+     "firstReadableMs": 2733,
+     "firstPass": true,
+     "pointTextMs": 32010,
+     "pointPass": true,
+     "controlReturnedMs": 32010,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s15-handback",
+     "turn": 15,
+     "firstReadableMs": 4249,
+     "firstPass": true,
+     "pointTextMs": 34099,
+     "pointPass": true,
+     "controlReturnedMs": 34099,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s16-time-check",
+     "turn": 16,
+     "firstReadableMs": 753,
+     "firstPass": true,
+     "pointTextMs": 30136,
+     "pointPass": true,
+     "controlReturnedMs": 30136,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "g8-t1-look-lane",
+     "turn": 17,
+     "firstReadableMs": 774,
+     "firstPass": true,
+     "pointTextMs": 30549,
+     "pointPass": true,
+     "controlReturnedMs": 30549,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "g8-t2-move-shed",
+     "turn": 18,
+     "firstReadableMs": 10160,
+     "firstPass": true,
+     "pointTextMs": 82631,
+     "pointPass": true,
+     "controlReturnedMs": 82631,
+     "controlPass": false,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "g8-t3-talk-lin",
+     "turn": 19,
+     "firstReadableMs": 10048,
+     "firstPass": true,
+     "pointTextMs": 56444,
+     "pointPass": true,
+     "controlReturnedMs": 56444,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "g8-t4-joint-move",
+     "turn": 20,
+     "firstReadableMs": 5966,
+     "firstPass": true,
+     "pointTextMs": 44999,
+     "pointPass": true,
+     "controlReturnedMs": 44999,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    }
+   ]
+  }
+ },
+ "17b20": {
+  "file": "artifacts/goal/narration-rules/n27-turns20-17b.json",
+  "runId": "2026-11-28T2150-728b",
+  "status": "COMPLETED",
+  "turns": 20,
+  "sources": {
+   "model": 20
+  },
+  "models": {
+   "qwen3-1.7b-narr-lora": 20
+  },
+  "semanticPrompts": 250,
+  "microTurns": 20,
+  "programNarrationAccepted": false,
+  "failures": [],
+  "gates": {
+   "schema": "jity-timing-gates/2",
+   "points": 20,
+   "expectedTurns": 20,
+   "observedTurns": 20,
+   "turnCountPass": true,
+   "missingTurnNumbers": [],
+   "incompleteTurns": [],
+   "firstReadable": {
+    "pass": 20,
+    "worstMs": 29342
+   },
+   "pointText": {
+    "pass": 20,
+    "worstMs": 80670
+   },
+   "controlReturned": {
+    "pass": 15,
+    "worstMs": 80670
+   },
+   "firstEqualsNarrationStart": 19,
+   "overallPass": false,
+   "status": "FAIL",
+   "rows": [
+    {
+     "id": "s01-act-move",
+     "turn": 1,
+     "firstReadableMs": 6244,
+     "firstPass": true,
+     "pointTextMs": 53632,
+     "pointPass": true,
+     "controlReturnedMs": 53632,
+     "controlPass": true,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s02-act-observe",
+     "turn": 2,
+     "firstReadableMs": 14812,
+     "firstPass": true,
+     "pointTextMs": 60367,
+     "pointPass": true,
+     "controlReturnedMs": 60367,
+     "controlPass": false,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s03-act-talk",
+     "turn": 3,
+     "firstReadableMs": 10020,
+     "firstPass": true,
+     "pointTextMs": 47613,
+     "pointPass": true,
+     "controlReturnedMs": 47613,
+     "controlPass": true,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s04-act-wait",
+     "turn": 4,
+     "firstReadableMs": 5245,
+     "firstPass": true,
+     "pointTextMs": 43935,
+     "pointPass": true,
+     "controlReturnedMs": 43935,
+     "controlPass": true,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s05-act-inventory",
+     "turn": 5,
+     "firstReadableMs": 4408,
+     "firstPass": true,
+     "pointTextMs": 42901,
+     "pointPass": true,
+     "controlReturnedMs": 42901,
+     "controlPass": true,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s06-legal-failure",
+     "turn": 6,
+     "firstReadableMs": 8169,
+     "firstPass": true,
+     "pointTextMs": 50524,
+     "pointPass": true,
+     "controlReturnedMs": 50524,
+     "controlPass": true,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s07-partial",
+     "turn": 7,
+     "firstReadableMs": 6366,
+     "firstPass": true,
+     "pointTextMs": 55647,
+     "pointPass": true,
+     "controlReturnedMs": 55647,
+     "controlPass": true,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s08-joint-move",
+     "turn": 8,
+     "firstReadableMs": 11112,
+     "firstPass": true,
+     "pointTextMs": 75864,
+     "pointPass": true,
+     "controlReturnedMs": 75864,
+     "controlPass": false,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s09-confront",
+     "turn": 9,
+     "firstReadableMs": 15576,
+     "firstPass": true,
+     "pointTextMs": 80670,
+     "pointPass": true,
+     "controlReturnedMs": 80670,
+     "controlPass": false,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s10-strike",
+     "turn": 10,
+     "firstReadableMs": 9179,
+     "firstPass": true,
+     "pointTextMs": 56727,
+     "pointPass": true,
+     "controlReturnedMs": 56727,
+     "controlPass": true,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s11-task-ask",
+     "turn": 11,
+     "firstReadableMs": 7295,
+     "firstPass": true,
+     "pointTextMs": 42049,
+     "pointPass": true,
+     "controlReturnedMs": 42049,
+     "controlPass": true,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s12-climb",
+     "turn": 12,
+     "firstReadableMs": 4470,
+     "firstPass": true,
+     "pointTextMs": 39115,
+     "pointPass": true,
+     "controlReturnedMs": 39115,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s13-already-acted",
+     "turn": 13,
+     "firstReadableMs": 16967,
+     "firstPass": true,
+     "pointTextMs": 50054,
+     "pointPass": true,
+     "controlReturnedMs": 50054,
+     "controlPass": true,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s14-auto-chain",
+     "turn": 14,
+     "firstReadableMs": 6781,
+     "firstPass": true,
+     "pointTextMs": 45602,
+     "pointPass": true,
+     "controlReturnedMs": 45602,
+     "controlPass": true,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s15-handback",
+     "turn": 15,
+     "firstReadableMs": 7761,
+     "firstPass": true,
+     "pointTextMs": 44724,
+     "pointPass": true,
+     "controlReturnedMs": 44724,
+     "controlPass": true,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "s16-time-check",
+     "turn": 16,
+     "firstReadableMs": 4545,
+     "firstPass": true,
+     "pointTextMs": 39908,
+     "pointPass": true,
+     "controlReturnedMs": 39908,
+     "controlPass": true,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "g8-t1-look-lane",
+     "turn": 17,
+     "firstReadableMs": 4509,
+     "firstPass": true,
+     "pointTextMs": 40221,
+     "pointPass": true,
+     "controlReturnedMs": 40221,
+     "controlPass": true,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "g8-t2-move-shed",
+     "turn": 18,
+     "firstReadableMs": 29342,
+     "firstPass": true,
+     "pointTextMs": 64839,
+     "pointPass": true,
+     "controlReturnedMs": 64839,
+     "controlPass": false,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "g8-t3-talk-lin",
+     "turn": 19,
+     "firstReadableMs": 4577,
+     "firstPass": true,
+     "pointTextMs": 39477,
+     "pointPass": true,
+     "controlReturnedMs": 39477,
+     "controlPass": true,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "g8-t4-joint-move",
+     "turn": 20,
+     "firstReadableMs": 14693,
+     "firstPass": true,
+     "pointTextMs": 61872,
+     "pointPass": true,
+     "controlReturnedMs": 61872,
+     "controlPass": false,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    }
+   ]
+  }
+ },
+ "dedupe8": {
+  "file": "artifacts/goal/narration-rules/n27-scenarios8-dedupe.json",
+  "runId": "2026-11-28T2009-80b7",
+  "status": "COMPLETED",
+  "turns": 8,
+  "sources": {
+   "program": 8
+  },
+  "models": {
+   "rules": 8
+  },
+  "semanticPrompts": 119,
+  "microTurns": 8,
+  "programNarrationAccepted": true,
+  "failures": [],
+  "gates": {
+   "schema": "jity-timing-gates/2",
+   "points": 8,
+   "expectedTurns": 8,
+   "observedTurns": 8,
+   "turnCountPass": true,
+   "missingTurnNumbers": [],
+   "incompleteTurns": [],
+   "firstReadable": {
+    "pass": 8,
+    "worstMs": 10741
+   },
+   "pointText": {
+    "pass": 8,
+    "worstMs": 87302
+   },
+   "controlReturned": {
+    "pass": 7,
+    "worstMs": 87302
+   },
+   "firstEqualsNarrationStart": 0,
+   "overallPass": false,
+   "status": "FAIL",
+   "rows": [
+    {
+     "id": "sc01-dialogue-nono-neutrality",
+     "turn": 1,
+     "firstReadableMs": 361,
+     "firstPass": true,
+     "pointTextMs": 39372,
+     "pointPass": true,
+     "controlReturnedMs": 39372,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "sc02-conflict-yard-cover",
+     "turn": 2,
+     "firstReadableMs": 6143,
+     "firstPass": true,
+     "pointTextMs": 44886,
+     "pointPass": true,
+     "controlReturnedMs": 44886,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "sc03-move-shed",
+     "turn": 3,
+     "firstReadableMs": 4131,
+     "firstPass": true,
+     "pointTextMs": 50703,
+     "pointPass": true,
+     "controlReturnedMs": 50703,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "sc04-item-magazine",
+     "turn": 4,
+     "firstReadableMs": 638,
+     "firstPass": true,
+     "pointTextMs": 87302,
+     "pointPass": true,
+     "controlReturnedMs": 87302,
+     "controlPass": false,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "sc05-move-hatch",
+     "turn": 5,
+     "firstReadableMs": 2300,
+     "firstPass": true,
+     "pointTextMs": 33853,
+     "pointPass": true,
+     "controlReturnedMs": 33853,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "sc06-env-hatch-route",
+     "turn": 6,
+     "firstReadableMs": 10741,
+     "firstPass": true,
+     "pointTextMs": 39526,
+     "pointPass": true,
+     "controlReturnedMs": 39526,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "sc07-move-foyer",
+     "turn": 7,
+     "firstReadableMs": 2647,
+     "firstPass": true,
+     "pointTextMs": 32828,
+     "pointPass": true,
+     "controlReturnedMs": 32828,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "sc08-env-foyer-table",
+     "turn": 8,
+     "firstReadableMs": 688,
+     "firstPass": true,
+     "pointTextMs": 31917,
+     "pointPass": true,
+     "controlReturnedMs": 31917,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    }
+   ]
+  }
+ },
+ "17b8": {
+  "file": "artifacts/goal/narration-rules/n27-scenarios8-17b.json",
+  "runId": "2026-11-28T1903-8c7b",
+  "status": "COMPLETED",
+  "turns": 8,
+  "sources": {
+   "model": 8
+  },
+  "models": {
+   "qwen3-1.7b-narr-lora": 8
+  },
+  "semanticPrompts": 104,
+  "microTurns": 8,
+  "programNarrationAccepted": false,
+  "failures": [],
+  "gates": {
+   "schema": "jity-timing-gates/2",
+   "points": 8,
+   "expectedTurns": 8,
+   "observedTurns": 8,
+   "turnCountPass": true,
+   "missingTurnNumbers": [],
+   "incompleteTurns": [],
+   "firstReadable": {
+    "pass": 8,
+    "worstMs": 14722
+   },
+   "pointText": {
+    "pass": 8,
+    "worstMs": 63449
+   },
+   "controlReturned": {
+    "pass": 7,
+    "worstMs": 63449
+   },
+   "firstEqualsNarrationStart": 8,
+   "overallPass": false,
+   "status": "FAIL",
+   "rows": [
+    {
+     "id": "sc01-dialogue-nono-neutrality",
+     "turn": 1,
+     "firstReadableMs": 7952,
+     "firstPass": true,
+     "pointTextMs": 54485,
+     "pointPass": true,
+     "controlReturnedMs": 54485,
+     "controlPass": true,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "sc02-conflict-yard-cover",
+     "turn": 2,
+     "firstReadableMs": 11093,
+     "firstPass": true,
+     "pointTextMs": 59504,
+     "pointPass": true,
+     "controlReturnedMs": 59504,
+     "controlPass": true,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "sc03-move-shed",
+     "turn": 3,
+     "firstReadableMs": 8469,
+     "firstPass": true,
+     "pointTextMs": 63449,
+     "pointPass": true,
+     "controlReturnedMs": 63449,
+     "controlPass": false,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "sc04-item-magazine",
+     "turn": 4,
+     "firstReadableMs": 4374,
+     "firstPass": true,
+     "pointTextMs": 57003,
+     "pointPass": true,
+     "controlReturnedMs": 57003,
+     "controlPass": true,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "sc05-move-hatch",
+     "turn": 5,
+     "firstReadableMs": 5811,
+     "firstPass": true,
+     "pointTextMs": 42759,
+     "pointPass": true,
+     "controlReturnedMs": 42759,
+     "controlPass": true,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "sc06-env-hatch-route",
+     "turn": 6,
+     "firstReadableMs": 14722,
+     "firstPass": true,
+     "pointTextMs": 55644,
+     "pointPass": true,
+     "controlReturnedMs": 55644,
+     "controlPass": true,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "sc07-move-foyer",
+     "turn": 7,
+     "firstReadableMs": 6216,
+     "firstPass": true,
+     "pointTextMs": 43256,
+     "pointPass": true,
+     "controlReturnedMs": 43256,
+     "controlPass": true,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "sc08-env-foyer-table",
+     "turn": 8,
+     "firstReadableMs": 4233,
+     "firstPass": true,
+     "pointTextMs": 39382,
+     "pointPass": true,
+     "controlReturnedMs": 39382,
+     "controlPass": true,
+     "firstEqualsNarrationStart": true,
+     "incomplete": false,
+     "excluded": null
+    }
+   ]
+  }
+ },
+ "mobile3": {
+  "file": "artifacts/goal/narration-rules/n27-mobile3-dedupe.json",
+  "runId": "2026-11-28T2108-cc43",
+  "status": "COMPLETED",
+  "turns": 3,
+  "sources": {
+   "program": 3
+  },
+  "models": {
+   "rules": 3
+  },
+  "semanticPrompts": 33,
+  "microTurns": 3,
+  "programNarrationAccepted": true,
+  "failures": [],
+  "gates": {
+   "schema": "jity-timing-gates/2",
+   "points": 3,
+   "expectedTurns": 3,
+   "observedTurns": 3,
+   "turnCountPass": true,
+   "missingTurnNumbers": [],
+   "incompleteTurns": [],
+   "firstReadable": {
+    "pass": 3,
+    "worstMs": 35559
+   },
+   "pointText": {
+    "pass": 3,
+    "worstMs": 264806
+   },
+   "controlReturned": {
+    "pass": 0,
+    "worstMs": 264806
+   },
+   "firstEqualsNarrationStart": 0,
+   "overallPass": false,
+   "status": "FAIL",
+   "rows": [
+    {
+     "id": "t1-look-lane",
+     "turn": 1,
+     "firstReadableMs": 360,
+     "firstPass": true,
+     "pointTextMs": 231426,
+     "pointPass": true,
+     "controlReturnedMs": 231426,
+     "controlPass": false,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "t2-move-shed",
+     "turn": 2,
+     "firstReadableMs": 35559,
+     "firstPass": true,
+     "pointTextMs": 264806,
+     "pointPass": true,
+     "controlReturnedMs": 264806,
+     "controlPass": false,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "t3-talk-lin",
+     "turn": 3,
+     "firstReadableMs": 28239,
+     "firstPass": true,
+     "pointTextMs": 194766,
+     "pointPass": true,
+     "controlReturnedMs": 194766,
+     "controlPass": false,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    }
+   ]
+  }
+ },
+ "offline3": {
+  "file": "artifacts/goal/narration-rules/n27-offline3-dedupe.json",
+  "runId": "2026-11-28T2034-2bc2",
+  "status": "COMPLETED",
+  "turns": 3,
+  "sources": {
+   "program": 3
+  },
+  "models": {
+   "rules": 3
+  },
+  "semanticPrompts": 58,
+  "microTurns": 3,
+  "programNarrationAccepted": true,
+  "failures": [],
+  "gates": {
+   "schema": "jity-timing-gates/2",
+   "points": 3,
+   "expectedTurns": 3,
+   "observedTurns": 3,
+   "turnCountPass": true,
+   "missingTurnNumbers": [],
+   "incompleteTurns": [],
+   "firstReadable": {
+    "pass": 3,
+    "worstMs": 10903
+   },
+   "pointText": {
+    "pass": 3,
+    "worstMs": 83791
+   },
+   "controlReturned": {
+    "pass": 2,
+    "worstMs": 83791
+   },
+   "firstEqualsNarrationStart": 0,
+   "overallPass": false,
+   "status": "FAIL",
+   "rows": [
+    {
+     "id": "t1-look-lane",
+     "turn": 1,
+     "firstReadableMs": 359,
+     "firstPass": true,
+     "pointTextMs": 39597,
+     "pointPass": true,
+     "controlReturnedMs": 39597,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "t2-move-shed",
+     "turn": 2,
+     "firstReadableMs": 9761,
+     "firstPass": true,
+     "pointTextMs": 59376,
+     "pointPass": true,
+     "controlReturnedMs": 59376,
+     "controlPass": true,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    },
+    {
+     "id": "t3-talk-lin",
+     "turn": 3,
+     "firstReadableMs": 10903,
+     "firstPass": true,
+     "pointTextMs": 83791,
+     "pointPass": true,
+     "controlReturnedMs": 83791,
+     "controlPass": false,
+     "firstEqualsNarrationStart": false,
+     "incomplete": false,
+     "excluded": null
+    }
+   ]
+  }
+ }
+}

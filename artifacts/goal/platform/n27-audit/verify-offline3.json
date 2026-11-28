@@ -1,0 +1,33 @@
+{
+ "schema": "jity-run-verify/1",
+ "reports": [
+  {
+   "runId": "2026-11-28T2034-2bc2",
+   "status": "COMPLETED",
+   "turns": 3,
+   "models": {
+    "requests": 1,
+    "ok": 1,
+    "failed": []
+   },
+   "engines": {
+    "semantic": {
+     "loads": 3,
+     "generations": 98,
+     "contextSize": [
+      8192
+     ]
+    }
+   },
+   "llmSemanticPrompts": 58,
+   "programNarrationAccepted": true,
+   "programTurns": 3,
+   "failures": [
+    "program narration accepted or present in 3 turns"
+   ],
+   "pass": false,
+   "file": "artifacts/goal/narration-rules/n27-offline3-dedupe.json"
+  }
+ ],
+ "failed": 1
+}

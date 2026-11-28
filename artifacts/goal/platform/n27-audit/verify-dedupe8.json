@@ -1,0 +1,33 @@
+{
+ "schema": "jity-run-verify/1",
+ "reports": [
+  {
+   "runId": "2026-11-28T2009-80b7",
+   "status": "COMPLETED",
+   "turns": 8,
+   "models": {
+    "requests": 1,
+    "ok": 1,
+    "failed": []
+   },
+   "engines": {
+    "semantic": {
+     "loads": 8,
+     "generations": 559,
+     "contextSize": [
+      8192
+     ]
+    }
+   },
+   "llmSemanticPrompts": 119,
+   "programNarrationAccepted": true,
+   "programTurns": 8,
+   "failures": [
+    "program narration accepted or present in 8 turns"
+   ],
+   "pass": false,
+   "file": "artifacts/goal/narration-rules/n27-scenarios8-dedupe.json"
+  }
+ ],
+ "failed": 1
+}

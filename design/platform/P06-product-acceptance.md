@@ -1,4 +1,4 @@
-# P06 产品验收（候选复核）：规则叙事臂过关，模型叙事档与真机仍未验
+# P06 产品验收（候选复核）：规则臂过回归但不是模型；1.7B 20 输入 15/20 过 60 s
 
 **Question.** 当前候选（零参数 rules 叙事臂、单模型移动预算档）能不能过产品级验收？
 我们自己的冻结构建为什么没跑成？哪些结论是回归、哪些是独立证据？
@@ -52,9 +52,18 @@
    即杀自己驱动的保护。随后等待租约的后台 waiter 因系统低内存被 Claude Code 停止
    （未开始任何回合），按提示未自行重启；需要用户确认内存恢复后再跑。
 
-4. **移动档与真机。** 移动模拟 2 回合未跑（同一租约阻塞）；真机流程已写成
-   `design/platform/phone-acceptance.md`（代理、字段、通过口径、已知 WebGPU 限制），
-   尚无真机证据。模拟条件不能替代真机。
+4. **移动档与真机。** 真机流程已写成 `design/platform/phone-acceptance.md`（代理、字段、
+   通过口径、已知 WebGPU 限制），尚无真机证据。模拟条件不能替代真机。
+
+5. **N27 当前构建（2026-11-29，平台只读复核）。** `verify_run.py` + `timing_gates.py`
+   重算 6 份运行：
+   - rules 20 输入：20/20、0 problems、程序正文 20/20（`--forbid-program` 拒绝）、
+     语义 LLM 252 条；控制权 **19/20**（turn18 82.6 s）。
+   - 1.7B 20 输入：20/20、`s06 legal_failure_not_enforced` 1 条、模型正文 20/20、
+     语义 LLM 250 条；控制权 **15/20**（turns 2/8/9/18/20，60.4–80.7 s）。
+   - rules 八场景 7/8、1.7B 八场景 7/8；两臂状态 48/48、任务 14/14、达成 3/3、
+     正文问题 0；离线 3 回合 2/3；移动仿真 3 回合 **0/3**（194.7–264.8 s，首段 3/3）。
+   原始文件未跟踪，sha256/bytes 在 `artifacts/goal/platform/n27-audit/manifest.json`。
 
 **Status.**
 
@@ -63,19 +72,21 @@
 | rules 臂状态/任务回归（8 场景） | 通过（regression） | `rules8-scenario-report.json` |
 | rules 臂模型/引擎核验 | 通过（语义引擎在、旁白程序） | `verify-rules8.json` |
 | rules 臂作为模型叙事验收 | **拒绝** | `verify-rules8-product-gate.json`（exit 1） |
-| 1.7B 默认叙事臂 | 未跑 | — |
-| 20 输入 / 八场景默认门 | 未跑（另有 lane 在跑 rules-b） | `acceptance-attempts.json` |
-| 移动模拟 | 未跑 | phone procedure |
+| 1.7B 默认叙事臂 | **已跑，未过**：20/20、15/20 控制权、s06 1 problem | `n27-turns20-17b` |
+| 20 输入 / 八场景默认门 | **部分**：rules 19/20、1.7B 15/20；八场景各 7/8 | `n27-audit/` |
+| 移动模拟 | 3/3 完成，**0/3 过 60 s**（194.7–264.8 s） | `n27-mobile3-dedupe` |
 | 真机 | 未执行（需用户手机） | `phone-acceptance.md` |
-| 10 回合稳定性 | 部分（rules 臂 8 回合堆漂移 +64.7 MB） | `rules8-soak.json` |
+| 10 回合稳定性 | rules 20/20、0 problems；1.7B 1 problem | `n27-audit/manifest.json` |
 
-**Verdict.** 零参数 rules 臂在冻结八场景上保持了状态与任务回归，首段/单点计时远低于
-门槛，可作为“叙事无 LLM”的候选；但它是程序正文，模型叙事档未验，语义仍有 106 条 LLM
-提示/8 回合。自建冻结构建的首回合挂起是当前产品路径的阻塞缺陷，驱动看门狗与页面
-首回合超时必须在驱动侧修复后才能给出完整验收。
+**Verdict.** 零参数 rules 臂在冻结八场景上保持了状态与任务回归，可作为“叙事无 LLM”的
+对照臂；但它是程序正文，不能替代模型叙事。1.7B 默认臂已在 N27 复跑：20/20 完成但控制权
+15/20、s06 合法失败未执行，仍未过。移动 0/3 过 60 s；语义仍有 250–252 条 LLM 提示/20
+回合。自建冻结构建的首回合挂起是当前产品路径的阻塞缺陷，驱动看门狗与页面首回合超时
+必须在驱动侧修复后才能给出完整验收。
 
 **Artifacts.** `artifacts/goal/platform/eval/{rules8-scenario-report.json,
 rules8-timing.json,rules8-soak.json}`、`artifacts/goal/platform/{verify-rules8.json,
 verify-rules8-product-gate.json}`、`artifacts/goal/platform/lab/{build-manifest.json,
 acceptance-attempts.json,acceptance-sequence.py}`、
-`results/product/evidence/platform-holdout-4-20261128-{224003,225817}.json`。P06。
+`results/product/evidence/platform-holdout-4-20261128-{224003,225817}.json`；
+`artifacts/goal/platform/n27-audit/{manifest.json,timing.json,verify-*.json}`。P06。
