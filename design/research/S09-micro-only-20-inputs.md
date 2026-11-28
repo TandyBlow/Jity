@@ -23,8 +23,9 @@
 
 **Caveats**
 
-- NPC 行动为模板闭集；targets 有弃权空目标；position/appearance/personality/sanity 保守无变化（本次只定位到 1 条合法移动被跳过，其余未逐条读评）；
-- 任务最终裁决默认已是程序条件（S08），10M 行为克隆模型只作 `taskStage=goal` 对照；严格金标模型未训练；
+- NPC 行动为模板闭集；targets 有弃权空目标；position/appearance/personality/sanity 保守无变化。
+- **被跳过变化盘点（与 `09-turns20-pi.json` 逐字段对比）**：状态字段差异只有 `personalityChanges`（2 条：lin「蓝方低年级队员」、lu「<自信且喜欢让计划听起来毫不费力…>」，后者带模板尖括号）和位置（g8-t2/t3 两回合，S10 已修）；appearanceChanges、sanity 全 20 回合完全一致。混合臂这些阶段的模型原始输出多数不可用：position 出现 `containerId:"地点id"` 占位符、把地点 id `landing` 当 `west_arcade` 的 slot；appearance 多为 `op:"keep"`；personality 出现 `<f1>`/`<路明非的个性变化>` 占位符。即 micro-only 的保守无变化没有丢掉明确的合法外貌/理智变化，跳过的是 2 条可疑个性文本。
+- 任务最终裁决默认已是程序条件（S08），10M 行为克隆模型只作 `taskStage=goal` 对照；严格金标模型未训练。
 - 叙事仍用 1.7B（S06 范围）。
 
 ## 程序裁决复验（micro-only 默认 `taskJudge=program`）
