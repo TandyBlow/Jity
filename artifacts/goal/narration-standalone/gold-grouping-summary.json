@@ -1,0 +1,23 @@
+{
+ "points": 8,
+ "pairs": 98,
+ "joinRate": 0.439,
+ "alwaysJoinAcc": 0.439,
+ "modelAcc": 0.847,
+ "modelF1": 0.824,
+ "joinPred": 42,
+ "byKind": {
+  "result->result": {
+   "join": 14,
+   "n": 21
+  },
+  "result->fact": {
+   "join": 0,
+   "n": 8
+  },
+  "fact->fact": {
+   "join": 29,
+   "n": 69
+  }
+ }
+}

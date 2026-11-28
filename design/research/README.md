@@ -98,3 +98,4 @@ Artifacts     evidence files, manifests, commits
 | N18 | Fact projection: 47.4% of fact sentences split into entity + attributes (mean 2.14) | done |
 | N19 | Acceptance matrix: 8/8 scenarios, 20/20 inputs, offline and regeneration pass; mobile 229-298 s/turn | done |
 | N20 | Selection policy v0: results and actor facts mandatory; only 2 lookup facts omitted in 8 golds | done |
+| N21 | Gold-clause grouping model: leave-one-point-out 0.847 vs 0.439 always-join | feasibility (8 points) |
