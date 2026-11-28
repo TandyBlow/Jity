@@ -53,4 +53,4 @@ node scripts/product-acceptance/accept-world-local.mjs \
 
 ## 关键文档
 
-`design/research/S01`–`S09`；历史审计 `E54`–`E57`。金标 `artifacts/goal/semantic-micro/bench-v1.jsonl`（平台 P05 已独立复核 114/114 一致）。
+`design/research/S01`–`S09`；历史审计 `E54`–`E57`。金标 `artifacts/goal/semantic-micro/bench-v1.jsonl`（平台 P05：支持轴 69/78，完成轴需多事实/跨回合）。
