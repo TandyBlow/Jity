@@ -1,0 +1,34 @@
+{
+ "sc01-dialogue-nono-neutrality": {
+  "甲": "rules",
+  "乙": "17b"
+ },
+ "sc02-conflict-yard-cover": {
+  "甲": "rules",
+  "乙": "17b"
+ },
+ "sc03-move-shed": {
+  "甲": "rules",
+  "乙": "17b"
+ },
+ "sc04-item-magazine": {
+  "甲": "rules",
+  "乙": "17b"
+ },
+ "sc05-move-hatch": {
+  "甲": "rules",
+  "乙": "17b"
+ },
+ "sc06-env-hatch-route": {
+  "甲": "rules",
+  "乙": "17b"
+ },
+ "sc07-move-foyer": {
+  "甲": "rules",
+  "乙": "17b"
+ },
+ "sc08-env-foyer-table": {
+  "甲": "rules",
+  "乙": "17b"
+ }
+}

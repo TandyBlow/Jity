@@ -113,3 +113,4 @@ Artifacts     evidence files, manifests, commits
 | synthesis 2026-11-29 | Pointer-scheme comparison across E52/N29-N32 | done |
 | N33 | First-person restatement in the rules arm; fixes the s13 echo flag | done (unit tests + 1-turn page recheck) |
 | N34 | Acceptance refresh on the edit-layer build: 8/8, 20/20, offline 3/3, mobile 202-298 s | done |
+| N35 | Same-input 8-scenario comparison: 1.7B covers 0.125 of fact bigrams vs 0.827 for rules; blind packet built | done |

@@ -1,0 +1,114 @@
+{
+ "sc01-dialogue-nono-neutrality": {
+  "甲": {
+   "fact": 0,
+   "coherence": 0,
+   "natural": 0,
+   "rank": 0
+  },
+  "乙": {
+   "fact": 0,
+   "coherence": 0,
+   "natural": 0,
+   "rank": 0
+  }
+ },
+ "sc02-conflict-yard-cover": {
+  "甲": {
+   "fact": 0,
+   "coherence": 0,
+   "natural": 0,
+   "rank": 0
+  },
+  "乙": {
+   "fact": 0,
+   "coherence": 0,
+   "natural": 0,
+   "rank": 0
+  }
+ },
+ "sc03-move-shed": {
+  "甲": {
+   "fact": 0,
+   "coherence": 0,
+   "natural": 0,
+   "rank": 0
+  },
+  "乙": {
+   "fact": 0,
+   "coherence": 0,
+   "natural": 0,
+   "rank": 0
+  }
+ },
+ "sc04-item-magazine": {
+  "甲": {
+   "fact": 0,
+   "coherence": 0,
+   "natural": 0,
+   "rank": 0
+  },
+  "乙": {
+   "fact": 0,
+   "coherence": 0,
+   "natural": 0,
+   "rank": 0
+  }
+ },
+ "sc05-move-hatch": {
+  "甲": {
+   "fact": 0,
+   "coherence": 0,
+   "natural": 0,
+   "rank": 0
+  },
+  "乙": {
+   "fact": 0,
+   "coherence": 0,
+   "natural": 0,
+   "rank": 0
+  }
+ },
+ "sc06-env-hatch-route": {
+  "甲": {
+   "fact": 0,
+   "coherence": 0,
+   "natural": 0,
+   "rank": 0
+  },
+  "乙": {
+   "fact": 0,
+   "coherence": 0,
+   "natural": 0,
+   "rank": 0
+  }
+ },
+ "sc07-move-foyer": {
+  "甲": {
+   "fact": 0,
+   "coherence": 0,
+   "natural": 0,
+   "rank": 0
+  },
+  "乙": {
+   "fact": 0,
+   "coherence": 0,
+   "natural": 0,
+   "rank": 0
+  }
+ },
+ "sc08-env-foyer-table": {
+  "甲": {
+   "fact": 0,
+   "coherence": 0,
+   "natural": 0,
+   "rank": 0
+  },
+  "乙": {
+   "fact": 0,
+   "coherence": 0,
+   "natural": 0,
+   "rank": 0
+  }
+ }
+}
