@@ -593,5 +593,1002 @@
    "mean": 2987.2,
    "max": 4470
   }
+ },
+ "soak": {
+  "rules20": {
+   "schema": "jity-soak-report/1",
+   "status": "COMPLETED",
+   "turns": 20,
+   "turnsDetail": [
+    {
+     "id": "s01-act-move",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 39968,
+     "acceptedMs": 1555,
+     "doneMs": 39989,
+     "textChars": 568,
+     "heapMB": 42.9,
+     "problems": []
+    },
+    {
+     "id": "s02-act-observe",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 43575,
+     "acceptedMs": 3508,
+     "doneMs": 43609,
+     "textChars": 611,
+     "heapMB": 39.9,
+     "problems": []
+    },
+    {
+     "id": "s03-act-talk",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 39955,
+     "acceptedMs": 5586,
+     "doneMs": 40013,
+     "textChars": 526,
+     "heapMB": 44.2,
+     "problems": []
+    },
+    {
+     "id": "s04-act-wait",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 36547,
+     "acceptedMs": 1822,
+     "doneMs": 36577,
+     "textChars": 515,
+     "heapMB": 35.4,
+     "problems": []
+    },
+    {
+     "id": "s05-act-inventory",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 35126,
+     "acceptedMs": 612,
+     "doneMs": 35160,
+     "textChars": 523,
+     "heapMB": 65.1,
+     "problems": []
+    },
+    {
+     "id": "s06-legal-failure",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 43140,
+     "acceptedMs": 8234,
+     "doneMs": 43195,
+     "textChars": 542,
+     "heapMB": 57.4,
+     "problems": []
+    },
+    {
+     "id": "s07-partial",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 35789,
+     "acceptedMs": 2584,
+     "doneMs": 35833,
+     "textChars": 638,
+     "heapMB": 73.6,
+     "problems": []
+    },
+    {
+     "id": "s08-joint-move",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 40201,
+     "acceptedMs": 2913,
+     "doneMs": 40258,
+     "textChars": 507,
+     "heapMB": 51.7,
+     "problems": []
+    },
+    {
+     "id": "s09-confront",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 51992,
+     "acceptedMs": 10982,
+     "doneMs": 52030,
+     "textChars": 514,
+     "heapMB": 46.9,
+     "problems": []
+    },
+    {
+     "id": "s10-strike",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 37474,
+     "acceptedMs": 5598,
+     "doneMs": 37511,
+     "textChars": 511,
+     "heapMB": 45.0,
+     "problems": []
+    },
+    {
+     "id": "s11-task-ask",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 35946,
+     "acceptedMs": 6529,
+     "doneMs": 35980,
+     "textChars": 483,
+     "heapMB": 102.9,
+     "problems": []
+    },
+    {
+     "id": "s12-climb",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 29450,
+     "acceptedMs": 735,
+     "doneMs": 29522,
+     "textChars": 467,
+     "heapMB": 115.8,
+     "problems": []
+    },
+    {
+     "id": "s13-already-acted",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 34807,
+     "acceptedMs": 6130,
+     "doneMs": 34840,
+     "textChars": 476,
+     "heapMB": 112.9,
+     "problems": []
+    },
+    {
+     "id": "s14-auto-chain",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 31965,
+     "acceptedMs": 2733,
+     "doneMs": 32010,
+     "textChars": 461,
+     "heapMB": 123.3,
+     "problems": []
+    },
+    {
+     "id": "s15-handback",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 34062,
+     "acceptedMs": 4249,
+     "doneMs": 34099,
+     "textChars": 463,
+     "heapMB": 125.3,
+     "problems": []
+    },
+    {
+     "id": "s16-time-check",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 30097,
+     "acceptedMs": 753,
+     "doneMs": 30136,
+     "textChars": 474,
+     "heapMB": 135.8,
+     "problems": []
+    },
+    {
+     "id": "g8-t1-look-lane",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 30513,
+     "acceptedMs": 774,
+     "doneMs": 30549,
+     "textChars": 476,
+     "heapMB": 152.8,
+     "problems": []
+    },
+    {
+     "id": "g8-t2-move-shed",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 82573,
+     "acceptedMs": 10160,
+     "doneMs": 82631,
+     "textChars": 666,
+     "heapMB": 156.6,
+     "problems": []
+    },
+    {
+     "id": "g8-t3-talk-lin",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 56385,
+     "acceptedMs": 10048,
+     "doneMs": 56444,
+     "textChars": 626,
+     "heapMB": 151.5,
+     "problems": []
+    },
+    {
+     "id": "g8-t4-joint-move",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 44952,
+     "acceptedMs": 5966,
+     "doneMs": 44999,
+     "textChars": 541,
+     "heapMB": 76.3,
+     "problems": []
+    }
+   ],
+   "heapPeakMB": 156.6,
+   "heapEndMB": 76.3,
+   "heapDriftMB": 33.4,
+   "waitMaxMs": 82573,
+   "failures": [],
+   "treeMemory": null
+  },
+  "model20": {
+   "schema": "jity-soak-report/1",
+   "status": "COMPLETED",
+   "turns": 20,
+   "turnsDetail": [
+    {
+     "id": "s01-act-move",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 53574,
+     "acceptedMs": 7993,
+     "doneMs": 53632,
+     "textChars": 201,
+     "heapMB": 31.7,
+     "problems": []
+    },
+    {
+     "id": "s02-act-observe",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 60335,
+     "acceptedMs": 16004,
+     "doneMs": 60367,
+     "textChars": 181,
+     "heapMB": 39.6,
+     "problems": []
+    },
+    {
+     "id": "s03-act-talk",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 47573,
+     "acceptedMs": 11442,
+     "doneMs": 47613,
+     "textChars": 70,
+     "heapMB": 47.7,
+     "problems": []
+    },
+    {
+     "id": "s04-act-wait",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 43896,
+     "acceptedMs": 7359,
+     "doneMs": 43935,
+     "textChars": 91,
+     "heapMB": 37.2,
+     "problems": []
+    },
+    {
+     "id": "s05-act-inventory",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 42835,
+     "acceptedMs": 6342,
+     "doneMs": 42901,
+     "textChars": 88,
+     "heapMB": 38.2,
+     "problems": []
+    },
+    {
+     "id": "s06-legal-failure",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 50464,
+     "acceptedMs": 14706,
+     "doneMs": 50524,
+     "textChars": 83,
+     "heapMB": 56.9,
+     "problems": [
+      "legal_failure_not_enforced"
+     ]
+    },
+    {
+     "id": "s07-partial",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 55594,
+     "acceptedMs": 8370,
+     "doneMs": 55647,
+     "textChars": 75,
+     "heapMB": 43.0,
+     "problems": []
+    },
+    {
+     "id": "s08-joint-move",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 75824,
+     "acceptedMs": 18849,
+     "doneMs": 75864,
+     "textChars": 199,
+     "heapMB": 58.8,
+     "problems": []
+    },
+    {
+     "id": "s09-confront",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 80632,
+     "acceptedMs": 18717,
+     "doneMs": 80670,
+     "textChars": 283,
+     "heapMB": 97.0,
+     "problems": []
+    },
+    {
+     "id": "s10-strike",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 56686,
+     "acceptedMs": 12278,
+     "doneMs": 56727,
+     "textChars": 238,
+     "heapMB": 58.9,
+     "problems": []
+    },
+    {
+     "id": "s11-task-ask",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 42014,
+     "acceptedMs": 12079,
+     "doneMs": 42049,
+     "textChars": 123,
+     "heapMB": 104.5,
+     "problems": []
+    },
+    {
+     "id": "s12-climb",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 39077,
+     "acceptedMs": 7798,
+     "doneMs": 39115,
+     "textChars": 102,
+     "heapMB": 111.8,
+     "problems": []
+    },
+    {
+     "id": "s13-already-acted",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 50010,
+     "acceptedMs": 19428,
+     "doneMs": 50054,
+     "textChars": 92,
+     "heapMB": 117.4,
+     "problems": []
+    },
+    {
+     "id": "s14-auto-chain",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 45567,
+     "acceptedMs": 16542,
+     "doneMs": 45602,
+     "textChars": 94,
+     "heapMB": 124.8,
+     "problems": []
+    },
+    {
+     "id": "s15-handback",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 44668,
+     "acceptedMs": 13404,
+     "doneMs": 44724,
+     "textChars": 144,
+     "heapMB": 139.3,
+     "problems": []
+    },
+    {
+     "id": "s16-time-check",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 39869,
+     "acceptedMs": 8161,
+     "doneMs": 39908,
+     "textChars": 126,
+     "heapMB": 64.5,
+     "problems": []
+    },
+    {
+     "id": "g8-t1-look-lane",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 40175,
+     "acceptedMs": 8201,
+     "doneMs": 40221,
+     "textChars": 107,
+     "heapMB": 143.6,
+     "problems": []
+    },
+    {
+     "id": "g8-t2-move-shed",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 64802,
+     "acceptedMs": 33108,
+     "doneMs": 64839,
+     "textChars": 110,
+     "heapMB": 150.0,
+     "problems": []
+    },
+    {
+     "id": "g8-t3-talk-lin",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 39439,
+     "acceptedMs": 8384,
+     "doneMs": 39477,
+     "textChars": 105,
+     "heapMB": 153.3,
+     "problems": []
+    },
+    {
+     "id": "g8-t4-joint-move",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 61830,
+     "acceptedMs": 17385,
+     "doneMs": 61872,
+     "textChars": 193,
+     "heapMB": 161.5,
+     "problems": []
+    }
+   ],
+   "heapPeakMB": 161.5,
+   "heapEndMB": 161.5,
+   "heapDriftMB": 129.8,
+   "waitMaxMs": 80632,
+   "failures": [],
+   "treeMemory": null
+  },
+  "rules8": {
+   "schema": "jity-soak-report/1",
+   "status": "COMPLETED",
+   "turns": 8,
+   "turnsDetail": [
+    {
+     "id": "sc01-dialogue-nono-neutrality",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 39350,
+     "acceptedMs": 361,
+     "doneMs": 39372,
+     "textChars": 572,
+     "heapMB": 50.7,
+     "problems": []
+    },
+    {
+     "id": "sc02-conflict-yard-cover",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 44849,
+     "acceptedMs": 6143,
+     "doneMs": 44886,
+     "textChars": 623,
+     "heapMB": 30.1,
+     "problems": []
+    },
+    {
+     "id": "sc03-move-shed",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 50652,
+     "acceptedMs": 4131,
+     "doneMs": 50703,
+     "textChars": 604,
+     "heapMB": 70.9,
+     "problems": []
+    },
+    {
+     "id": "sc04-item-magazine",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 87251,
+     "acceptedMs": 638,
+     "doneMs": 87302,
+     "textChars": 680,
+     "heapMB": 46.6,
+     "problems": []
+    },
+    {
+     "id": "sc05-move-hatch",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 33819,
+     "acceptedMs": 2300,
+     "doneMs": 33853,
+     "textChars": 436,
+     "heapMB": 48.5,
+     "problems": []
+    },
+    {
+     "id": "sc06-env-hatch-route",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 39490,
+     "acceptedMs": 10741,
+     "doneMs": 39526,
+     "textChars": 448,
+     "heapMB": 63.9,
+     "problems": []
+    },
+    {
+     "id": "sc07-move-foyer",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 32794,
+     "acceptedMs": 2647,
+     "doneMs": 32828,
+     "textChars": 458,
+     "heapMB": 42.2,
+     "problems": []
+    },
+    {
+     "id": "sc08-env-foyer-table",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 31849,
+     "acceptedMs": 688,
+     "doneMs": 31917,
+     "textChars": 462,
+     "heapMB": 65.6,
+     "problems": []
+    }
+   ],
+   "heapPeakMB": 70.9,
+   "heapEndMB": 65.6,
+   "heapDriftMB": 14.9,
+   "waitMaxMs": 87251,
+   "failures": [],
+   "treeMemory": null
+  },
+  "model8": {
+   "schema": "jity-soak-report/1",
+   "status": "COMPLETED",
+   "turns": 8,
+   "turnsDetail": [
+    {
+     "id": "sc01-dialogue-nono-neutrality",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 54422,
+     "acceptedMs": 10612,
+     "doneMs": 54485,
+     "textChars": 213,
+     "heapMB": 35.5,
+     "problems": []
+    },
+    {
+     "id": "sc02-conflict-yard-cover",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 59467,
+     "acceptedMs": 13929,
+     "doneMs": 59504,
+     "textChars": 220,
+     "heapMB": 31.3,
+     "problems": []
+    },
+    {
+     "id": "sc03-move-shed",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 63389,
+     "acceptedMs": 10031,
+     "doneMs": 63449,
+     "textChars": 200,
+     "heapMB": 46.4,
+     "problems": []
+    },
+    {
+     "id": "sc04-item-magazine",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 56963,
+     "acceptedMs": 6746,
+     "doneMs": 57003,
+     "textChars": 203,
+     "heapMB": 49.4,
+     "problems": []
+    },
+    {
+     "id": "sc05-move-hatch",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 42721,
+     "acceptedMs": 11307,
+     "doneMs": 42759,
+     "textChars": 71,
+     "heapMB": 39.3,
+     "problems": []
+    },
+    {
+     "id": "sc06-env-hatch-route",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 55605,
+     "acceptedMs": 18121,
+     "doneMs": 55644,
+     "textChars": 104,
+     "heapMB": 78.2,
+     "problems": []
+    },
+    {
+     "id": "sc07-move-foyer",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 43218,
+     "acceptedMs": 12350,
+     "doneMs": 43256,
+     "textChars": 90,
+     "heapMB": 44.8,
+     "problems": []
+    },
+    {
+     "id": "sc08-env-foyer-table",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 39332,
+     "acceptedMs": 7460,
+     "doneMs": 39382,
+     "textChars": 76,
+     "heapMB": 93.0,
+     "problems": []
+    }
+   ],
+   "heapPeakMB": 93.0,
+   "heapEndMB": 93.0,
+   "heapDriftMB": 57.5,
+   "waitMaxMs": 63389,
+   "failures": [],
+   "treeMemory": null
+  },
+  "mobile3": {
+   "schema": "jity-soak-report/1",
+   "status": "COMPLETED",
+   "turns": 3,
+   "turnsDetail": [
+    {
+     "id": "t1-look-lane",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 231402,
+     "acceptedMs": 360,
+     "doneMs": 231426,
+     "textChars": 309,
+     "heapMB": 29.5,
+     "problems": []
+    },
+    {
+     "id": "t2-move-shed",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 264753,
+     "acceptedMs": 35559,
+     "doneMs": 264806,
+     "textChars": 311,
+     "heapMB": 58.3,
+     "problems": []
+    },
+    {
+     "id": "t3-talk-lin",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 194708,
+     "acceptedMs": 28239,
+     "doneMs": 194766,
+     "textChars": 306,
+     "heapMB": 42.6,
+     "problems": []
+    }
+   ],
+   "heapPeakMB": 58.3,
+   "heapEndMB": 42.6,
+   "heapDriftMB": 13.1,
+   "waitMaxMs": 264753,
+   "failures": [],
+   "treeMemory": null
+  },
+  "offline3": {
+   "schema": "jity-soak-report/1",
+   "status": "COMPLETED",
+   "turns": 3,
+   "turnsDetail": [
+    {
+     "id": "t1-look-lane",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 39577,
+     "acceptedMs": 359,
+     "doneMs": 39597,
+     "textChars": 570,
+     "heapMB": 38.0,
+     "problems": []
+    },
+    {
+     "id": "t2-move-shed",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 59342,
+     "acceptedMs": 9761,
+     "doneMs": 59376,
+     "textChars": 609,
+     "heapMB": 52.8,
+     "problems": []
+    },
+    {
+     "id": "t3-talk-lin",
+     "source": "program",
+     "model": "rules",
+     "waitMs": 83742,
+     "acceptedMs": 10903,
+     "doneMs": 83791,
+     "textChars": 739,
+     "heapMB": 68.7,
+     "problems": []
+    }
+   ],
+   "heapPeakMB": 68.7,
+   "heapEndMB": 68.7,
+   "heapDriftMB": 30.7,
+   "waitMaxMs": 83742,
+   "failures": [],
+   "treeMemory": null
+  },
+  "s12micro20": {
+   "schema": "jity-soak-report/1",
+   "status": "COMPLETED",
+   "turns": 20,
+   "turnsDetail": [
+    {
+     "id": "s01-act-move",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 22402,
+     "acceptedMs": 4192,
+     "doneMs": 22425,
+     "textChars": 181,
+     "heapMB": 143.1,
+     "problems": []
+    },
+    {
+     "id": "s02-act-observe",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 26634,
+     "acceptedMs": 4520,
+     "doneMs": 26690,
+     "textChars": 134,
+     "heapMB": 129.9,
+     "problems": []
+    },
+    {
+     "id": "s03-act-talk",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 18376,
+     "acceptedMs": 6822,
+     "doneMs": 18467,
+     "textChars": 82,
+     "heapMB": 148.9,
+     "problems": []
+    },
+    {
+     "id": "s04-act-wait",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 24990,
+     "acceptedMs": 9249,
+     "doneMs": 25054,
+     "textChars": 142,
+     "heapMB": 146.5,
+     "problems": []
+    },
+    {
+     "id": "s05-act-inventory",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 23005,
+     "acceptedMs": 6496,
+     "doneMs": 23082,
+     "textChars": 92,
+     "heapMB": 156.9,
+     "problems": []
+    },
+    {
+     "id": "s06-legal-failure",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 21997,
+     "acceptedMs": 6831,
+     "doneMs": 22079,
+     "textChars": 85,
+     "heapMB": 166.3,
+     "problems": []
+    },
+    {
+     "id": "s07-partial",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 21478,
+     "acceptedMs": 5572,
+     "doneMs": 21555,
+     "textChars": 71,
+     "heapMB": 137.5,
+     "problems": []
+    },
+    {
+     "id": "s08-joint-move",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 33167,
+     "acceptedMs": 6983,
+     "doneMs": 33265,
+     "textChars": 150,
+     "heapMB": 165.0,
+     "problems": []
+    },
+    {
+     "id": "s09-confront",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 24781,
+     "acceptedMs": 7494,
+     "doneMs": 24855,
+     "textChars": 145,
+     "heapMB": 143.3,
+     "problems": []
+    },
+    {
+     "id": "s10-strike",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 17897,
+     "acceptedMs": 9210,
+     "doneMs": 17975,
+     "textChars": 75,
+     "heapMB": 147.5,
+     "problems": []
+    },
+    {
+     "id": "s11-task-ask",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 17911,
+     "acceptedMs": 8316,
+     "doneMs": 18033,
+     "textChars": 104,
+     "heapMB": 144.4,
+     "problems": []
+    },
+    {
+     "id": "s12-climb",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 18872,
+     "acceptedMs": 7628,
+     "doneMs": 18946,
+     "textChars": 73,
+     "heapMB": 123.9,
+     "problems": []
+    },
+    {
+     "id": "s13-already-acted",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 18254,
+     "acceptedMs": 7327,
+     "doneMs": 18329,
+     "textChars": 95,
+     "heapMB": 135.3,
+     "problems": []
+    },
+    {
+     "id": "s14-auto-chain",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 21235,
+     "acceptedMs": 9804,
+     "doneMs": 21310,
+     "textChars": 102,
+     "heapMB": 213.2,
+     "problems": []
+    },
+    {
+     "id": "s15-handback",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 19430,
+     "acceptedMs": 4272,
+     "doneMs": 19510,
+     "textChars": 108,
+     "heapMB": 132.8,
+     "problems": []
+    },
+    {
+     "id": "s16-time-check",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 23740,
+     "acceptedMs": 11690,
+     "doneMs": 23885,
+     "textChars": 128,
+     "heapMB": 152.5,
+     "problems": []
+    },
+    {
+     "id": "g8-t1-look-lane",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 20833,
+     "acceptedMs": 8629,
+     "doneMs": 20925,
+     "textChars": 115,
+     "heapMB": 217.5,
+     "problems": []
+    },
+    {
+     "id": "g8-t2-move-shed",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 20173,
+     "acceptedMs": 7946,
+     "doneMs": 20245,
+     "textChars": 103,
+     "heapMB": 145.5,
+     "problems": []
+    },
+    {
+     "id": "g8-t3-talk-lin",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 24689,
+     "acceptedMs": 9297,
+     "doneMs": 24828,
+     "textChars": 160,
+     "heapMB": 140.9,
+     "problems": []
+    },
+    {
+     "id": "g8-t4-joint-move",
+     "source": "model",
+     "model": "qwen3-1.7b-narr-lora",
+     "waitMs": 18800,
+     "acceptedMs": 6360,
+     "doneMs": 18898,
+     "textChars": 62,
+     "heapMB": 236.3,
+     "problems": []
+    }
+   ],
+   "heapPeakMB": 236.3,
+   "heapEndMB": 236.3,
+   "heapDriftMB": 93.2,
+   "waitMaxMs": 33167,
+   "failures": [],
+   "treeMemory": null
+  }
  }
 }

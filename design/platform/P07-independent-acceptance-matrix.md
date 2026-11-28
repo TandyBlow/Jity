@@ -60,6 +60,9 @@ LLM 提示，`timing_gates.py` 把每回合 `timings.doneMs` 作为控制权交�
 - **N27 两个叙事臂仍依赖 0.6B。** 20 输入 250–252 条、八场景 104–119 条、移动 33 条、
   离线 58 条语义提示；semantic 引擎每个运行加载/生成数千次。注意语义分支的 S12
   micro-only 已去掉 0.6B（见下），所以“语义去 LLM”不能由 N27 这一组否定。
+- **堆与长跑。** N27 二十回合 JS 堆：规则臂峰值 156.6 MB、漂移 +33.4 MB；1.7B 峰值
+  161.5 MB、漂移 **+129.8 MB**；S12 micro-only 峰值 236.3 MB、漂移 +93.2 MB。三组都
+  完成且无 OOM，但 1.7B 的漂移最大，不能当“无泄漏”通过；需要更长跑或强制 GC 复测。
 - **Provenance 缺口。** N27 证据没有写 `gitHead`；原始文件未跟踪，只有 slim 文件入库；
   manifest 记了 raw/slim 的 sha256 与 bytes。设备是桌面 HeadlessChrome/Edge + NVIDIA
   lovelace；移动是 UA 仿真。
