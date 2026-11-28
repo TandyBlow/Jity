@@ -1,0 +1,8 @@
+{
+ "oraclePattern": true,
+ "test": 61,
+ "patternAcc": 1.0,
+ "charF1": 0.618,
+ "lenRatio": 0.74,
+ "params": 98994
+}

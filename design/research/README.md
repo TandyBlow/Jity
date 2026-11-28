@@ -121,3 +121,4 @@ Artifacts     evidence files, manifests, commits
 | N40 | Real clauses fit the frozen frame inventory 97.4% (0.818), but automatic selection+filling stays at 0.534 vs 0.845 verbatim | done |
 | N41 | Learned frame choice on teacher data: 0.639 accuracy, but the filler only realizes 0.417 | done |
 | N42 | Slot ranker trained on teacher slots: charF1 0.569, best automatic number on real clauses, still below 0.845 verbatim | done |
+| N43 | E52-style 99K char-pointer model retrained with teacher clauses: 0.618 free-pattern charF1, best automatic number | done |
