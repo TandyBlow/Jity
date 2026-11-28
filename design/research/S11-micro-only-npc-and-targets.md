@@ -25,7 +25,7 @@
 
 **后续推进**
 
-两个臂的 continuation 都已是微模型（混合 33 次、micro 27 次调用，差异来自自动链点数）；micro-only 的自动链照常发生（`continuation:continuation_policy_no_progress` 等策略停止），没有因去掉 0.6B 而提前交还控制权。
+两个臂的 continuation 都是微模型，决策分布相同（19 次 handback、1 次 policy_stop `continuation_policy_no_progress`）。micro-only 产生了 7 个自动推进点（s01/s02/s08/s09），混合臂 13 个；两者都没有少到不推进，差异来源尚未逐回合归因。
 
 **下一步**
 
