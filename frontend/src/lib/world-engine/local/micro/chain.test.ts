@@ -22,6 +22,7 @@ describe('micro results -> updates chain', () => {
   it('turns a toward-walk into a structured destination', () => {
     expect(destinationHint('路明非贴着矮墙往庭院走', state, 'lu')).toBe('lu:yard');
     expect(destinationHint('路明非往远处走', state, 'lu')).toBeNull();
+    expect(destinationHint('路明非往庭院方向走', state, 'lu')).toBeNull();
   });
   it('declines an unregistered item', () => {
     expect(destinationHint('路明非把外套递给诺诺', state, 'lu')).toBeNull();

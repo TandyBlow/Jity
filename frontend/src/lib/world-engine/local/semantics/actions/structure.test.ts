@@ -44,6 +44,11 @@ describe('action structure', () => {
     expect(s.subActions[0].category).toBe('move');
     expect(s.subActions[0].destination).toEqual({ entityId: 'lu', containerId: 'yard', slotId: null });
   });
+  it('keeps 往…方向走 as a heading, not an arrival', () => {
+    const s = buildActionStructure('我沿着服务巷的墙根往庭院方向走，脚步放轻。', scene, state, 2);
+    expect(s.category).not.toBe('move');
+    expect(s.destination).toBeNull();
+  });
   it('reads an observation-seat walk inside a compound action', () => {
     const withControl = {
       ...state,
