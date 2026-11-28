@@ -76,6 +76,33 @@ describe('goal-level task stage', () => {
     expect(complete?.achieved.map((row) => row.taskId)).toEqual(['task_hero_key']);
   });
 
+  it('program judge accepts a fully covered ledger without loading the model', async () => {
+    const port = createMicroGoalTasks({
+      requireProgramCoverage: true,
+      programJudge: true,
+      scoring: () => { throw new Error('program judge must not score'); },
+    });
+    const out = await port({
+      state: state(), ownerIds: ['hero'],
+      facts: [{ id: 'f1', memberId: 'hero', text: '路明非打开手电，确认电量（达到目的）。' }],
+    });
+    expect(out?.achieved.map((row) => row.taskId)).toEqual(['task_hero_key']);
+    expect(out?.scored[0]?.basis).toBe('program_conditions');
+  });
+
+  it('program judge refuses a target-only conditional goal', async () => {
+    const world = state();
+    world.characters.ally.tasks.task_ally_watch.goal = '不把路明非当诱饵';
+    world.initial.characters.ally.tasks.task_ally_watch.goal = '不把路明非当诱饵';
+    const port = createMicroGoalTasks({ requireProgramCoverage: true, programJudge: true });
+    const out = await port({
+      state: world, ownerIds: ['ally'],
+      facts: [{ id: 'f1', memberId: 'ally', text: '路明非走进大厅（达到目的）。' }],
+    });
+    expect(out?.achieved).toEqual([]);
+    expect(out?.scored[0]?.basis).toBe('program_guard');
+  });
+
   it('accumulates condition evidence across facts and turns', async () => {
     const port = createMicroGoalTasks({
       requireProgramCoverage: true,

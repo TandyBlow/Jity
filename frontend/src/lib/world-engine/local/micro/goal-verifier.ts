@@ -21,6 +21,9 @@ export interface GoalVerifierOptions {
   /** Strict mode (S01): accumulate decomposed condition evidence across facts
    * and turns, then judge the joined evidence once. */
   requireProgramCoverage?: boolean;
+  /** S08 arm: accept a fully covered ledger without the model; target-only
+   * conditional/negated goals abstain instead of being model-approved. */
+  programJudge?: boolean;
   /** Test/embedded scorer; the default runs the int8 ONNX graph. */
   scoring?: (rows: Array<{ goal: string; fact: string }>) => Promise<number[] | null> | number[] | null;
   onStats?: (record: {
@@ -189,6 +192,32 @@ export function createMicroGoalTasks(options: GoalVerifierOptions = {}): GoalVer
       if (!pendingRows.length) {
         options.onStats?.({ pairs: 0, inferred: 0, ms: Math.round(performance.now() - started), loadMs: Math.round(runtime.stats().loadMs), source: 'micro' });
         return { achieved: [], scored: [], source: 'micro' };
+      }
+      if (options.programJudge) {
+        const achieved: GoalAchievement[] = [];
+        const scored: Array<{ characterId: Id; taskId: Id; basis: string; score: number }> = [];
+        for (const row of pendingRows) {
+          const entry = ledger.get(row.taskId)!;
+          const weak = entry.labels.length === 1 && entry.labels[0].startsWith('对象=')
+            && /而不是|不把|不让|若/u.test(entry.goal);
+          if (weak) {
+            scored.push({ characterId: row.characterId, taskId: row.taskId, basis: 'program_guard', score: 0 });
+            continue;
+          }
+          const covered = entry.labels.map((label) => {
+            const fact = entry.covered.get(label)!;
+            return { condition: label, factId: fact.factId, factText: fact.factText, score: 1 };
+          });
+          const facts = new Set(covered.map((item) => item.factId));
+          achieved.push({
+            characterId: row.characterId, taskId: row.taskId,
+            basis: facts.size === 1 ? [...facts][0] : 'cross_turn', score: 1, covered,
+          });
+          scored.push({ characterId: row.characterId, taskId: row.taskId, basis: 'program_conditions', score: 1 });
+          ledger.delete(row.taskId);
+        }
+        options.onStats?.({ pairs: pendingRows.length, inferred: 0, ms: Math.round(performance.now() - started), loadMs: Math.round(runtime.stats().loadMs), source: 'micro' });
+        return { achieved, scored, source: 'micro' };
       }
       const scores = await score(pendingRows.map((row) => ({ goal: row.goal, fact: row.fact })));
       if (!scores || scores.length !== pendingRows.length) {

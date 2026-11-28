@@ -637,6 +637,9 @@ export default function WorldLocalPage() {
   // Program subtask proposer (S04): structured fact markers, no LLM.
   const [subtasksProgram] = useState(() => typeof window !== 'undefined'
     && new URLSearchParams(window.location.search).get('subtasks') === 'program');
+  // Program-only task judge (S08): no model call for fully covered ledgers.
+  const [taskJudgeProgram] = useState(() => typeof window !== 'undefined'
+    && new URLSearchParams(window.location.search).get('taskJudge') === 'program');
   // Action-family template-only arms (S05): never call the semantic LLM.
   const [actionTemplateOnly] = useState(() => typeof window !== 'undefined'
     && new URLSearchParams(window.location.search).get('action') === 'template');
@@ -1097,7 +1100,7 @@ export default function WorldLocalPage() {
           ? createMicroTaskProposer({ onStats: (record) => recordMicro('task-proposer', record) })
           : undefined;
         const microGoalTasks = (useModelPorts && taskStageGoal) || microOnly
-          ? createMicroGoalTasks({ requireProgramCoverage: true, onStats: (record) => recordMicro('goal-tasks', record) })
+          ? createMicroGoalTasks({ requireProgramCoverage: true, ...(taskJudgeProgram ? { programJudge: true } : {}), onStats: (record) => recordMicro('goal-tasks', record) })
           : undefined;
         const microSubtasks = useModelPorts && (subtasksProgram || microOnly) ? createProgramSubtasks : undefined;
         {
@@ -1108,6 +1111,7 @@ export default function WorldLocalPage() {
             armInfo.taskVerifier = taskVerifierMicro ? 'micro' : 'llm';
             armInfo.taskProposer = taskProposerMicro ? 'micro' : 'llm';
             armInfo.taskStage = taskStageGoal || microOnly ? 'goal' : 'llm';
+            armInfo.taskJudge = taskJudgeProgram ? 'program' : 'model';
             armInfo.subtasks = subtasksProgram || microOnly ? 'program' : 'llm';
             armInfo.action = actionTemplateOnly || microOnly ? 'template' : 'llm';
             armInfo.targets = targetsRuleOnly || microOnly ? 'rule' : 'llm';

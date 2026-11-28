@@ -1,7 +1,7 @@
 /** Read-only structured events derived from settled result facts and the
  * committed state delta. This is a compatibility view: it never mutates
  * WorldState and can always be rebuilt from the facts. */
-import type { Id, WorldState } from '../../types';
+import type { Id, WorldState } from '../types';
 
 export type EventResult = 'completed' | 'partial' | 'failed' | 'blocked' | 'unaffected';
 export type EvidenceState = 'present' | 'absent' | 'insufficient' | 'conflict';
