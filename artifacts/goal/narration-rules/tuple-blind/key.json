@@ -1,0 +1,50 @@
+{
+ "T01": {
+  "甲": "pair",
+  "乙": "verbatim"
+ },
+ "T02": {
+  "甲": "verbatim",
+  "乙": "pair"
+ },
+ "T03": {
+  "甲": "pair",
+  "乙": "verbatim"
+ },
+ "T04": {
+  "甲": "verbatim",
+  "乙": "pair"
+ },
+ "T05": {
+  "甲": "pair",
+  "乙": "verbatim"
+ },
+ "T06": {
+  "甲": "verbatim",
+  "乙": "pair"
+ },
+ "T07": {
+  "甲": "pair",
+  "乙": "verbatim"
+ },
+ "T08": {
+  "甲": "verbatim",
+  "乙": "pair"
+ },
+ "T09": {
+  "甲": "verbatim",
+  "乙": "pair"
+ },
+ "T10": {
+  "甲": "pair",
+  "乙": "verbatim"
+ },
+ "T11": {
+  "甲": "verbatim",
+  "乙": "pair"
+ },
+ "T12": {
+  "甲": "verbatim",
+  "乙": "pair"
+ }
+}
