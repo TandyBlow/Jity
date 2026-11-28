@@ -10,6 +10,8 @@
 | 八场景验收 | 8/8、0 problems、32.2–58.3 s/回合 | N34、`n27-scenarios8-fixed-slim.json` |
 | 二十输入验收 | 20/20、0 problems、29.0–53.2 s/回合 | N34、`n27-turns20-fixed-slim.json` |
 | 离线与重生成 | 3/3、重生成 0→1、`lostOutcomeCues=[]` | N34、`n27-offline3-fixed-slim.json` |
+| 历史叙事恢复（刷新） | 三组运行 `refreshRestore` 全绿：20→20 / 8→8 / 3→3 条，`stateRestored/historyRestored/entriesRestored/tasksStable` 均 true | `n27-turns20-fixed.json`、`n27-scenarios8-fixed.json`、`n27-offline3-fixed.json` 的 `refreshRestore` |
+| 自由交互 | 二十输入是一段连续 20 回合的交互会话（对话/移动/物品/冲突/任务/失败/部分完成等意图） | `n27-turns20-fixed-slim.json` |
 | 与 1.7B 同输入对照（自动） | 事实二元组覆盖 0.107 vs 0.837；结果绑定 0.092 vs 0.966；否定保留 0.006 vs 0.902 | N35、N39 |
 | 独立规则评分 | 见上；评价脚本可复现 | `eval_scenarios8.py` |
 | 叙事微模型实验 | 片段地址 81%；确定性填充 0.786（分布内）/0.569（真实子句）；99K 字符指针模型 0.618 | N29–N32、N40–N43 |

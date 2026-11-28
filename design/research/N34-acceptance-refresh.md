@@ -21,6 +21,9 @@ N33 的代词修复），验收驱动 `accept-world-local.mjs --allow-program`�
 - 离线重生成：计数 0→1、文本不变（规则臂确定性）、`lostOutcomeCues=[]`——N19 修的
   “恢复后重生成丢事实”没有回归。
 - s13 的回显是 N33 的代词 bug；修复后单回合复验 problems=[]（见 N33）。
+- 刷新恢复（每组运行结束时的整页 reload）：`refreshRestore` 全部通过——二十输入
+  20→20 条、八场景 8→8、离线 3→3，`pageSaysRestored/stateRestored/historyRestored/
+  entriesRestored/tasksStable` 均 true，reload 耗时 31.4–36.8 s。
 - 正文扫描：八场景 0/8、二十输入 0/20 出现“屋里有”残留或“。，”标点错位；
   3/8 与 4/20 的回合含**重复句子**——同一动作在多个 point 被分别结算，规则臂逐条照写
   （“芬格尔查看器材棚里的变化，只完成了一部分”出现 2–3 次）。忠实但重复，属于
