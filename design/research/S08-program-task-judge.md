@@ -28,3 +28,10 @@
 - 不能为了消模型而放宽覆盖门（例如允许 target-only 直接达成）。
 
 **Artifacts.** 计划：goal-verifier 选项、页面臂、冻结八场景证据。S08。
+
+## 实现（2026-11-29）
+
+- `GoalVerifierOptions.programJudge`：台账全部条件覆盖后直接达成（score 1），不调用模型；单条件 target + 目标含 `而不是/不把/不让/若` 时记 `program_guard` 并拒绝；`scored` 记录 `program_conditions`。
+- 页面臂：`?taskJudge=program`（可与 `semanticArm=micro-only` 组合）。
+- 单测：完全覆盖的目标不触达 scorer；target-only 条件目标被 guard 拒绝（`goal-verifier.test.ts` 12 项通过）。
+- 冻结八场景运行中；结果与严格模型臂比较后补。
