@@ -37,4 +37,6 @@
 规则选择器，N43 的 99K 模型未接入本实验。
 
 **Artifacts.** `artifacts/goal/narration-decomp/{frames_tuple_eval.py,
-frames-tuple-summary.json}`。N46。
+frames_tuple_dataset.py, frames-tuple-summary.json, frames-tuple-eval.jsonl}`——后者是
+物化后的元组评测集：72 条（实体，属性列表）记录、176 个属性，附四条路线的输出
+（verbatim / autoFrame / single / pair），可直接用于后续人工或模型评价。N46。
