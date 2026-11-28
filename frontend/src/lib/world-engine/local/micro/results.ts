@@ -15,7 +15,9 @@ const PHRASE: Record<string, string> = {
   achieved: '达到目的', partial: '只完成一部分', not_achieved: '没有成功', blocked: '被阻止', no_change: '没有变化',
 };
 const OBSTRUCTION = ['被阻止', '拦住', '拦下', '被挡住', '锁', '关着', '紧闭', '无法', '没有', '不能', '失败',
-  '拉不开', '打不开', '推不开', '掀不开', '卡住', '卡死', '纹丝不动', '停在', '停住', '不进', '没进', '未进'];
+  '拉不开', '打不开', '推不开', '掀不开', '卡住', '卡死', '纹丝不动', '不进', '没进', '未进'];
+const ARRIVAL = /走进|走入|走到|走向|进入|来到|回到|退回|退到|跑到|冲向|赶到|爬上|走下|走上|上楼|下楼|穿过/u;
+const STOP_BEFORE = /停在|停住/u;
 /** A declared walk is program-confirmed only when nothing in its text
  * obstructs it, the destination is a registered location, and the actor is the
  * protagonist. Prior failed sub-actions are checked by the caller. */
@@ -28,7 +30,8 @@ export function programMoveAllowed(input: {
     && input.memberId === input.protagonistId
     && input.isLocation
     && input.currentContainer !== input.destination.containerId
-    && !OBSTRUCTION.some((word) => input.text.includes(word));
+    && !OBSTRUCTION.some((word) => input.text.includes(word))
+    && !(STOP_BEFORE.test(input.text) && !ARRIVAL.test(input.text));
 }
 
 export function programEnvAllowed(input: {

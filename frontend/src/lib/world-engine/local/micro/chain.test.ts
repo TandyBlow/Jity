@@ -153,6 +153,9 @@ describe('program move gate', () => {
     expect(programMoveAllowed({ ...base, text: '我往庭院走，停在门外。' })).toBe(false);
     expect(programMoveAllowed({ ...base, text: '我往庭院走，但不进庭院。' })).toBe(false);
   });
+  it('still confirms an arrival that stops at the destination', () => {
+    expect(programMoveAllowed({ ...base, text: '我快步走到庭院，贴着廊柱停住。' })).toBe(true);
+  });
   it('does not confirm a non-location destination', () => {
     expect(programMoveAllowed({ ...base, isLocation: false })).toBe(false);
   });
