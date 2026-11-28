@@ -24,7 +24,7 @@
 
 | 完成条件 | 阻塞 | 已备好的东西 |
 | --- | --- | --- |
-| 人工盲评分数 | 需要你打分 | `blind-8/` 与 `blind-scoring.html`（本地打开即可）；研究三臂包 `narration-standalone/blind-eval/` |
+| 人工盲评分数 | 需要你打分；两套页面已做点击全流程验证（8/12 项评分→汇总 JSON，无脚本错误） | `blind-8/` 与 `blind-scoring.html`；`tuple-blind/` 与 `tuple-scoring.html`；研究三臂包 `narration-standalone/blind-eval/` |
 | 真机移动端实测 | 当前无 adb 设备；E25 有红米 K70E 历史数据 | `--cdp` 驱动与 HTTPS 前置脚本 |
 | 移动端 60 秒门槛 | 202–298 s/回合，归因于 0.6B 推理与模型加载；叙事本身 1 ms | N24 归因、N34 数据 |
 | 元组形态评测集 | 数据物化（72 条、176 属性、四路线输出）；盲评包与打分页已备（12 条、甲/乙） | `frames-tuple-eval.jsonl`、`tuple-blind/`、`tuple-scoring.html`、N46 |
