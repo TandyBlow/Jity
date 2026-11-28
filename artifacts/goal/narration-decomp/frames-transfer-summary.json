@@ -1,0 +1,8 @@
+{
+ "clauses": 152,
+ "validRate": 0.914,
+ "frameCharF1": 0.51,
+ "frameLenRatio": 0.68,
+ "verbatimCharF1": 0.851,
+ "verbatimLenRatio": 1.1
+}

@@ -115,3 +115,4 @@ Artifacts     evidence files, manifests, commits
 | N34 | Acceptance refresh on the edit-layer build: 8/8, 20/20, offline 3/3, mobile 202-298 s | done |
 | N35 | Same-input 8-scenario comparison: 1.7B covers 0.125 of fact bigrams vs 0.827 for rules; blind packet built | done |
 | N36 | Inter-clause relations: marker rules recover 57%; the rest is authorial choice, not fact text | done |
+| N37 | Frame pipeline on independent gold clauses: 0.51 charF1 vs 0.851 verbatim; use frames for tuple facts, not clause-like input | done |
