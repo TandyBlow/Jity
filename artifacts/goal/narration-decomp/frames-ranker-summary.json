@@ -1,0 +1,10 @@
+{
+ "arm": "fragment-ranker",
+ "train": 132,
+ "test": 28,
+ "candidatesTrain": 24493,
+ "slotExact": 0.557,
+ "rowExact": 5,
+ "charF1": 0.696,
+ "lenRatio": 1.08
+}
