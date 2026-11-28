@@ -9,7 +9,8 @@
 | 不依赖通用语言模型的叙事路径 | 程序臂在 3177 跑通；叙事任务 `source=rule`、1 ms，网络只请求 0.6B | N27、N34、`n27-turns20-fixed-slim.json` |
 | 八场景验收 | 8/8、0 problems、32.2–58.3 s/回合 | N34、`n27-scenarios8-fixed-slim.json` |
 | 二十输入验收 | 20/20、0 problems、29.5–82.6 s/回合（去重后构建）；结果绑定 0.993 | N34/N47、`n27-turns20-dedupe-slim.json` |
-| 重复句控制 | 八场景与二十输入均为 0 句完全重复（去重前 10/5 句） | N47 |
+| 重复句控制 | 八场景、二十输入、离线、移动仿真均为 0 句完全重复（去重前 10/5 句） | N47 |
+| 移动端仿真（去重后构建） | 3/3、0 problems、0 重复句、231/265/195 s、重生成与刷新恢复通过 | `n27-mobile3-dedupe-slim.json` |
 | 离线与重生成 | 3/3、0 problems、0 重复句、重生成 0→1、`lostOutcomeCues=[]`（去重后构建） | N47、`n27-offline3-dedupe-slim.json` |
 | 历史叙事恢复（刷新） | 三组运行 `refreshRestore` 全绿：20→20 / 8→8 / 3→3 条，`stateRestored/historyRestored/entriesRestored/tasksStable` 均 true | `n27-turns20-fixed.json`、`n27-scenarios8-fixed.json`、`n27-offline3-fixed.json` 的 `refreshRestore` |
 | 自由交互 | 二十输入是一段连续 20 回合的交互会话（对话/移动/物品/冲突/任务/失败/部分完成等意图） | `n27-turns20-fixed-slim.json` |
