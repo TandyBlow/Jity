@@ -204,6 +204,7 @@ export class LocalGameModel implements WorldModelPort {
   private readonly narrationSnapshots = new Map<Id, PointNarrationSnapshot>();
   /** Rules arm: state sentences already written this turn, and who wrote them. */
   private turnFacts = new Set<string>();
+  private turnResults = new Set<string>();
   private readonly turnPointFacts = new Map<Id, string[]>();
 
   /** Planned actors per point; the action line follows this, not the delta. */
@@ -633,6 +634,7 @@ export class LocalGameModel implements WorldModelPort {
       // 玩家自己的 point 是一回合的第一个：重新开始本回合的状态句去重。
       if (playerInput) {
         this.turnFacts = new Set<string>();
+        this.turnResults = new Set<string>();
         this.turnPointFacts.clear();
       }
       // 同一 point 重试时先收回它上次占用的句子，重试才写得出场景。
@@ -641,6 +643,7 @@ export class LocalGameModel implements WorldModelPort {
       const beforeFacts = new Set(this.turnFacts);
       const text = rulesNarration({
         sentences: input.sentences, resultsText, skipFacts: this.turnFacts,
+        skipResults: this.turnResults,
         names: Object.values(after.initial.characters).map((entry) => String(entry.name ?? '')),
         protagonist: after.initial.characters[view]?.name ?? view,
       });

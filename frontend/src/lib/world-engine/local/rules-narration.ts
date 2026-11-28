@@ -19,6 +19,8 @@ export interface RulesNarrationInput {
   resultsText: string;
   /** 本回合已经写过的状态句；只增不减，结果句不参与。 */
   skipFacts?: Set<string>;
+  /** 本回合已经写过的结算结果（跨 point 去重同一句话）。 */
+  skipResults?: Set<string>;
   names: string[];
   protagonist: string;
 }
@@ -91,13 +93,20 @@ function mergeSameHead(parts: string[], names: string[]): string[] {
 }
 
 export function rulesNarration(input: RulesNarrationInput): string {
-  // 状态句按片段身份去重；结算结果每一条都写（事件可以真的重复）。
+  // 状态句按片段身份去重；结算结果只在同一回合里去掉逐字相同的重复行。
   const skip = input.skipFacts ?? new Set<string>();
   const facts = input.sentences
     .filter((part) => !part.startsWith('玩家这回合') && !TIME.test(part) && !part.startsWith(SETTLE))
     .filter((part) => !skip.has(part));
   for (const part of facts) skip.add(part);
-  const results = input.resultsText.split(/[；]/u).map(resultLine).filter((line): line is string => Boolean(line));
+  const seenResults = input.skipResults ?? new Set<string>();
+  const results = input.resultsText.split(/[；]/u).map(resultLine)
+    .filter((line): line is string => Boolean(line))
+    .filter((line) => {
+      if (seenResults.has(line)) return false;
+      seenResults.add(line);
+      return true;
+    });
   const written = facts.map((part) => projectFact(part, input.names) ?? part);
   const time = input.sentences.find((part) => TIME.test(part)) ?? '';
   const declared = openingOf(input.sentences);

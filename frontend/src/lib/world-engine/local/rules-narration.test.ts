@@ -52,22 +52,23 @@ describe('rules narration candidate', () => {
     expect(text).toContain('路明非对诺诺说“我会等你”');
   });
 
-  it('writes state sentences once per turn but keeps repeated results', () => {
+  it('writes state sentences and identical result lines once per turn', () => {
     const state = buildInitialState(structuredClone(SHORT_STATE.initial) as unknown as InitialState);
     const resultsText = '周宁：把枪放在桌上。（没有成功）';
     const { sentences } = instructNarrationInput(null, {}, state, 'person_c', '我把枪放在桌上', resultsText);
     const skip = new Set<string>();
+    const skipResults = new Set<string>();
     const input = {
-      sentences, resultsText, skipFacts: skip,
+      sentences, resultsText, skipFacts: skip, skipResults,
       names: ['周宁', '林川'], protagonist: '周宁',
     };
     const first = rulesNarration(input);
     const second = rulesNarration(input);
     expect(first).toContain('现在在走廊');
     expect(first).toContain('却没有成功');
-    // The scene is not repeated; the same event line still is.
+    // The scene is not repeated; an identical result line is not repeated either.
     expect(second).not.toContain('现在在走廊');
     expect(second).not.toContain('屋里有');
-    expect(second).toContain('却没有成功');
+    expect(second).not.toContain('却没有成功');
   });
 });
