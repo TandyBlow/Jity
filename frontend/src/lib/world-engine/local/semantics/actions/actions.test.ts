@@ -766,6 +766,14 @@ describe('template-only arms (S05)', () => {
     const handlers = createActionHandlers({ engine, options: { targetsNoLlm: true } });
     const result = await handlers.targets('t1', targetsInput(state, 'hero', '阿宁把木箱推到门边。'));
     expect(engine.prompts).toEqual([]);
-    expect(result.value).toEqual({ targets: [] });
+    expect(result.value).toEqual({ targets: [{ targetId: 'ally' }] });
+    expect(result.source).toBe('program');
+    expect(codes(result)).toContain('rule_targets_kept');
+    const empty = await handlers.targets('t2', targetsInput(state, 'hero', '我环顾四周。'));
+    expect(empty.value).toEqual({ targets: [] });
+    expect(empty.source).toBe('fallback');
+    const negated = await handlers.targets('t3', targetsInput(state, 'hero', '别告诉阿宁钥匙在哪。'));
+    expect(negated.value).toEqual({ targets: [] });
+    expect(negated.source).toBe('fallback');
   });
 });

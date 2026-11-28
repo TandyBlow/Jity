@@ -55,6 +55,7 @@ export type ActionIssueCode =
   | 'micro_rejected'
   | 'micro_abstained'
   | 'micro_failed'
+  | 'rule_targets_kept'
   | 'template_action'
   | 'template_failed'
   | 'action_abstained'

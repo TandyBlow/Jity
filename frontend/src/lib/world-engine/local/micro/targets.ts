@@ -34,7 +34,7 @@ export function resolveRuleTargets(
   maxTargets: number,
 ): Id[] | null {
   // Negation changes who was actually touched; rules cannot tell, so abstain.
-  if (/没有|没|未|谁也没/u.test(actionText)) return null;
+  if (/没有|没|未|谁也没|不要|不用|不必|别把|别让|别告诉|别再|如果|要是|若/u.test(actionText)) return null;
   const named = scene.visible.filter((character) => actionText.includes(character.name));
   if (named.length) return named.slice(0, maxTargets).map((character) => character.id);
   if (scene.absent.some((character) => actionText.includes(character.name))) return null;

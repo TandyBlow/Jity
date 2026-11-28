@@ -34,6 +34,7 @@ import { buildScene, characterView, type ActionScene, type SceneCharacter } from
 import { buildActionStructure, type ActionStructure } from './structure';
 import { behaviorCandidates } from './candidates';
 import { judgeContext } from '../../micro/judges';
+import { resolveRuleTargets } from '../../micro/targets';
 import { checkActionText, checkReactionText, checkTargets, type CheckOptions } from './checks';
 import { longestSharedSpan } from './text';
 import { readActionCall, readReactionCall, readTargetsCall } from './inputs';
@@ -464,6 +465,15 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
     }
 
     if (options.targetsNoLlm) {
+      const rule = resolveRuleTargets(call.actionText, scene, checkOptions.maxTargets);
+      if (rule && rule.length) {
+        const kept: TargetsValue = { targets: rule.map((id) => ({ targetId: id })) };
+        const checked = checkTargets(kept, scene, call.state, call.actionText, checkOptions);
+        if (!checked.issues.some((item) => item.severity === 'error')) {
+          issues.push({ code: 'rule_targets_kept', severity: 'info', message: '微型打分器未确认，规则臂保留点名的在场目标' });
+          return evidence('targets', key, asJson(checked.value), 'program', started, [...issues, ...checked.issues], [], '');
+        }
+      }
       issues.push({ code: 'targets_capped', severity: 'info', message: '规则臂弃权，按无目标继续（不调用 LLM）' });
       return evidence('targets', key, { targets: [] }, 'fallback', started, issues, [], '');
     }
