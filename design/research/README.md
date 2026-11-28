@@ -101,3 +101,4 @@ Artifacts     evidence files, manifests, commits
 | N21 | Gold-clause grouping model: leave-one-point-out 0.964 vs 0.478 always-join | feasibility (20 points) |
 | N22 | Three-arm comparison: 1.7B covers 40% of gold at 0.523 edit; program covers 100% at 0.254 | done |
 | N23 | Grouping model asset: 33.5KB, 2,389 weights, Python 247/247 and TS 20/20 parity | asset only, not wired |
+| N24 | Mobile attribution: emulation runs CPU-only (phone default) and reloads the model 6x in 3 turns | done |
