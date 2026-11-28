@@ -1111,7 +1111,7 @@ export default function WorldLocalPage() {
             armInfo.taskVerifier = taskVerifierMicro ? 'micro' : 'llm';
             armInfo.taskProposer = taskProposerMicro ? 'micro' : 'llm';
             armInfo.taskStage = taskStageGoal || microOnly ? 'goal' : 'llm';
-            armInfo.taskJudge = taskJudgeProgram ? 'program' : 'model';
+            armInfo.taskJudge = taskJudgeProgram || microOnly ? 'program' : 'model';
             armInfo.subtasks = subtasksProgram || microOnly ? 'program' : 'llm';
             armInfo.action = actionTemplateOnly || microOnly ? 'template' : 'llm';
             armInfo.targets = targetsRuleOnly || microOnly ? 'rule' : 'llm';

@@ -36,6 +36,7 @@
 - 单测：完全覆盖的目标不触达 scorer；target-only 条件目标被 guard 拒绝（`goal-verifier.test.ts` 12 项通过）。
 - 冻结八场景结果（`smoke-micro-only-programjudge-frozen8-20261129.json`）：**8/8 COMPLETED、0 failures**，等待 18.8–39.1 s；模型请求只有 1.7B，**goal-verifier ONNX 请求 0**；最终任务集合与严格模型臂完全一致（73 条，0 差异），`lu_kit` pending、`lu_route` 以 `program_conditions` 达成。
 - 决策：micro-only 默认使用程序裁决（页面在 `semanticArm=micro-only` 时自动启用 `programJudge`）；10M 行为克隆模型在 micro-only 中不再加载，只保留为 `taskStage=goal` 对照臂。
+- 记录修正（2026-11-29）：`__worldArm.taskJudge` 之前只看 URL 参数，micro-only 实际用程序裁决却写成 `model`；已改为 `taskJudgeProgram || microOnly ? 'program' : 'model'`。此前证据的行为（无 goal ONNX 请求、source=program）不受影响，只是 arm 标签错误。
 
 ## 二十输入结果（2026-11-29）
 

@@ -72,6 +72,6 @@
 - 5.2 program position extended for 往/朝/向+地点+走 (S10); no micro disambiguation head.
 - 6.3 rule-named scene targets are kept when the scorer abstains (S11); pronoun/absent-name ranking still open.
 - 8.3 per-port abstain counts exist in `semanticCalls.issues`; no separate summary report.
-- 9.1 driver records GGUF requests but does not yet fail on a 0.6B request.
+- 9.1 driver now records `semanticBlock` and fails when a 0.6B GGUF is requested or `__worldArm.semanticEngine !== 'absent'`; synthetic-request injection test still pending.
 - 9.2 frozen-8 and 20-input micro-only runs done; R-matrix 48/48/14/14/3/3 not re-verified in this branch.
 - 9.3 refresh restore and offline done; server-blocked and two-device fork not run.

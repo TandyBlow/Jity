@@ -1359,6 +1359,17 @@ try {
     resetButton: await page.evaluate(() => [...document.querySelectorAll('button')].some((node) => /重新开始/.test(node.textContent ?? ''))),
     historyVisible: await page.evaluate(() => /已行动：\d+/.test(document.body.innerText)),
   };
+  // micro-only contract: the 0.6B semantic GGUF is never requested and the
+  // semantic engine is never constructed.
+  if (/semanticArm=micro-only/.test(query)) {
+    const semanticGets = evidence.modelRequests.filter((request) => /qwen3[^/]*0[._]6b/i.test(request.url));
+    evidence.semanticBlock = {
+      engine: evidence.arm?.semanticEngine ?? null,
+      requests: semanticGets.map((request) => request.url),
+    };
+    if (semanticGets.length) noteFailure('semantic', `0.6B model was requested: ${semanticGets.map((request) => request.url).join(', ')}`);
+    if (evidence.arm?.semanticEngine !== 'absent') noteFailure('semantic', `semantic engine is not absent: ${evidence.arm?.semanticEngine ?? 'missing'}`);
+  }
   evidence.network = {
     persistenceRequests: evidence.modelRequests.filter((request) => /api\//.test(request.url)),
     modelRequests: evidence.modelRequests.filter((request) => /\/models\/.*\.gguf/.test(request.url)),
