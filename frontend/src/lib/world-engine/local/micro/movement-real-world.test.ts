@@ -75,4 +75,16 @@ describe('program movement on the real world (S10 pre-flight)', () => {
       .toEqual(expect.arrayContaining(['动作=戴好', '确认=确认']));
     expect(strictConditionHits(conditions, '路明非把护目镜摘下来（达到目的）')).not.toContain('动作=戴好');
   });
+
+  it('does not move for the hesitate-outside input', () => {
+    const text = '我朝器材棚方向走，但停在门外听里面的动静，不进器材棚。';
+    expect(buildActionStructure(text, scene, state, 2).destination).toBeNull();
+    expect(moveGate(text)).toBe(false);
+  });
+
+  it('moves for the joint-enter input', () => {
+    const text = '我和诺诺一起走进器材棚，分头查看领用台和器材笼。';
+    expect(buildActionStructure(text, scene, state, 2).destination?.containerId).toBe('shed');
+    expect(moveGate(text)).toBe(true);
+  });
 });
