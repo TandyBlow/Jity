@@ -18,7 +18,12 @@ HERE = Path(__file__).resolve().parent
 
 
 def main():
-    rows = {r['id']: r for r in (json.loads(l) for l in open(HERE / 'pairs.jsonl', encoding='utf8'))}
+    rows = {}
+    for name in ('pairs.jsonl', 'inputs.jsonl'):
+        for line in open(HERE / name, encoding='utf8'):
+            if line.strip():
+                row = json.loads(line)
+                rows[row['id']] = row
     refs = [r for r in json.load(open(HERE / 'natural-reference.json', encoding='utf8'))
             if not r['note'].startswith('策略 B')]
     data = []

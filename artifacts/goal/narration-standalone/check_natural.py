@@ -95,7 +95,12 @@ def check_ref(ref, rows):
 
 
 def main():
-    rows = {r['id']: r for r in (json.loads(l) for l in open(HERE / 'pairs.jsonl', encoding='utf8'))}
+    rows = {}
+    for name in ('pairs.jsonl', 'inputs.jsonl'):
+        for line in open(HERE / name, encoding='utf8'):
+            if line.strip():
+                row = json.loads(line)
+                rows[row['id']] = row
     refs = json.load(open(HERE / 'natural-reference.json', encoding='utf8'))
     for ref in refs:
         result = check_ref(ref, rows)
