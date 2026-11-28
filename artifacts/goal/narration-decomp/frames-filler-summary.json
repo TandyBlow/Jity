@@ -1,0 +1,12 @@
+{
+ "train": 132,
+ "test": 28,
+ "groups": 128,
+ "roles": 97,
+ "slotExact": 0.588,
+ "rowExact": 10,
+ "charF1": 0.68,
+ "lenRatio": 1.04,
+ "patterns": 39,
+ "fillRate": 0.876
+}
