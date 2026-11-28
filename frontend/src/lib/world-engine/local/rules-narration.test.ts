@@ -26,6 +26,23 @@ describe('rules narration candidate', () => {
     expect(text).toContain('现在在走廊');
   });
 
+  it('turns a mid-sentence first person into the protagonist name', () => {
+    const text = rulesNarration({
+      sentences: ['玩家这回合让路明非做的事：等这一轮结束后，我再往前走一步。'],
+      resultsText: '', names: ['路明非'], protagonist: '路明非',
+    });
+    expect(text).toContain('路明非等这一轮结束后，路明非再往前走一步');
+    expect(text).not.toContain('我');
+  });
+
+  it('keeps first person inside a quoted line', () => {
+    const text = rulesNarration({
+      sentences: ['玩家这回合让路明非做的事：对诺诺说“我会等你”。'],
+      resultsText: '', names: ['路明非', '诺诺'], protagonist: '路明非',
+    });
+    expect(text).toContain('路明非对诺诺说“我会等你”');
+  });
+
   it('writes state sentences once per turn but keeps repeated results', () => {
     const state = buildInitialState(structuredClone(SHORT_STATE.initial) as unknown as InitialState);
     const resultsText = '周宁：把枪放在桌上。（没有成功）';

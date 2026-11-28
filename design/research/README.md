@@ -111,3 +111,5 @@ Artifacts     evidence files, manifests, commits
 | N31 | Learned fragment-candidate ranker (24k candidates) scores 0.696, below the 0-parameter filler: supervision is the limit | done |
 | N32 | Rule-based pattern selection scores 0.393 pattern accuracy, above the E52 small model (0.250); charF1 0.811 without oracle pattern | done |
 | synthesis 2026-11-29 | Pointer-scheme comparison across E52/N29-N32 | done |
+| N33 | First-person restatement in the rules arm; fixes the s13 echo flag | done (unit tests + 1-turn page recheck) |
+| N34 | Acceptance refresh on the edit-layer build: 8/8, 20/20, offline 3/3, mobile 202-298 s | done |

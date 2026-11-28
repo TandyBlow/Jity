@@ -45,7 +45,11 @@ function openingOf(sentences: string[]): string | null {
   const name = match[1];
   const body = match[2].trim().replace(/[，,、；;。\s]+$/u, '');
   if (!body) return null;
-  return body.startsWith(name) ? body : `${name}${body}`;
+  // 把句中的“我”改成主角名；引语里的“我”保持原样
+  const third = body.split(/(‘[^’]*’|“[^”]*”|「[^」]*」)/u)
+    .map((part, index) => (index % 2 === 1 ? part : part.replace(/我/gu, name)))
+    .join('');
+  return third.startsWith(name) ? third : `${name}${third}`;
 }
 
 function grams(text: string): Set<string> {
