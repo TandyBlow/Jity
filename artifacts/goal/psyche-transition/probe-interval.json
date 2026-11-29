@@ -1,0 +1,24 @@
+{
+ "rows": {
+  "train": 60,
+  "test": 60
+ },
+ "distribution": {
+  "neg_small": 9,
+  "neg_large": 9,
+  "zero": 72,
+  "positive": 30
+ },
+ "majority": {
+  "label": "zero",
+  "acc": 0.6
+ },
+ "model": {
+  "acc": 0.8,
+  "f1macro": 0.438,
+  "pred": {
+   "zero": 46,
+   "positive": 14
+  }
+ }
+}

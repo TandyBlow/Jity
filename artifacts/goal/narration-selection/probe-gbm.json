@@ -1,0 +1,19 @@
+{
+ "sessions": {
+  "train": 28,
+  "test": 7
+ },
+ "unit": {
+  "precision": 0.782,
+  "recall": 0.764,
+  "f1": 0.773
+ },
+ "turnMean": {
+  "modelP": 0.773,
+  "modelR": 0.739,
+  "modelF": 0.741,
+  "keepAllP": 0.477,
+  "keepAllR": 1.0,
+  "keepAllF": 0.617
+ }
+}

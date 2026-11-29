@@ -13,7 +13,7 @@
 | 事实选择 / 排序 / 篇章规划 | 选择召回被运行时目标措辞卡住（bb559533） | 待定：建议 `facts[]` + `selected[]` + `order[]` + `voice` | 现有 N16 子句标注 + 教师/助手正文 | 计划：`planning-corpus` | — | — | 与叙事 Agent 确认格式后建 |
 | 错误正文审查（v3 第 7 项） | 缺 (facts, prose) 审查对；200+ 对、50+ 困难负例 | `{facts[], prose, label, types[], violated[]}` | 受控行由结构检查器标；真实行检查器多标签 | `prose-defects/`（T46）：714 受控 + 112 真实 | N89 `hpc_narr_review.py`：714 条 5 折 + 112 真实 OOD | 0.1M 受控 acc 0.691/rejectF1 0.784；真实 OOD acc 0.643、rejectR 0.288、acceptR 0.95；1M 全判拒塌缩 | 受控句式偏差不可迁移；需真实复杂错误 → T50 |
 | 复杂错误审查（T50） | 自然因果/归属/否定/知识越权/未结算错误 | `{facts[],prose,label,types[],violated[]}` | 助手撰写错误正文，不用程序注入 | `prose-complex/`：120 对 | 未见采用证据 | 60 accept + 60 reject；五类各 12；结构 0 problems | 待叙事侧按类型评 rejectR/acceptR；补盲标 |
-| 事实/事件选择（v3 第 1 项） | 选择 P 0.63/R 0.47；运行时目标 15% 词不在 facts，上限 0.84 | 每单位 `keep/drop` + `new`，8+ 回/会话 | 217 回合：56 助手撰写 + 161 独立标注；程序银标只作对照 | `narration-selection/`（T48/T49）：217 回合/35 会话 | 未见采用证据 | 独立标注 keep 921（覆盖率银标 1174）；二次抽样 Jaccard authored 0.880、非作者 0.757 | 等叙事侧接选择头；按噪声标签训练 |
+| 事实/事件选择（v3 第 1 项） | 选择 P 0.63/R 0.47；运行时目标 15% 词不在 facts，上限 0.84 | 每单位 `keep/drop` + `new`，8+ 回/会话 | 217 回合：56 助手撰写 + 161 独立标注；程序银标只作对照 | `narration-selection/`（T48/T49）：217 回合/35 会话 | GBM 探针 unit F1 0.773 / 逐回合 0.741 vs keep-all 0.617 | 独立标注 keep 921（银标 1174）；二次抽样 Jaccard 0.880/0.757；线性探针不足 | 等叙事侧接选择头；按结构化特征 + 非线性模型训练 |
 | 篇章规划（v3 第 3 项） | 事件顺序/段落/职责/焦点/详略未标 | `order/paragraphs/functions/focus/detail` | 助手撰写 10 会话 × 8 回 | `narration-planning/`（T49）：80 行 | — | 结构核验 0 problems；会话留出 48/32 | 下一批扩会话与多参考 |
 | 语言表达（v3 第 4/5 项） | 表达未分型；对话/心理授权边界缺样本 | 结构化表示 → 正文 | 助手撰写五类各 24 | `expression/`（T52）：120 对 | — | 0 结构问题；单参考 | 补未授权心理/新增对白反例与第二参考 |
 | 连续叙事（v3 第 6 项） | 缺已介绍/变化/回扣标注 | `{introduced,changed,links[]}` + 正文 | 助手撰写 8 会话 × 8 回 | `continuity/`（T54）：64 行 | — | 0 结构问题；73 条 links 全部指向更早回合；40/24 按会话 | 加第二参考与 12 回会话 |
@@ -28,7 +28,7 @@
 | 伤情与危险理解（S40） | 76 行种子太小；正则 0.513、字符分类器 0.658，否定/归属/恢复切片失败 | `{text, labels{self,other,certainty,temporal,negated,hypothetical,severity}, evidence, slice, split}` | 助手撰写 360 条自然句 + 盲标复核（self 一致 0.986） | `injury-v1/`（T47）：360 条，300 train/60 test | 字符分类器 0.80（同分布）、切片留出 0.669；规则 0.55/0.60 | 主标签可复核；role 0.433、temporal/pretense 0.583 仍是能力缺口 | 下一批专做归属/长上下文 |
 | 危险理解（S40 danger） | dangerKnown 只读结构化条件，文本臂无标签 | `{text,danger,target,basis,slice}` | 助手撰写 120 条 + 补 40 条高危险 | `danger/`（T51）：160 条，131/29 | — | 0 结构问题；imminent 28；盲标相邻档 29/30 | 补长上下文与 imminent 真实场景 |
 | 伤情跨世界（S40） | 同分布 0.828，需测新世界 | 同 `injury-v1` 格式 | 作者只读 rubric，三套新世界 | `injury-crossworld/`（T55）：60 条 test-only | 字符探针训练 300 | 跨世界 0.759 vs 同分布 0.828；规则 0.463；盲标 self 0.983 | 补 negation/synonym 跨世界表达 |
-| 人格/理智变化（S36/S35） | 旧机制=成功率；缺“是否更新/幅度/恢复”标签 | `{baseline,event,judgment{sanityDelta,personalityChange,update,reason}}` | 助手撰写 120 条，五类各 24 | `psyche-transition/`（T56）：120 条，60/60 | 探针 update 0.767 vs 0.600 | 盲标 update 30/30、delta ±2 内 29/30；delta 回归无信号 | 幅度改区间/软标签；接 S35/S36 |
+| 人格/理智变化（S36/S35） | 旧机制=成功率；缺“是否更新/幅度/恢复”标签 | `{baseline,event,judgment{sanityDelta,personalityChange,update,reason}}` | 助手撰写 120 条，五类各 24 | `psyche-transition/`（T56）：120 条，60/60 | update 0.767 vs 0.600；区间 acc 0.800 但 macro-F1 0.438 | 盲标 update 30/30、delta ±2 内 29/30；负向仅 18/120，幅度被分布拖住 | 下一批平衡负向事件，再接 S35/S36 |
 | 环境部分变化（语义） | 程序词表判环境变化；缺“哪一部分被支持” | `{before,event,proposal,expected(none/partial/full/wrong),update}` | 助手撰写 30 场景 ×4 + 反事实 30 场景 ×4 | `env-change/`（T57）：120 + 120 条 | 首批 full 0.40、proposal-only 0.60；反事实 proposal-only 0.39；配对特征 0.929 | 首批盲标 24/24；反事实 31/32；确认瓶颈是输入表示 | 下一批扩 scene；模型用交叉编码而非 bag |
 | 人格变化（S36） | 持续影响、恢复、提示词污染 | 变化文本/操作序列/契约 | T29 守卫 84 行；T39 24 序列 | `personality-contract/`、`personality-persistence/` | 未见采用证据 | — | S36 实现后接真实回合 |
 | 理智变化（S35） | 旧机制=成功率；需事件严重程度 | 事件类别 + 幅度区间 + 数值 | T31 设计种子 48 行；T30 v2 契约 264 行 | `sanity-policy/`、`sanity-contract-v2/` | 未见采用证据 | — | 与 S35/S36 对照；值策略未验证 |
@@ -68,8 +68,8 @@
 | 危险 | 30 条 | danger exact 17/30、相邻档 29/30；target 20/30 |
 | 表达 | 25 对 | 18 accept / 7 reject（unsupported_action 4、new_fact 3、unauthorized_psych 1）；已删 7 条 |
 | 任务演化 | 24 行 | result/subtasks/plan/collab 24/24 accept |
-| 选择 | 58 回合 | exact 27、Jaccard authored 0.880 / 非作者 0.757；探针 F1 0.581 < keep-all 0.617 |
-| 人格/理智 | 30 行 | update 30/30；delta exact 22/30、±2 内 29/30；人格是否变 30/30；探针 update 0.767 vs 0.600，delta 回归无信号 |
+| 选择 | 58 回合 | exact 27、Jaccard authored 0.880 / 非作者 0.757；GBM 探针 unit 0.773 / 回合 0.741 > keep-all 0.617 |
+| 人格/理智 | 30 行 | update 30/30；delta exact 22/30、±2 内 29/30；人格是否变 30/30；update 探针 0.767 vs 0.600；区间 acc 0.800 但 macro-F1 0.438（负向仅 18/120） |
 | 伤情跨世界 | 60 条 | self 59/60（0.983）；other_injured 0.233 是约定差异，不用于评价 |
 | 环境变化 | 32 行 | partial/full/wrong 24/24；none/wrong 8 行是约定边界；update 按定义 32/32 |
 | 子任务有效性 | 32 行 | label 32/32、update 32/32 |
