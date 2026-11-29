@@ -1,0 +1,281 @@
+{
+ "summary": {
+  "turns": 27,
+  "simBefore": 0.475,
+  "simAfter": 0.497,
+  "semicolonsBefore": 1.667,
+  "semicolonsAfter": 0.0
+ },
+ "rows": [
+  {
+   "id": "s01-act-move",
+   "session": "A",
+   "before": "黄黑绳已放下；带着，进入即演习区；器材棚门开着；诺诺：红色识别带，、短枪朝下。。",
+   "after": "黄黑绳已放下，带着，进入即演习区。器材棚门开着。诺诺：红色识别带，短枪朝下。",
+   "simBefore": 0.637,
+   "simAfter": 0.697,
+   "semicolonsBefore": 3,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "s02-act-observe",
+   "session": "A",
+   "before": "看清诺诺左臂的红色识别带。。",
+   "after": "看清诺诺左臂的红色识别带。",
+   "simBefore": 0.867,
+   "simAfter": 0.897,
+   "semicolonsBefore": 0,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "s03-act-talk",
+   "session": "A",
+   "before": "没有回答（里没有无结算）。。",
+   "after": "没有回答（里没有无结算）。",
+   "simBefore": 0.279,
+   "simAfter": 0.286,
+   "semicolonsBefore": 0,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "s04-act-wait",
+   "session": "A",
+   "before": "估算失败。。",
+   "after": "估算失败。",
+   "simBefore": 0.069,
+   "simAfter": 0.071,
+   "semicolonsBefore": 0,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "s05-act-inventory",
+   "session": "A",
+   "before": "护目镜在胸前，、镜片里没有无裂纹；肩上没有识别带。。",
+   "after": "护目镜在胸前，镜片里没有无裂纹，肩上没有识别带。",
+   "simBefore": 0.857,
+   "simAfter": 0.894,
+   "semicolonsBefore": 1,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "s06-legal-failure",
+   "session": "A",
+   "before": "诺诺没有马上接、先看了看他（只完成一部分）。。",
+   "after": "诺诺没有马上接、先看了看他（只完成一部分）。",
+   "simBefore": 0.52,
+   "simAfter": 0.531,
+   "semicolonsBefore": 0,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "s07-partial",
+   "session": "A",
+   "before": "箱子很沉，只挪动一住的地方点（部分完成）。。",
+   "after": "箱子很沉，只挪动一住的地方点（部分完成）。",
+   "simBefore": 0.39,
+   "simAfter": 0.4,
+   "semicolonsBefore": 0,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "s08-joint-move",
+   "session": "A",
+   "before": "时的路明非从服务巷走到西回廊。；同去，得先行的人没上还留有跟上来（里没有无位路明非移结算）。；林亦舟：识别带沾灰、脚踝肿、枪在够不到的地上。。",
+   "after": "时的路明非从服务巷走到西回廊。同去，得先行的人没上还留有跟上来（里没有无位路明非移结算）。林亦舟：识别带沾灰、脚踝肿、枪在够不到的地上。",
+   "simBefore": 0.411,
+   "simAfter": 0.42,
+   "semicolonsBefore": 2,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "g8-t1-look-lane",
+   "session": "B",
+   "before": "断带压在第三根廊柱脚下、断口散开；去钟楼的石板湿滑。。",
+   "after": "断带压在第三根廊柱脚下、断口散开，去钟楼的石板湿滑。",
+   "simBefore": 0.442,
+   "simAfter": 0.447,
+   "semicolonsBefore": 1,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "g8-t2-move-shed",
+   "session": "B",
+   "before": "移动没有实现扫过（位置未变）；林亦舟观察路明非、路明非观察林亦舟。。",
+   "after": "移动没有实现扫过（位置未变）。林亦舟观察路明非、路明非观察林亦舟。",
+   "simBefore": 0.246,
+   "simAfter": 0.25,
+   "semicolonsBefore": 1,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "g8-t3-talk-lin",
+   "session": "B",
+   "before": "林亦舟没有马上回答，先看周围。。",
+   "after": "林亦舟没有马上回答，先看周围。",
+   "simBefore": 0.722,
+   "simAfter": 0.743,
+   "semicolonsBefore": 0,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "sc01-dialogue-nono-neutrality",
+   "session": "E",
+   "before": "诺诺首次出现的外观；没有立刻回答、先看了看四周围（没有成功）。。",
+   "after": "诺诺首次出现的外观。没有立刻回答、先看了看四周围（没有成功）。",
+   "simBefore": 0.227,
+   "simAfter": 0.253,
+   "semicolonsBefore": 1,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "sc02-conflict-yard-cover",
+   "session": "E",
+   "before": "庭院射界与红蓝位置；唐骁半蹲长椅后、空弹匣；长椅断腿；花槽掩体与两步石地。。",
+   "after": "庭院射界与红蓝位置。唐骁半蹲长椅后、空弹匣。长椅断腿，花槽掩体与两步石地。",
+   "simBefore": 0.338,
+   "simAfter": 0.34,
+   "semicolonsBefore": 3,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "sc03-move-shed",
+   "session": "E",
+   "before": "器材棚布局与担架宽度。；弹药箱开盖，、笼锁扣着。；秦越与腰环钥匙。；芬格尔在场。。",
+   "after": "器材棚布局与担架宽度。弹药箱开盖，笼锁扣着。秦越与腰环钥匙。芬格尔在场。",
+   "simBefore": 0.356,
+   "simAfter": 0.367,
+   "semicolonsBefore": 3,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "sc04-item-magazine",
+   "session": "E",
+   "before": "两只弹匣各八发演习弹。；黄色封套警示。；弹匣乙进入胸袋。。",
+   "after": "两只弹匣各八发演习弹。黄色封套警示。弹匣乙进入胸袋。",
+   "simBefore": 0.462,
+   "simAfter": 0.477,
+   "semicolonsBefore": 2,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "sc05-move-hatch",
+   "session": "E",
+   "before": "检修盖虚掩、拉环枪口朝上；盖下短梯通往地下通道，携枪下行要腾手；器材筐里去的绝缘手电（关闭、三格）。。",
+   "after": "检修盖虚掩、拉环枪口朝上，盖下短梯通往地下通道，携枪下行要腾手，器材筐里去的绝缘手电（关闭、三格）。",
+   "simBefore": 0.565,
+   "simAfter": 0.569,
+   "semicolonsBefore": 2,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "sc06-env-hatch-route",
+   "session": "E",
+   "before": "盖子已被提开；拉环可握；盖下短梯通往钟楼了个方向。。",
+   "after": "盖子已被提开。拉环可握，盖下短梯通往钟楼了个方向。",
+   "simBefore": 0.321,
+   "simAfter": 0.375,
+   "semicolonsBefore": 2,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "sc07-move-foyer",
+   "session": "E",
+   "before": "门厅无人；正门半掩。、门背有弹痕；长桌挡住楼梯口。、只容一人侧身；西门是来路；一道紧闭的铁门。。",
+   "after": "门厅无人，正门半掩。、门背有弹痕，长桌挡住楼梯口。、只容一人侧身。西门是来路，一道紧闭的铁门。",
+   "simBefore": 0.5,
+   "simAfter": 0.535,
+   "semicolonsBefore": 4,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "sc08-env-foyer-table",
+   "session": "E",
+   "before": "桌腿压点腾开；长桌移到侧墙；楼梯口清出（原只容一人侧身，担架过不去）。。",
+   "after": "桌腿压点腾开。长桌移到侧墙，楼梯口清出（原只容一人侧身，担架过不去）。",
+   "simBefore": 0.571,
+   "simAfter": 0.622,
+   "semicolonsBefore": 2,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "w2-p01-arrive",
+   "session": "C",
+   "before": "栈桥与桥头风灯；灯塔在礁石滩上了个方、白漆剥落。。",
+   "after": "栈桥与桥头风灯，灯塔在礁石滩上了个方、白漆剥落。",
+   "simBefore": 0.535,
+   "simAfter": 0.543,
+   "semicolonsBefore": 1,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "w2-p02-ask",
+   "session": "C",
+   "before": "博林说明：仓库西侧木柜第二层。。",
+   "after": "博林说明：仓库西侧木柜第二层。",
+   "simBefore": 0.778,
+   "simAfter": 0.8,
+   "semicolonsBefore": 0,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "w2-p03-take",
+   "session": "C",
+   "before": "海图。蓝色：布袋、图角在桩上磨毛、旧墨痕、十年前落款；风灯。蓝色：玻璃裂缝、灯座没有无油；博林没有阻拦。。",
+   "after": "海图。蓝色：布袋、图角在桩上磨毛、旧墨痕、十年前落款，风灯。蓝色：玻璃裂缝、灯座没有无油。博林没有阻拦。",
+   "simBefore": 0.5,
+   "simAfter": 0.52,
+   "semicolonsBefore": 2,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "w2-p04-coil",
+   "session": "D",
+   "before": "缆绳盘也在桥头；卡斯也在看翘板；阿莉亚试灯只完成一部分；灯罩裂纹使火光散成两片。。",
+   "after": "缆绳盘也在桥头。卡斯也在看翘板。阿莉亚试灯只完成一部分，灯罩裂纹使火光散成两片。",
+   "simBefore": 0.374,
+   "simAfter": 0.406,
+   "semicolonsBefore": 3,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "w2-p05-rope",
+   "session": "D",
+   "before": "系缆桩松了半寸，、缆绳已经磨断一股；卡斯重新编接（达到目的）；潮水开始漫上礁石滩。。",
+   "after": "系缆桩松了半寸，缆绳已经磨断一股。卡斯重新编接（达到目的），潮水开始漫上礁石滩。",
+   "simBefore": 0.416,
+   "simAfter": 0.439,
+   "semicolonsBefore": 2,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "w2-p06-net",
+   "session": "D",
+   "before": "渔网卡也在石了一道细缝，、网眼撕开，、浮子缠海草；拖了动没有成功；温婆婆补好一角（部分）；卡斯抬手比方向。。",
+   "after": "渔网卡也在石了一道细缝，网眼撕开，浮子缠海草。拖了动没有成功。温婆婆补好一角（部分）。卡斯抬手比方向。",
+   "simBefore": 0.355,
+   "simAfter": 0.398,
+   "semicolonsBefore": 3,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "w2-p07-tide",
+   "session": "D",
+   "before": "潮水漫过低处，、石了一道细缝只剩几处。；桥桩上有是湿痕。；测绘包，与海图仍立在。；灯塔亮着，、光柱立在雾里。；卡斯喊卷在一只：潮头到了，别走礁石。。",
+   "after": "潮水漫过低处，石了一道细缝只剩几处。桥桩上有是湿痕。测绘包，与海图仍立在。灯塔亮着，光柱立在雾里。卡斯喊卷在一只：潮头到了，别走礁石。",
+   "simBefore": 0.63,
+   "simAfter": 0.658,
+   "semicolonsBefore": 4,
+   "semicolonsAfter": 0
+  },
+  {
+   "id": "w2-p08-deliver",
+   "session": "D",
+   "before": "海图摊在桌上，、铅块压角，、航线与浅滩标注；阿莉亚按图，校准灯位；灯光对准航道，、光柱落在海面；测绘包空了。。",
+   "after": "海图摊在桌上，铅块压角，航线与浅滩标注。阿莉亚按图，校准灯位，灯光对准航道，光柱落在海面，测绘包空了。",
+   "simBefore": 0.453,
+   "simAfter": 0.493,
+   "semicolonsBefore": 3,
+   "semicolonsAfter": 0
+  }
+ ]
+}

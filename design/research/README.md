@@ -154,6 +154,7 @@ Artifacts     evidence files, manifests, commits
 | N72 | Facts-only free generation still fails (0.150 vs editor 0.494); clause linking must stay inside the edit/plan framework | done |
 | N73 | Insertion threshold 0.3 vs 0.5 changes nothing (0.493 vs 0.494); connective capacity, not threshold, is the limit | done |
 | N74 | Readability diagnostic: 1.67 semicolons vs 0.11 in gold, 35 vs 60 chars; gap is boundary choice and connectives, not clause length | done |
+| N75 | Programmatic boundary rewrite: semicolons 1.67 to 0 and similarity 0.475 to 0.497 at zero parameters | done |
 | T02 | Cross-world transfer: grouping AUC 0.56-0.65, projection covers 4/37 clauses, two references disagree on 27% of merges | done |
 | T01 | Entity-renaming probe: env head name-robust (0.955/0.962, 1.9% flips); info flips 3.4-11.5%; renaming augmentation loses to a same-size duplication control | done |
 | T03 | Action goal-copy audit: 61/124 accepted NPC actions copy >=8 goal chars; the current guard passes 17 of them (5 unique) | done |
