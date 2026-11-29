@@ -76,7 +76,8 @@ Artifacts     evidence files, manifests, commits
 | E52 | Structure model: 1.24M end-to-end pattern+span | negative (test .036 vs .107 majority; oracle 0.706) |
 | E53 | Semantic LLM call audit with per-task attribution | done (344 calls/20 turns; handoff) |
 
-> 编号前缀（2026-11-28）：叙事实验用 `N`，语义实验用 `S`，实验平台用 `P`。
+> 编号前缀（2026-11-28）：叙事实验用 `N`，语义实验用 `S`，实验平台用 `P`；
+> 第三方数据/泛化实验用 `T`（2026-11-29 起，独立评价与交付数据）。
 > 本页 N01–N08 即 2026-11-28 之前的 E54–E61（与语义分支的 E54–E57 冲突后重编）。
 | N01 | Role parse of settled facts: 36% subject-less, 4.5% recoverable from settlement | done (bundle fixed) |
 | N02 | Rule composer baseline: fidelity by construction, length 0.45x, drops 36% of clauses | done (bundle fixed) |
@@ -131,5 +132,5 @@ Artifacts     evidence files, manifests, commits
 | N50 | Planning gap: 61% of gold clauses merge 2-3 program sentences, order never changes, surface edit 16.7% | done |
 | N51 | Edit-op lexicon loses to verbatim copy (0.726/0.669 vs 0.812); the editor needs a contextual model | done |
 | N52 | HPC comparison: 192K free-generation seq2seq reaches 0.930 (25/32 exact), tagger 0.875, copy 0.786; 5M/10M collapse | done |
-| N52 | Cross-world transfer: grouping AUC 0.56-0.65, projection covers 4/37 clauses, two references disagree on 27% of merges | done |
+| T02 | Cross-world transfer: grouping AUC 0.56-0.65, projection covers 4/37 clauses, two references disagree on 27% of merges | done |
 | status 2026-11-29 | Goal completion checklist with evidence and open items | done |

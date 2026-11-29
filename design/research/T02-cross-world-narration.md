@@ -1,4 +1,4 @@
-# N52 跨世界叙事评测：句组 AUC 0.56–0.65，投影规则在新世界只覆盖 4/37 条款
+# T02 跨世界叙事评测：句组 AUC 0.56–0.65，投影规则在新世界只覆盖 4/37 条款
 
 **Question.** 现有叙事微组件——句组逻辑回归（N21/N23）、N27 句内投影、N51 编辑词典——
 放到未见世界、未见实体、不同事实形态上，还剩多少？单一参考正文的评分有多少是作者选择？
@@ -61,4 +61,4 @@
 外推到新世界；跨世界前必须按世界重训或用结构特征，并同时报告多参考方差。
 
 **Artifacts.** `artifacts/goal/cross-world/{world.json, points.jsonl, references.json,
-cross_world_eval.py, summary.json, README.md}`。N52。
+cross_world_eval.py, summary.json, README.md}`。T02。

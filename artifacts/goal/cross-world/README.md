@@ -1,4 +1,4 @@
-# Cross-world narration set (N52)
+# Cross-world narration set (T02)
 
 Research-only second world for narration evaluation. **Test-only**: do not train
 on it; world 1 (the drill world) remains the training source. The point is to
@@ -29,7 +29,9 @@ from the cabinet to the lamp room). The world is not loaded by `/world-local`.
 character-name list replaced by this world's names. The current set passes 13/13
 references with 0 problems: every result appears in a clause that carries its
 actor, action and outcome cue; every cited fact attribute is covered; no invented
-names or numbers.
+names or numbers. Negative control: swapping a result actor raises
+`invented_name` + `result_not_in_its_clause`; removing the result clause raises
+`result_missing`.
 
 ```bash
 cd D:/others/Jity
@@ -42,4 +44,4 @@ Hand-authored in one session (single annotator). Clauses are shorter than the
 world-1 gold (4.6 vs 7.6 per point) and still closer to their sources (median
 verbatim similarity 0.909 vs 0.833). 47 adjacent pairs: enough for a transfer
 probe, not for world-internal training. No product-page or 1.7B arm. Results:
-`design/research/N52-cross-world-narration.md`.
+`design/research/T02-cross-world-narration.md`.
