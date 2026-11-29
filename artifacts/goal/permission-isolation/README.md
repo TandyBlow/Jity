@@ -59,5 +59,17 @@ Not tested: model inference ( `frontend/public/models/` is empty), a real
 streaming exception, IndexedDB writes/restores, and the two-device path. The
 dev server was stopped by its port PID after the run.
 
-Status: module-level + exception + offline page-shell evidence recorded;
-model/IndexedDB/two-device acceptance still open.
+## Session-level failure and recovery (2026-11-29)
+
+Ran the existing `failure-recovery.test.ts` (narration model throws four times
+after a committed point; session must recover and continue) and
+`session-recovery.test.ts`: **21 tests passed** in 2.86 s, offline. Record:
+`failure-and-session-recovery-2026-11-29.txt`.
+
+This covers a throwing narration engine at the session layer and the recovery
+sequence, but still uses a stub model and the memory/in-session store, not the
+real wllama stream or browser IndexedDB.
+
+Status: module-level + exception + offline page-shell + session recovery
+evidence recorded; real-model stream, browser IndexedDB write/restore, and
+two-device acceptance still open.
