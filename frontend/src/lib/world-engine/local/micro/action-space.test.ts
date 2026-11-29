@@ -1,0 +1,44 @@
+import { describe, expect, it } from 'vitest';
+import { buildTestWorld } from '../semantics/actions/fixtures';
+import { buildScene } from '../semantics/actions';
+import { structuredActionCandidates } from './action-space';
+
+function state() {
+  const world = buildTestWorld();
+  world.characters.hero.tasks.task_hero_key.goal = '把手电打开并确认电量';
+  world.initial.characters.hero.tasks.task_hero_key.goal = '把手电打开并确认电量';
+  return world;
+}
+
+describe('structured action candidates (W1 prototype)', () => {
+  it('combines verbs with the held item and visible characters', () => {
+    const world = state();
+    const rows = structuredActionCandidates(buildScene(world, 'hero'), world);
+    const categories = new Set(rows.map((row) => row.category));
+    expect(categories).toEqual(new Set(['observe', 'use', 'communicate', 'assist', 'wait']));
+    expect(rows.some((row) => row.objectId === 'torch')).toBe(true);
+    expect(rows.some((row) => row.targetId === 'ally' && row.verb === '求助')).toBe(true);
+    expect(rows.some((row) => row.category === 'assist' && row.objectId === 'torch')).toBe(true);
+    expect(rows.find((row) => row.category === 'assist' && row.objectId === 'torch')?.text).toContain('手电');
+  });
+
+  it('keeps every referenced entity legal and texts unique', () => {
+    const world = state();
+    const rows = structuredActionCandidates(buildScene(world, 'hero'), world);
+    expect(new Set(rows.map((row) => row.text)).size).toBe(rows.length);
+    for (const row of rows) {
+      if (row.objectId) expect(world.initial.items[row.objectId]).toBeTruthy();
+      if (row.targetId) expect(world.initial.characters[row.targetId]).toBeTruthy();
+      if (row.locationId) expect(world.initial.locations[row.locationId]).toBeTruthy();
+    }
+  });
+
+  it('drops an exact repeat from the recent history', () => {
+    const world = state();
+    const scene = buildScene(world, 'hero');
+    const first = structuredActionCandidates(scene, world);
+    const repeat = first[0]!.text;
+    const second = structuredActionCandidates(scene, world, [repeat]);
+    expect(second.some((row) => row.text === repeat)).toBe(false);
+  });
+});
