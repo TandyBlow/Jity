@@ -749,6 +749,17 @@
    "note": "170 rows: 120 base + 50 negative; eventType 11 classes; text+type interval 0.867/0.783"
   },
   {
+   "name": "sanity-runtime-rows",
+   "path": "artifacts/goal/sanity-runtime/rows.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "runtime projection; 27 train-run / 6 test-scenario",
+   "rows": 33,
+   "bytes": 13756,
+   "sha256": "ee2726a687747e8b8bc00315bf0732b9a25b2ddc07dd1bcac0c7dcfc19dc5ff2",
+   "note": "33 real recalc contexts; assistant labels, 1 update (-2); program emitted identity 33/33"
+  },
+  {
    "name": "env-change-rows",
    "path": "artifacts/goal/env-change/rows.jsonl",
    "task": "semantic",
@@ -1006,6 +1017,10 @@
   {
    "check": "T59 subtask validity rows / scenes / labels",
    "result": "120/30/4"
+  },
+  {
+   "check": "T60 runtime sanity rows / update yes / test-scenario",
+   "result": "33/1/6"
   }
  ]
 }

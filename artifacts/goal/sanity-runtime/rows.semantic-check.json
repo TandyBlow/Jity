@@ -1,0 +1,17 @@
+{
+ "rows": 33,
+ "update": {
+  "no": 32,
+  "yes": 1
+ },
+ "eventType": {
+  "neutral": 32,
+  "expected_danger": 1
+ },
+ "delta": {
+  "-2": 1,
+  "0": 32
+ },
+ "problemCount": 0,
+ "problems": []
+}

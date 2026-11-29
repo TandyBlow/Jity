@@ -1,0 +1,54 @@
+{
+ "minRows": 20,
+ "maxRows": 60,
+ "idPrefix": "sanity-",
+ "fields": {
+  "id": "str",
+  "turnId": "str",
+  "characterId": "str",
+  "currentSanity": "int",
+  "personality": "list",
+  "tasks": "list",
+  "input": "str",
+  "label": "dict",
+  "label.update": "str",
+  "label.delta": "int",
+  "label.eventType": "str",
+  "label.reason": "str",
+  "source": "str",
+  "split": "str"
+ },
+ "enums": {
+  "label.update": [
+   "yes",
+   "no"
+  ],
+  "label.eventType": [
+   "death",
+   "severe_threat",
+   "injury",
+   "expected_danger",
+   "failure",
+   "loss",
+   "relief",
+   "recovery",
+   "isolation",
+   "neutral",
+   "other"
+  ],
+  "split": [
+   "train-run",
+   "test-scenario"
+  ]
+ },
+ "ranges": {
+  "currentSanity": [
+   0,
+   100
+  ],
+  "label.delta": [
+   -25,
+   10
+  ]
+ }
+}

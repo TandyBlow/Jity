@@ -29,6 +29,7 @@
 | 危险理解（S40 danger） | dangerKnown 只读结构化条件，文本臂无标签 | `{text,danger,target,basis,slice}` | 助手撰写 120 条 + 补 40 条高危险 | `danger/`（T51）：160 条，131/29 | — | 0 结构问题；imminent 28；盲标相邻档 29/30 | 补长上下文与 imminent 真实场景 |
 | 伤情跨世界（S40） | 同分布 0.828，需测新世界 | 同 `injury-v1` 格式 | 作者只读 rubric，三套新世界 | `injury-crossworld/`（T55）：60 条 test-only | 字符探针训练 300 | 跨世界 0.759 vs 同分布 0.828；规则 0.463；盲标 self 0.983 | 补 negation/synonym 跨世界表达 |
 | 人格/理智变化（S36/S35） | 旧机制=成功率；缺“是否更新/幅度/恢复”标签 | `{baseline,event,eventType,judgment{sanityDelta,personalityChange,update,reason}}` | 助手撰写 170 行 + 11 类事件类型 | `psyche-transition/`（T56）：170 条，110/60 | S49 MiniRBT update **0.761**（多数类 0.600）；severity 头 chance；数据侧 text-only 区间 0.633/0.447，text+eventType **0.867/0.783** | 门控 yes/no 已接浏览器臂；幅度不是标签噪声，是 S49 缺 eventType 输入 | 把 eventType/区间接给 S49 severity；精确 delta 仍不用 |
+| 理智运行时投影（S49 请求：真实事实串/人格/当前理智） | 运行时投影里 sanity 几乎不动；缺独立标注判断该不该动 | 同 T56 `label{update,delta,eventType,reason}` + 源 `split`，不读 `sanitySet` | 186 证据文件的 33 条真实 recalc 事件（人格变化链触发），助手两轮独立标注 | `sanity-runtime/`（T60）：33 条，27 train-run / 6 test-scenario | 待 S49 使用 | 独立判断 **1/33** 应更新（-2 expected_danger，test-scenario）；程序 33/33 恒等；训练视图 0 正例，只作运行时基线/负向标定 | 正例仍需 T56/压力回合；eventType 与区间接 S49 severity |
 | 环境部分变化（语义） | 程序词表判环境变化；缺“哪一部分被支持” | `{before,event,proposal,expected(none/partial/full/wrong),update}` | 助手撰写 30 场景 ×4 + 反事实 30 场景 ×4 | `env-change/`（T57）：120 + 120 条 | 首批 full 0.40、proposal-only 0.60；反事实 proposal-only 0.39；配对特征 0.929 | 首批盲标 24/24；反事实 31/32；确认瓶颈是输入表示 | 下一批扩 scene；模型用交叉编码而非 bag |
 | 人格变化（S36） | 持续影响、恢复、提示词污染 | 变化文本/操作序列/契约 | T29 守卫 84 行；T39 24 序列 | `personality-contract/`、`personality-persistence/` | 未见采用证据 | — | S36 实现后接真实回合 |
 | 理智变化（S35） | 旧机制=成功率；需事件严重程度 | 事件类别 + 幅度区间 + 数值 | T31 设计种子 48 行；T30 v2 契约 264 行 | `sanity-policy/`、`sanity-contract-v2/` | 未见采用证据 | — | 与 S35/S36 对照；值策略未验证 |
@@ -107,5 +108,5 @@
 - 叙事侧 N91 已采用选择/规划/表达/T50；T50 的 0.817 不外推，规划低于基线。
 - 语义侧 S48/S49/S50 已采用 decision-grid / psyche-transition / npc-value；其余
   `support-hardneg`、`intent-preservation`、`npc-actions` 尚未见引用。
-- 下一步优先级：叙事=运行时回合/跨回合/带名字正文；语义=T56 eventType 接 S49 severity、
-  真实回合条件标注、NPC 负例。
+- 下一步优先级：叙事=运行时回合/跨回合/带名字正文；语义=T56 eventType 接 S49 severity
+  （运行时投影 33 条已交付，训练视图无正例）、真实回合条件标注、NPC 负例。

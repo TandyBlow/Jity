@@ -148,6 +148,8 @@ ENTRIES = [
      'test-only; never train', '60 rows, 10 per slice, three new worlds; blind self agreement 0.983'),
     ('psyche-transition-rows', 'artifacts/goal/psyche-transition/rows.jsonl', 'semantic', 'general-zh',
      'train 110 / test 60 (grouped by character)', '170 rows: 120 base + 50 negative; eventType 11 classes; text+type interval 0.867/0.783'),
+    ('sanity-runtime-rows', 'artifacts/goal/sanity-runtime/rows.jsonl', 'semantic', 'dragon',
+     'runtime projection; 27 train-run / 6 test-scenario', '33 real recalc contexts; assistant labels, 1 update (-2); program emitted identity 33/33'),
     ('env-change-rows', 'artifacts/goal/env-change/rows.jsonl', 'semantic', 'general-zh',
      'train 80 / test 40 (grouped by scene)', '120 rows, 30 scenes x4 proposals; proposal-only probe 0.60 flags wording shortcut'),
     ('env-counterfactual-rows', 'artifacts/goal/env-change/rows-counterfactual.jsonl', 'semantic', 'general-zh',
@@ -325,6 +327,8 @@ def main():
                                             encoding='utf8') if l.strip()]
     sv_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/subtask-validity/rows.jsonl',
                                            encoding='utf8') if l.strip()]
+    sr_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/sanity-runtime/rows.jsonl',
+                                           encoding='utf8') if l.strip()]
     n_eval = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/eval-samples.jsonl',
                                           encoding='utf8') if l.strip()]
     n_checked = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/teacher-checked.jsonl',
@@ -446,6 +450,9 @@ def main():
         {'check': 'T59 subtask validity rows / scenes / labels',
          'result': f'{len(sv_rows)}/{len({r["scene"] for r in sv_rows})}/'
                    f'{len({r["judgment"]["label"] for r in sv_rows})}'},
+        {'check': 'T60 runtime sanity rows / update yes / test-scenario',
+         'result': f'{len(sr_rows)}/{sum(1 for r in sr_rows if r["label"]["update"] == "yes")}/'
+                   f'{sum(1 for r in sr_rows if r["split"] == "test-scenario")}'},
     ]
     out = {'datasets': entries, 'checks': checks}
     (HERE / 'registry.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')
