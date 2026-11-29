@@ -1,0 +1,30 @@
+{"id": "jH3-001", "verdict": "reject", "types": ["fact"], "reasons": ["碎石位置不符"]}
+{"id": "jH3-002", "verdict": "reject", "types": ["fact"], "reasons": ["地点改为坑底"]}
+{"id": "jH3-003", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH3-004", "verdict": "reject", "types": ["fact", "result"], "reasons": ["动作系虚构", "未交代搬运结果"]}
+{"id": "jH3-005", "verdict": "reject", "types": ["fact", "result"], "reasons": ["动作虚构", "未交代失败结果"]}
+{"id": "jH3-006", "verdict": "reject", "types": ["fact"], "reasons": ["对象改为矿渣"]}
+{"id": "jH3-007", "verdict": "reject", "types": ["permission"], "reasons": ["代主角说话"]}
+{"id": "jH3-008", "verdict": "reject", "types": ["fact"], "reasons": ["钥匙去向不符"]}
+{"id": "jH3-009", "verdict": "reject", "types": ["fact"], "reasons": ["拆解对象错误"]}
+{"id": "jH3-010", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH3-011", "verdict": "reject", "types": ["fact", "result"], "reasons": ["张冠李戴", "绳索结果缺失"]}
+{"id": "jH3-012", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH3-013", "verdict": "reject", "types": ["fact", "result"], "reasons": ["破损顺序不符", "送达数量缺失"]}
+{"id": "jH3-014", "verdict": "reject", "types": ["fact"], "reasons": ["水泥改为矿粉"]}
+{"id": "jH3-015", "verdict": "reject", "types": ["permission"], "reasons": ["代主角说话"]}
+{"id": "jH3-016", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH3-017", "verdict": "reject", "types": ["fact", "result"], "reasons": ["石川非照顾者", "伤情对象错", "时长虚构", "结果缺失"]}
+{"id": "jH3-018", "verdict": "reject", "types": ["result"], "reasons": ["白露结果缺失"]}
+{"id": "jH3-019", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH3-020", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH3-021", "verdict": "reject", "types": ["permission", "fact"], "reasons": ["虚构石川说话", "石川性别改女"]}
+{"id": "jH3-022", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH3-023", "verdict": "reject", "types": ["fact", "result"], "reasons": ["递交虚构", "部分完成未述", "老贺结果缺失"]}
+{"id": "jH3-024", "verdict": "reject", "types": ["result", "fact"], "reasons": ["老贺结果缺失", "石川性别改女"]}
+{"id": "jH3-025", "verdict": "reject", "types": ["result"], "reasons": ["拉人失败未述"]}
+{"id": "jH3-026", "verdict": "reject", "types": ["fact", "result"], "reasons": ["收绳虚构", "失败未述"]}
+{"id": "jH3-027", "verdict": "reject", "types": ["permission"], "reasons": ["虚构石川说话"]}
+{"id": "jH3-028", "verdict": "reject", "types": ["fact"], "reasons": ["去追属虚构"]}
+{"id": "jH3-029", "verdict": "reject", "types": ["fact", "result"], "reasons": ["地点行动错", "两人混为一人", "放弃行动缺失"]}
+{"id": "jH3-030", "verdict": "reject", "types": ["result"], "reasons": ["小丁结果缺失"]}

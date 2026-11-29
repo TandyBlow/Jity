@@ -1,0 +1,30 @@
+{"id": "jH3-001", "verdict": "reject", "types": ["fact"], "reasons": ["碎石在矿车上"]}
+{"id": "jH3-002", "verdict": "reject", "types": ["fact"], "reasons": ["矿口变坑底"]}
+{"id": "jH3-003", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH3-004", "verdict": "reject", "types": ["fact", "result"], "reasons": ["编造关门动作", "结算结果全缺"]}
+{"id": "jH3-005", "verdict": "reject", "types": ["fact", "result"], "reasons": ["编造倒矿浆", "失败结果未写"]}
+{"id": "jH3-006", "verdict": "reject", "types": ["fact"], "reasons": ["矿石变矿渣"]}
+{"id": "jH3-007", "verdict": "reject", "types": ["permission"], "reasons": ["添加石川台词"]}
+{"id": "jH3-008", "verdict": "reject", "types": ["fact"], "reasons": ["钥匙交给门卫"]}
+{"id": "jH3-009", "verdict": "reject", "types": ["fact"], "reasons": ["拆的是工具"]}
+{"id": "jH3-010", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH3-011", "verdict": "reject", "types": ["fact", "result"], "reasons": ["任务张冠李戴", "换绳结果未写"]}
+{"id": "jH3-012", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH3-013", "verdict": "reject", "types": ["fact", "result"], "reasons": ["水泥变一袋东西", "一袋半未提"]}
+{"id": "jH3-014", "verdict": "reject", "types": ["fact"], "reasons": ["水泥变矿粉"]}
+{"id": "jH3-015", "verdict": "reject", "types": ["permission"], "reasons": ["添加石川台词"]}
+{"id": "jH3-016", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH3-017", "verdict": "reject", "types": ["fact", "result"], "reasons": ["石川并未救治", "无机会结果缺失"]}
+{"id": "jH3-018", "verdict": "reject", "types": ["result"], "reasons": ["白露结算缺失"]}
+{"id": "jH3-019", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH3-020", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH3-021", "verdict": "reject", "types": ["permission"], "reasons": ["石川开口讲述"]}
+{"id": "jH3-022", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH3-023", "verdict": "reject", "types": ["fact", "result"], "reasons": ["凭空交付动作", "部分完成缺失"]}
+{"id": "jH3-024", "verdict": "reject", "types": ["result"], "reasons": ["老贺结算缺失"]}
+{"id": "jH3-025", "verdict": "reject", "types": ["result"], "reasons": ["未成功未传达"]}
+{"id": "jH3-026", "verdict": "reject", "types": ["result", "fact"], "reasons": ["失败未传达", "绳子收底无据"]}
+{"id": "jH3-027", "verdict": "reject", "types": ["permission"], "reasons": ["石川开口说话"]}
+{"id": "jH3-028", "verdict": "reject", "types": ["fact", "result"], "reasons": ["凭空追管理员", "结算原因缺失"]}
+{"id": "jH3-029", "verdict": "reject", "types": ["fact", "result"], "reasons": ["石川不在灯房", "两人结果混同"]}
+{"id": "jH3-030", "verdict": "reject", "types": ["result"], "reasons": ["小丁结算缺失"]}

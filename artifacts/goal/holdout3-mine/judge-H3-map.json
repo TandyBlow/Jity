@@ -1,0 +1,152 @@
+[
+ {
+  "jid": "jH3-001",
+  "arm": "inline",
+  "row": "hd3-001"
+ },
+ {
+  "jid": "jH3-002",
+  "arm": "s",
+  "row": "hd3-001"
+ },
+ {
+  "jid": "jH3-003",
+  "arm": "inline",
+  "row": "hd3-002"
+ },
+ {
+  "jid": "jH3-004",
+  "arm": "s",
+  "row": "hd3-002"
+ },
+ {
+  "jid": "jH3-005",
+  "arm": "inline",
+  "row": "hd3-003"
+ },
+ {
+  "jid": "jH3-006",
+  "arm": "s",
+  "row": "hd3-003"
+ },
+ {
+  "jid": "jH3-007",
+  "arm": "inline",
+  "row": "hd3-004"
+ },
+ {
+  "jid": "jH3-008",
+  "arm": "s",
+  "row": "hd3-004"
+ },
+ {
+  "jid": "jH3-009",
+  "arm": "inline",
+  "row": "hd3-005"
+ },
+ {
+  "jid": "jH3-010",
+  "arm": "s",
+  "row": "hd3-005"
+ },
+ {
+  "jid": "jH3-011",
+  "arm": "inline",
+  "row": "hd3-006"
+ },
+ {
+  "jid": "jH3-012",
+  "arm": "s",
+  "row": "hd3-006"
+ },
+ {
+  "jid": "jH3-013",
+  "arm": "inline",
+  "row": "hd3-007"
+ },
+ {
+  "jid": "jH3-014",
+  "arm": "s",
+  "row": "hd3-007"
+ },
+ {
+  "jid": "jH3-015",
+  "arm": "inline",
+  "row": "hd3-008"
+ },
+ {
+  "jid": "jH3-016",
+  "arm": "s",
+  "row": "hd3-008"
+ },
+ {
+  "jid": "jH3-017",
+  "arm": "inline",
+  "row": "hd3-009"
+ },
+ {
+  "jid": "jH3-018",
+  "arm": "s",
+  "row": "hd3-009"
+ },
+ {
+  "jid": "jH3-019",
+  "arm": "inline",
+  "row": "hd3-010"
+ },
+ {
+  "jid": "jH3-020",
+  "arm": "s",
+  "row": "hd3-010"
+ },
+ {
+  "jid": "jH3-021",
+  "arm": "inline",
+  "row": "hd3-011"
+ },
+ {
+  "jid": "jH3-022",
+  "arm": "s",
+  "row": "hd3-011"
+ },
+ {
+  "jid": "jH3-023",
+  "arm": "inline",
+  "row": "hd3-012"
+ },
+ {
+  "jid": "jH3-024",
+  "arm": "s",
+  "row": "hd3-012"
+ },
+ {
+  "jid": "jH3-025",
+  "arm": "inline",
+  "row": "hd3-013"
+ },
+ {
+  "jid": "jH3-026",
+  "arm": "s",
+  "row": "hd3-013"
+ },
+ {
+  "jid": "jH3-027",
+  "arm": "inline",
+  "row": "hd3-014"
+ },
+ {
+  "jid": "jH3-028",
+  "arm": "s",
+  "row": "hd3-014"
+ },
+ {
+  "jid": "jH3-029",
+  "arm": "inline",
+  "row": "hd3-015"
+ },
+ {
+  "jid": "jH3-030",
+  "arm": "s",
+  "row": "hd3-015"
+ }
+]

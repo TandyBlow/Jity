@@ -705,6 +705,17 @@
    "note": "15 srcs by an author blind to the pipeline; 6/15 facts, 9/15 length, 3/15 joint; permission 5"
   },
   {
+   "name": "holdout3-mine-rows",
+   "path": "artifacts/goal/holdout3-mine/mine.jsonl",
+   "task": "narration",
+   "world": "mine",
+   "split": "test-only; never train",
+   "rows": 15,
+   "bytes": 7758,
+   "sha256": "a1e4894540e8aab9e81bf864a003bd430e64ddf2701f806367e004d4c7352a37",
+   "note": "15 srcs by an author blind to both formats; inline 2/15 accept, structured 5/15; permission 4->0"
+  },
+  {
    "name": "decision-grid-crossworld-rows",
    "path": "artifacts/goal/decision-grid-crossworld/rows.jsonl",
    "task": "semantic",
@@ -1185,6 +1196,10 @@
   {
    "check": "T75 ferry rows / accept / joint with length",
    "result": "15/6/3"
+  },
+  {
+   "check": "T77 mine rows / inline / structured accept, joint",
+   "result": "15/2/5; joint 2/4"
   },
   {
    "check": "T68 crossworld decisions / worlds / scenarios / rows",
