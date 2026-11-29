@@ -266,4 +266,5 @@ G1 之后新增：
 - 第三方数据适配（2026-11-29，S41）：T07 pair 项已加入 support 训练器，本机未复现 0.53→0.90（info 9/10 持平；env baseline 13–15/16、pair w1 8–9/16 坍缩、w0.5 14/16），且 support 头无浏览器消费者；T35 已用于主角 `preservesIntent`（锁门调整保留原动作，条件转向标 false）；T38/T29/T30/T31/T39 的采用与原因见 S41。下一步 T38 跨集、T39 序列、跨回合支撑。S41。
 - 开放解析端口（2026-11-29，S43）：`ActionStructure` 扩展条件/否定/指代/意图变化/隐含目标/依赖；`readActionStructure` 只校验 id 与形状；`actionParser` 端口接入行动处理，模型结构合法即用并记录 source，程序结构器保留为对照。数据需求（300–500 条、能力切片、独立标注）与整体/共享/专用头三臂实验已列。S43。
 - 离线验收（2026-11-29）：micro-only 两回合、`--offline`、COMPLETED、0 failures、两回合均有正文（156/136 字）；页面加载后断网仍可结算与本地保存。证据 `smoke-offline-micro-20261129.json`。R16 离线项。
+- 两设备分叉（2026-11-29）：micro-only 臂 + standalone progress service（8000，sqlite），`two-device-fork.mjs` PASSED、failures=0；B2 恢复 `restored=true` 并显示 A 分支正文，保留本地分叉。证据 `two-device-20261129.json`。R16 两设备项。
 
