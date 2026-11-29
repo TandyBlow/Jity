@@ -39,6 +39,12 @@ ENTRIES = [
      'eval-only', '3 second references for T05'),
     ('action-realization', 'artifacts/goal/action-realization/structures.jsonl', 'semantic', 'dragon',
      'pilot-train', '13 structures + 39 hand realizations + 31 template texts'),
+    ('support-pairs', 'artifacts/goal/support-hardneg/support-pairs.jsonl', 'semantic', 'dragon',
+     'training-view', '105 matched claim/facts pairs (54 info, 51 env)'),
+    ('support-mistport-test', 'artifacts/goal/support-hardneg/mistport-support.jsonl', 'semantic', 'mistport',
+     'test-only', '12 hand claims/facts; lexical rule 1.0'),
+    ('env-partial-seed', 'artifacts/goal/partial-state/seed.jsonl', 'semantic', 'mistport',
+     'seed-train/test', '16 program-constructed env rows (6 partial); model eval pending'),
 ]
 
 

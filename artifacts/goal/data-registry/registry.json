@@ -153,6 +153,39 @@
    "bytes": 9229,
    "sha256": "adb15af68d83497e00ea7fa76802eb25c93cf1a3c533b14b82e82a29f80937bf",
    "note": "13 structures + 39 hand realizations + 31 template texts"
+  },
+  {
+   "name": "support-pairs",
+   "path": "artifacts/goal/support-hardneg/support-pairs.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "training-view",
+   "rows": 105,
+   "bytes": 225209,
+   "sha256": "8a409ff3530a247a02e00d2fde544c3cd41d7e91d6cc873c3a642f5d21f21f1e",
+   "note": "105 matched claim/facts pairs (54 info, 51 env)"
+  },
+  {
+   "name": "support-mistport-test",
+   "path": "artifacts/goal/support-hardneg/mistport-support.jsonl",
+   "task": "semantic",
+   "world": "mistport",
+   "split": "test-only",
+   "rows": 12,
+   "bytes": 5108,
+   "sha256": "f41fd4351ed8d85e9f07175bc22473f37b524aff1851e420c3e949fa26a56cb5",
+   "note": "12 hand claims/facts; lexical rule 1.0"
+  },
+  {
+   "name": "env-partial-seed",
+   "path": "artifacts/goal/partial-state/seed.jsonl",
+   "task": "semantic",
+   "world": "mistport",
+   "split": "seed-train/test",
+   "rows": 16,
+   "bytes": 5926,
+   "sha256": "8cf3228ebfa060a0286e8c137e9e68817d5465eacf030f1b21a70e4446718b04",
+   "note": "16 program-constructed env rows (6 partial); model eval pending"
   }
  ],
  "checks": [
