@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | T07 匹配对对比训练（support env/info） | `artifacts/goal/micro-workflow/train_support_head.py`（研究头，未接产品） | 已实现 pair 项，未采用上线 | 本机复现（GPU，语义工作树 `semantic-support.jsonl`，holdout `sm10-`/`sm6-`）：info baseline 9/10、pair 9/10；env baseline 13/16（seed2 15/16）、pair weight 1.0 8/16 与 9/16（坍缩为全负）、weight 0.5 14/16。T07 的 0.53→0.90 未复现，因为此切分 baseline 已强；产品 goal-verifier 使用 `goal ␟ fact` 输入，与此头格式不同，浏览器无 support head 消费者，无法直接看页面效果。 |
 | T35 意图保持（80 行） | `micro/protagonist.ts` 自主决策 | 已采用为校验 | 新增 `preservesIntent`：风格调整必须保留玩家声明的动作（锁门 → “先检查门锁，再按你说的做：踹开锁着的木门”）；条件驱动的救援/绕行显式标 false（意图被转向，不是风格替换）。单测覆盖真/假两例。 |
-| T38 开放语义（60 行，5 现象） | 解析模型（尚无专用头） | 暂作回归集 | 模板句、标签由构造保证，没有自然改写；只能测否定范围/复合顺序/条件触发/代词绑定。需第二层自然表达后再训练。 |
+| T38 开放语义（60 行，5 现象） | 解析模型（尚无专用头） | 已跑跨集，未采用 | 用 60 条模板训练四个 flag（否定/条件/指代/复合），在 24 条 v2-conditional 与 50 条真实标注上测试：v2 模型否定 0.875、条件 0.75（只判出 2/8）、复合 0.042（1/24）；程序基线条件 1.0（显式如果/要是）、否定 0.875、复合 0.0。v1 真实集：模型复合 0.38（3/34），程序 0.44（6/34）；否定模型 1.0（仅 1 正例），程序 0.72（15 个误报）。模板训练不迁移到自然复合/条件，复合标签本身依赖标注切分。需自然改写层与复合定义后再训练。 |
 | T29 人格契约（84 行，11 有效） | S36 人格账本 | 暂不训练 | 有效行只有 11，不能训练；可作为契约回归。S36 已有自己的阈值/衰减/配对测试。 |
 | T39 人格持续/替换/移除/恢复（24 序列） | S36 人格账本 | 已接入 | `personality-persistence.test.ts` 把 24 条序列逐步作为 point delta 跑 `applyPoint`：24/24 通过（persist/replace/remove/recovery）；唯一适配是移除步骤的合成 change id 不计入最终集合。 |
 | T30 理智契约 v2（66/198） | `transport.ts` 提交校验 | 采用为契约回归 | 66 条合法含 sanity-alone，与 S35/S37 一致；198 条违规覆盖越界/缺项/重复/多属主。 |
@@ -36,4 +36,4 @@
 2. ~~T39 24 序列跑 S36 账本状态机~~（已完成，24/24）。
 3. 跨回合任务支撑 114 条跑 goal-verifier 的跨回合路径。
 
-**Artifacts.** `train_support_head.py`（pair 项）、`micro/protagonist.ts`（preservesIntent）、`micro/personality-persistence.test.ts`、本文件；T07/T35/T38/T29/T30/T31/T39。
+**Artifacts.** `train_support_head.py`（pair 项）、`micro/protagonist.ts`（preservesIntent）、`micro/personality-persistence.test.ts`、`artifacts/goal/open-semantics-adapt/{train_cross.py,report.json}`、本文件；T07/T35/T38/T29/T30/T31/T39。
