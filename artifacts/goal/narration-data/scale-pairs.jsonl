@@ -73,3 +73,6 @@
 {"point": "s15-handback", "session": "F", "src": "没有变化。", "tgt": "回廊里没有动静。\n\n林亦舟还坐在第三根廊柱下，没有动。", "source": "variant"}
 {"point": "s15-handback", "session": "F", "src": "没有变化。", "tgt": "过了一会儿。钟楼方向的石板还湿着，水光浮在石面上，潮气没有散。\n\n廊下没有人动。林亦舟靠着第三根廊柱坐着，断带压在柱脚，断口散着。", "source": "variant"}
 {"point": "s15-handback", "session": "F", "src": "没有变化。", "tgt": "没有人动。\n\n过了一会儿，回廊里还是没有动静。林亦舟还坐在第三根廊柱下，断带还压在柱脚。钟楼方向的石板，也还是湿的。", "source": "variant"}
+{"point": "s11-task-ask", "session": "F", "src": "没有回答（没有成功）；林亦舟先看了看周围。", "tgt": "没有人回答。林亦舟没有立刻开口，先看了看周围。", "source": "variant"}
+{"point": "s11-task-ask", "session": "F", "src": "没有回答（没有成功）；林亦舟先看了看周围。", "tgt": "等了片刻，没有人回答。廊下静着，空气里带着湿石板的气味。\n\n林亦舟没有立刻开口，目光从周围扫过。", "source": "variant"}
+{"point": "s11-task-ask", "session": "F", "src": "没有回答（没有成功）；林亦舟先看了看周围。", "tgt": "没有人接话。\n\n林亦舟没有立刻回答，先看了看周围。那句话就悬在廊下。", "source": "variant"}
