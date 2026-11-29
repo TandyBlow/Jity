@@ -22,11 +22,11 @@ MAX_TGT = 160
 MAX_SPAN = 4
 
 CONFIGS = {
-    '0.1M': {'d': 64, 'layers': 1, 'ff': 128, 'epochs': 300},
-    '1M': {'d': 160, 'layers': 2, 'ff': 384, 'epochs': 200},
-    '5M': {'d': 320, 'layers': 3, 'ff': 768, 'epochs': 120},
-    '10M': {'d': 448, 'layers': 4, 'ff': 1024, 'epochs': 80},
-    '30M': {'d': 768, 'layers': 6, 'ff': 2048, 'epochs': 40},
+    '0.1M': {'d': 64, 'layers': 1, 'ff': 128, 'epochs': 300, 'lr': 3e-3},
+    '1M': {'d': 160, 'layers': 2, 'ff': 384, 'epochs': 200, 'lr': 1.5e-3},
+    '5M': {'d': 320, 'layers': 3, 'ff': 768, 'epochs': 120, 'lr': 8e-4},
+    '10M': {'d': 448, 'layers': 4, 'ff': 1024, 'epochs': 80, 'lr': 5e-4},
+    '30M': {'d': 768, 'layers': 6, 'ff': 2048, 'epochs': 40, 'lr': 2e-4},
 }
 
 
@@ -143,7 +143,7 @@ def run_family(family, cfg, train, test, device, length_control=False, ins_thres
             al = min(r.get('action_len', 0), MAX_SRC)
             roles[i, :al] = 1
         net = Tagger(size, len(ins_list) + 1, cfg).to(device)
-        opt = torch.optim.AdamW(net.parameters(), lr=3e-3, weight_decay=0.01)
+        opt = torch.optim.AdamW(net.parameters(), lr=cfg.get('lr', 3e-3), weight_decay=0.01)
         xs, xm, roles, dl, il = xs.to(device), xm.to(device), roles.to(device), dl.to(device), il.to(device)
         for _ in range(cfg['epochs']):
             dlogit, ilogit = net(xs, xm, roles)
@@ -202,7 +202,7 @@ def run_family(family, cfg, train, test, device, length_control=False, ins_thres
             ys[i, :len(tgt)] = torch.tensor(tgt)
             ym[i, :len(tgt)] = True
         net = Seq2Seq(size, cfg).to(device)
-        opt = torch.optim.AdamW(net.parameters(), lr=3e-3, weight_decay=0.01)
+        opt = torch.optim.AdamW(net.parameters(), lr=cfg.get('lr', 3e-3), weight_decay=0.01)
         xs, xm, ys, ym = xs.to(device), xm.to(device), ys.to(device), ym.to(device)
         for _ in range(cfg['epochs']):
             mask = torch.triu(torch.ones(MAX_TGT, MAX_TGT, device=device), diagonal=1).bool()
@@ -277,7 +277,7 @@ def run_e2e(path, cfg, device):
             ys[i, :len(tgt)] = torch.tensor(tgt); ym[i, :len(tgt)] = True
         xs, xm, ys, ym = xs.to(device), xm.to(device), ys.to(device), ym.to(device)
         net = Seq2Seq(size, cfg).to(device)
-        opt = torch.optim.AdamW(net.parameters(), lr=3e-3, weight_decay=0.01)
+        opt = torch.optim.AdamW(net.parameters(), lr=cfg.get('lr', 3e-3), weight_decay=0.01)
         for _ in range(cfg['epochs']):
             mask = torch.triu(torch.ones(MAX_TGT, MAX_TGT, device=device), diagonal=1).bool()
             memory = net.encode(xs, xm)
