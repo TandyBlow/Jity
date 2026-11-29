@@ -1662,9 +1662,10 @@ async function stagePersonality(ctx: StageContext): Promise<StageOutcome> {
 
 function sanityDeltaForFact(text: string): number {
   if (/（被阻止）|（没有成功）/u.test(text)) return -2;
-  if (/（只完成一部分）/u.test(text)) return -1;
+  const danger = /受伤|交火|枪声|危险|倒下/u.test(text);
+  if (/（只完成一部分）/u.test(text)) return danger ? -1 : 0;
   if (/（达到目的）/u.test(text)) {
-    if (/受伤|交火|枪声|危险|倒下/u.test(text)) return -1;
+    if (danger) return -1;
     if (/救|扶|包扎|医护|安慰|帮|护送|守住/u.test(text)) return 1;
   }
   return 0;

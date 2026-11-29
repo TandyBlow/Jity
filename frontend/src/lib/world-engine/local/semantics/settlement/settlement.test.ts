@@ -1093,6 +1093,21 @@ describe('common-group results', () => {
     expect(call.changes.a?.sanitySet).toBe(Math.max(0, before - 2));
   });
 
+  it('micro-only sanity ignores an ordinary partial result', async () => {
+    const engine = new ScriptedEngine([]);
+    const state = world();
+    const outcome = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('group_partial#sanity', {
+      groupId: 'group_partial', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: '甲把工具拿到手（只完成一部分）。' }, workingState: state,
+    } as unknown as Json);
+    expect((outcome.value as UpdatesCall).changes.a?.sanitySet).toBeUndefined();
+    const danger = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('group_partial2#sanity', {
+      groupId: 'group_partial2', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: '甲冲进交火区（只完成一部分）。' }, workingState: world(),
+    } as unknown as Json);
+    expect((danger.value as UpdatesCall).changes.a?.sanitySet).toBe(Math.max(0, state.characters.a.sanity - 1));
+  });
+
   it('micro-only sanity rises after care and clamps at 100', async () => {
     const engine = new ScriptedEngine([]);
     const state = world();
