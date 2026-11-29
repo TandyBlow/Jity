@@ -25,6 +25,7 @@ import { createMicroTaskProposer, type TaskLedgerSnapshot } from '@/lib/world-en
 import { createMicroGoalTasks, type GoalTaskLedgerSnapshot } from '@/lib/world-engine/local/micro/goal-verifier';
 import { createProgramSubtasks } from '@/lib/world-engine/local/micro/subtasks';
 import { loadDecisionModel } from '@/lib/world-engine/local/micro/decision-model';
+import { createSanityUpdate } from '@/lib/world-engine/local/micro/sanity-update';
 import { LocalGameSession, type LocalGameSnapshot } from '@/lib/world-engine/local/session';
 import { openLocalProgressStore, migrateLegacySnapshot, type LocalProgressStore } from '@/lib/world-engine/local/persistence';
 import { SessionLeaseHeldError } from '@/lib/world-engine/local/persistence/types';
@@ -669,6 +670,8 @@ export default function WorldLocalPage() {
     && new URLSearchParams(window.location.search).get('protagonist') === 'autonomy');
   const [protagonistModel] = useState(() => typeof window !== 'undefined'
     && new URLSearchParams(window.location.search).get('protagonistModel') === 'lr');
+  const [sanityUpdateModel] = useState(() => typeof window !== 'undefined'
+    && new URLSearchParams(window.location.search).get('sanityUpdate') === 'minirbt');
   const [protagonistPersonalityOverride] = useState(() => (typeof window === 'undefined' ? undefined
     : new URLSearchParams(window.location.search).get('protagonistPersonality') ?? undefined));
   const [protagonistSanityOverride] = useState(() => {
@@ -1161,6 +1164,9 @@ export default function WorldLocalPage() {
         const protagonistDecisionModel = protagonistAutonomy && protagonistModel
           ? await loadDecisionModel('/micro/decision-grid-lr.json') ?? undefined
           : undefined;
+        const sanityModel = sanityUpdateModel && useModelPorts
+          ? createSanityUpdate({ onStats: (record) => recordMicro('sanity-update', record) })
+          : undefined;
         const microUpdates = useModelPorts
           ? createMicroUpdates({ onStats: (record) => recordMicro('updates', record) })
           : undefined;
@@ -1206,6 +1212,7 @@ export default function WorldLocalPage() {
             armInfo.exploreEpsilon = exploreEpsilon ?? null;
             armInfo.protagonist = protagonistAutonomy ? 'autonomy' : 'direct';
             armInfo.protagonistModel = protagonistDecisionModel ? 'decision-grid-lr' : (protagonistModel ? 'decision-grid-lr-unavailable' : null);
+            armInfo.sanityUpdate = sanityModel ? 'minirbt-update' : (sanityUpdateModel ? 'minirbt-update-unavailable' : null);
             armInfo.protagonistPersonality = protagonistPersonalityOverride ?? null;
             armInfo.protagonistSanity = protagonistSanityOverride ?? null;
             armInfo.protagonistConditions = protagonistConditions ?? null;
@@ -1259,6 +1266,7 @@ export default function WorldLocalPage() {
             ...(protagonistSanityOverride !== undefined ? { protagonistSanityOverride } : {}),
             ...(protagonistConditions ? { protagonistConditions } : {}),
           } : {}),
+          ...(sanityModel ? { sanityModel } : {}),
           ...(actionTemplateOnly || microOnly ? { templateOnly: true } : {}),
           ...(targetsRuleOnly || microOnly ? { targetsNoLlm: true } : {}),
           ...(microOnly ? { microOnly: true } : {}),

@@ -1,0 +1,7 @@
+{
+ "rows": 60,
+ "parity": 1.0,
+ "int8_update_accuracy": 0.75,
+ "raw_bytes": 41235921,
+ "int8_bytes": 10619281
+}

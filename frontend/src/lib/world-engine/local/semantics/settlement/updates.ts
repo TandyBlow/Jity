@@ -13,7 +13,7 @@ import type { InferenceEngine } from '../../../runtime/engine';
 import type { UpdatesCall, UpdatesStage } from '../../../schedule';
 import { callJson, JsonCallError, joinedMs, joinedRaw } from './engine-call';
 import { filterSubtasksByAccepted, verifyTaskAchievements, type VerifierVerdict } from './task-verifier';
-import type { ModelCallEvidence, SettlementEvidence, SettlementOptions, SettlementOutcome } from './types';
+import type { ModelCallEvidence, SanityModelAnswer, SettlementEvidence, SettlementOptions, SettlementOutcome } from './types';
 import {
   SETTLEMENT_STAGES, activeChangeIds, activeRecords, allEntityIds, allKnownTaskIds, allTasks,
   appearanceLine, asInteger, asRecord, asString, currentAchieved, errorText,
@@ -1930,6 +1930,7 @@ async function programSanity(ctx: StageContext): Promise<StageOutcome> {
   const totals = new Map<Id, number>();
   const events: Record<Id, string[]> = {};
   const modelUsed = new Map<Id, string>();
+  const modelAllowed = new Set<Id>();
   if (ctx.options.sanityModel) {
     const byActor = new Map<Id, string[]>();
     for (const fact of facts) {
@@ -1937,7 +1938,7 @@ async function programSanity(ctx: StageContext): Promise<StageOutcome> {
       byActor.set(fact.memberId, [...(byActor.get(fact.memberId) ?? []), fact.text]);
     }
     for (const [id, texts] of byActor) {
-      let answer: { delta: number; reason?: string } | null = null;
+      let answer: SanityModelAnswer | null = null;
       try {
         answer = await ctx.options.sanityModel({
           currentSanity: ctx.state.characters[id].sanity,
@@ -1947,17 +1948,34 @@ async function programSanity(ctx: StageContext): Promise<StageOutcome> {
       } catch {
         console.info(`[world-local sanity] model error ${id}`);
       }
-      if (answer && Number.isInteger(answer.delta) && Math.abs(answer.delta) <= 25) {
-        if (answer.delta !== 0) totals.set(id, (totals.get(id) ?? 0) + answer.delta);
-        events[id] = [...(events[id] ?? []), `model:${answer.delta}`];
-        modelUsed.set(id, answer.reason ?? 'model');
-        continue;
+      if (answer) {
+        const delta = answer.delta;
+        if (answer.update === 'no' && delta === undefined) {
+          events[id] = [...(events[id] ?? []), 'model:no_update'];
+          modelUsed.set(id, answer.reason ?? 'model:no_update');
+          continue;
+        }
+        if (Number.isInteger(delta) && Math.abs(delta as number) <= 25
+          && (answer.update === undefined || answer.update === 'yes')) {
+          if (delta !== 0) totals.set(id, (totals.get(id) ?? 0) + (delta as number));
+          events[id] = [...(events[id] ?? []), `model:${delta}`];
+          modelUsed.set(id, answer.reason ?? 'model');
+          continue;
+        }
+        if (answer.update === 'yes') {
+          // The model owns the threshold; the numeric magnitude stays with the
+          // program policy until a magnitude head is defensible (S49).
+          modelAllowed.add(id);
+          events[id] = [...(events[id] ?? []), 'model:yes'];
+          continue;
+        }
       }
       console.info(`[world-local sanity] model fallback ${id}`);
     }
   }
   for (const fact of facts) {
-    if (!ctx.state.characters[fact.memberId] || modelUsed.has(fact.memberId)) continue;
+    if (!ctx.state.characters[fact.memberId]) continue;
+    if (modelUsed.has(fact.memberId) && !modelAllowed.has(fact.memberId)) continue;
     const event = sanityEvent(fact.text);
     if (event.kind === 'none') continue;
     const delta = appraiseSanity(ctx.state, fact.memberId, event);
@@ -1985,8 +2003,10 @@ async function programSanity(ctx: StageContext): Promise<StageOutcome> {
     changes,
     detail: {
       owners: Object.keys(values).sort(), values, events,
-      source: modelUsed.size ? 'model_with_program_fallback' : 'program_severity',
+      source: modelAllowed.size ? 'model_gate_with_program_severity'
+        : (modelUsed.size ? 'model_with_program_fallback' : 'program_severity'),
       modelOwners: [...modelUsed.keys()].sort(),
+      modelAllowed: [...modelAllowed].sort(),
       modelReasons: Object.fromEntries(modelUsed),
     },
     fallback: false,

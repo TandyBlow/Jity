@@ -31,10 +31,18 @@ export interface SanityModelInput {
   facts: string[];
 }
 
-/** S44: the sanity-change decision is a model port. Null means "no answer";
- * the caller then records a program fallback (control arm), never silently. */
+/** S44/S49: the sanity-change decision is a model port. `update:'no'` means no
+ * change; `update:'yes'` without a delta leaves the numeric magnitude to the
+ * program policy arm; a delta is used as before. Null means "no answer" and
+ * triggers the recorded program fallback. */
+export interface SanityModelAnswer {
+  update?: 'yes' | 'no';
+  delta?: number;
+  reason?: string;
+}
+
 export type SanityModel = (input: SanityModelInput) =>
-  Promise<{ delta: number; reason?: string } | null> | { delta: number; reason?: string } | null;
+  Promise<SanityModelAnswer | null> | SanityModelAnswer | null;
 
 export interface PersonalityModelInput {
   personality: string;

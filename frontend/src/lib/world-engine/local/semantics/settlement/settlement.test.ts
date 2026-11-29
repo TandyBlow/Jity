@@ -1184,6 +1184,36 @@ describe('common-group results', () => {
     expect((invalid.value as UpdatesCall).changes.a?.sanitySet).toBe(Math.max(0, before - 1));
   });
 
+  it('sanity update gate: no means no change, yes leaves the magnitude to the policy (S49)', async () => {
+    const engine = new ScriptedEngine([]);
+    const fact = '甲冲进交火区（没有成功）。';
+    const state = world();
+    const before = state.characters.a.sanity;
+    const blocked = await createSettlementHandlers({
+      engine,
+      options: { microOnly: true, sanityModel: () => ({ update: 'no', reason: 'test' }) },
+    }).updates('gate_no#sanity', {
+      groupId: 'gate_no', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: fact }, workingState: state,
+    } as unknown as Json);
+    expect((blocked.value as UpdatesCall).changes.a?.sanitySet).toBeUndefined();
+    const blockedDetail = (blocked.evidence.detail as { stageDetail?: { events?: Record<string, string[]>; modelOwners?: string[] } }).stageDetail;
+    expect(blockedDetail?.events?.a).toContain('model:no_update');
+    expect(blockedDetail?.modelOwners).toEqual(['a']);
+    const allowed = await createSettlementHandlers({
+      engine,
+      options: { microOnly: true, sanityModel: () => ({ update: 'yes', reason: 'test' }) },
+    }).updates('gate_yes#sanity', {
+      groupId: 'gate_yes', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: fact }, workingState: world(),
+    } as unknown as Json);
+    // The program severity policy still decides the number for a model yes.
+    expect((allowed.value as UpdatesCall).changes.a?.sanitySet).toBe(Math.max(0, before - 1));
+    const allowedDetail = (allowed.evidence.detail as { stageDetail?: { source?: string; modelAllowed?: string[] } }).stageDetail;
+    expect(allowedDetail?.source).toBe('model_gate_with_program_severity');
+    expect(allowedDetail?.modelAllowed).toEqual(['a']);
+  });
+
   it('micro-only sanity recovers one point on an idle time scan', async () => {
     const engine = new ScriptedEngine([]);
     const state = world();

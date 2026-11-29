@@ -17,14 +17,14 @@
 
 33 行、缺事实原文，只能说明「人格+任务对教师变化有一点信号、程序零基线更差」，不能当模型可用；必须补带事实的独立样本。
 
-**加入回合行动文本后（2026-11-29）.** 同一批 33 行，把 `sanity-recalc/events.jsonl` 的 `input`（玩家行动）拼进特征，其余不变：MAE 6.18（人格+任务 5.92，零基线 6.85）、符号 0.667（持平）、相关 0.533（5.92 版 0.535）。行动文本没有带来增益。原因是 T22 教师提示本身只含人格变化、当前理智和行动，**没有结算事实**；这批标签不能训练「事实→理智」的模型。下一步改用数据 Agent 的 T56 `psyche-transition`（170 行，助手标注：update 0.767 vs 多数类 0.600，幅度仍不可学），先把输入投影改成「基线人格/理智 + 事件」。
+**加入回合行动文本后（2026-11-29）.** 同一批 33 行，把 `sanity-recalc/events.jsonl` 的 `input`（玩家行动）拼进特征，其余不变：MAE 6.18（人格+任务 5.92，零基线 6.85）、符号 0.667（持平）、相关 0.533（5.92 版 0.535）。行动文本没有带来增益。原因是 T22 教师提示本身只含人格变化、当前理智和行动，**没有结算事实**；这批标签不能训练「事实→理智」的模型。S49 已用 T56 完成 update 门实验（update 0.761 vs 0.600；幅度不可用），端口支持 `update:'yes'|'no'`。
 
 **Artifacts（补充）.** `artifacts/goal/sanity-model/{train_with_input.py,report-with-input.json}`。
 
 ## 模型端口
 
-- `SettlementOptions.sanityModel?: (input: {currentSanity, personality, facts: string[]}) => {delta, reason?} | null`。
-- micro-only 理智阶段：有端口时先对每个有事实的角色调用；delta 必须是 −25…25 的整数，0 是合法答案；null/异常/越界 → 记录 `[world-local sanity] model fallback` 并走程序严重度规则（对照）。
+- `SettlementOptions.sanityModel?: (input: {currentSanity, personality, facts: string[]}) => {update?: 'yes'|'no', delta?, reason?} | null`。
+- micro-only 理智阶段：有端口时先对每个有事实的角色调用；`update:'no'` 表示本轮不变；`update:'yes'` 无 delta 时幅度仍走程序策略；delta 必须是 −25…25 的整数，0 是合法答案；null/异常/越界 → 记录 `[world-local sanity] model fallback` 并走程序严重度规则（对照）。
 - 证据 `detail.source` 为 `model_with_program_fallback`，并记录 modelOwners/modelReasons。
 - 空闲时间扫描的 +1 恢复仍是游戏规则（时间机制），不进模型端口。
 - 单测：模型 −3 生效；越界 99 回退到危险失败 −1。
