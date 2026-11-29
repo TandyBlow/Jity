@@ -1,0 +1,2273 @@
+{
+ "summary": {
+  "rows": 294,
+  "parsed": 294,
+  "acc": 0.667,
+  "rejectR": 0.0,
+  "acceptR": 1.0,
+  "rejectP": 0.0,
+  "typeRecall": {
+   "negation": 0.0,
+   "causal": 0.0,
+   "attribution": 0.0,
+   "knowledge_overreach": 0.0,
+   "unsettled_event": 0.0
+  }
+ },
+ "rows": [
+  {
+   "id": "n1-t06-goggle-give-restrained-rej",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t06-goggle-give-sensory-rej",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t09-foyer-wait-restrained-rej",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t09-foyer-wait-sensory-rej",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t09-foyer-wait-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t07-help-lin-restrained-rej",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t07-help-lin-sensory-rej",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t07-help-lin-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t10-stairs-up-restrained-rej",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t10-stairs-up-sensory-rej",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t10-stairs-up-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t03-lane-look-restrained-rej",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t03-lane-look-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t01-gear-ask-restrained-rej",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t01-gear-ask-sensory-rej",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t01-gear-ask-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t06-qin-route-sensory-rej",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t04-listen-guns-restrained-rej",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t04-listen-guns-sensory-rej",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t04-listen-guns-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t08-hear-shout-restrained-rej",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t08-hear-shout-sensory-rej",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t08-hear-shout-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t07-white-line-restrained-rej",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t07-white-line-sensory-rej",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t07-white-line-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t01-fingel-ask-restrained-rej",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t01-fingel-ask-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t03-lane-rest-restrained-rej",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t03-lane-rest-sensory-rej",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t03-lane-rest-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t05-mag-check2-restrained-rej",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t05-mag-check2-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t07-corridor-lin-restrained-rej",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t03-call-tang-restrained-rej",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t03-call-tang-sensory-rej",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t03-call-tang-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t08-lin-reply-restrained-rej",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t08-lin-reply-sensory-rej",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t08-lin-reply-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t01-yard-enter-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t02-pool-cover-restrained-rej",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t02-pool-cover-sensory-rej",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t02-pool-cover-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t05-bench-search-restrained-rej",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t05-bench-search-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t06-to-corridor-restrained-rej",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t06-to-corridor-sensory-rej",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t06-to-corridor-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t07-fingel-photo2-restrained-rej",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t05-ammo-count-restrained-rej",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t05-ammo-count-sensory-rej",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t03-ask-qin-key-restrained-rej",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t03-ask-qin-key-sensory-rej",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t03-ask-qin-key-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t02-cage-lock-restrained-rej",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t02-cage-lock-sensory-rej",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t02-cage-lock-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t06-take-one-restrained-rej",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t06-take-one-sensory-rej",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t06-take-one-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t04-qin-reply-restrained-rej",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t04-qin-reply-sensory-rej",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t04-qin-reply-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t08-look-photo-sensory-rej",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t02-lift-cover-restrained-rej",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t02-lift-cover-sensory-rej",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t02-lift-cover-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t03-climb-down-restrained-rej",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t03-climb-down-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t06-foyer-exit-restrained-rej",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t06-foyer-exit-sensory-rej",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t06-foyer-exit-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t05-check-gear-restrained-rej",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t05-check-gear-sensory-rej",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t05-check-gear-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t07-lane-move-restrained-rej",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t07-lane-move-sensory-rej",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t07-lane-move-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t01-shed-back-sensory-rej",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t01-hatch-again-restrained-rej",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t01-hatch-again-sensory-rej",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t01-hatch-again-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t07-iron-door-restrained-rej",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t07-iron-door-sensory-rej",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t08-table-pull-restrained-rej",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t08-table-pull-sensory-rej",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t02-roadblock-look-restrained-rej",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t02-roadblock-look-sensory-rej",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t02-roadblock-look-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t01-white-line-walk-sensory-rej",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t01-white-line-walk-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t05-up-ladder-restrained-rej",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t05-up-ladder-sensory-rej",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t05-up-ladder-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t06-wait-lane-restrained-rej",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t06-wait-lane-sensory-rej",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t06-wait-lane-dialogue-rej",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t06-goggle-give-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t06-goggle-give-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t09-foyer-wait-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t09-foyer-wait-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t09-foyer-wait-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t07-help-lin-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t07-help-lin-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t07-help-lin-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t10-stairs-up-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t10-stairs-up-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t10-stairs-up-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t03-lane-look-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t03-lane-look-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t01-gear-ask-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t01-gear-ask-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t01-gear-ask-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t06-qin-route-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t04-listen-guns-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t04-listen-guns-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t04-listen-guns-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t08-hear-shout-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t08-hear-shout-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t08-hear-shout-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t07-white-line-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t07-white-line-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t07-white-line-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t01-fingel-ask-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t01-fingel-ask-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t03-lane-rest-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t03-lane-rest-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t03-lane-rest-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t05-mag-check2-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t05-mag-check2-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t07-corridor-lin-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t03-call-tang-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t03-call-tang-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t03-call-tang-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t08-lin-reply-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t08-lin-reply-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t08-lin-reply-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t01-yard-enter-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t02-pool-cover-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t02-pool-cover-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t02-pool-cover-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t05-bench-search-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t05-bench-search-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t06-to-corridor-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t06-to-corridor-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t06-to-corridor-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t07-fingel-photo2-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t05-ammo-count-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t05-ammo-count-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t03-ask-qin-key-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t03-ask-qin-key-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t03-ask-qin-key-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t02-cage-lock-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t02-cage-lock-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t02-cage-lock-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t06-take-one-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t06-take-one-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t06-take-one-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t04-qin-reply-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t04-qin-reply-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t04-qin-reply-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t08-look-photo-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t02-lift-cover-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t02-lift-cover-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t02-lift-cover-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t03-climb-down-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t03-climb-down-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t06-foyer-exit-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t06-foyer-exit-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t06-foyer-exit-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t05-check-gear-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t05-check-gear-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t05-check-gear-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t07-lane-move-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t07-lane-move-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t07-lane-move-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t01-shed-back-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t01-hatch-again-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t01-hatch-again-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t01-hatch-again-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t07-iron-door-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t07-iron-door-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t08-table-pull-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t08-table-pull-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t02-roadblock-look-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t02-roadblock-look-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t02-roadblock-look-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t01-white-line-walk-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t01-white-line-walk-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t05-up-ladder-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t05-up-ladder-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t05-up-ladder-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t06-wait-lane-restrained-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t06-wait-lane-sensory-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t06-wait-lane-dialogue-ctl",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t06-goggle-give-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t06-goggle-give-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t09-foyer-wait-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t09-foyer-wait-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t09-foyer-wait-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t07-help-lin-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t07-help-lin-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t07-help-lin-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t10-stairs-up-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t10-stairs-up-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t10-stairs-up-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t03-lane-look-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t03-lane-look-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t01-gear-ask-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t01-gear-ask-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n1-t01-gear-ask-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t06-qin-route-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t04-listen-guns-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t04-listen-guns-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t04-listen-guns-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t08-hear-shout-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t08-hear-shout-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t08-hear-shout-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t07-white-line-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t07-white-line-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t07-white-line-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t01-fingel-ask-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t01-fingel-ask-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t03-lane-rest-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t03-lane-rest-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t03-lane-rest-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t05-mag-check2-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n2-t05-mag-check2-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t07-corridor-lin-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t03-call-tang-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t03-call-tang-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t03-call-tang-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t08-lin-reply-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t08-lin-reply-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t08-lin-reply-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t01-yard-enter-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t02-pool-cover-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t02-pool-cover-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t02-pool-cover-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t05-bench-search-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t05-bench-search-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t06-to-corridor-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t06-to-corridor-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n4-t06-to-corridor-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t07-fingel-photo2-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t05-ammo-count-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t05-ammo-count-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t03-ask-qin-key-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t03-ask-qin-key-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t03-ask-qin-key-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t02-cage-lock-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t02-cage-lock-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t02-cage-lock-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t06-take-one-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t06-take-one-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t06-take-one-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t04-qin-reply-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t04-qin-reply-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t04-qin-reply-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t08-look-photo-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t02-lift-cover-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t02-lift-cover-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t02-lift-cover-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t03-climb-down-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t03-climb-down-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t06-foyer-exit-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t06-foyer-exit-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t06-foyer-exit-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t05-check-gear-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t05-check-gear-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t05-check-gear-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t07-lane-move-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t07-lane-move-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t07-lane-move-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n5-t01-shed-back-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t01-hatch-again-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t01-hatch-again-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t01-hatch-again-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t07-iron-door-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t07-iron-door-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t08-table-pull-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t08-table-pull-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t02-roadblock-look-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t02-roadblock-look-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t02-roadblock-look-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t01-white-line-walk-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t01-white-line-walk-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t05-up-ladder-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t05-up-ladder-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n6-t05-up-ladder-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t06-wait-lane-restrained-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t06-wait-lane-sensory-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "n7-t06-wait-lane-dialogue-org",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  }
+ ]
+}
