@@ -33,7 +33,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Teacher narration batch 1+2 | `artifacts/goal/narration-teacher/` | 69 teacher (53/16) + 212 self (183/29). Same-round A2: harbor 0.410, drill 0.818; +26 → 0.866/0.820; +53 s0/s1 → 0.891/0.900 (check 13/15), drill 0.803/0.811 (T26). Mistport 0.560→0.819/0.864, 8/8 both seeds (T28). 0.86M probe fails (T32). C arm 0.904/16-16 harbor (T36). 0.5M tagger two seeds: harbor 0.599→0.781 / 0.545→0.792, drill E up (T37). `scale-pairs-harbor.jsonl` in narration-data format. |
 | Scenario tags | `artifacts/goal/data-registry/scenario-tags.json` | Keep sc01-08 semantic test-only; proposed policy included. |
 | Independent snow test | `artifacts/goal/independent-test/` | **Test-only**, built after development: 8 new points/actions, checker 0, maxSpan 10. Zero-shot: A2 0.446, M 0.738, S1 0.849, B 0.861, C 0.891. Rebuild another set after any tuning. |
-| Permission isolation | `artifacts/goal/permission-isolation/` | Module-level purity test executed: 5 adversarial texts leave committed reads and packet byte-identical (1 test passed). Page/IndexedDB and exception paths still need the product suite. |
+| Permission isolation | `artifacts/goal/permission-isolation/` | 2026-11-29: 5 adversarial texts + throwing-proxy projection/render exceptions leave committed reads byte-identical (2 tests passed). Offline engine suite 1396 passed / 17 skipped. Page/IndexedDB and real streaming-model exception still need the product suite. |
 
 ## 2026-11-29 parallel batches (T46–T54)
 
@@ -60,9 +60,18 @@ modified. Each item names the code, the evidence, and the acceptance check.
 - **Narration batches**: `narration-planning/` 80 turns; `expression/` 120 pairs;
   `continuity/` 64 turns with 73 links; `narration-teacher/sft-bulk.jsonl` 188 accepted
   (scale run 207 train after action holdout).
-- **Scale result**: 53/103/207 rows → harbor 0.891/0.851/0.719 (check 13/9/4 of 16);
-  snow 0.861/0.920/0.899 (check 7/7/5 of 8). Non-monotonic: 103 is the snow peak, 207
-  overfits the long-paraphrase style; same-world growth is not free.
+- **Scale/source result**: 53 rows harbor 0.891/13-16, snow 0.861/7-8; +assistant45
+  0.859/16-16, 0.940/8-8; +4B45 0.829/9-16, 0.913/7-8; mixed 138 0.854/15-16, 0.925/7-8;
+  +4B154 0.719/4-16, 0.899/5-8. Assistant rows are the fidelity anchor; 4B scale peaks
+  near 103 then overfits.
+- **Selection probes**: char bag / structured linear lose to keep-all (turn F1 0.58/0.60
+  vs 0.617); gradient boosting over structured+session features reaches unit F1 0.773,
+  turn F1 0.741. Labels are learnable; architecture matters.
+- **Psyche deltas**: update probe 0.767 vs 0.600; interval labels acc 0.800 but macro-F1
+  0.438 because negatives are 18/120. Balance negative events next.
+- **Offline tests (2026-11-29)**: `artifacts/goal/permission-isolation/` has 2 purity
+  tests passed (adversarial + exception proxies) and the offline world-engine suite
+  1396 passed / 17 skipped. Page/IndexedDB and real streaming-model exception still open.
 - Shared validator/schemas: `artifacts/goal/pipeline/`.
 
 ## Shared
