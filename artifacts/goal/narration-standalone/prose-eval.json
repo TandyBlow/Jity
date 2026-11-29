@@ -79,6 +79,30 @@
   },
   {
    "session": "E",
+   "id": "sc01-dialogue-nono-neutrality",
+   "inputRecall": 0.022,
+   "newCoverage": 0.188
+  },
+  {
+   "session": "E",
+   "id": "sc02-conflict-yard-cover",
+   "inputRecall": 0.107,
+   "newCoverage": 0.434
+  },
+  {
+   "session": "E",
+   "id": "sc03-move-shed",
+   "inputRecall": 0.038,
+   "newCoverage": 0.517
+  },
+  {
+   "session": "E",
+   "id": "sc04-item-magazine",
+   "inputRecall": 0.278,
+   "newCoverage": 0.533
+  },
+  {
+   "session": "E",
    "id": "sc05-move-hatch",
    "inputRecall": 0.067,
    "newCoverage": 0.632

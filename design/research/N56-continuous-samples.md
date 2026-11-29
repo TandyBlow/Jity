@@ -52,10 +52,10 @@
 - 再看 A 段 s08：“说”被判成询问，位移句“从西侧服务巷走到了西回廊”因此没进检索；
   类型判定要看向动作对象，不能只看一个动词。
 
-**数据集.** `focus-annotation.json`：五段二十三回合（A 段八、B 段三、E 段四、C 段三、
-D 段五；E 为门厅段，见 N64；C/D 为世界 2，见 N57/N58）。每回合 action / type / focus /
-facts（句级）/ retrieved（N55 检索）/ skipped / prose / known / new / literary /
-omitted / introduced。
+**数据集.** `focus-annotation.json`：五段二十七回合（A 段八、B 段三、E 段八、C 段三、
+D 段五；E 为完整八场景会话，见 N64/N65；C/D 为世界 2，见 N57/N58）。每回合 action /
+type / focus / facts（句级）/ retrieved（N55 检索）/ skipped / prose / known / new /
+literary / omitted / introduced。
 
 - 生成模型条件 = `new`（新增事实）+ 必要的 `known` 上下文；`literary` 是允许的表达，
   不是事实。
@@ -67,8 +67,8 @@ omitted / introduced。
 暂不用这些样例扩训练集。
 
 **Caveats.** 代理写作，未经用户评分；B1 的“还坐在”依赖 A8 的连续阅读；B2 用“没有动”
-呈现未实现的移动；C/D 段为世界 2 样例，灯塔段 p05 无玩家输入；E 段 sc07 为用户参考文本
-（N64）；B 序列 t2 的结算与行动句矛盾（引擎把“进门后”留在行动里）。
+呈现未实现的移动；C/D 段为世界 2 样例，灯塔段 p05 无玩家输入；E 段八回合，sc07 为用户
+参考文本（N64/N65）；B 序列 t2 的结算与行动句矛盾（引擎把“进门后”留在行动里）。
 
 **Artifacts.** `artifacts/goal/narration-standalone/{focus_annotate.py,
 focus-annotation.json}`；第一段样例见 `style-sample-8turns.md`，世界 2 样例见

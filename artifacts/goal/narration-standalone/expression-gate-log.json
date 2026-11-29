@@ -22,6 +22,27 @@
  },
  {
   "session": "E",
+  "id": "sc01-dialogue-nono-neutrality",
+  "text": "目光从周围扫过",
+  "verdict": "accept",
+  "reasons": []
+ },
+ {
+  "session": "E",
+  "id": "sc03-move-shed",
+  "text": "记号笔没有笔帽",
+  "verdict": "accept",
+  "reasons": []
+ },
+ {
+  "session": "E",
+  "id": "sc03-move-shed",
+  "text": "护膝一边扣紧一边敞着",
+  "verdict": "accept",
+  "reasons": []
+ },
+ {
+  "session": "E",
   "id": "sc06-env-hatch-route",
   "text": "铁盖比看上去沉",
   "verdict": "accept",
