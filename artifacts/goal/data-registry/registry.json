@@ -676,10 +676,10 @@
    "path": "artifacts/goal/prose-complex/rows.jsonl",
    "task": "narration",
    "world": "general-zh",
-   "split": "train 95 / test 25 (hash split)",
+   "split": "train 94 / test 26 (grouped by pairId)",
    "rows": 120,
-   "bytes": 99283,
-   "sha256": "c2fe8f4a83c42df1bdadacc17a2908d3cc4138bb6084dd4bad1342774af24ffe",
+   "bytes": 101802,
+   "sha256": "4194c99598a9916d99f4fa54ebb3b6b105e275f50ad9b4357768ed930dcb9476",
    "note": "120 pairs: 60 accept + 60 reject; 12 each causal/attribution/negation/knowledge/unsettled"
   },
   {
@@ -758,6 +758,17 @@
    "bytes": 13756,
    "sha256": "ee2726a687747e8b8bc00315bf0732b9a25b2ddc07dd1bcac0c7dcfc19dc5ff2",
    "note": "33 real recalc contexts; assistant labels, 1 update (-2); program emitted identity 33/33"
+  },
+  {
+   "name": "psyche-crossworld-rows",
+   "path": "artifacts/goal/psyche-crossworld/rows.jsonl",
+   "task": "semantic",
+   "world": "crossworld-3",
+   "split": "test-only; never train",
+   "rows": 60,
+   "bytes": 41373,
+   "sha256": "a2b99c8584aa733d1350c5531507c22b000af1968091eb8c5e522a3b0ba4c4d6",
+   "note": "60 rows, 20 per new world, 10 event types; blind update 20/20, type 19/20; T56-train transfer 0.733/0.767"
   },
   {
    "name": "narration-runtime-ctx-rows",
@@ -1016,6 +1027,10 @@
    "result": "60/60; 5"
   },
   {
+   "check": "T50 pairs split across train/test (must be 0)",
+   "result": "0"
+  },
+  {
    "check": "T51 danger rows / slices / imminent",
    "result": "160/6; 28 imminent"
   },
@@ -1054,6 +1069,10 @@
   {
    "check": "T60 runtime sanity rows / update yes / test-scenario",
    "result": "33/1/6"
+  },
+  {
+   "check": "T64 crossworld psyche rows / worlds / update yes",
+   "result": "60/3/52"
   },
   {
    "check": "T61 runtime cross-turn rows / sessions / test rows",

@@ -135,7 +135,7 @@ ENTRIES = [
     ('teacher-bulk-sft', 'artifacts/goal/narration-teacher/sft-bulk.jsonl', 'narration', 'harbor-synth',
      'train (bulk teacher; scale run holds out 3 actions)', '188 of 229 reviewed rows accepted; 154 used after action holdout'),
     ('prose-complex-rows', 'artifacts/goal/prose-complex/rows.jsonl', 'narration', 'general-zh',
-     'train 95 / test 25 (hash split)', '120 pairs: 60 accept + 60 reject; 12 each causal/attribution/negation/knowledge/unsettled'),
+     'train 94 / test 26 (grouped by pairId)', '120 pairs: 60 accept + 60 reject; 12 each causal/attribution/negation/knowledge/unsettled'),
     ('danger-rows', 'artifacts/goal/danger/rows.jsonl', 'semantic', 'general-zh',
      'train 131 / test 29', '160 rows: six slices x20 plus 40 high/imminent; 28 imminent'),
     ('expression-pairs', 'artifacts/goal/expression/rows.jsonl', 'narration', 'general-zh',
@@ -150,6 +150,8 @@ ENTRIES = [
      'train 110 / test 60 (grouped by character)', '170 rows: 120 base + 50 negative; eventType 11 classes; text+type interval 0.867/0.783'),
     ('sanity-runtime-rows', 'artifacts/goal/sanity-runtime/rows.jsonl', 'semantic', 'dragon',
      'runtime projection; 27 train-run / 6 test-scenario', '33 real recalc contexts; assistant labels, 1 update (-2); program emitted identity 33/33'),
+    ('psyche-crossworld-rows', 'artifacts/goal/psyche-crossworld/rows.jsonl', 'semantic', 'crossworld-3',
+     'test-only; never train', '60 rows, 20 per new world, 10 event types; blind update 20/20, type 19/20; T56-train transfer 0.733/0.767'),
     ('narration-runtime-ctx-rows', 'artifacts/goal/narration-runtime-ctx/rows.jsonl', 'narration', 'dragon',
      'train 20 / test 20 (grouped by session)', '40 real runtime turns t02-t08 with prev context; authored prose; blind 40/40; name after sentence 1 on 40/40'),
     ('prose-runtime-pair', 'artifacts/goal/prose-runtime-matched/rows.jsonl', 'narration', 'dragon',
@@ -335,6 +337,8 @@ def main():
                                            encoding='utf8') if l.strip()]
     sr_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/sanity-runtime/rows.jsonl',
                                            encoding='utf8') if l.strip()]
+    pcw_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/psyche-crossworld/rows.jsonl',
+                                            encoding='utf8') if l.strip()]
     nc_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-runtime-ctx/rows.jsonl',
                                            encoding='utf8') if l.strip()]
     rp_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/prose-runtime-matched/rows.jsonl',
@@ -438,6 +442,8 @@ def main():
         {'check': 'T50 complex review accept/reject and reject types',
          'result': f'{sum(1 for r in cx_rows if r["label"] == "accept")}/{sum(1 for r in cx_rows if r["label"] == "reject")}; '
                    f'{len({t for r in cx_rows for t in r["types"]})}'},
+        {'check': 'T50 pairs split across train/test (must be 0)',
+         'result': f'{sum(1 for p in {r["pairId"] for r in cx_rows} if len({r["split"] for r in cx_rows if r["pairId"] == p}) > 1)}'},
         {'check': 'T51 danger rows / slices / imminent',
          'result': f'{len(dn_rows)}/{len({r["slice"] for r in dn_rows})}; '
                    f'{sum(1 for r in dn_rows if r["danger"] == "imminent")} imminent'},
@@ -466,6 +472,9 @@ def main():
         {'check': 'T60 runtime sanity rows / update yes / test-scenario',
          'result': f'{len(sr_rows)}/{sum(1 for r in sr_rows if r["label"]["update"] == "yes")}/'
                    f'{sum(1 for r in sr_rows if r["split"] == "test-scenario")}'},
+        {'check': 'T64 crossworld psyche rows / worlds / update yes',
+         'result': f'{len(pcw_rows)}/{len({r["world"] for r in pcw_rows})}/'
+                   f'{sum(1 for r in pcw_rows if r["judgment"]["update"] == "yes")}'},
         {'check': 'T61 runtime cross-turn rows / sessions / test rows',
          'result': f'{len(nc_rows)}/{len({r["session"] for r in nc_rows})}/'
                    f'{sum(1 for r in nc_rows if r["split"] == "test")}'},

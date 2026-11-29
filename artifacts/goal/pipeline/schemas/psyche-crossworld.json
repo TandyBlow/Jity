@@ -1,0 +1,55 @@
+{
+ "minRows": 50,
+ "maxRows": 70,
+ "idPrefix": "pcw-",
+ "fields": {
+  "id": "str",
+  "world": "str",
+  "character": "str",
+  "baseline": "dict",
+  "baseline.personality": "str",
+  "baseline.sanity": "int",
+  "baseline.relationships": "str",
+  "event": "str",
+  "eventType": "str",
+  "judgment": "dict",
+  "judgment.update": "str",
+  "judgment.sanityDelta": "int",
+  "judgment.personalityChange": "str",
+  "judgment.relationshipChange": "str",
+  "judgment.reason": "str",
+  "role": "str"
+ },
+ "enums": {
+  "judgment.update": [
+   "yes",
+   "no"
+  ],
+  "eventType": [
+   "death",
+   "severe_threat",
+   "injury",
+   "expected_danger",
+   "failure",
+   "loss",
+   "relief",
+   "recovery",
+   "isolation",
+   "neutral",
+   "other"
+  ],
+  "role": [
+   "test-only"
+  ]
+ },
+ "ranges": {
+  "baseline.sanity": [
+   0,
+   100
+  ],
+  "judgment.sanityDelta": [
+   -25,
+   10
+  ]
+ }
+}

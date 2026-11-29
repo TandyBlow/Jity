@@ -1,0 +1,12 @@
+{
+ "sample": 20,
+ "update": 20,
+ "eventType": 19,
+ "deltaExact": 11,
+ "deltaWithin2": 17,
+ "jointUpdateType": 19,
+ "mismatch": [
+  "pcw-052"
+ ],
+ "method": "20 rows by sha256(id); fresh assistant blind to judgment; 2 passes"
+}

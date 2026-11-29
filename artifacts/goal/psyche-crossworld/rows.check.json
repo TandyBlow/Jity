@@ -1,0 +1,49 @@
+{
+ "rows": 60,
+ "worlds": {
+  "lighthouse": 20,
+  "railway": 20,
+  "desert": 20
+ },
+ "eventType": {
+  "severe_threat": 10,
+  "death": 9,
+  "expected_danger": 6,
+  "injury": 6,
+  "recovery": 5,
+  "loss": 4,
+  "relief": 5,
+  "neutral": 5,
+  "failure": 5,
+  "isolation": 5
+ },
+ "update": {
+  "yes": 52,
+  "no": 8
+ },
+ "delta": {
+  "-20": 1,
+  "-18": 2,
+  "-16": 1,
+  "-15": 2,
+  "-14": 1,
+  "-12": 2,
+  "-8": 3,
+  "-7": 3,
+  "-6": 2,
+  "-5": 3,
+  "-4": 2,
+  "-2": 5,
+  "-1": 9,
+  "0": 14,
+  "2": 4,
+  "3": 1,
+  "4": 2,
+  "5": 1,
+  "6": 1,
+  "8": 1
+ },
+ "uniqueEvents": 60,
+ "problemCount": 0,
+ "problems": []
+}
