@@ -1162,6 +1162,28 @@ describe('common-group results', () => {
     expect((amplified.value as UpdatesCall).changes.a?.sanitySet).toBe(Math.max(0, before - 6));
   });
 
+  it('micro-only sanity uses the model port and falls back on an invalid delta', async () => {
+    const engine = new ScriptedEngine([]);
+    const state = world();
+    const before = state.characters.a.sanity;
+    const answered = await createSettlementHandlers({
+      engine,
+      options: { microOnly: true, sanityModel: () => ({ delta: -3, reason: 'test' }) },
+    }).updates('model_sanity#sanity', {
+      groupId: 'model_sanity', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: '甲把工具拿到手（达到目的）。' }, workingState: state,
+    } as unknown as Json);
+    expect((answered.value as UpdatesCall).changes.a?.sanitySet).toBe(before - 3);
+    const invalid = await createSettlementHandlers({
+      engine,
+      options: { microOnly: true, sanityModel: () => ({ delta: 99 }) },
+    }).updates('model_invalid#sanity', {
+      groupId: 'model_invalid', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: '甲冲进交火区（没有成功）。' }, workingState: world(),
+    } as unknown as Json);
+    expect((invalid.value as UpdatesCall).changes.a?.sanitySet).toBe(Math.max(0, before - 1));
+  });
+
   it('micro-only sanity recovers one point on an idle time scan', async () => {
     const engine = new ScriptedEngine([]);
     const state = world();

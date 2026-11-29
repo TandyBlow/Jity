@@ -104,6 +104,9 @@ export interface GameModelOptions {
   /** Micro-only arm (S06): no semantic LLM; stages use recorded conservative
    * results when their program/micro path abstains. */
   microOnly?: boolean;
+  /** S44 experiment port: model-decided sanity delta; absent keeps the program
+   * severity rule as the control. */
+  sanityModel?: import('./semantics/settlement/types').SanityModel;
   /** Experimental micro workflow: a rules+scorer targets port. When it returns
    * null or a rejected proposal, the existing LLM path runs and the reason is
    * recorded on the task evidence. Default off (undefined = LLM only). */
@@ -284,6 +287,7 @@ export class LocalGameModel implements WorldModelPort {
     // product-side "one action per round" switch and no fabricated handback.
     this.settlement = createSettlementModelPort(semanticEngine, {
       microOnly: this.options.microOnly,
+      sanityModel: this.options.sanityModel,
       microResults: settledResults,
       microUpdates: this.options.microUpdates,
       microContinuation: this.options.microContinuation,

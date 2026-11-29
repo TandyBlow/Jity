@@ -25,10 +25,24 @@ export interface ContinuationPolicyOptions {
   maxCandidates?: number;
 }
 
+export interface SanityModelInput {
+  currentSanity: number;
+  personality: string;
+  facts: string[];
+}
+
+/** S44: the sanity-change decision is a model port. Null means "no answer";
+ * the caller then records a program fallback (control arm), never silently. */
+export type SanityModel = (input: SanityModelInput) =>
+  Promise<{ delta: number; reason?: string } | null> | { delta: number; reason?: string } | null;
+
 export interface SettlementOptions {
   /** Strict micro-only arm (S06): no semantic LLM may be called; stages that
    * would fall back to the model return a recorded conservative result. */
   microOnly?: boolean;
+  /** S44 experiment port: decide the actor's sanity delta from facts and
+   * personality. Absent keeps the program severity rule as the control arm. */
+  sanityModel?: SanityModel;
   continuation?: ContinuationPolicyOptions;
   maxTokens?: Partial<Record<SettlementTask, number>>;
   temperature?: number;

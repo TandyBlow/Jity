@@ -1771,9 +1771,18 @@ function appraiseSanity(state: WorldState, actor: Id, event: SanityEvent): numbe
   return delta;
 }
 
-/** micro-only sanity: severity x appraisal, clamped to 0..100. An idle
- * time-scan point is the slow-recovery case (+1). */
-function programSanity(ctx: StageContext): StageOutcome {
+/** Personality line for a model port: initial text plus active changes. */
+function personalityTextFor(state: WorldState, actor: Id): string {
+  const initial = state.initial.characters[actor]?.initialPersonality ?? '';
+  const active = activeRecords(state, 'personality', actor).filter((record) => record.active)
+    .map((record) => record.text ?? '').filter(Boolean);
+  return [initial, ...active].filter(Boolean).join('，');
+}
+
+/** micro-only sanity: an optional model decides each actor's delta from facts
+ * and personality; without it (or on an invalid answer) the severity rule is
+ * the recorded control arm. Clamped to 0..100; idle time-scan +1 is a game rule. */
+async function programSanity(ctx: StageContext): Promise<StageOutcome> {
   const facts = resultFacts(ctx.results);
   if (ctx.mode === 'time_scan' && !facts.length) {
     const changes: Record<Id, Partial<EntityDelta>> = {};
@@ -1789,8 +1798,35 @@ function programSanity(ctx: StageContext): StageOutcome {
   }
   const totals = new Map<Id, number>();
   const events: Record<Id, string[]> = {};
+  const modelUsed = new Map<Id, string>();
+  if (ctx.options.sanityModel) {
+    const byActor = new Map<Id, string[]>();
+    for (const fact of facts) {
+      if (!ctx.state.characters[fact.memberId]) continue;
+      byActor.set(fact.memberId, [...(byActor.get(fact.memberId) ?? []), fact.text]);
+    }
+    for (const [id, texts] of byActor) {
+      let answer: { delta: number; reason?: string } | null = null;
+      try {
+        answer = await ctx.options.sanityModel({
+          currentSanity: ctx.state.characters[id].sanity,
+          personality: personalityTextFor(ctx.state, id),
+          facts: texts,
+        });
+      } catch {
+        console.info(`[world-local sanity] model error ${id}`);
+      }
+      if (answer && Number.isInteger(answer.delta) && Math.abs(answer.delta) <= 25) {
+        if (answer.delta !== 0) totals.set(id, (totals.get(id) ?? 0) + answer.delta);
+        events[id] = [...(events[id] ?? []), `model:${answer.delta}`];
+        modelUsed.set(id, answer.reason ?? 'model');
+        continue;
+      }
+      console.info(`[world-local sanity] model fallback ${id}`);
+    }
+  }
   for (const fact of facts) {
-    if (!ctx.state.characters[fact.memberId]) continue;
+    if (!ctx.state.characters[fact.memberId] || modelUsed.has(fact.memberId)) continue;
     const event = sanityEvent(fact.text);
     if (event.kind === 'none') continue;
     const delta = appraiseSanity(ctx.state, fact.memberId, event);
@@ -1816,14 +1852,19 @@ function programSanity(ctx: StageContext): StageOutcome {
   }
   return {
     changes,
-    detail: { owners: Object.keys(values).sort(), values, events, source: 'program_severity' },
+    detail: {
+      owners: Object.keys(values).sort(), values, events,
+      source: modelUsed.size ? 'model_with_program_fallback' : 'program_severity',
+      modelOwners: [...modelUsed.keys()].sort(),
+      modelReasons: Object.fromEntries(modelUsed),
+    },
     fallback: false,
     calls: [],
   };
 }
 
 async function stageSanity(ctx: StageContext): Promise<StageOutcome> {
-  if (ctx.options.microOnly) return programSanity(ctx);
+  if (ctx.options.microOnly) return await programSanity(ctx);
   const owners = [...ctx.personalityOwners].filter((id) => Boolean(ctx.state.characters[id])).sort();
   if (!owners.length) {
     return { changes: {}, detail: { owners: [], skipped: 'no_personality_change' }, fallback: false, calls: [] };

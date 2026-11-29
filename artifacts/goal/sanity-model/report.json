@@ -1,0 +1,24 @@
+{
+  "rows": 33,
+  "delta": {
+    "mean": 6.48,
+    "min": -6.0,
+    "max": 32.0
+  },
+  "zero_baseline_mae": 6.85,
+  "model_mae": 5.92,
+  "program_baseline_mae": 6.85,
+  "sign_accuracy_program": 0.424,
+  "sign_accuracy_model": 0.667,
+  "correlation": 0.535,
+  "per_split": {
+    "test-scenario": {
+      "rows": 6,
+      "mean_delta": 7.5
+    },
+    "train-run": {
+      "rows": 27,
+      "mean_delta": 6.26
+    }
+  }
+}
