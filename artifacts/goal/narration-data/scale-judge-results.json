@@ -1,0 +1,25 @@
+{
+ "summary": {
+  "lora17": {
+   "fact": 3.0,
+   "info": 2.47,
+   "permission": 3.47,
+   "natural": 2.87,
+   "literary": 2.6,
+   "coherence": 2.87
+  },
+  "lora06": {
+   "fact": 2.33,
+   "info": 2.6,
+   "permission": 3.0,
+   "natural": 2.6,
+   "literary": 2.4,
+   "coherence": 2.53
+  }
+ },
+ "wins": {
+  "lora06": 6,
+  "lora17": 9,
+  "tie": 0
+ }
+}
