@@ -1,0 +1,125 @@
+{
+ "rows": 294,
+ "runs": [
+  {
+   "size": "0.1M",
+   "params": 109889,
+   "folds": [
+    {
+     "n": 60,
+     "acc": 0.55,
+     "rejectP": 0.379,
+     "rejectR": 0.55,
+     "rejectF1": 0.449,
+     "acceptR": 0.55
+    },
+    {
+     "n": 60,
+     "acc": 0.633,
+     "rejectP": 0.455,
+     "rejectR": 0.5,
+     "rejectF1": 0.476,
+     "acceptR": 0.7
+    },
+    {
+     "n": 60,
+     "acc": 0.517,
+     "rejectP": 0.304,
+     "rejectR": 0.35,
+     "rejectF1": 0.326,
+     "acceptR": 0.6
+    },
+    {
+     "n": 57,
+     "acc": 0.509,
+     "rejectP": 0.355,
+     "rejectR": 0.579,
+     "rejectF1": 0.44,
+     "acceptR": 0.474
+    },
+    {
+     "n": 57,
+     "acc": 0.561,
+     "rejectP": 0.393,
+     "rejectR": 0.579,
+     "rejectF1": 0.468,
+     "acceptR": 0.553
+    }
+   ],
+   "foldMean": {
+    "acc": 0.554,
+    "rejectP": 0.377,
+    "rejectR": 0.512,
+    "rejectF1": 0.432,
+    "acceptR": 0.575
+   },
+   "typeRecall": {
+    "negation": 0.55,
+    "knowledge_overreach": 0.58,
+    "causal": 0.4,
+    "unsettled_event": 0.56,
+    "attribution": 0.48
+   }
+  },
+  {
+   "size": "1M",
+   "params": 645249,
+   "folds": [
+    {
+     "n": 60,
+     "acc": 0.667,
+     "rejectP": 0.0,
+     "rejectR": 0.0,
+     "rejectF1": 0.0,
+     "acceptR": 1.0
+    },
+    {
+     "n": 60,
+     "acc": 0.667,
+     "rejectP": 0.0,
+     "rejectR": 0.0,
+     "rejectF1": 0.0,
+     "acceptR": 1.0
+    },
+    {
+     "n": 60,
+     "acc": 0.583,
+     "rejectP": 0.391,
+     "rejectR": 0.45,
+     "rejectF1": 0.419,
+     "acceptR": 0.65
+    },
+    {
+     "n": 57,
+     "acc": 0.333,
+     "rejectP": 0.333,
+     "rejectR": 1.0,
+     "rejectF1": 0.5,
+     "acceptR": 0.0
+    },
+    {
+     "n": 57,
+     "acc": 0.333,
+     "rejectP": 0.333,
+     "rejectR": 1.0,
+     "rejectF1": 0.5,
+     "acceptR": 0.0
+    }
+   ],
+   "foldMean": {
+    "acc": 0.517,
+    "rejectP": 0.211,
+    "rejectR": 0.49,
+    "rejectF1": 0.284,
+    "acceptR": 0.53
+   },
+   "typeRecall": {
+    "negation": 0.5,
+    "knowledge_overreach": 0.37,
+    "causal": 0.45,
+    "unsettled_event": 0.67,
+    "attribution": 0.43
+   }
+  }
+ ]
+}
