@@ -18,3 +18,10 @@ teacher and self-generated data before mixing.
 | --- | --- |
 | `batch1.jsonl`..`batch3.jsonl` | 15 pointId/text rows each. |
 | `sft-batch1.jsonl`..`sft-batch3.jsonl` | Same rows with the product prompt and target. |
+
+## Training arm M (T42)
+
+Base+30 assistant rows: harbor charF1 0.632 (check 4/16), drill holdout 0.824,
+mistport 0.776. Helps over the 0.410 base but underperforms 53 4B rows
+(0.891/13-16); the copy-oriented checker penalizes the assistant's paraphrase.
+
