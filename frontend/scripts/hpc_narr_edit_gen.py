@@ -148,10 +148,14 @@ def run_family(family, cfg, train, test, device, length_control=False, ins_thres
         opt = torch.optim.AdamW(net.parameters(), lr=cfg.get('lr', 3e-3), weight_decay=0.01)
         xs, xm, roles, dl, il = xs.to(device), xm.to(device), roles.to(device), dl.to(device), il.to(device)
         for _ in range(cfg['epochs']):
-            dlogit, ilogit = net(xs, xm, roles)
-            loss = F.binary_cross_entropy_with_logits(dlogit[xm], dl[xm])
-            loss = loss + F.cross_entropy(ilogit[xm], il[xm])
-            opt.zero_grad(); loss.backward(); opt.step()
+            order = torch.randperm(len(train), device=device)
+            for start in range(0, len(train), 32):
+                idx = order[start:start + 32]
+                keep = xm[idx]
+                dlogit, ilogit = net(xs[idx], xm[idx], roles[idx])
+                loss = F.binary_cross_entropy_with_logits(dlogit[keep], dl[idx][keep])
+                loss = loss + F.cross_entropy(ilogit[keep], il[idx][keep])
+                opt.zero_grad(); loss.backward(); opt.step()
         net.eval()
         xs = [len(r['src']) for r in train]
         ys = [len(r['tgt']) for r in train]
@@ -224,10 +228,13 @@ def run_family(family, cfg, train, test, device, length_control=False, ins_thres
         best, best_state, patience = float('inf'), None, 0
         for epoch in range(cfg['epochs']):
             net.train()
-            memory = net.encode(xs, xm)
-            logits = net(memory, xm, ys[:, :-1], mask)
-            loss = F.cross_entropy(logits[ym[:, 1:]], ys[:, 1:][ym[:, 1:]])
-            opt.zero_grad(); loss.backward(); opt.step()
+            order = torch.randperm(len(tr), device=device)
+            for start in range(0, len(tr), 8):
+                idx = order[start:start + 8]
+                memory = net.encode(xs[idx], xm[idx])
+                logits = net(memory, xm[idx], ys[idx, :-1], mask)
+                loss = F.cross_entropy(logits[ym[idx, 1:]], ys[idx, 1:][ym[idx, 1:]])
+                opt.zero_grad(); loss.backward(); opt.step()
             if va and epoch % 10 == 0:
                 net.eval()
                 with torch.no_grad():
