@@ -1,0 +1,170 @@
+{
+ "files": 16,
+ "actions": 1242,
+ "labeled": 1153,
+ "unlabeled_empty_group": 89,
+ "labels": {
+  "partial": 755,
+  "achieved": 283,
+  "failed": 88,
+  "blocked": 27
+ },
+ "outcome_raw": {
+  "partial": 755,
+  "completed": 283,
+  "failed": 84,
+  "blocked": 27,
+  "unaffected": 4
+ },
+ "verbs": {
+  "走向": 251,
+  "查看": 105,
+  "询问": 192,
+  "守住": 48,
+  "提醒": 128,
+  "等待": 64,
+  "报告": 93,
+  "检查": 131,
+  "递给": 10,
+  "求助": 43,
+  "示意": 12,
+  "观察": 4,
+  "确认": 60,
+  "委派": 12
+ },
+ "stages": {
+  "none": 599,
+  "approach": 137,
+  "support": 18,
+  "coordinate": 242,
+  "confirm": 137,
+  "hold": 8,
+  "delegate": 12
+ },
+ "task_attached": 1001,
+ "flags_true": {
+  "task": 1001,
+  "goal_names_entity": 424,
+  "urgent_goal": 73,
+  "benefit": 378,
+  "personality": 656,
+  "scene_danger": 0,
+  "critical_task": 0,
+  "follow_up_after_move": 43,
+  "wander_after_move": 20,
+  "recent_signature": 0,
+  "recent_failed": 0,
+  "new_verb": 1024,
+  "delegated": 2,
+  "delegated_own_urgent": 0,
+  "stage_done": 0
+ },
+ "dead_flags": [
+  "scene_danger",
+  "critical_task",
+  "recent_signature",
+  "recent_failed",
+  "delegated_own_urgent",
+  "stage_done"
+ ],
+ "roll_present": 480,
+ "roll_admitted": 70,
+ "label_by_verb": {
+  "委派": {
+   "partial": 12
+  },
+  "守住": {
+   "achieved": 33,
+   "failed": 6,
+   "partial": 9
+  },
+  "报告": {
+   "partial": 91,
+   "failed": 1,
+   "achieved": 1
+  },
+  "提醒": {
+   "partial": 100,
+   "achieved": 20,
+   "failed": 8
+  },
+  "查看": {
+   "partial": 61,
+   "achieved": 44
+  },
+  "检查": {
+   "partial": 104,
+   "blocked": 27
+  },
+  "求助": {
+   "partial": 31,
+   "achieved": 2,
+   "failed": 10
+  },
+  "确认": {
+   "achieved": 17,
+   "partial": 42,
+   "failed": 1
+  },
+  "示意": {
+   "failed": 12
+  },
+  "等待": {
+   "failed": 32,
+   "partial": 16,
+   "achieved": 16
+  },
+  "观察": {
+   "partial": 4
+  },
+  "询问": {
+   "partial": 183,
+   "failed": 2,
+   "achieved": 7
+  },
+  "走向": {
+   "partial": 102,
+   "achieved": 133,
+   "failed": 16
+  },
+  "递给": {
+   "achieved": 10
+  }
+ },
+ "label_by_stage": {
+  "approach": {
+   "partial": 59,
+   "achieved": 70,
+   "failed": 8
+  },
+  "confirm": {
+   "partial": 103,
+   "blocked": 16,
+   "achieved": 17,
+   "failed": 1
+  },
+  "coordinate": {
+   "partial": 211,
+   "failed": 15,
+   "achieved": 16
+  },
+  "delegate": {
+   "partial": 12
+  },
+  "hold": {
+   "achieved": 8
+  },
+  "none": {
+   "partial": 352,
+   "achieved": 172,
+   "failed": 64,
+   "blocked": 11
+  },
+  "support": {
+   "partial": 18
+  }
+ },
+ "duplicate_feature_groups": 173,
+ "duplicate_inconsistent_groups": 9,
+ "duplicate_inconsistent_rows": 118
+}
