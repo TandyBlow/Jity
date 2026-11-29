@@ -104,7 +104,8 @@ def params_of(net):
     return sum(p.numel() for p in net.parameters())
 
 
-def run_family(family, cfg, train, test, device, length_control=False, ins_threshold=0.5):
+def run_family(family, cfg, train, test, device, length_control=False, ins_threshold=0.5,
+               ins_whitelist=False):
     bos, eos = 1, 2
     chars = sorted({c for r in train for c in r['src'] + r['tgt']})
     vocab = {c: i + 3 for i, c in enumerate(chars)}
@@ -126,6 +127,9 @@ def run_family(family, cfg, train, test, device, length_control=False, ins_thres
                 if text:
                     ins_counter[text] += 1
         ins_list = [t for t, _ in ins_counter.most_common(120)]
+        if ins_whitelist:
+            allowed = set('，。；、他她它已经了着的地得而但也又还把被和与是在没有不很就都只')
+            ins_list = [t for t in ins_list if t and len(t) <= 4 and all(c in allowed for c in t)]
         ins_index = {t: i + 1 for i, t in enumerate(ins_list)}
         dl = torch.zeros(len(train), MAX_SRC)
         il = torch.zeros(len(train), MAX_SRC, dtype=torch.long)
@@ -330,6 +334,7 @@ def main():
     ap.add_argument('--holdout', default=None)
     ap.add_argument('--length-control', action='store_true')
     ap.add_argument('--ins-threshold', type=float, default=0.5)
+    ap.add_argument('--ins-whitelist', action='store_true')
     args = ap.parse_args()
     ROOT_DATA = args.data
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -345,7 +350,8 @@ def main():
         cfg = CONFIGS[name]
         for family in args.families.split(','):
             torch.manual_seed(0)
-            res = run_family(family, cfg, train, test, device, args.length_control, args.ins_threshold)
+            res = run_family(family, cfg, train, test, device, args.length_control, args.ins_threshold,
+                             args.ins_whitelist)
             res['size'] = name
             # 段落指标：同一 point 的测试子句按顺序拼接，比较整段
             by_point = {}
