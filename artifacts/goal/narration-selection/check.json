@@ -11,8 +11,12 @@
   "authored": 56
  },
  "sessions": 35,
+ "labelSources": {
+  "assistant-independent": 235,
+  "authored": 56
+ },
  "units": 1997,
- "selected": 893,
+ "selected": 921,
  "problems": [],
  "problemCount": 0
 }

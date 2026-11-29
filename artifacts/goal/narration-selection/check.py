@@ -34,6 +34,7 @@ def main():
     summary = {'rows': len(rows), 'uniqueTurns': len(turns), 'points': len({r['turn'] for r in turns}),
                'bySource': dict(Counter(r['source'] for r in rows)),
                'sessions': len({r['session'] for r in rows}),
+               'labelSources': dict(Counter(r.get('labelSource') for r in rows)),
                'units': sum(len(r['units']) for r in rows),
                'selected': sum(len(r['selected']) for r in rows),
                'problems': bad[:20], 'problemCount': len(bad)}

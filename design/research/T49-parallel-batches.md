@@ -16,7 +16,7 @@
 
 | 数据集 | 规模 | 标签来源 | 切分 | 结构核验 |
 | --- | --- | --- | --- | --- |
-| 选择（T48 重标） | 217 回合 / 35 会话 | 56 authored + 161 assistant-independent | 按回合 | 0 problems；selected/new 对齐 |
+| 选择（T48 重标） | 217 回合 / 35 会话 | 56 authored + 161 assistant-independent | 按回合 | 0 problems；selected/new 对齐；二次抽样 Jaccard 0.76–0.88 |
 | 开放行动 | 120 行 / 194 行动 | assistant-authored | 97/23 | 0 problems；span 子串、compound 一致 |
 | NPC 价值 | 100 组 / 400 候选 | assistant-authored | 79/21 | 0 problems；choice 在候选内 |
 | 决策矩阵 | 24 场景 × 5 = 120 | assistant-authored | 95/25（按场景） | 0 problems；每场景五种 decision |
@@ -24,7 +24,9 @@
 | 教师扩量 | 229 条复核，188 accept | 4B 生成 + 助手独立复核 | 207 训练（留出 3 动作） | 41 reject（新事件/归属/矛盾等） |
 
 - 选择重标：早期按二字重合反推的银标（1174 个 keep）只留 `rows-silver.jsonl` 作对照；
-  独立标注后 keep 893，平均 4.1/回合，明显更严。
+  独立标注后 keep 921。第二轮抽样 58 回合：authored 28 回合完全一致 18、Jaccard 0.880；
+  非作者 30 回合完全一致 9、Jaccard 0.757。选择目标有主观性，非作者场景更低，训练时
+  应作噪声标签处理。
 - 决策矩阵每个场景共用同一 `input`，五种条件变体恰好覆盖 accept/adjust/hesitate/
   refuse/delay，可直接测条件敏感性。
 - 教师扩量：188/229 = 82% 通过助手事实复核；拒绝原因以新增事件、归属错、结果矛盾为主。
