@@ -98,3 +98,12 @@ export interface KnowledgeView {
 ## 6. 第一步（原子）
 
 新增 `frontend/src/lib/world-engine/local/micro/knowledge.ts`：只放 schema、`rebuildKnowledge(initial, points)` 的确定性核心（移动/同室/直接容器物品/task 本人/效果目击）和 `knowledgeView`。新增 `knowledge.test.ts`，用 `runtime/b3-short-samples` 的 `SHORT_STATE` 造 3 个 `TimelinePoint`，断言 visited/seen/item/provenance 与重放幂等。跑 `cd frontend && npx vitest run src/lib/world-engine/local/micro/knowledge.test.ts`。不接线、不改现有文件、不提交。
+
+## 7. 当前状态（2026-11-29）
+
+- 第一步已落地：`micro/knowledge.ts`（seed + 逐点重放 + 视图）与 `knowledge.test.ts` 7 条通过；未接线路由、未改任何现有文件；WorldState/stateDigest 不变。
+- 测试覆盖：起点种子、移动双向见证、物品移动、任务/子任务归属、重放顺序无关、notes 越界丢弃、重放不改 start。
+- 下一步：接线 `semantics/actions/candidates.ts` 与 `micro/action-space.ts` 的 (a) 地点/物品闸门，再跑 space 臂对比 6 回合。
+
+**Artifacts.** `micro/knowledge.ts`、`micro/knowledge.test.ts`、本文件。
+
