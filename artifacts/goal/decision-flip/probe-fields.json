@@ -1,0 +1,30 @@
+{
+ "ALL": {
+  "acc": 0.542,
+  "predictedVariable": "24/24"
+ },
+ "personality": {
+  "acc": 0.417,
+  "predictedVariable": "24/24"
+ },
+ "sanity": {
+  "acc": 0.342,
+  "predictedVariable": "24/24"
+ },
+ "tasks": {
+  "acc": 0.242,
+  "predictedVariable": "17/24"
+ },
+ "knowledge": {
+  "acc": 0.325,
+  "predictedVariable": "18/24"
+ },
+ "experience": {
+  "acc": 0.267,
+  "predictedVariable": "23/24"
+ },
+ "INPUT": {
+  "acc": 0.2,
+  "predictedVariable": "0/24"
+ }
+}
