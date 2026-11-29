@@ -40,3 +40,10 @@
 - 排序器只解决“选哪个”，不解决“生成候选”；生成仍由 S47 端口承担。
 
 **Artifacts.** `artifacts/goal/npc-value/{train_ranker.py,rows.jsonl,report.json}`、`frontend/public/micro/npc-ranker-lr.json`、`micro/{npc-ranker.ts,npc-ranker.test.ts,npc-ranker-test-fixture.json}`、`semantics/actions/{index.ts,types.ts}`、`game-model.ts`、`app/world-local/page.tsx`。
+
+## S56 扩展：结构化 space 候选（含委派）
+
+- `actionSpace` 臂的程序候选（`structuredActionCandidates`，含 `delegated` 行）在没有 `behaviorGenerator` 时也可由同一 `behaviorRanker` 排序；日志 `[world-local space-ranker]`。
+- 这样 `?action=space&behaviorRank=lr` 首次让「委派候选」和「模型排序」同时存在；此前 space 臂在 ranker 之前返回，委派候选没有模型选择。
+- 单测：反转排序后选中最后一条 space 候选，0 次 LLM 调用（actions.test 66 条通过）。页面未跑（内存约 0.7 GB）。
+- 委派答复通道、accept/refuse 决策模型、委派专用标签仍缺（S39 设计的控制表不能作为产品机制）。

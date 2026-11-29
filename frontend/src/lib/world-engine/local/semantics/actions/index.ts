@@ -410,6 +410,34 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
           console.info('[world-local behavior-model] fallback to templates');
         }
       }
+      // S56: without a model proposer, the S50 candidate ranker orders the
+      // program's legal structured candidates — including delegated ones.
+      if (!options.behaviorGenerator && options.behaviorRanker && ranked.length > 1) {
+        try {
+          const answer = await options.behaviorRanker({
+            actorId: scene.actorId, actorName: scene.actorName,
+            personality: scene.actor.personality, sanity: scene.actor.sanity,
+            tasks: scene.actor.tasks.map((task) => ({ id: task.id, goal: task.goal, status: task.status })),
+            visible: scene.visible.map((row) => ({ id: row.id, name: row.name })),
+            items: scene.items.map((row) => ({ id: row.id, name: row.name })),
+            held: scene.actor.held.map((row) => ({ id: row.id, name: row.name })),
+            recentEvents: [...scene.recentEvents],
+            worldId: call.state.worldId, roomName: scene.roomName,
+            candidates: ranked.map(({ row }) => ({
+              id: row.id, text: row.text, category: row.category, taskGoal: row.taskGoal,
+            })),
+          });
+          const order = answer?.order ?? [];
+          if (order.length) {
+            const rank = new Map(order.map((id, index) => [id, index]));
+            ranked = [...ranked].sort((left, right) =>
+              (rank.get(left.row.id) ?? Number.MAX_SAFE_INTEGER) - (rank.get(right.row.id) ?? Number.MAX_SAFE_INTEGER));
+            console.info(`[world-local space-ranker] ${scene.actorId} n=${ranked.length} top=${ranked[0]?.row.id ?? '-'} model=${order[0] ?? '-'}`);
+          }
+        } catch {
+          console.info('[world-local space-ranker] error fallback');
+        }
+      }
       // S30b follow-up: keep the unselected candidates and their scores so the
       // action-value data is not limited to the chosen action. Compact format:
       // verb/task/stage/location/object/target/delegated/score per row.

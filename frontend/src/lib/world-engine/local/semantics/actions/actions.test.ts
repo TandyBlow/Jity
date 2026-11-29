@@ -296,6 +296,27 @@ describe('action: autonomous, named and failed judgement', () => {
     expect(engine.prompts).toHaveLength(0);
   });
 
+  it('lets the ranker order structured space candidates (S56)', async () => {
+    const state = buildTestWorld();
+    const engine = new ScriptedEngine([]);
+    const captured: { candidates?: Array<{ id: string; text: string }> } = {};
+    const handlers = createActionHandlers({
+      engine,
+      options: {
+        actionSpace: true,
+        behaviorRanker: (input) => {
+          captured.candidates = input.candidates;
+          return { order: [...input.candidates].reverse().map((row) => row.id) };
+        },
+      },
+    });
+    const result = await handlers.action('ally', actInput(state, 'ally', null));
+    expect(captured.candidates?.length ?? 0).toBeGreaterThan(1);
+    const last = captured.candidates![captured.candidates!.length - 1];
+    expect(result.value).toEqual({ kind: 'act', text: last.text });
+    expect(engine.prompts).toHaveLength(0);
+  });
+
   it('never lets the model write the protagonist after the command was consumed', async () => {
     const state = buildTestWorld();
     const engine = new ScriptedEngine(['{"kind":"act","text":"路明非顺着箱盖的缝隙又顶了一下。"}']);
