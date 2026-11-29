@@ -1,20 +1,23 @@
 # -*- coding: utf-8 -*-
 """Assemble per-result-line rewrites into a narration and pad with state
 sentences copied from src until the target length is reached."""
+import argparse
 import json
 import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
-LINES = ROOT / '.local' / 'model-eval' / 'v3-I-outputs.jsonl'
 
 
 def main():
-    src = {r['id']: r for r in (json.loads(l) for l in open(
-        ROOT / 'artifacts/goal/new-scene-narration/rows.jsonl', encoding='utf8'))}
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--rows', default=str(HERE.parent / 'new-scene-narration' / 'rows.jsonl'))
+    ap.add_argument('--lines', default=str(HERE.parents[2] / '.local' / 'model-eval' / 'v3-I-outputs.jsonl'))
+    ap.add_argument('--out', default=str(HERE / 'v3-I-assembled.jsonl'))
+    args = ap.parse_args()
+    src = {r['id']: r for r in (json.loads(l) for l in open(args.rows, encoding='utf8') if l.strip())}
     grouped = {}
-    for r in (json.loads(l) for l in open(LINES, encoding='utf8') if l.strip()):
+    for r in (json.loads(l) for l in open(args.lines, encoding='utf8') if l.strip()):
         rid, j = r['id'].split('#')
         grouped.setdefault(rid, {})[int(j)] = r['text'].strip()
     out = []
@@ -34,8 +37,7 @@ def main():
             if len(cand) <= 110 or len(text) < 85:
                 text = cand
         out.append({'id': rid, 'text': text})
-    (HERE / 'v3-I-assembled.jsonl').write_text(
-        ''.join(json.dumps(x, ensure_ascii=False) + '\n' for x in out), encoding='utf8')
+    Path(args.out).write_text(''.join(json.dumps(x, ensure_ascii=False) + '\n' for x in out), encoding='utf8')
     lens = [len(x['text']) for x in out]
     print(len(out), min(lens), max(lens), sum(1 for l in lens if 85 <= l <= 100))
 

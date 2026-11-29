@@ -21,8 +21,11 @@ deterministic state-sentence assembly) was fixed. Never train on these rows.
   编造猎道入口位置, rf-013 未说完写成说完), permission 2 (rf-012 代林越发言,
   rf-013 把阿苗的话安给林越).
 - Joint (accept and length 85–100): **9/15 (60%)**.
-- Baseline: T72 I45 on T66 (3 dev worlds) 20/45 joint (44%); product default
-  full-input instruct 1/18 facts, ~0 joint.
+- Compare: T72 I45 on T66 (3 dev worlds) 26/45 accept, 20/45 joint; the same
+  45 rows re-judged in a blinded mixed pass (2026-11-30) give 23/45 and 17/45.
+- Input granularity: T66 has one result clause per row, so pipeline I already
+  used one prompt per row; rainforest rows often put two actor clauses in one
+  `。`-joined segment and were rewritten by the same single-sentence template.
 
 ## Reproduction
 
@@ -40,8 +43,7 @@ python artifacts/goal/model-eval-newscene/assemble_lines.py \
 ## Caveats
 
 - n=15, one world, single seed, temp 0.2; judge is assistant blind, not human.
-- Rainforest srcs keep multiple actor results in one `。`-joined segment, so
-  `build_line_prompts.py` produced one prompt per row; this is the coarse
-  (result-only) variant of pipeline I, not the multi-line split exercised on T66.
+- The pipeline is the same as I45; no multi-line splitting is exercised anywhere
+  because T66 and rainforest each carry a single result segment per row.
 
 Label source: assistant blind judges on outputs; src is authored test input.

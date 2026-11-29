@@ -54,11 +54,13 @@ The same result-only core + state assembly was run on all 45 T66 prompts:
   range; the pipeline is a real gain on unseen scenes, but absolute success is
   still low and world-dependent.
 
-## Per-result-line rewriting (I45)
+## Single-sentence rewriting (I45)
 
-Rewrite each settlement result **one line at a time** with a strict “rewrite this
-sentence only” prompt, then join the rewritten lines and pad with state
-sentences (`assemble_lines.py`):
+Rewrite each settlement result with a strict “rewrite this sentence only” prompt
+(T66 has one result line per row, so one prompt per row), then join the
+rewritten lines and pad with state sentences (`assemble_lines.py`). The gain vs
+D/G comes from splitting “sentence rewrite” from “length padding” and tightening
+the rewrite prompt, not from splitting multiple result lines.
 
 - Length: **32/45 in 85–100**.
 - Blind judge: **26/45 accept** (market 9/15, sea 5/15, station 12/15); reject
