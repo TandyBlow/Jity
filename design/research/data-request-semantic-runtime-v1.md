@@ -45,3 +45,9 @@
 
 - 委派决策：见 `S59-delegation-label-request-and-answer-protocol.md`。100–200 行未标注输入（场景组 × 条件变体），标签 accept/refuse/counter/delay + 理由 + counter 目标；80/20 场景分组、30 行盲双标；不得复述 S39 规则表。
 - told/read/heard/delegation 知识的产出协议见 `S58-told-knowledge-protocol.md`：results/task 模型输出结构化 `knowledge[]`，程序只做 id/角色范围校验；该字段的模型输出能力仍需评测与数据。
+
+## 盲结局与自然解析请求表（2026-11-29）
+
+- `artifacts/goal/action-value-v1/blind-outcome-sheet.jsonl`：120 行任务动作（40 achieved/40 partial/40 failed+blocked 抽样），字段只有 actor/actionText/taskGoal/scene，无结算标签、无 outcome；请数据 Agent 独立标注任务进展 advanced/partial/none，并做 30 行盲双标，报告与结算标签的 kappa/每类 P/R。
+- `artifacts/goal/parse-v1/data-request-natural.jsonl`：180 行自然输入，四个切片 condition/intent_change/negation/reference 各 45，含 worldId、context（地点/在场/可见物品/相邻地点/事实）与 requiredFields，无标签；请按 S43 ActionStructure 字段独立标注（复合/条件/否定/指代/隐含目标/意图变化），测试集按世界/场景另建。
+- 对应协议分别见 `S59-delegation-label-request-and-answer-protocol.md`（委派）与 S48/S43 的字段说明。

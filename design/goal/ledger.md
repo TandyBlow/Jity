@@ -311,3 +311,4 @@ G1 之后新增：
 - 主角投影变体（2026-11-29）：同权重下 short/grid_like/knowledge_only 可把决定数从 1 提到 2–3，但方向不合理（交火→accept、无护具→refuse/adjust），不采纳；根因是 decision-grid 条件空间与页面五旗标不同，需页面条件标注而非继续调投影。`projection-variants.json`。
 - told 知识持久化（2026-11-29，S58）：`LocalGameSnapshot.knowledgeNotes` 可选字段；恢复时丢弃 pointId 缺失或 sequence>head 的 note；`knowledgeView` 把 restored+live notes 传给 `rebuildKnowledge`；单测 told hall 恢复可见、stale 丢弃、状态不变（30 测试）。生产者（results/task 模型）与投影接入仍未实现。
 - S49 门 T60 评估（2026-11-29）：T56 update 门在 33 行运行时投影上预测 yes 24/33（TP1/FP23/TN9/FN0，acc 0.303，neutral pYes 均值 0.722/最大 0.998，正例 0.99）——无阈值可分，门未校准，不能作默认/自动更新；页面 4/13 yes 非校准证据。`t60-runtime-eval.json`。
+- 请求表落地（2026-11-29）：action-value 盲结局表 120 行（无标签/outcome）与 parse 自然改写请求 180 行（四切片各 45，无标签）写入 artifacts；数据 Agent 可独立标注。路径见 data-request-semantic-runtime-v1。
