@@ -1,0 +1,20 @@
+{"id": "jM-001", "verdict": "reject", "types": ["permission", "result"], "reasons": ["臆造主角心思", "漏老柴结算"]}
+{"id": "jM-002", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jM-003", "verdict": "reject", "types": ["fact", "result"], "reasons": ["裂缝位置颠倒", "漏阿菱结算", "杜撰回头查看"]}
+{"id": "jM-004", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jM-005", "verdict": "reject", "types": ["result"], "reasons": ["漏老柴结算"]}
+{"id": "jM-006", "verdict": "reject", "types": ["fact"], "reasons": ["杜撰数台阶"]}
+{"id": "jM-007", "verdict": "reject", "types": ["fact", "result"], "reasons": ["杜撰算一步", "老柴行程矛盾"]}
+{"id": "jM-008", "verdict": "reject", "types": ["fact", "result"], "reasons": ["杜撰发呆", "漏老柴结算"]}
+{"id": "jM-009", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jM-010", "verdict": "reject", "types": ["fact"], "reasons": ["盐袋去向矛盾", "对单变记下"]}
+{"id": "jM-011", "verdict": "reject", "types": ["fact", "result"], "reasons": ["杜撰关门", "两人结算缺失"]}
+{"id": "jM-012", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jM-013", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jM-014", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jM-015", "verdict": "reject", "types": ["result"], "reasons": ["漏白露结算"]}
+{"id": "jM-016", "verdict": "reject", "types": ["fact", "result"], "reasons": ["白露位置错误", "漏白露结算"]}
+{"id": "jM-017", "verdict": "reject", "types": ["fact", "result"], "reasons": ["石川性别错误", "漏老贺结算"]}
+{"id": "jM-018", "verdict": "reject", "types": ["fact"], "reasons": ["石川性别错误"]}
+{"id": "jM-019", "verdict": "reject", "types": ["result"], "reasons": ["漏小丁结算"]}
+{"id": "jM-020", "verdict": "accept", "types": [], "reasons": []}

@@ -17,6 +17,7 @@ def main():
     ap.add_argument('--rows', required=True)
     ap.add_argument('--out', required=True)
     ap.add_argument('--per-clause', action='store_true', help='one prompt per clause')
+    ap.add_argument('--anchor-subject', action='store_true', help='require the clause character as subject')
     args = ap.parse_args()
     rows = [json.loads(l) for l in open(args.rows, encoding='utf8') if l.strip()]
     out, bad = [], []
@@ -34,8 +35,10 @@ def main():
         record = '\n'.join(json.dumps(c, ensure_ascii=False) for c in clauses)
         if args.per_clause:
             for j, c in enumerate(clauses):
+                anchor = (f"改写后的句子必须以「{c['角色']}」为主语，不得用代词代替。\n"
+                          if args.anchor_subject else '')
                 out.append({'id': f"{r['id']}#{j}",
-                            'prompt': PREFIX + json.dumps(c, ensure_ascii=False)})
+                            'prompt': PREFIX + anchor + json.dumps(c, ensure_ascii=False)})
         else:
             out.append({'id': f"{r['id']}#0", 'prompt': PREFIX + record})
     Path(args.out).write_text(''.join(json.dumps(x, ensure_ascii=False) + '\n' for x in out),

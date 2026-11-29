@@ -1,0 +1,20 @@
+{"id": "jM-001", "verdict": "reject", "types": ["result", "permission"], "reasons": ["遗漏老柴结算", "添加心理活动"]}
+{"id": "jM-002", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jM-003", "verdict": "reject", "types": ["fact", "result"], "reasons": ["船头船尾颠倒", "遗漏阿菱结算"]}
+{"id": "jM-004", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jM-005", "verdict": "reject", "types": ["result"], "reasons": ["遗漏老柴结算"]}
+{"id": "jM-006", "verdict": "reject", "types": ["fact"], "reasons": ["添加收水动作"]}
+{"id": "jM-007", "verdict": "reject", "types": ["fact"], "reasons": ["老柴走完矛盾", "添加算步动作"]}
+{"id": "jM-008", "verdict": "reject", "types": ["fact", "result"], "reasons": ["添加发呆情节", "灯焰与源矛盾", "遗漏老柴结算"]}
+{"id": "jM-009", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jM-010", "verdict": "reject", "types": ["fact"], "reasons": ["明日决定不符", "单据动作失真"]}
+{"id": "jM-011", "verdict": "reject", "types": ["fact", "result"], "reasons": ["全段虚构", "遗漏双方结算"]}
+{"id": "jM-012", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jM-013", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jM-014", "verdict": "reject", "types": ["fact"], "reasons": ["添加井口动作"]}
+{"id": "jM-015", "verdict": "reject", "types": ["result"], "reasons": ["遗漏白露结算"]}
+{"id": "jM-016", "verdict": "reject", "types": ["fact", "result"], "reasons": ["白露位置错误", "添加未支持情节", "遗漏白露结算"]}
+{"id": "jM-017", "verdict": "reject", "types": ["result"], "reasons": ["遗漏老贺结算"]}
+{"id": "jM-018", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jM-019", "verdict": "reject", "types": ["result"], "reasons": ["遗漏小丁结算"]}
+{"id": "jM-020", "verdict": "accept", "types": [], "reasons": []}
