@@ -10,7 +10,7 @@
 | T35 意图保持（80 行） | `micro/protagonist.ts` 自主决策 | 已采用为校验 | 新增 `preservesIntent`：风格调整必须保留玩家声明的动作（锁门 → “先检查门锁，再按你说的做：踹开锁着的木门”）；条件驱动的救援/绕行显式标 false（意图被转向，不是风格替换）。单测覆盖真/假两例。 |
 | T38 开放语义（60 行，5 现象） | 解析模型（尚无专用头） | 暂作回归集 | 模板句、标签由构造保证，没有自然改写；只能测否定范围/复合顺序/条件触发/代词绑定。需第二层自然表达后再训练。 |
 | T29 人格契约（84 行，11 有效） | S36 人格账本 | 暂不训练 | 有效行只有 11，不能训练；可作为契约回归。S36 已有自己的阈值/衰减/配对测试。 |
-| T39 人格持续/替换/移除/恢复（24 序列） | S36 人格账本 | 下一步接入 | 有状态机验证器，适合测 S36 的 3 点强化、6 点衰减与 supersede 历史；先跑序列对照。 |
+| T39 人格持续/替换/移除/恢复（24 序列） | S36 人格账本 | 已接入 | `personality-persistence.test.ts` 把 24 条序列逐步作为 point delta 跑 `applyPoint`：24/24 通过（persist/replace/remove/recovery）；唯一适配是移除步骤的合成 change id 不计入最终集合。 |
 | T30 理智契约 v2（66/198） | `transport.ts` 提交校验 | 采用为契约回归 | 66 条合法含 sanity-alone，与 S35/S37 一致；198 条违规覆盖越界/缺项/重复/多属主。 |
 | T31 理智策略种子（48 行） | S37 事件严重度 | 不训练 | 报告自述未验证，数值是设计区间；先拿真实结果验证或由数据 Agent 重标。 |
 | 跨回合任务支撑（114） | goal-verifier 跨回合 | 下一步接入 | 排除 16 条 test-scenario；用真实回合支撑测多回合累计。 |
@@ -33,7 +33,7 @@
 ## 下一步实验
 
 1. T38 模板训练 → 在 24 条 v2-conditional 与 50 条真实标注上做跨集测试，报告否定/条件/指代切片。
-2. T39 24 序列跑 S36 账本状态机，检查强化/衰减/恢复。
+2. ~~T39 24 序列跑 S36 账本状态机~~（已完成，24/24）。
 3. 跨回合任务支撑 114 条跑 goal-verifier 的跨回合路径。
 
-**Artifacts.** `train_support_head.py`（pair 项）、`micro/protagonist.ts`（preservesIntent）、本文件；T07/T35/T38/T29/T30/T31/T39。
+**Artifacts.** `train_support_head.py`（pair 项）、`micro/protagonist.ts`（preservesIntent）、`micro/personality-persistence.test.ts`、本文件；T07/T35/T38/T29/T30/T31/T39。
