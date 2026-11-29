@@ -104,7 +104,7 @@ def params_of(net):
     return sum(p.numel() for p in net.parameters())
 
 
-def run_family(family, cfg, train, test, device, length_control=False):
+def run_family(family, cfg, train, test, device, length_control=False, ins_threshold=0.5):
     bos, eos = 1, 2
     chars = sorted({c for r in train for c in r['src'] + r['tgt']})
     vocab = {c: i + 3 for i, c in enumerate(chars)}
@@ -166,7 +166,7 @@ def run_family(family, cfg, train, test, device, length_control=False):
                 dprob = dlogit[0, :len(ids)].sigmoid()
                 probs = ilogit[0, :len(ids)].softmax(-1)
                 conf, ip = probs.max(-1)
-                insertions = [ins_list[tok - 1] if tok and float(conf[k]) >= 0.5 else ''
+                insertions = [ins_list[tok - 1] if tok and float(conf[k]) >= ins_threshold else ''
                               for k, tok in enumerate(ip.tolist())]
                 if length_control:
                     target = max(1, round(intercept + slope * len(r['src'])))
@@ -329,6 +329,7 @@ def main():
     ap.add_argument('--e2e', default=None)
     ap.add_argument('--holdout', default=None)
     ap.add_argument('--length-control', action='store_true')
+    ap.add_argument('--ins-threshold', type=float, default=0.5)
     args = ap.parse_args()
     ROOT_DATA = args.data
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -344,7 +345,7 @@ def main():
         cfg = CONFIGS[name]
         for family in args.families.split(','):
             torch.manual_seed(0)
-            res = run_family(family, cfg, train, test, device, args.length_control)
+            res = run_family(family, cfg, train, test, device, args.length_control, args.ins_threshold)
             res['size'] = name
             # 段落指标：同一 point 的测试子句按顺序拼接，比较整段
             by_point = {}
