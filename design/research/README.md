@@ -134,4 +134,5 @@ Artifacts     evidence files, manifests, commits
 | N52 | HPC comparison: 192K free-generation seq2seq reaches 0.930 (25/32 exact), tagger 0.875, copy 0.786; 5M/10M collapse | done |
 | N53 | Paragraph demo with oracle grouping: 0.915-0.930 paragraph similarity; long-clause decode loops remain | done |
 | T02 | Cross-world transfer: grouping AUC 0.56-0.65, projection covers 4/37 clauses, two references disagree on 27% of merges | done |
+| T01 | Entity-renaming probe: env head name-robust (0.955/0.962, 1.9% flips); info flips 3.4-11.5%; renaming augmentation loses to a same-size duplication control | done |
 | status 2026-11-29 | Goal completion checklist with evidence and open items | done |
