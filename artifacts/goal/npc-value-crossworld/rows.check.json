@@ -1,0 +1,12 @@
+{
+ "rows": 60,
+ "worlds": {
+  "ship": 20,
+  "polar": 20,
+  "inn": 20
+ },
+ "candidates": 180,
+ "reasonable1": 60,
+ "problemCount": 0,
+ "problems": []
+}

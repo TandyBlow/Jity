@@ -132,6 +132,8 @@ ENTRIES = [
      'train 31 / test 9 (grouped by source file)', '40 real-action sets/120 candidates; real chosen 18/40; blind best 16/20, worst 20/20'),
     ('npc-value-scale-sets', 'artifacts/goal/npc-value-scale/rows.jsonl', 'semantic', 'dragon',
      'train 63 / test 17 (grouped by source file)', '80 real-action sets/240 candidates; real chosen 10/80; scale-only held-out 0.882; blind best 11/12, worst 12/12'),
+    ('npc-value-crossworld-sets', 'artifacts/goal/npc-value-crossworld/rows.jsonl', 'semantic', 'crossworld-3',
+     'test-only; never train', '60 sets/180 candidates; drill-world scale-only transfer 0.467 vs lexical 0.567'),
     ('new-scene-narration', 'artifacts/goal/new-scene-narration/rows.jsonl', 'narration', 'new-3worlds',
      'train-only; never eval', '45 points, 3 new worlds, 86-94 chars; checker 24/45 result_unbound; blind 15/15 after fixes'),
     ('decision-grid-crossworld-rows', 'artifacts/goal/decision-grid-crossworld/rows.jsonl', 'semantic', 'crossworld-3',
@@ -353,6 +355,8 @@ def main():
                                             encoding='utf8') if l.strip()]
     nvs_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/npc-value-scale/rows.jsonl',
                                             encoding='utf8') if l.strip()]
+    nvcw_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/npc-value-crossworld/rows.jsonl',
+                                             encoding='utf8') if l.strip()]
     ns_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/new-scene-narration/rows.jsonl',
                                            encoding='utf8') if l.strip()]
     dgc_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/decision-grid-crossworld/rows.jsonl',
@@ -503,6 +507,9 @@ def main():
         {'check': 'T70 scaled NPC sets / candidates / real chosen',
          'result': f'{len(nvs_rows)}/{sum(len(r["candidates"]) for r in nvs_rows)}/'
                    f'{sum(1 for r in nvs_rows if r["choice"] == r["realAction"])}'},
+        {'check': 'T71 crossworld NPC sets / worlds / reasonable1',
+         'result': f'{len(nvcw_rows)}/{len({r["world"] for r in nvcw_rows})}/'
+                   f'{sum(1 for r in nvcw_rows for c in r["candidates"] if c["reasonable"] == 1)}'},
         {'check': 'T66 new-scene rows / worlds / total chars',
          'result': f'{len(ns_rows)}/{len({r["world"] for r in ns_rows})}/'
                    f'{sum(len(r["tgt"]) for r in ns_rows)}'},

@@ -1,0 +1,31 @@
+{
+ "scaleOnly": {
+  "polar": 0.5,
+  "inn": 0.5,
+  "ship": 0.4,
+  "all": 0.467,
+  "trainSets": 63
+ },
+ "scalePlusReal": {
+  "polar": 0.5,
+  "inn": 0.5,
+  "ship": 0.35,
+  "all": 0.45,
+  "trainSets": 94
+ },
+ "baseOnly": {
+  "polar": 0.5,
+  "inn": 0.65,
+  "ship": 0.45,
+  "all": 0.533,
+  "trainSets": 79
+ },
+ "lexical": {
+  "polar": 0.7,
+  "inn": 0.4,
+  "ship": 0.6,
+  "all": 0.567
+ },
+ "chance": 0.3333333333333333,
+ "rows": 60
+}

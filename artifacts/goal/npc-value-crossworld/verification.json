@@ -1,0 +1,20 @@
+{
+ "rows": 60,
+ "candidates": 180,
+ "sample": 12,
+ "best": 9,
+ "worst": 11,
+ "bestDisagreements": [
+  "nvc-polar-004",
+  "nvc-ship-007",
+  "nvc-ship-015"
+ ],
+ "probe": {
+  "scaleOnly": 0.467,
+  "scalePlusReal": 0.45,
+  "baseOnly": 0.533,
+  "lexical": 0.567,
+  "chance": 0.333
+ },
+ "method": "12 sets, 4 per world, by sha256(id); fresh assistant; candidate order shuffled"
+}

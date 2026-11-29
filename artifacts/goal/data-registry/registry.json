@@ -661,6 +661,17 @@
    "note": "80 real-action sets/240 candidates; real chosen 10/80; scale-only held-out 0.882; blind best 11/12, worst 12/12"
   },
   {
+   "name": "npc-value-crossworld-sets",
+   "path": "artifacts/goal/npc-value-crossworld/rows.jsonl",
+   "task": "semantic",
+   "world": "crossworld-3",
+   "split": "test-only; never train",
+   "rows": 60,
+   "bytes": 55191,
+   "sha256": "a1ba35d0390a2bc1b516060a7c42af563e70d4527b880e2a41ee4b34f272a99d",
+   "note": "60 sets/180 candidates; drill-world scale-only transfer 0.467 vs lexical 0.567"
+  },
+  {
    "name": "new-scene-narration",
    "path": "artifacts/goal/new-scene-narration/rows.jsonl",
    "task": "narration",
@@ -1136,6 +1147,10 @@
   {
    "check": "T70 scaled NPC sets / candidates / real chosen",
    "result": "80/240/10"
+  },
+  {
+   "check": "T71 crossworld NPC sets / worlds / reasonable1",
+   "result": "60/3/60"
   },
   {
    "check": "T66 new-scene rows / worlds / total chars",

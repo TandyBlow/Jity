@@ -1,0 +1,32 @@
+{
+ "minRows": 50,
+ "maxRows": 70,
+ "idPrefix": "nvc-",
+ "fields": {
+  "id": "str",
+  "world": "str",
+  "actorName": "str",
+  "goal": "str",
+  "context": "str",
+  "candidates": "list",
+  "candidates[].action": "str",
+  "candidates[].reasonable": "int",
+  "candidates[].executable": "int",
+  "candidates[].taskGain": "int",
+  "candidates[].risk": "int",
+  "candidates[].reason": "str",
+  "choice": "str",
+  "choiceReason": "str",
+  "role": "str"
+ },
+ "enums": {
+  "world": ["polar", "inn", "ship"],
+  "role": ["test-only"]
+ },
+ "ranges": {
+  "candidates[].reasonable": [1, 5],
+  "candidates[].executable": [1, 5],
+  "candidates[].taskGain": [1, 5],
+  "candidates[].risk": [1, 5]
+ }
+}
