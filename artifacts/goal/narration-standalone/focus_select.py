@@ -27,6 +27,28 @@ def clauses(facts):
     return [c.strip() for c in re.split(r'[。；]', facts) if c.strip()]
 
 
+def sentences(facts):
+    return [s.strip() for s in re.split(r'。', facts) if s.strip()]
+
+
+def result_block(facts):
+    """Whole result sentences: outcome markers live in separate fragments."""
+    if '这一回合的结算结果：' not in facts:
+        return []
+    tail = facts.split('这一回合的结算结果：', 1)[1]
+    tail = re.split(r'时间到了', tail, 1)[0]
+    return [s.strip() for s in tail.split('。') if s.strip()]
+
+
+def npc_lines(facts, protagonist, introduced):
+    out = []
+    for s in sentences(facts):
+        if any(n in s for n in NAMES if n != protagonist) and '也在' in s:
+            out.append(s if s not in introduced else s.split('，')[0] + '。')
+            introduced.add(s)
+    return out
+
+
 def turn_type(action, result):
     text = action
     for name, pat in TYPES:
@@ -36,50 +58,39 @@ def turn_type(action, result):
 
 
 def select(facts, ttype, introduced, protagonist='路明非'):
-    out, skipped = [], 0
-    action = next((c for c in clauses(facts) if c.startswith('玩家这回合')), '')
+    out = []
+    action = next((s for s in sentences(facts) if s.startswith('玩家这回合')), '')
+    if action:
+        out.append(action)
+    results = result_block(facts)
     if ttype == 'ask':
-        out.append(action)
-        for c in clauses(facts):
-            if c.startswith('这一回合的结算结果'):
-                out.append(c)
-        # 对话对象：在场人物名 + 是否有识别带之类的可见标记
-        for c in clauses(facts):
-            if any(n in c for n in NAMES if n != protagonist) and ('也在' in c):
-                out.append(c if c not in introduced else c.split('，')[0] + '。')
-                introduced.add(c)
+        out.extend(results)
+        out.extend(npc_lines(facts, protagonist, introduced))
     elif ttype == 'observe':
-        out.append(action)
-        out.extend(c for c in clauses(facts) if c.startswith('这一回合的结算结果') or c.startswith('看清了'))
-        for c in clauses(facts):
-            if any(n in c for n in NAMES if n != protagonist) and ('也在' in c):
-                out.append(c if c not in introduced else c.split('，')[0] + '。')
-                introduced.add(c)
+        # 观察结果也以“看清了”句出现，单独保留
+        out.extend(s for s in sentences(facts) if s.startswith('看清了'))
+        out.extend(results)
+        out.extend(npc_lines(facts, protagonist, introduced))
     elif ttype == 'wait':
-        out.append(action)
-        out.extend(c for c in clauses(facts) if c.startswith('这一回合的结算结果'))
+        out.extend(results)
     elif ttype == 'check':
-        out.append(action)
         keys = [k for k in ('护目镜', '识别带', '弹匣', '背心', '胸袋') if k in action]
-        for c in clauses(facts):
-            if any(k in c for k in keys) and '路线图' not in c:
-                if any(n in c for n in NAMES if n != protagonist) and '也在' in c:
-                    out.append(c if c not in introduced else c.split('，')[0] + '。')
-                else:
-                    out.append(c)
+        for s in sentences(facts):
+            if s.startswith(('玩家这回合', '这一回合', '时间到了')) or '路线图' in s:
+                continue
+            if any(k in s for k in keys) and not (any(n in s for n in NAMES if n != protagonist) and '也在' in s):
+                out.append(s)
+        out.extend(results)
+        out.extend(npc_lines(facts, protagonist, introduced))
     elif ttype == 'move':
-        out.append(action)
-        out.extend(c for c in clauses(facts) if c.startswith('这一回合的结算结果'))
-        for c in clauses(facts):
-            if re.search(r'现在在', c) and c not in introduced:
-                out.append(c)
-                introduced.add(c)
-            elif any(n in c for n in NAMES if n != protagonist) and ('也在' in c) and c not in introduced:
-                out.append(c.split('，')[0] + '。') if False else out.append(c)
-                introduced.add(c)
+        out.extend(results)
+        for s in sentences(facts):
+            if '现在在' in s and s not in introduced:
+                out.append(s)
+                introduced.add(s)
+        out.extend(npc_lines(facts, protagonist, introduced))
     else:
-        out.append(action)
-        out.extend(c for c in clauses(facts) if c.startswith('这一回合的结算结果'))
+        out.extend(results)
     if not out:
         out = clauses(facts)[:2]
     seen, uniq = set(), []
