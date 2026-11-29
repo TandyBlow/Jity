@@ -49,6 +49,10 @@ export interface GameModelOptions {
   /** Evaluation arm: one worked example in the instruct brief. The shipped
    * default has no example; the page exposes it only through the URL query. */
   narrationFewShot?: boolean;
+  /** 2026-11-29 architecture rule: program prose is a control arm only, never
+   * the product fallback. When false (default) a failed narration returns
+   * empty with an error instead of a factualNarration draft. */
+  allowProgramNarration?: boolean;
   /** Evaluation arm (D-022): drop the location look, room items and other
    * characters' appearance from the brief. Same instructions, less material for
    * the writer to recite or move between characters. */
@@ -710,11 +714,10 @@ export class LocalGameModel implements WorldModelPort {
       }
     }
     if (consistency.length) {
-      // One repair call with the explicit contradiction. A program draft is
-      // only the last resort; the product path prefers model prose.
-      const draftForRepair = factualNarration(before, delta, after, view, playerInput, resultsText);
+      // One repair call with the explicit contradiction, fed the fact brief
+      // (never a program-written draft).
       const repair = `你是中文小说作者。把下面这段已经结算的事实改写成 2 到 3 句第三人称正文；不得改变事实，不得新增人物、动作、物品或去向，不得写与事实相反的在场或缺席。
-事实：${draftForRepair}
+事实：${brief.brief}
 正文：`;
       try {
         const repaired = await this.narrationEngine.complete(
@@ -738,19 +741,33 @@ export class LocalGameModel implements WorldModelPort {
       }
     }
     if (consistency.length) {
-      const draft = factualNarration(before, delta, after, view, playerInput, resultsText);
-      this.options.onNarrationEvidence?.({ pointId, stateConsistencyRejected: consistency, replacedWith: 'draft' });
-      this.options.onNarrationDebug?.({ pointId, raw, text: draft, rawAttempts: [raw], prompt: brief.prompt, violations: consistency.map((row) => row.kind) });
+      if (this.options.allowProgramNarration) {
+        const draft = factualNarration(before, delta, after, view, playerInput, resultsText);
+        this.options.onNarrationEvidence?.({ pointId, stateConsistencyRejected: consistency, replacedWith: 'draft' });
+        this.options.onNarrationDebug?.({ pointId, raw, text: draft, rawAttempts: [raw], prompt: brief.prompt, violations: consistency.map((row) => row.kind) });
+        this.options.onTask?.('narration', key, {
+          ms: performance.now() - started, fallback: true, error: 'state_consistency_violation', raw: draft,
+          promptChars: brief.prompt.length, source: 'fallback',
+        });
+        this.options.onNarrationComplete?.({
+          pointId, raw: draft,
+          completion: { raw: draft, finishReason: 'stop', firstTokenMs: null, wallMs: performance.now() - started },
+          fallback: true, source: 'program', segments: [],
+        });
+        return { value: draft as unknown as Json, raw: draft, ms: performance.now() - started, fallback: true, error: 'state_consistency_violation' };
+      }
+      this.options.onNarrationEvidence?.({ pointId, stateConsistencyRejected: consistency, replacedWith: 'none' });
+      this.options.onNarrationDebug?.({ pointId, raw, text: '', rawAttempts: [raw], prompt: brief.prompt, violations: consistency.map((row) => row.kind) });
       this.options.onTask?.('narration', key, {
-        ms: performance.now() - started, fallback: true, error: 'state_consistency_violation', raw: draft,
-        promptChars: brief.prompt.length, source: 'fallback',
+        ms: performance.now() - started, fallback: true, error: 'state_consistency_violation', raw: '',
+        promptChars: brief.prompt.length, source: 'model',
       });
       this.options.onNarrationComplete?.({
-        pointId, raw: draft,
-        completion: { raw: draft, finishReason: 'stop', firstTokenMs: null, wallMs: performance.now() - started },
-        fallback: true, source: 'program', segments: [],
+        pointId, raw: '',
+        completion: { raw, finishReason: 'stop', firstTokenMs: null, wallMs: performance.now() - started },
+        fallback: true, source: 'model', segments: [],
       });
-      return { value: draft as unknown as Json, raw: draft, ms: performance.now() - started, fallback: true, error: 'state_consistency_violation' };
+      return { value: '' as unknown as Json, raw, ms: performance.now() - started, fallback: true, error: 'state_consistency_violation' };
     }
     const empty = text.trim().length === 0;
     this.options.onNarrationDebug?.({ pointId, raw, text, rawAttempts: [raw], prompt: brief.prompt });
@@ -794,21 +811,27 @@ export class LocalGameModel implements WorldModelPort {
     };
     const sceneNamesList = sceneNames(after, view);
 
-    // Publish the settled draft the moment narration starts: the player reads a
-    // true scene at once, and each accepted beat replaces its own draft line as
-    // it streams in.
-    this.options.onNarrationProgress?.({ pointId, raw: draft, elapsedMs: performance.now() - started });
+    // The program draft is a control-only path (2026-11-29 rule): in the
+    // product it is neither published nor used as a fallback line.
+    const allowProgram = this.options.allowProgramNarration === true;
+    if (allowProgram) {
+      this.options.onNarrationProgress?.({ pointId, raw: draft, elapsedMs: performance.now() - started });
+    }
 
     const beats = this.narrationBeats(after, before, delta, view, playerInput, resultsText);
     if (!beats.length) {
-      this.finishNarration(key, pointId, started, draft, [], draft, []);
-      return { value: draft as unknown as Json, raw: draft, ms: performance.now() - started, fallback: true, error: 'empty_scene' };
+      if (allowProgram) {
+        this.finishNarration(key, pointId, started, draft, [], draft, []);
+        return { value: draft as unknown as Json, raw: draft, ms: performance.now() - started, fallback: true, error: 'empty_scene' };
+      }
+      this.finishNarration(key, pointId, started, '', [], '', ['empty_scene']);
+      return { value: '' as unknown as Json, raw: '', ms: performance.now() - started, fallback: true, error: 'empty_scene' };
     }
 
     const results: BeatResult[] = [];
     const publish = (): void => {
-      const text = results.map((beat) => beat.text || beat.fallback).join('');
-      this.options.onNarrationProgress?.({ pointId, raw: text || draft, elapsedMs: performance.now() - started });
+      const text = results.map((beat) => beat.text || (allowProgram ? beat.fallback : '')).join('');
+      this.options.onNarrationProgress?.({ pointId, raw: text || (allowProgram ? draft : ''), elapsedMs: performance.now() - started });
     };
 
     for (const beat of beats) {
@@ -826,7 +849,7 @@ export class LocalGameModel implements WorldModelPort {
       publish();
     }
 
-    const text = results.map((beat) => beat.text || beat.fallback).join('');
+    const text = results.map((beat) => beat.text || (allowProgram ? beat.fallback : '')).join('');
     const rejected = results.filter((beat) => !beat.text);
     const reason = rejected.length ? [...new Set(rejected.flatMap((beat) => beat.reasons))].join(',') : undefined;
     this.finishNarration(key, pointId, started, text, results, draft, rejected.flatMap((beat) => beat.reasons));

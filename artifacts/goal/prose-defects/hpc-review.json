@@ -1,0 +1,134 @@
+{
+ "train": 714,
+ "real": 112,
+ "runs": [
+  {
+   "size": "0.1M",
+   "params": 99073,
+   "folds": [
+    {
+     "n": 147,
+     "acc": 0.694,
+     "rejectP": 0.954,
+     "rejectR": 0.669,
+     "rejectF1": 0.787,
+     "acceptR": 0.826
+    },
+    {
+     "n": 146,
+     "acc": 0.658,
+     "rejectP": 0.94,
+     "rejectR": 0.634,
+     "rejectF1": 0.757,
+     "acceptR": 0.783
+    },
+    {
+     "n": 145,
+     "acc": 0.669,
+     "rejectP": 0.963,
+     "rejectR": 0.631,
+     "rejectF1": 0.762,
+     "acceptR": 0.87
+    },
+    {
+     "n": 144,
+     "acc": 0.708,
+     "rejectP": 0.944,
+     "rejectR": 0.694,
+     "rejectF1": 0.8,
+     "acceptR": 0.783
+    },
+    {
+     "n": 132,
+     "acc": 0.727,
+     "rejectP": 0.93,
+     "rejectR": 0.727,
+     "rejectF1": 0.816,
+     "acceptR": 0.727
+    }
+   ],
+   "foldMean": {
+    "acc": 0.691,
+    "rejectP": 0.946,
+    "rejectR": 0.671,
+    "rejectF1": 0.784,
+    "acceptR": 0.798
+   },
+   "ood": {
+    "n": 112,
+    "acc": 0.643,
+    "rejectP": 0.833,
+    "rejectR": 0.288,
+    "rejectF1": 0.429,
+    "acceptR": 0.95
+   },
+   "oodByType": {
+    "unknown": 0.64
+   }
+  },
+  {
+   "size": "1M",
+   "params": 618209,
+   "folds": [
+    {
+     "n": 147,
+     "acc": 0.844,
+     "rejectP": 0.853,
+     "rejectR": 0.984,
+     "rejectF1": 0.914,
+     "acceptR": 0.087
+    },
+    {
+     "n": 146,
+     "acc": 0.274,
+     "rejectP": 1.0,
+     "rejectR": 0.138,
+     "rejectF1": 0.243,
+     "acceptR": 1.0
+    },
+    {
+     "n": 145,
+     "acc": 0.297,
+     "rejectP": 0.955,
+     "rejectR": 0.172,
+     "rejectF1": 0.292,
+     "acceptR": 0.957
+    },
+    {
+     "n": 144,
+     "acc": 0.215,
+     "rejectP": 0.9,
+     "rejectR": 0.074,
+     "rejectF1": 0.137,
+     "acceptR": 0.957
+    },
+    {
+     "n": 132,
+     "acc": 0.167,
+     "rejectP": 0.0,
+     "rejectR": 0.0,
+     "rejectF1": 0.0,
+     "acceptR": 1.0
+    }
+   ],
+   "foldMean": {
+    "acc": 0.359,
+    "rejectP": 0.742,
+    "rejectR": 0.274,
+    "rejectF1": 0.317,
+    "acceptR": 0.8
+   },
+   "ood": {
+    "n": 112,
+    "acc": 0.527,
+    "rejectP": 0.495,
+    "rejectR": 0.962,
+    "rejectF1": 0.654,
+    "acceptR": 0.15
+   },
+   "oodByType": {
+    "unknown": 0.53
+   }
+  }
+ ]
+}
