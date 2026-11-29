@@ -1,0 +1,95 @@
+{
+ "evidenceFiles": 186,
+ "supportRows": 232,
+ "uniqueSupports": 130,
+ "duplicateRatio": 0.4397,
+ "basis": {
+  "cross_turn": 122,
+  "f2": 1,
+  "f3": 2,
+  "f9": 4,
+  "f4": 1
+ },
+ "crossTurnRows": 219,
+ "crossTurnUnique": 122,
+ "tasks": 29,
+ "characters": 12,
+ "conditionKinds": {
+  "action": 31,
+  "decision": 22,
+  "target": 64,
+  "location": 6,
+  "confirmation": 11,
+  "item": 6
+ },
+ "verified": {
+  "yes": 85,
+  "None": 32,
+  "no": 9,
+  "partial": 4
+ },
+ "achievedUnique": 85,
+ "goalMissingUnique": 8,
+ "topRepeated": [
+  {
+   "taskId": "task_nono_squad",
+   "basis": "cross_turn",
+   "text": "路明非把领用台推到墙边。（达到目的）；环境=supply_counter:已被推开",
+   "count": 15
+  },
+  {
+   "taskId": "task_fingel_help",
+   "basis": "cross_turn",
+   "text": "路明非把领用台推到墙边。（达到目的）；环境=supply_counter:已被推开",
+   "count": 15
+  },
+  {
+   "taskId": "task_lu_kit",
+   "basis": "cross_turn",
+   "text": "路明非沿庭院西侧退回服务巷，走进器材棚，到器材笼外找值班员对方。（达到目的）；去向=lu:shed/slot_cage；涉及=qin",
+   "count": 8
+  },
+  {
+   "taskId": "task_lu_kit",
+   "basis": "cross_turn",
+   "text": "路明非走进中央庭院。（达到目的）；去向=lu:yard",
+   "count": 7
+  },
+  {
+   "taskId": "task_lu_route",
+   "basis": "cross_turn",
+   "text": "路明非走进中央庭院。（达到目的）；去向=lu:yard",
+   "count": 7
+  },
+  {
+   "taskId": "task_lu_route",
+   "basis": "cross_turn",
+   "text": "路明非抓住检修盖的拉环把盖子提开，看见下面的短梯和通往钟楼的地下检修通道，决定就走这条有掩护的路线。（达到目的）；环境=hatch_cover:已被提开；信息=hatch_cover:拉环可握",
+   "count": 6
+  },
+  {
+   "taskId": "task_nono_squad",
+   "basis": "cross_turn",
+   "text": "路明非把领用台推到墙边。（达到目的）；环境=supply_counter:已被推开",
+   "count": 6
+  },
+  {
+   "taskId": "task_nono_squad",
+   "basis": "cross_turn",
+   "text": "路明非把领用台推到墙边。（达到目的）；环境=supply_counter:已被推开",
+   "count": 6
+  },
+  {
+   "taskId": "task_lu_goggles",
+   "basis": "cross_turn",
+   "text": "路明非拿起护目镜。（达到目的）；路明非检查了镜片是否有裂纹；路明非把护目镜戴好。（达到目的）",
+   "count": 4
+  },
+  {
+   "taskId": "task_lu_kit",
+   "basis": "cross_turn",
+   "text": "路明非走进器材棚，翻看器材领用簿。（达到目的）；去向=lu:shed",
+   "count": 3
+  }
+ ]
+}

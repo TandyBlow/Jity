@@ -208,6 +208,17 @@
    "bytes": 64012,
    "sha256": "8b6784dacab6162c94e556ec9938761a7d9d2ff3b2f97f8f56584f933b147a10",
    "note": "166 of the clean actions with structured.category"
+  },
+  {
+   "name": "task-cross-turn",
+   "path": "artifacts/goal/task-cross-turn/task-cross-turn.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "training/eval-view",
+   "rows": 130,
+   "bytes": 63129,
+   "sha256": "3df5e361aa2cd279c0e6c8deeb935bf104b3728894c0526e5f2955f8882251b0",
+   "note": "130 unique task supports, 122 cross_turn; verifier labels joined"
   }
  ],
  "checks": [

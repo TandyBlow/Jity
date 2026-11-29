@@ -49,6 +49,8 @@ ENTRIES = [
      'eval/training-view', '251 clean unique real NPC actions (8,946 rows, 97.1% duplicate)'),
     ('real-actions-structured', 'artifacts/goal/action-realization/real-actions-structured.jsonl', 'semantic', 'dragon',
      'training-view', '166 of the clean actions with structured.category'),
+    ('task-cross-turn', 'artifacts/goal/task-cross-turn/task-cross-turn.jsonl', 'semantic', 'dragon',
+     'training/eval-view', '130 unique task supports, 122 cross_turn; verifier labels joined'),
 ]
 
 
