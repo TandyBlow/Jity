@@ -31,7 +31,7 @@ def stats(text):
 
 def main():
     data = load('focus-annotation.json')
-    folds = {s: load(f'hpc-focus-facts-{s}.json') for s in 'ABECD'}
+    folds = {s: load(f'hpc-focus-32-{s}.json') for s in 'ABFECD'}
     rows = []
     for session in data['sessions']:
         if session['session'] not in folds:
