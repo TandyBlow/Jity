@@ -36,6 +36,7 @@ import { locationName, roomOf, visibleCharacters } from '@/lib/world-engine/loca
 import { loadStaticWorld, StaticWorldError } from '@/lib/world-engine/local/world-loader';
 import { stateDigest } from '@/lib/world-engine/local/state';
 import { STATIC_WORLD_ASSET, STATIC_WORLD_REGISTRATION } from '@/lib/world-engine/local/static-world-registration';
+import { MISTPORT_WORLD_ASSET, MISTPORT_WORLD_REGISTRATION } from '@/lib/world-engine/local/static-world-registration-mistport';
 import type { WorldState } from '@/lib/world-engine/types';
 import styles from './page.module.css';
 import PhoneEvidencePanel from './phone-evidence';
@@ -646,6 +647,15 @@ export default function WorldLocalPage() {
   // W1 experiment arm: structured NPC action candidates + program ranking.
   const [actionSpace] = useState(() => typeof window !== 'undefined'
     && new URLSearchParams(window.location.search).get('action') === 'space');
+  // World title follows the selected static world; the default render matches
+  // SSR and the mistport title is applied after mount to avoid hydration drift.
+  const [worldTitle, setWorldTitle] = useState('龙族 · 自由一日');
+  useEffect(() => {
+    if (typeof window !== 'undefined'
+      && new URLSearchParams(window.location.search).get('world') === 'mistport-research') {
+      setWorldTitle('雾港 · 灯塔灯位');
+    }
+  }, []);
   // Experimental protagonist autonomy: player input is an intent, not a command.
   const [protagonistAutonomy] = useState(() => typeof window !== 'undefined'
     && new URLSearchParams(window.location.search).get('protagonist') === 'autonomy');
@@ -1012,10 +1022,15 @@ export default function WorldLocalPage() {
         // The static world is verified, not merely parsed: asset hash, initial
         // digest, canonical state digest and S0 equality must all match the
         // registration, or the game refuses to start.
-        const assetUrl = new URL(STATIC_WORLD_ASSET, window.location.href).href;
+        // A second static world is selected by URL; both are loaded with the
+        // same strict digest checks. Default stays the dragon world.
+        const secondWorld = new URLSearchParams(window.location.search).get('world') === 'mistport-research';
+        const worldAsset = secondWorld ? MISTPORT_WORLD_ASSET : STATIC_WORLD_ASSET;
+        const worldRegistration = secondWorld ? MISTPORT_WORLD_REGISTRATION : STATIC_WORLD_REGISTRATION;
+        const assetUrl = new URL(worldAsset, window.location.href).href;
         const assetResponse = await fetch(assetUrl, { cache: 'no-store' });
         if (!assetResponse.ok) throw new StaticWorldError('file_hash', `world asset HTTP ${assetResponse.status}`);
-        const world = await loadStaticWorld(await assetResponse.text(), STATIC_WORLD_REGISTRATION);
+        const world = await loadStaticWorld(await assetResponse.text(), worldRegistration);
         const arm = narrationArm.current;
         // 手机默认单引擎 0.6B 兼顾两角色（内存与稳定性）
         const narrationKey: NarrationModelKey = microOnly
@@ -2147,7 +2162,7 @@ export default function WorldLocalPage() {
       <PhoneEvidencePanel />
       <header className={styles.header}>
         <div>
-          <h1 className={styles.title}>龙族 · 自由一日</h1>
+          <h1 className={styles.title}>{worldTitle}</h1>
           <div className={styles.subtitle}>全部在浏览器本地运行 · 服务器只负责存档</div>
         </div>
         <div className={styles.headerActions}>

@@ -17,6 +17,11 @@ export interface ActionDestination {
   slotId: Id | null;
 }
 
+export interface ActionCondition {
+  placeId: Id | null;
+  state: string;
+}
+
 export interface SubAction {
   id: string;
   text: string;
@@ -26,6 +31,13 @@ export interface SubAction {
   destination: ActionDestination | null;
   order: number;
   dependsOn: string[];
+  /** Model-produced open-parse fields (S43). The engine consumes ids and
+   * dependencies; the condition is evidence for the results model. */
+  condition?: ActionCondition | null;
+  negatedObjects?: Id[];
+  reference?: { pronoun: string; antecedentId: Id } | null;
+  intentChange?: 'none' | 'abandon' | 'switch';
+  implicitGoal?: string | null;
 }
 
 export interface ActionStructure {
