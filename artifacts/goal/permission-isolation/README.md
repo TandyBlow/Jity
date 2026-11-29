@@ -117,7 +117,19 @@ so this is evidence of offline snapshot copy + restore and storage divergence,
 not a clean completed-turn fork. Raw record:
 `device-two-browser-2026-11-29.json`.
 
+## Semantic 0.6B path (2026-11-29)
+
+`?narrationModel=semantic` was confirmed: only
+`/models/Qwen3-0.6B-Q4_K_M.gguf` was requested, ready in 28.2 s. One real turn:
+**220.9 s**, first prose 13.3 s, 850–931 characters, 4 committed points,
+IndexedDB revision 102 / digest `978448d6…` restored after reload, 0 page
+errors. The accepted prose copies the fact list almost verbatim, repeats whole
+paragraphs, and leaks "他没有成功" into the body; it is not usable narration.
+
+Raw record: `device-semantic-turn-2026-11-29.json`. `narrationModel` is the
+correct query parameter; `model=semantic` is ignored.
+
 Status: module-level + exception + offline page-shell + session recovery +
-sync/lineage + IndexedDB backend + real model turn/restore + partial
-two-browser restore/divergence recorded; a clean two-browser completed-turn
-fork and a real-stream exception still open.
+sync/lineage + IndexedDB backend + real 1.7B turn/restore + semantic 0.6B
+turn/restore + partial two-browser restore/divergence recorded; a clean
+two-browser completed-turn fork and a real-stream exception still open.
