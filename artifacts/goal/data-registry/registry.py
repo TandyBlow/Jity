@@ -90,6 +90,8 @@ ENTRIES = [
      'eval/regression (program-verified)', '24 rows: 6 chars x persist/replace/remove/recovery'),
     ('npc-action-records', 'artifacts/goal/npc-actions/npc-actions.jsonl', 'semantic', 'dragon',
      'eval/training view (program labels)', '496 unique from 9,485 events; 286 protagonist, 87 with error'),
+    ('me-teacher-batch1', 'artifacts/goal/narration-teacher/me-teacher/batch1.jsonl', 'narration',
+     'harbor-synth', 'train/eval (assistant teacher)', '15 hand-written paragraphs; 15/15 pass the free-text check'),
     ('subtask-contract-rows', 'artifacts/goal/subtask-contract/rows.jsonl', 'semantic', 'dragon',
      'train/eval (program-verified)', '459 rows: 65 valid + 6 real invalid + 388 mutations; 0 label mismatches'),
     ('personality-contract-rows', 'artifacts/goal/personality-contract/rows.jsonl', 'semantic', 'dragon',
@@ -228,6 +230,8 @@ def main():
                                            encoding='utf8') if l.strip()]
     na_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/npc-actions/npc-actions.jsonl',
                                            encoding='utf8') if l.strip()]
+    mt_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/me-teacher/batch1.jsonl',
+                                           encoding='utf8') if l.strip()]
     n_eval = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/eval-samples.jsonl',
                                           encoding='utf8') if l.strip()]
     n_checked = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/teacher-checked.jsonl',
@@ -294,6 +298,7 @@ def main():
          'result': f'{len(pp_rows)}/{len({r["scenario"] for r in pp_rows})}'},
         {'check': 'T40 NPC action rows / sources',
          'result': f'{len(na_rows)}/{len({r["actionSource"] for r in na_rows})}'},
+        {'check': 'T42 assistant teacher rows', 'result': f'{len(mt_rows)}'},
     ]
     out = {'datasets': entries, 'checks': checks}
     (HERE / 'registry.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')

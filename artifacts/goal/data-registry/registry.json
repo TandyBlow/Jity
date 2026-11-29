@@ -430,6 +430,17 @@
    "note": "496 unique from 9,485 events; 286 protagonist, 87 with error"
   },
   {
+   "name": "me-teacher-batch1",
+   "path": "artifacts/goal/narration-teacher/me-teacher/batch1.jsonl",
+   "task": "narration",
+   "world": "harbor-synth",
+   "split": "train/eval (assistant teacher)",
+   "rows": 15,
+   "bytes": 4134,
+   "sha256": "f2ff3c2e08b1f44d9e3270b662d5550e3b259f7367aaf758c9088be1511e75f3",
+   "note": "15 hand-written paragraphs; 15/15 pass the free-text check"
+  },
+  {
    "name": "subtask-contract-rows",
    "path": "artifacts/goal/subtask-contract/rows.jsonl",
    "task": "semantic",
@@ -658,6 +669,10 @@
   {
    "check": "T40 NPC action rows / sources",
    "result": "496/3"
+  },
+  {
+   "check": "T42 assistant teacher rows",
+   "result": "15"
   }
  ]
 }

@@ -29,13 +29,14 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Multi-reference protocol | `artifacts/goal/multi-reference/` | Report the second-reference band beside every grouping arm (64/99 agree; same-world 45/73). |
 | Narration expansion | `artifacts/goal/narration-expansion/batch{1,2,3,4}.json` | 13 new points + 3 second refs, 88 clauses, 0 N16 problems; avoid the truncated `:1` points; dedupe 6 repeated clauses. |
 | Synthetic-scene set | `artifacts/goal/synthetic-narration/` | **Train-only**; 4 points/19 clauses in a new scene, 0 N16 problems; use only to test transfer on mistport, never as eval. |
+| Assistant teacher | `artifacts/goal/narration-teacher/me-teacher/` | 15 hand-written paragraphs (t072–t086), 15/15 pass the free-text check; product SFT rows included; batch 1. |
 | Teacher narration batch 1+2 | `artifacts/goal/narration-teacher/` | 69 teacher (53/16) + 212 self (183/29). Same-round A2: harbor 0.410, drill 0.818; +26 → 0.866/0.820; +53 s0/s1 → 0.891/0.900 (check 13/15), drill 0.803/0.811 (T26). Mistport 0.560→0.819/0.864, 8/8 both seeds (T28). 0.86M probe fails (T32). C arm 0.904/16-16 harbor (T36). 0.5M tagger two seeds: harbor 0.599→0.781 / 0.545→0.792, drill E up (T37). `scale-pairs-harbor.jsonl` in narration-data format. |
 | Scenario tags | `artifacts/goal/data-registry/scenario-tags.json` | Keep sc01-08 semantic test-only; proposed policy included. |
 | Permission isolation | `artifacts/goal/permission-isolation/` | Module-level purity test executed: 5 adversarial texts leave committed reads and packet byte-identical (1 test passed). Page/IndexedDB and exception paths still need the product suite. |
 
 ## Shared
 
-- Data registry: `artifacts/goal/data-registry/registry.json` (47 entries, sha256,
+- Data registry: `artifacts/goal/data-registry/registry.json` (48 entries, sha256,
   isolation checks). Re-run `registry.py` after any data edit.
 - Synthesis: `design/research/synthesis-2026-11-29-third-lane.md`.
 - Do not train on any `test-scenario` row; do not treat proposer/model labels as
