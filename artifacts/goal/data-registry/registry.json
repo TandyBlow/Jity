@@ -375,6 +375,17 @@
    "note": "29 rows; 3 actions held out"
   },
   {
+   "name": "sanity-real-s35",
+   "path": "artifacts/goal/sanity-real-s35/transitions.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "baseline (rule-generated, not gold)",
+   "rows": 24,
+   "bytes": 3995,
+   "sha256": "65601bcf57a03f5fedf5e581913a764de55beb1ee529bb3e197e86d726ce4b8b",
+   "note": "24 real page sanity transitions; +1/-2 only (S35 rule)"
+  },
+  {
    "name": "subtask-contract-rows",
    "path": "artifacts/goal/subtask-contract/rows.jsonl",
    "task": "semantic",
@@ -583,6 +594,10 @@
   {
    "check": "T33 self narration kept / train+eval and action overlap",
    "result": "212/183+29; 0"
+  },
+  {
+   "check": "T34 real sanity transitions / deltas",
+   "result": "24; [-2, 1]"
   }
  ]
 }

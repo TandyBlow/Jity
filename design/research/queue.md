@@ -26,7 +26,7 @@ Date: 2026-11-29.
 | Subtask generation corpus | done | T15: 71 unique; 63/71 action/command-like (88.7%), only 6 clean goal candidates, parents resolve 71/71; failure/guard data. |
 | Subtask contract set | done | T27: 65 valid + 6 real invalid + 388 mutations, validator 0 mismatches; owner/parent/copy/echo guard rows. |
 | Personality/sanity corpus | done (partial) | T16: 29 unique, 18 clean; 6 prompt echoes, 5 knowledge-like. T29: guard rules leave 11 valid of 29; 84-row program-verified contract set. |
-| Sanity channel | S35 independent + v2 contract + policy seed | T21 real 257 recalcs; T22 teacher 20/33; T24 probe 6.17 vs 9.50; T25 legacy; T30 v2 66 valid + 198 violations; T31 48 design-range rows. Next: implement the new policy and validate on S35/S33 runs. |
+| Sanity channel | S35 real changes + v2 contract + policy seed | T34: 24 real transitions (+1/-2 only, rule baseline). T22 teacher 20/33; T24 probe 6.17 vs 9.50; T30 v2 66/198; T31 48 design-range rows. Next: compare the new policy on the same six turns. |
 | Narration training-data expansion | batch 1-4 done | T18: 13 new points + 3 second refs, 88 clauses, all checker 0; 6 duplicate clause texts to dedupe; truncated-result points flagged; next batch needs new scenes. |
 | Synthetic-scene narration training set | seed ready | T19: 4 program-constructed points/19 clauses in a new scene, 0 N16 problems; train-only; next: train with vs without, evaluate on mistport (test-only). |
 | Teacher narration at scale | 69 teacher + 212 self; A/B + cross-world positive; micro negative | T26: harbor 0.417→0.891; T28 mistport 0.531→0.819; T33 212 self passes; T32 0.86M probe fails (0.357 vs copy 0.693). Next: micro-model experiments with their tagger, human rating. |
