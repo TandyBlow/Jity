@@ -45,7 +45,8 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Runtime defect pairs (T62) | `artifacts/goal/prose-runtime-matched/` | 30 same-base pairs on real accepted runtime prose (6 per type); similarity mean 0.944 / min 0.862; blind side 30/30, type 28/30 (negation/unsettled boundary). Use for review training/eval; keep separate from natural rejected rows. |
 | New-scene narration (T66) | `artifacts/goal/new-scene-narration/` | 45 train-only points in 3 new worlds (sea/station/market), targets 86–94 chars in product `src` format; consumer checker 24/45 `result_unbound` (natural failure cues not in its list); blind 15/15 after 4 fixes. For `scale-pairs` training, not eval. |
 | Product model new-scene eval (T72) | `artifacts/goal/model-eval-newscene/` | 1.7B v3 on T66 new scenes: default 1/18 fact, 1/18 length; single-sentence rewrite + state assembly on all 45: **26/45 facts, 32/45 length, 20/45 joint (44%)**, permission 0; blinded re-judge 23/45 and 17/45; same-prompt rerun 22/45 and 16/45 (T74). The gain is from splitting rewrite from length padding, not from splitting result lines (T66 has one per row). Pipeline evidence, not product code. |
-| Rainforest held-out (T73) | `artifacts/goal/rainforest-holdout/` | **Test-only**, world authored after the I45 pipeline; same single-sentence template: 9/15 facts, 14/15 length in 85–100, **9/15 joint (60%)**; permission 2; within the I45 re-judge range. Never train. |
+| Rainforest held-out (T73) | `artifacts/goal/rainforest-holdout/` | **Test-only**, world authored after the I45 pipeline; same single-sentence template: 9/15 facts, 14/15 length in 85–100, **9/15 joint (60%)**; permission 2. One-world high sample, not a stable level. Never train. |
+| Ferry second held-out (T75) | `artifacts/goal/holdout2-ferry/` | **Test-only**, authored by an agent blind to the pipeline: 6/15 facts, 9/15 length, **3/15 joint (20%)**; two judges agree 15/15. Rejects: permission 5 (all 「许渡说，他…」 protagonist speech), result 4 (second NPC clause dropped), fact 2. World variance 20–60%; next test is input representation (drop the 「角色：」 colon), not a word-list patch. |
 
 ## 2026-11-29 parallel batches (T46–T54)
 
@@ -110,8 +111,11 @@ modified. Each item names the code, the evidence, and the acceptance check.
   padding; T66 has one result line per row, so no multi-line split is involved.
 - **Rainforest held-out** (T73): `rainforest-holdout/` — 15 test-only srcs authored
   after the I45 pipeline; same single-sentence template: 9/15 facts, 14/15 length
-  85–100, **9/15 joint (60%)**, within the I45 re-judge range; permission failures 2
-  (protagonist speech, NPC line reassigned). Pipeline evidence, not product code.
+  85–100, **9/15 joint (60%)**; permission 2. One-world high sample.
+- **Ferry second held-out** (T75): `holdout2-ferry/` — 15 test-only srcs by an author
+  blind to the pipeline: 6/15 facts, 9/15 length, **3/15 joint (20%)**; permission 5
+  (all 「许渡说，他…」), result 4 (second NPC clause dropped), fact 2. World variance
+  20–60%; the 「角色：」 colon is the next input-representation test.
 - **I45 reproducibility** (T74): `design/research/T74-i45-reproducibility.md` — same
   prompts rerun on the chat endpoint give 22/45 facts, 33/45 length, 16/45 joint;
   per-row verdict agreement 38/45. Raw `/completion` is off-distribution (echo/loops)

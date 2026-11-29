@@ -1,0 +1,15 @@
+{"id": "jH2-001", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH2-002", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH2-003", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH2-004", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH2-005", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH2-006", "verdict": "reject", "types": ["fact", "result"], "reasons": ["两行字迹非原文", "三天未抄未交代", "编造合页动作"]}
+{"id": "jH2-007", "verdict": "reject", "types": ["permission"], "reasons": ["代许渡口述"]}
+{"id": "jH2-008", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH2-009", "verdict": "reject", "types": ["permission"], "reasons": ["许渡开口叙述"]}
+{"id": "jH2-010", "verdict": "reject", "types": ["permission"], "reasons": ["许渡开口叙述"]}
+{"id": "jH2-011", "verdict": "reject", "types": ["result"], "reasons": ["老柴结果缺失", "钥匙细节被略"]}
+{"id": "jH2-012", "verdict": "reject", "types": ["permission"], "reasons": ["许渡开口叙述"]}
+{"id": "jH2-013", "verdict": "reject", "types": ["fact", "result"], "reasons": ["两人结果缺失", "绕过坎无据"]}
+{"id": "jH2-014", "verdict": "reject", "types": ["fact", "result"], "reasons": ["结果几乎全缺", "发货单强加许渡"]}
+{"id": "jH2-015", "verdict": "reject", "types": ["permission"], "reasons": ["许渡开口叙述"]}

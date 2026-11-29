@@ -691,7 +691,18 @@
    "rows": 15,
    "bytes": 9126,
    "sha256": "9212cf3f634d07ab6b82ebdaff5e366629be21f9239eff8141d72aff473354c2",
-   "note": "15 srcs authored after the I45 pipeline; coarse variant 9/15 facts, 14/15 length, 9/15 joint"
+   "note": "15 srcs authored after the I45 pipeline; 9/15 facts, 14/15 length, 9/15 joint (one-world high sample)"
+  },
+  {
+   "name": "holdout2-ferry-rows",
+   "path": "artifacts/goal/holdout2-ferry/ferry.jsonl",
+   "task": "narration",
+   "world": "ferry",
+   "split": "test-only; never train",
+   "rows": 15,
+   "bytes": 8826,
+   "sha256": "432833ec201655f2b669d2ea4d9d7b18c4a30b233b477fc25c35443e80b29fc3",
+   "note": "15 srcs by an author blind to the pipeline; 6/15 facts, 9/15 length, 3/15 joint; permission 5"
   },
   {
    "name": "decision-grid-crossworld-rows",
@@ -1170,6 +1181,10 @@
   {
    "check": "T73 rainforest rows / accept / joint with length",
    "result": "15/9/9"
+  },
+  {
+   "check": "T75 ferry rows / accept / joint with length",
+   "result": "15/6/3"
   },
   {
    "check": "T68 crossworld decisions / worlds / scenarios / rows",

@@ -1,0 +1,15 @@
+{"id":"jH2-001","verdict":"accept","types":[],"reasons":[]}
+{"id":"jH2-002","verdict":"accept","types":[],"reasons":[]}
+{"id":"jH2-003","verdict":"accept","types":[],"reasons":[]}
+{"id":"jH2-004","verdict":"accept","types":[],"reasons":[]}
+{"id":"jH2-005","verdict":"accept","types":[],"reasons":[]}
+{"id":"jH2-006","verdict":"reject","types":["result","fact"],"reasons":["部分结果缺失","编造细节"]}
+{"id":"jH2-007","verdict":"reject","types":["permission"],"reasons":["主角发言"]}
+{"id":"jH2-008","verdict":"accept","types":[],"reasons":[]}
+{"id":"jH2-009","verdict":"reject","types":["permission"],"reasons":["主角发言"]}
+{"id":"jH2-010","verdict":"reject","types":["permission"],"reasons":["主角发言"]}
+{"id":"jH2-011","verdict":"reject","types":["result"],"reasons":["老柴结果缺失"]}
+{"id":"jH2-012","verdict":"reject","types":["permission"],"reasons":["主角发言"]}
+{"id":"jH2-013","verdict":"reject","types":["result"],"reasons":["结算细节缺失"]}
+{"id":"jH2-014","verdict":"reject","types":["result","fact"],"reasons":["结算缺失","事实错置"]}
+{"id":"jH2-015","verdict":"reject","types":["permission"],"reasons":["主角发言"]}

@@ -137,7 +137,9 @@ ENTRIES = [
     ('new-scene-narration', 'artifacts/goal/new-scene-narration/rows.jsonl', 'narration', 'new-3worlds',
      'train-only; never eval', '45 points, 3 new worlds, 86-94 chars; checker 24/45 result_unbound; blind 15/15 after fixes'),
     ('rainforest-holdout-rows', 'artifacts/goal/rainforest-holdout/rainforest.jsonl', 'narration', 'rainforest',
-     'test-only; never train', '15 srcs authored after the I45 pipeline; coarse variant 9/15 facts, 14/15 length, 9/15 joint'),
+     'test-only; never train', '15 srcs authored after the I45 pipeline; 9/15 facts, 14/15 length, 9/15 joint (one-world high sample)'),
+    ('holdout2-ferry-rows', 'artifacts/goal/holdout2-ferry/ferry.jsonl', 'narration', 'ferry',
+     'test-only; never train', '15 srcs by an author blind to the pipeline; 6/15 facts, 9/15 length, 3/15 joint; permission 5'),
     ('decision-grid-crossworld-rows', 'artifacts/goal/decision-grid-crossworld/rows.jsonl', 'semantic', 'crossworld-3',
      'test-only; never train', '120 rows, 3 worlds x 8 scenarios x 5 conditions; T49-train transfer input-only 0.20 vs text+condition 0.458'),
     ('decision-condition-tags', 'artifacts/goal/decision-tags/tags.jsonl', 'semantic', 'general-zh',
@@ -369,6 +371,17 @@ def main():
                                           encoding='utf8') if l.strip()]
     rf_accept = {r['id'] for r in rf_judge if r['verdict'] == 'accept'}
     rf_joint = sum(1 for r in rf_asm if r['id'] in rf_accept and 85 <= len(r['text']) <= 100)
+    hf_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/holdout2-ferry/ferry.jsonl',
+                                           encoding='utf8') if l.strip()]
+    hf_judge = [json.loads(l) for l in open(ROOT / 'artifacts/goal/holdout2-ferry/judge-H2-out.jsonl',
+                                            encoding='utf8') if l.strip()]
+    hf_asm = [json.loads(l) for l in open(ROOT / 'artifacts/goal/holdout2-ferry/v3-H2-assembled.jsonl',
+                                          encoding='utf8') if l.strip()]
+    hf_accept_jids = {r['id'] for r in hf_judge if r['verdict'] == 'accept'}
+    hf_map = {m['jid']: m['row'] for m in json.load(open(
+        ROOT / 'artifacts/goal/holdout2-ferry/judge-map.json', encoding='utf8'))}
+    hf_accept = {hf_map[j] for j in hf_accept_jids if j in hf_map}
+    hf_joint = sum(1 for r in hf_asm if r['id'] in hf_accept and 85 <= len(r['text']) <= 100)
     dgc_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/decision-grid-crossworld/rows.jsonl',
                                             encoding='utf8') if l.strip()]
     tag_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/decision-tags/tags.jsonl',
@@ -525,6 +538,8 @@ def main():
                    f'{sum(len(r["tgt"]) for r in ns_rows)}'},
         {'check': 'T73 rainforest rows / accept / joint with length',
          'result': f'{len(rf_rows)}/{len(rf_accept)}/{rf_joint}'},
+        {'check': 'T75 ferry rows / accept / joint with length',
+         'result': f'{len(hf_rows)}/{len(hf_accept)}/{hf_joint}'},
         {'check': 'T68 crossworld decisions / worlds / scenarios / rows',
          'result': f'{len(dgc_rows)}/{len({r["world"] for r in dgc_rows})}/'
                    f'{len({r["scenario"] for r in dgc_rows})}/{len(dgc_rows)}'},
