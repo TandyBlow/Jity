@@ -1,0 +1,161 @@
+{
+ "rows": {
+  "train": 92,
+  "test": 28
+ },
+ "labels": [
+  "valid",
+  "restatement",
+  "wrong_owner",
+  "parent_conflict"
+ ],
+ "majority": 0.25,
+ "summary": {
+  "acc": {
+   "mean": 0.976,
+   "sd": 0.017,
+   "values": [
+    0.964,
+    1.0,
+    0.964
+   ]
+  },
+  "macro_f1": {
+   "mean": 0.976,
+   "sd": 0.017,
+   "values": [
+    0.964,
+    1.0,
+    0.964
+   ]
+  }
+ },
+ "runs": [
+  {
+   "acc": 0.964,
+   "macro_f1": 0.964,
+   "pred": {
+    "wrong_owner": 6,
+    "parent_conflict": 7,
+    "valid": 8,
+    "restatement": 7
+   },
+   "true": {
+    "wrong_owner": 7,
+    "parent_conflict": 7,
+    "valid": 7,
+    "restatement": 7
+   },
+   "confusion": [
+    [
+     7,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     7,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     6,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     7
+    ]
+   ]
+  },
+  {
+   "acc": 1.0,
+   "macro_f1": 1.0,
+   "pred": {
+    "wrong_owner": 7,
+    "parent_conflict": 7,
+    "valid": 7,
+    "restatement": 7
+   },
+   "true": {
+    "wrong_owner": 7,
+    "parent_conflict": 7,
+    "valid": 7,
+    "restatement": 7
+   },
+   "confusion": [
+    [
+     7,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     7,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     7,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     7
+    ]
+   ]
+  },
+  {
+   "acc": 0.964,
+   "macro_f1": 0.964,
+   "pred": {
+    "wrong_owner": 6,
+    "parent_conflict": 7,
+    "valid": 8,
+    "restatement": 7
+   },
+   "true": {
+    "wrong_owner": 7,
+    "parent_conflict": 7,
+    "valid": 7,
+    "restatement": 7
+   },
+   "confusion": [
+    [
+     7,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     7,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     6,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     7
+    ]
+   ]
+  }
+ ]
+}

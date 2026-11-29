@@ -27,6 +27,7 @@ import { createProgramSubtasks } from '@/lib/world-engine/local/micro/subtasks';
 import { loadDecisionModel } from '@/lib/world-engine/local/micro/decision-model';
 import { createSanityUpdate } from '@/lib/world-engine/local/micro/sanity-update';
 import { loadNpcRanker } from '@/lib/world-engine/local/micro/npc-ranker';
+import { createSubtaskJudge, createJudgedSubtasks } from '@/lib/world-engine/local/micro/subtask-judge';
 import { LocalGameSession, type LocalGameSnapshot } from '@/lib/world-engine/local/session';
 import { openLocalProgressStore, migrateLegacySnapshot, type LocalProgressStore } from '@/lib/world-engine/local/persistence';
 import { SessionLeaseHeldError } from '@/lib/world-engine/local/persistence/types';
@@ -675,6 +676,8 @@ export default function WorldLocalPage() {
     && new URLSearchParams(window.location.search).get('sanityUpdate') === 'minirbt');
   const [behaviorRankModel] = useState(() => typeof window !== 'undefined'
     && new URLSearchParams(window.location.search).get('behaviorRank') === 'lr');
+  const [subtaskJudgeModel] = useState(() => typeof window !== 'undefined'
+    && new URLSearchParams(window.location.search).get('subtaskJudge') === 'minirbt');
   const [protagonistPersonalityOverride] = useState(() => (typeof window === 'undefined' ? undefined
     : new URLSearchParams(window.location.search).get('protagonistPersonality') ?? undefined));
   const [protagonistSanityOverride] = useState(() => {
@@ -1173,6 +1176,9 @@ export default function WorldLocalPage() {
         const behaviorRanker = behaviorRankModel && useModelPorts
           ? await loadNpcRanker('/micro/npc-ranker-lr.json') ?? undefined
           : undefined;
+        const subtaskJudge = subtaskJudgeModel && useModelPorts
+          ? createSubtaskJudge({})
+          : undefined;
         const microUpdates = useModelPorts
           ? createMicroUpdates({ onStats: (record) => recordMicro('updates', record) })
           : undefined;
@@ -1203,7 +1209,10 @@ export default function WorldLocalPage() {
         const microGoalTasks = (useModelPorts && taskStageGoal) || microOnly
           ? createMicroGoalTasks({ requireProgramCoverage: true, ...(taskJudgeProgram || microOnly ? { programJudge: true } : {}), onStats: (record) => recordMicro('goal-tasks', record) })
           : undefined;
-        const microSubtasks = useModelPorts && (subtasksProgram || microOnly) ? createProgramSubtasks : undefined;
+        const microSubtasksBase = useModelPorts && (subtasksProgram || microOnly) ? createProgramSubtasks : undefined;
+        const microSubtasks = microSubtasksBase && subtaskJudge
+          ? createJudgedSubtasks(microSubtasksBase, subtaskJudge, { onStats: (record) => recordMicro('subtask-judge', record) })
+          : microSubtasksBase;
         {
           const armInfo = (window as unknown as { __worldArm?: Record<string, unknown> }).__worldArm;
           if (armInfo) {
@@ -1220,6 +1229,7 @@ export default function WorldLocalPage() {
             armInfo.protagonistModel = protagonistDecisionModel ? 'decision-grid-lr' : (protagonistModel ? 'decision-grid-lr-unavailable' : null);
             armInfo.sanityUpdate = sanityModel ? 'minirbt-update' : (sanityUpdateModel ? 'minirbt-update-unavailable' : null);
             armInfo.behaviorRank = behaviorRanker ? 'npc-ranker-lr' : (behaviorRankModel ? 'npc-ranker-lr-unavailable' : null);
+            armInfo.subtaskJudge = microSubtasks !== microSubtasksBase ? 'subtask-validity-minirbt' : (subtaskJudgeModel ? 'subtask-validity-unavailable' : null);
             armInfo.protagonistPersonality = protagonistPersonalityOverride ?? null;
             armInfo.protagonistSanity = protagonistSanityOverride ?? null;
             armInfo.protagonistConditions = protagonistConditions ?? null;
