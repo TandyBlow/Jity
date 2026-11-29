@@ -1,4 +1,6 @@
 {
+ "sourceFile": ".local/narr-train/teacher-bulk-clean.jsonl",
+ "sourceRun": "283264 (independent clean run)",
  "teacherRows": 229,
  "reviewed": 229,
  "accepted": 188,

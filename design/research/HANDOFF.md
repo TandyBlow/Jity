@@ -60,7 +60,8 @@ modified. Each item names the code, the evidence, and the acceptance check.
 - **Narration batches**: `narration-planning/` 80 turns; `expression/` 120 pairs;
   `continuity/` 64 turns with 73 links; `narration-teacher/sft-bulk.jsonl` 188 accepted
   (scale run 207 train after action holdout).
-- **Scale/source result**: 53 rows harbor 0.891/13-16, snow 0.861/7-8; +assistant45
+- **Scale/source result** (4B source = clean run 283264; 283263 file damaged):
+  53 rows harbor 0.891/13-16, snow 0.861/7-8; +assistant45
   0.859/16-16, 0.940/8-8; +4B45 0.829/9-16, 0.913/7-8; mixed 138 0.854/15-16, 0.925/7-8;
   +4B154 0.719/4-16, 0.899/5-8. Assistant rows are the fidelity anchor; 4B scale peaks
   near 103 then overfits.

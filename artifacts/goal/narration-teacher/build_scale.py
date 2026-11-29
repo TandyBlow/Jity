@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """T49: accepted bulk teacher rows -> product SFT rows and narration scale pairs.
-Review files come from the semantic pass over 229 harbor points; only accept
-rows are used."""
+Source is `.local/narr-train/teacher-bulk-clean.jsonl` (independent 283264 run,
+229 rows); the older `teacher-bulk.jsonl` head is damaged by interleaved writers
+and must not be used. Only assistant-accepted rows are kept."""
 import glob
 import json
 from collections import Counter
@@ -45,7 +46,9 @@ def main():
     train_rows = [r for r in teacher if r['split'] == 'train'] + scale_bulk
     out_path = HERE.parents[2] / '.local/narr-train/sft-scale.jsonl'
     out_path.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in train_rows), encoding='utf8')
-    summary = {'teacherRows': len(rows), 'reviewed': sum(1 for r in rows if r['id'] in verdict),
+    summary = {'sourceFile': '.local/narr-train/teacher-bulk-clean.jsonl',
+               'sourceRun': '283264 (independent clean run)',
+               'teacherRows': len(rows), 'reviewed': sum(1 for r in rows if r['id'] in verdict),
                'accepted': len(keep), 'rejected': sum(1 for r in rows if r['id'] in verdict) - len(keep),
                'verdicts': dict(Counter(v['verdict'] for v in verdict.values())),
                'minChars': min((len(r['text']) for r in keep), default=0),
