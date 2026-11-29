@@ -103,7 +103,7 @@ def params_of(net):
     return sum(p.numel() for p in net.parameters())
 
 
-def run_family(family, cfg, train, test, device):
+def run_family(family, cfg, train, test, device, length_control=False):
     bos, eos = 1, 2
     chars = sorted({c for r in train for c in r['src'] + r['tgt']})
     vocab = {c: i + 3 for i, c in enumerate(chars)}
@@ -124,7 +124,7 @@ def run_family(family, cfg, train, test, device):
             for text in ins:
                 if text:
                     ins_counter[text] += 1
-        ins_list = [t for t, _ in ins_counter.most_common(60)]
+        ins_list = [t for t, _ in ins_counter.most_common(120)]
         ins_index = {t: i + 1 for i, t in enumerate(ins_list)}
         dl = torch.zeros(len(train), MAX_SRC)
         il = torch.zeros(len(train), MAX_SRC, dtype=torch.long)
@@ -141,6 +141,7 @@ def run_family(family, cfg, train, test, device):
             loss = loss + F.cross_entropy(ilogit[xm], il[xm])
             opt.zero_grad(); loss.backward(); opt.step()
         net.eval()
+        ratio = statistics.mean(len(r['tgt']) / max(1, len(r['src'])) for r in train)
         preds = []
         with torch.no_grad():
             for r in test:
@@ -150,13 +151,27 @@ def run_family(family, cfg, train, test, device):
                 x[0, :len(ids)] = torch.tensor(ids, device=device)
                 m[0, :len(ids)] = True
                 dlogit, ilogit = net(x, m)
-                dp = (dlogit[0, :len(ids)].sigmoid() > 0.5).tolist()
+                dprob = dlogit[0, :len(ids)].sigmoid()
                 ip = ilogit[0, :len(ids)].argmax(-1).tolist()
+                insertions = [ins_list[tok - 1] if tok else '' for tok in ip]
+                if length_control:
+                    target = max(1, round(len(r['src']) * ratio))
+                    ins_len = sum(len(text) for text in insertions)
+                    lo, hi = 0.0, 1.0
+                    for _ in range(24):
+                        t = (lo + hi) / 2
+                        kept = int((dprob <= t).sum())
+                        if kept + ins_len < target:
+                            lo = t
+                        else:
+                            hi = t
+                    dp = (dprob > (lo + hi) / 2).tolist()
+                else:
+                    dp = (dprob > 0.5).tolist()
                 out = []
                 for k, ch in enumerate(r['src'][:len(ids)]):
-                    tok = ip[k]
-                    if tok and ins_list[tok - 1]:
-                        out.append(ins_list[tok - 1])
+                    if insertions[k]:
+                        out.append(insertions[k])
                     if not dp[k]:
                         out.append(ch)
                 preds.append(''.join(out))
@@ -288,6 +303,7 @@ def main():
     ap.add_argument('--families', default='tagger,seq2seq')
     ap.add_argument('--e2e', default=None)
     ap.add_argument('--holdout', default=None)
+    ap.add_argument('--length-control', action='store_true')
     args = ap.parse_args()
     ROOT_DATA = args.data
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -303,7 +319,7 @@ def main():
         cfg = CONFIGS[name]
         for family in args.families.split(','):
             torch.manual_seed(0)
-            res = run_family(family, cfg, train, test, device)
+            res = run_family(family, cfg, train, test, device, args.length_control)
             res['size'] = name
             # 段落指标：同一 point 的测试子句按顺序拼接，比较整段
             by_point = {}
