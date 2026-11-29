@@ -15,22 +15,23 @@ DEFAULT_JOURNAL = (r'C:\Users\26494\.claude\projects\D--others-Jity'
 
 
 def main():
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(DEFAULT_JOURNAL)
+    paths = [Path(p) for p in sys.argv[1:]] or [Path(DEFAULT_JOURNAL)]
     data = json.load(open(HERE / 'focus-annotation.json', encoding='utf8'))
     turns = {t['id']: t for s in data['sessions'] for t in s['turns']}
     generated, verdicts = {}, {}
-    for line in open(path, encoding='utf8'):
-        try:
-            event = json.loads(line)
-        except json.JSONDecodeError:
-            continue
-        if event.get('type') != 'result':
-            continue
-        result = event.get('result') or {}
-        if 'variants' in result:
-            generated[result['id']] = result['variants']
-        if 'verdicts' in result:
-            verdicts[result['id']] = result['verdicts']
+    for path in paths:
+        for line in open(path, encoding='utf8'):
+            try:
+                event = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if event.get('type') != 'result':
+                continue
+            result = event.get('result') or {}
+            if 'variants' in result:
+                generated[result['id']] = result['variants']
+            if 'verdicts' in result:
+                verdicts[result['id']] = result['verdicts']
     accepted, rejected = [], []
     for turn_id, variants in generated.items():
         turn = turns.get(turn_id)
