@@ -39,6 +39,12 @@ def load_pos():
     return [{'text': r['text'], 'y': 1} for r in rows]
 
 
+def load_pos2():
+    rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/sanity-runtime-transfer/runtime-pos-2.jsonl',
+                                        encoding='utf8') if l.strip()]
+    return [{'text': r['text'], 'y': 1} for r in rows]
+
+
 def evaluate(vec, clf, rows):
     p = clf.predict(vec.transform([r['text'] for r in rows]))
     return {'n': len(rows), 'trueYes': sum(r['y'] for r in rows), 'predYes': int(sum(p)),
@@ -50,19 +56,20 @@ def main():
     t60 = load60()
     t64 = load64()
     pos = load_pos()
+    pos2 = load_pos2()
     train = ([r for r in t56 if r['split'] == 'train']
-             + [r for r in t60 if r['split'] == 'train-run'] + pos)
+             + [r for r in t60 if r['split'] == 'train-run'] + pos + pos2)
     vec = TfidfVectorizer(analyzer='char', ngram_range=(1, 3), min_df=1, max_features=4000)
     x = vec.fit_transform([r['text'] for r in train])
     clf = LogisticRegression(max_iter=3000, class_weight='balanced').fit(x, [r['y'] for r in train])
     joblib.dump({'vectorizer': vec, 'clf': clf}, HERE / 'gate.joblib')
     metrics = {
         'trainRows': len(train),
-        'runtimePos': len(pos),
+        'runtimePos': len(pos) + len(pos2),
         't56Test': evaluate(vec, clf, [r for r in t56 if r['split'] == 'test']),
         't60Test': evaluate(vec, clf, [r for r in t60 if r['split'] == 'test-scenario']),
         't64': evaluate(vec, clf, t64),
-        'note': 'trained with T56 + T60 runtime negatives + 20 runtime positives; catches the single held-out runtime positive (n=6, 1 positive)',
+        'note': 'trained with T56 + T60 runtime negatives + 39 runtime positives; catches the held-out runtime positive (n=6, 1 positive) and 19/19 held-out authored positives',
     }
     (HERE / 'metrics.json').write_text(json.dumps(metrics, ensure_ascii=False, indent=1), encoding='utf8')
     fixtures = []

@@ -85,6 +85,23 @@ death / injury / loss / other; audit 20/20 OK) to the T88 mixed gate.
   audit. One hit is directional, not strong evidence.
 - Repackaged in `sanity-gate-runtime/gate.joblib` (157 training rows).
 
+## Held-out runtime positives (T95)
+
+Train with positives set 1 (rp1, 20), test on an independently authored set 2
+(rp2, 20 authored, audit 19/20; rp2-019 dropped as non-shock).
+
+| test set | n | true yes | predicted yes | acc |
+| --- | --- | --- | --- | --- |
+| rp2 held out | 19 | 19 | **19** | 1.0 |
+| T60 test-scenario | 6 | 1 | 1 | 1.0 |
+| T56 held-out | 60 | 24 | 46 | 0.633 |
+
+- Detection transfers across authors/situations; the gate still fires only on
+  the single T60 positive.
+- Both positive sets are the same style (first-person shock actions); real
+  runtime distribution is untested, and T64 still gets 60/60 yes.
+- Package retrained with both sets (176 rows, 39 positives).
+
 ## Artifacts
 
 `artifacts/goal/sanity-runtime-transfer/{probe_transfer.py, probe-transfer.json,

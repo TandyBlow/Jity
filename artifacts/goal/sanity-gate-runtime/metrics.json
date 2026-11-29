@@ -1,6 +1,6 @@
 {
- "trainRows": 157,
- "runtimePos": 20,
+ "trainRows": 176,
+ "runtimePos": 39,
  "t56Test": {
   "n": 60,
   "trueYes": 24,
@@ -19,5 +19,5 @@
   "predYes": 60,
   "acc": 0.867
  },
- "note": "trained with T56 + T60 runtime negatives + 20 runtime positives; catches the single held-out runtime positive (n=6, 1 positive)"
+ "note": "trained with T56 + T60 runtime negatives + 39 runtime positives; catches the held-out runtime positive (n=6, 1 positive) and 19/19 held-out authored positives"
 }

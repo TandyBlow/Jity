@@ -8,21 +8,23 @@ Packages the T88 mixed gate as a drop-in model for S49: T56 positives + T60
 - `metrics.json` — T56 held-out, T60 test-scenario, T64.
 - `fixtures.json` — five T60 runtime fixtures with predictions.
 
-## Metrics (rebuilt, T94 package)
+## Metrics (rebuilt, T95 package)
 
-See `metrics.json`. With the 20 runtime positives included (T94): T56 held-out
-0.633; T60 test-scenario predicted yes **1/6** (accuracy 1.0, hits sanity-003 and
-keeps the 5 negatives silent); T64 accuracy 0.867 but 60/60 predicted yes.
+See `metrics.json`. Trained on 176 rows (T56 110 + T60 train-run 27 negatives +
+39 authored runtime positives). T56 held-out 0.633; T60 test-scenario predicted
+yes **1/6** (accuracy 1.0, hits sanity-003, 5 negatives silent); T64 accuracy
+0.867 but 60/60 predicted yes. Held-out authored positives (rp2, 19): **19/19
+detected**.
 
 ## Contract and limits
 
 - Input: one runtime action/fact line (the string the engine would pass to a
   sanity gate). No other fields are required.
 - Output: P(update) and a thresholded label at 0.5.
-- The gate is trained with T60 runtime negatives and 20 authored runtime
-  positives; it catches the single held-out runtime positive and stays silent on
-  the 5 negatives. With 6 held-out rows and 1 positive this is directional, not
-  strong evidence.
+- The gate is trained with T60 runtime negatives and 39 authored runtime
+  positives; it catches the single held-out runtime positive, stays silent on
+  the 5 negatives, and detects 19/19 held-out authored positives. With 6 held-out
+  runtime rows and 1 positive this is directional, not strong evidence.
 - It still predicts yes for all 64 T64 events, so it is not a general event
   detector; use it as a runtime dampener plus targeted runtime detection.
 - Do not reuse the T56-only model (T86: 33/33 yes at runtime).

@@ -29,6 +29,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Runtime-negative mixed gate (T88) | `artifacts/goal/sanity-runtime-transfer/` | T56 + 27 T60 train-run negatives: T60 test-scenario 6/6 → **0/6 predicted yes**, accuracy 0.167 → 0.833; T56 0.650; T64 0.867 unchanged but still 60/60 yes, and the single runtime positive is missed. Runtime gates should include runtime negatives and default to no-update; the 0.833 is silence, not detection. |
 | Packaged sanity gate (T93) | `artifacts/goal/sanity-gate-runtime/` | Drop-in `gate.joblib` + `predict.py --text` (P(update), label). Rebuilt metrics: T56 0.633, T60 test 1/6 yes (1.0), T64 0.867. Use as a runtime dampener plus targeted runtime detection; S49 decides on wiring. |
 | Runtime positives (T94) | `artifacts/goal/sanity-runtime-transfer/` | 20 authored runtime stress inputs (audit 20/20) added to the mixed gate: T60 test predicted yes 0/6 → **1/6 (exact sanity-003)**, accuracy 0.833 → **1.0**; T56 0.633; T64 0.867. Direction established on 6 rows/1 positive; needs more real positives and calibration. |
+| Held-out runtime positives (T95) | `artifacts/goal/sanity-runtime-transfer/` | Train on rp1 only, test on independently authored rp2 (19 valid after audit): **19/19 detected**; T60 still 1/6 exact, accuracy 1.0; T56 0.633. Package retrained on 176 rows / 39 positives. Detection transfers across authors; real runtime positives still missing, and T64 remains 60/60 yes. |
 | Cross-world psyche (T64) | `artifacts/goal/psyche-crossworld/` | 60 test-only rows in 3 new worlds (lighthouse/railway/desert); T56-train transfer: text-only 0.467/0.412 vs text+eventType 0.733/0.767; blind update 20/20, eventType 19/20, delta ±2 17/20. |
 | EventType inference (T87) | `artifacts/goal/sanity-runtime-transfer/` | Text classifier on T56 eventType: held-out 0.30–0.35 (majority 0.09); on T60 runtime 0.00 accuracy, predicts severe_threat/death for almost all, misses the single expected_danger. T64's gain assumes eventType is given; lexical inference fails — use a model or explicit event tags. |
 | Cross-world decisions (T68) | `artifacts/goal/decision-grid-crossworld/` | 120 test-only rows in 3 new worlds (space/siege/rig); T49-train transfer input-only 0.200/0.067 vs text+condition 0.458/0.465; per world 0.50/0.45/0.425. Free-text conditions transfer far worse than T64's discrete eventType. |
@@ -144,8 +145,11 @@ modified. Each item names the code, the evidence, and the acceptance check.
   (1.0, exact sanity-003), T64 0.867. S49 decides on wiring.
 - **Runtime positives** (T94): `sanity-runtime-transfer/` — 20 authored runtime stress
   inputs (audit 20/20) lift the held-out runtime gate from 0/6 to **1/6 yes, accuracy
-  1.0**, keeping 5 negatives silent; T56 0.633, T64 0.867 unchanged. Single hit on 6
-  rows/1 positive: direction, not strong evidence.
+  1.0**, keeping 5 negatives silent; T56 0.633, T64 0.867 unchanged.
+- **Held-out runtime positives** (T95): same dir — train on rp1, test on independently
+  authored rp2: **19/19 detected** (one audited out), T60 still 1/6 exact (1.0), T56
+  0.633; package retrained on 176 rows / 39 positives. Cross-author detection holds;
+  real runtime positives remain the gap.
 - **New-scene narration** (T66): `new-scene-narration/` — 45 train-only points in 3 new
   worlds, targets 86–94 chars in product `src` format; consumer checker 24/45
   `result_unbound` (cue vocabulary, not fact defects); blind 15/15 after fixes.

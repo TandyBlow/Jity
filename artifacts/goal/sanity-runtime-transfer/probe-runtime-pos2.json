@@ -1,0 +1,25 @@
+{
+ "pos1Train": 20,
+ "pos2Test": 19,
+ "t56Test": {
+  "n": 60,
+  "trueYes": 24,
+  "predYes": 46,
+  "acc": 0.633,
+  "missIds": []
+ },
+ "t60Test": {
+  "n": 6,
+  "trueYes": 1,
+  "predYes": 1,
+  "acc": 1.0,
+  "missIds": []
+ },
+ "pos2": {
+  "n": 19,
+  "trueYes": 19,
+  "predYes": 19,
+  "acc": 1.0,
+  "missIds": []
+ }
+}
