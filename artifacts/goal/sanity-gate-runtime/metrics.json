@@ -1,0 +1,22 @@
+{
+ "trainRows": 137,
+ "t56Test": {
+  "n": 60,
+  "trueYes": 24,
+  "predYes": 45,
+  "acc": 0.65
+ },
+ "t60Test": {
+  "n": 6,
+  "trueYes": 1,
+  "predYes": 0,
+  "acc": 0.833
+ },
+ "t64": {
+  "n": 60,
+  "trueYes": 52,
+  "predYes": 60,
+  "acc": 0.867
+ },
+ "note": "runtime gate trained with T60 train-run negatives; silence is not event detection"
+}
