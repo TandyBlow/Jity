@@ -93,4 +93,15 @@ describe('structured action ranking (W1 prototype)', () => {
     expect(ranked[0]?.row.id).toBe('a');
     expect(ranked[0]?.reasons).toEqual(expect.arrayContaining(['delegated', 'benefit']));
   });
+
+  it('lets an urgent own task outrank a delegation', () => {
+    const ranked = rankStructuredActions([
+      row('a', { delegated: true, benefit: 0.5 }),
+      row('b', { taskId: 't1', taskGoal: '在15:45停赛前确认旗台' }),
+    ], [], nameOf);
+    expect(ranked[0]?.row.id).toBe('b');
+    const delegated = ranked.find((entry) => entry.row.id === 'a');
+    expect(delegated?.reasons).toContain('delegated_own_urgent');
+    expect(delegated?.score ?? 0).toBeLessThan(6);
+  });
 });

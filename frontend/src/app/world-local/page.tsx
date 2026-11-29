@@ -646,6 +646,9 @@ export default function WorldLocalPage() {
   // W1 experiment arm: structured NPC action candidates + program ranking.
   const [actionSpace] = useState(() => typeof window !== 'undefined'
     && new URLSearchParams(window.location.search).get('action') === 'space');
+  // Experimental protagonist autonomy: player input is an intent, not a command.
+  const [protagonistAutonomy] = useState(() => typeof window !== 'undefined'
+    && new URLSearchParams(window.location.search).get('protagonist') === 'autonomy');
   const [actionHistory] = useState(() => {
     const rows = new Map<string, Array<{ text: string; verb: string; objectId?: string; targetId?: string; locationId?: string; taskId?: string | null; planStage?: string; outcome?: string }>>();
     return {
@@ -1151,6 +1154,7 @@ export default function WorldLocalPage() {
             armInfo.taskJudge = taskJudgeProgram || microOnly ? 'program' : 'model';
             armInfo.subtasks = subtasksProgram || microOnly ? 'program' : 'llm';
             armInfo.action = actionSpace ? 'space' : (actionTemplateOnly || microOnly ? 'template' : 'llm');
+            armInfo.protagonist = protagonistAutonomy ? 'autonomy' : 'direct';
             armInfo.targets = targetsRuleOnly || microOnly ? 'rule' : 'llm';
             armInfo.microOnly = microOnly;
             armInfo.semanticEngine = microOnly ? 'absent' : 'present';
@@ -1193,6 +1197,7 @@ export default function WorldLocalPage() {
         const model = new LocalGameModel(recordEngine(blockSemantic(semantic)), {
           ...(microTargets ? { microTargets } : {}),
           ...(actionSpace ? { actionSpace: true, actionHistory } : {}),
+          ...(protagonistAutonomy ? { protagonistAutonomy: true } : {}),
           ...(actionTemplateOnly || microOnly ? { templateOnly: true } : {}),
           ...(targetsRuleOnly || microOnly ? { targetsNoLlm: true } : {}),
           ...(microOnly ? { microOnly: true } : {}),

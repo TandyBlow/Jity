@@ -51,6 +51,7 @@ export function rankStructuredActions(
     if (pattern.test(personaText)) for (const category of categories) personaCats.add(category);
   }
   const danger = DANGER.test(events.join(' '));
+  const ownUrgent = rows.some((row) => row.taskId && row.taskGoal && URGENT.test(row.taskGoal));
   const last = recent[recent.length - 1];
   return rows.map((row) => {
     const reasons: string[] = [];
@@ -66,7 +67,11 @@ export function rankStructuredActions(
     // Plan stage: approach before confirm, hold when on site, delegate for leaders.
     if (row.planStage) { score += STAGE_WEIGHT[row.planStage] ?? 0; reasons.push(`stage_${row.planStage}`); }
     if (row.benefit) { score += row.benefit; reasons.push('benefit'); }
-    if (row.delegated) { score += 6; reasons.push('delegated'); }
+    if (row.delegated) {
+      // A delegation yields to the actor's own urgent task instead of overriding it.
+      score += ownUrgent ? 3 : 6;
+      reasons.push(ownUrgent ? 'delegated_own_urgent' : 'delegated');
+    }
     if (row.taskId && row.planStage && recent.some((entry) => entry.taskId === row.taskId
       && entry.planStage === row.planStage
       && ['achieved', 'completed', '达到目的'].includes(entry.outcome ?? ''))) {

@@ -37,6 +37,7 @@ import { judgeContext } from '../../micro/judges';
 import { resolveRuleTargets } from '../../micro/targets';
 import { structuredActionCandidates } from '../../micro/action-space';
 import { rankStructuredActions } from '../../micro/action-policy';
+import { decideProtagonistAction } from '../../micro/protagonist';
 import { checkActionText, checkReactionText, checkTargets, type CheckOptions } from './checks';
 import { longestSharedSpan } from './text';
 import { readActionCall, readReactionCall, readTargetsCall } from './inputs';
@@ -243,6 +244,25 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
         issues.push({ code: 'protagonist_no_input', severity: 'info', message: '主角没有待处理输入，本回合不行动' });
         return evidence('action', key, { kind: 'skip' }, 'program', started, issues, [], '');
       }
+      if (options.protagonistAutonomy) {
+        const verdict = decideProtagonistAction({ text: call.inputText, scene, state: call.state });
+        console.info(`[world-local protagonist] decision=${verdict.decision} reason=${verdict.reason}`);
+        issues.push({
+          code: 'protagonist_autonomy', severity: 'info',
+          message: `主角自主决定：${verdict.decision}（${verdict.reason}）`,
+        });
+        if (verdict.decision === 'adjust' && verdict.text) {
+          return evidence('action', key, {
+            kind: 'act', text: verdict.text,
+            ...(options.structuredActions
+              ? { structured: asJson(buildActionStructure(verdict.text, scene, call.state, checkOptions.maxTargets)) }
+              : {}),
+          }, 'program', started, issues, [], '');
+        }
+        if (verdict.decision !== 'accept') {
+          return evidence('action', key, { kind: 'skip' }, 'program', started, issues, [], '');
+        }
+      }
       issues.push({ code: 'protagonist_command', severity: 'info', message: '主角的待处理命令原样作为冻结行动' });
       return evidence('action', key, {
         kind: 'act', text: call.inputText,
@@ -298,6 +318,7 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
           actorId: scene.actorId, text: checked.value, verb: entry.row.verb,
           ...(entry.row.targetId ? { targetId: entry.row.targetId } : {}),
           ...(entry.row.locationId ? { locationId: entry.row.locationId } : {}),
+          ...(entry.row.delegated ? { delegated: true } : {}),
         });
         console.info(`[world-local space] ${scene.actorId} task=${entry.row.taskId ?? '-'}`
           + ` verb=${entry.row.verb}${entry.row.objectId ? ` object=${entry.row.objectId}` : ''}`

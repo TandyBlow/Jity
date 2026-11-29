@@ -830,3 +830,26 @@ describe('structured action-space arm (W1)', () => {
     expect(engine.prompts).toEqual([]);
   });
 });
+
+describe('protagonist autonomy arm (S30)', () => {
+  it('adjusts a risky locked-door input for a cautious protagonist', async () => {
+    const state = buildTestWorld();
+    state.initial.characters.hero.initialPersonality = '遇事先退半步，谨慎';
+    const engine = new ScriptedEngine([]);
+    const handlers = createActionHandlers({ engine, options: { protagonistAutonomy: true } });
+    const result = await handlers.action('hero', actInput(state, 'hero', '我踹开锁着的木门'));
+    expect(result.source).toBe('program');
+    expect((result.value as { text: string }).text).toContain('先检查门锁');
+    expect(codes(result)).toContain('protagonist_autonomy');
+  });
+
+  it('keeps the frozen command when the autonomy arm is off', async () => {
+    const state = buildTestWorld();
+    state.initial.characters.hero.initialPersonality = '遇事先退半步，谨慎';
+    const engine = new ScriptedEngine([]);
+    const handlers = createActionHandlers({ engine });
+    const result = await handlers.action('hero', actInput(state, 'hero', '我踹开锁着的木门'));
+    expect((result.value as { text: string }).text).toBe('我踹开锁着的木门');
+    expect(codes(result)).toContain('protagonist_command');
+  });
+});

@@ -26,6 +26,7 @@ export type ActionIssueCode =
   | 'protagonist_command'
   | 'protagonist_no_input'
   | 'protagonist_command_consumed'
+  | 'protagonist_autonomy'
   | 'protagonist_reaction_minimal'
   | 'protagonist_reaction_model'
   // action value
@@ -159,12 +160,16 @@ export interface ActionHandlerOptions {
    * destination/conditions to an accepted act. Default off keeps the value
    * shape `{kind,text}` every caller and test already relies on. */
   structuredActions?: boolean;
+  /** Experimental protagonist autonomy: the player's input is an intent the
+   * character may accept, adjust, hesitate or refuse. Default off keeps the
+   * frozen-command control behavior. */
+  protagonistAutonomy?: boolean;
   /** W1 experiment arm: NPC actions come from structured candidates ranked by
    * task relevance and recent-action novelty, instead of fixed templates. */
   actionSpace?: boolean;
   actionHistory?: ActionSpaceHistory;
   /** Called with the chosen space action so the model can route delegations. */
-  onActionChosen?: (entry: { actorId: Id; text: string; verb: string; targetId?: Id; locationId?: Id }) => void;
+  onActionChosen?: (entry: { actorId: Id; text: string; verb: string; targetId?: Id; locationId?: Id; delegated?: boolean }) => void;
   /** Target-addressed events (delegations) that must reach the actor even when
    * the actor is off-screen for the player's scene. */
   eventsFor?: (actorId: Id) => string[];

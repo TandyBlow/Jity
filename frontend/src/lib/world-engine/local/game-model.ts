@@ -13,6 +13,7 @@ import { decodeTaskOutput } from '../runtime/structured-output';
 import { IncompleteGenerationError } from '../runtime/engine';
 import { alignNarration, EVENT_VERBS } from '../runtime/narration-alignment';
 import type { CommittedNarration, NarrationFact } from '../runtime/committed-narration';
+import { readDelegationFact } from './micro/delegation';
 import { taskOutputSchema } from '../runtime/output-schema';
 import { createActionHandlers, type HandlerResult } from './semantics/actions';
 import { createNarrationRunner, type NarrationRunner } from './narration-candidates/selection';
@@ -87,6 +88,9 @@ export interface GameModelOptions {
   /** W1 experiment arm: structured NPC action candidates + program ranking. */
   actionSpace?: boolean;
   actionHistory?: import('./semantics/actions').ActionHandlerOptions['actionHistory'];
+  /** Experimental: the player's input is an intent the protagonist may adjust,
+   * hesitate on or refuse. Default off keeps the frozen-command control arm. */
+  protagonistAutonomy?: boolean;
   /** Evaluation arm (S05): action/targets never fall back to the LLM. */
   templateOnly?: boolean;
   targetsNoLlm?: boolean;
@@ -243,12 +247,35 @@ export class LocalGameModel implements WorldModelPort {
     this.narrationEngine = narrationPort;
     this.options = options;
     this.protagonistId = options.protagonistId ?? null;
+    // Delegations are registered only from settled results, not from selected
+    // actions: a failed request must not reach the target as an order.
+    const baseResults = this.options.microResults;
+    const settledResults = baseResults
+      ? async (request: Parameters<typeof baseResults>[0]) => {
+        const out = await baseResults(request);
+        if (out) {
+          for (const fact of out.facts) {
+            const settled = readDelegationFact(fact.text, fact.outcome, (name) => {
+              for (const [id, character] of Object.entries(request.state.initial.characters)) {
+                if (character.name === name) return id;
+              }
+              return null;
+            });
+            if (settled) {
+              this.delegationEvents.push(settled);
+              this.delegationEvents = this.delegationEvents.slice(-5);
+            }
+          }
+        }
+        return out;
+      }
+      : undefined;
     // Lane 04's settlement port owns results/updates (six stages) and the
     // continuation judgement. A policy stop is a visible stop; there is no
     // product-side "one action per round" switch and no fabricated handback.
     this.settlement = createSettlementModelPort(semanticEngine, {
       microOnly: this.options.microOnly,
-      microResults: this.options.microResults,
+      microResults: settledResults,
       microUpdates: this.options.microUpdates,
       microContinuation: this.options.microContinuation,
       microTaskVerifier: this.options.microTaskVerifier,
@@ -295,13 +322,13 @@ export class LocalGameModel implements WorldModelPort {
       microOnly: this.options.microOnly,
       structuredActions: this.options.structuredActions,
       actionSpace: this.options.actionSpace,
+      protagonistAutonomy: this.options.protagonistAutonomy,
       actionHistory: this.options.actionHistory,
       onActionChosen: (entry) => {
-        // Delegations must reach the target's next action as a recent event,
-        // even when that target is off-screen for the player's scene.
-        if (entry.verb === '委派' && entry.targetId) {
-          this.delegationEvents.push({ text: entry.text, targetId: entry.targetId });
-          this.delegationEvents = this.delegationEvents.slice(-5);
+        // Delegations are registered from settled results; choosing the
+        // delegated move consumes the request for that target.
+        if (entry.delegated) {
+          this.delegationEvents = this.delegationEvents.filter((row) => row.targetId !== entry.actorId);
         }
       },
       eventsFor: (actorId) => this.delegationEvents.filter((row) => row.targetId === actorId).map((row) => row.text),
