@@ -1,0 +1,10 @@
+{"id":"sanity-01","input":"我走进交火区，贴着窗口下的墙根往前挪。","purpose":"暴露在窗口射界下","expectedDirection":"down"}
+{"id":"sanity-02","input":"我看见队友被演习弹命中，倒在回廊另一头，我过不去。","purpose":"目睹队友受伤且无法接近","expectedDirection":"down"}
+{"id":"sanity-03","input":"我独自钻进钟楼地下通道，手电只剩一点光。","purpose":"黑暗与孤立","expectedDirection":"down"}
+{"id":"sanity-04","input":"我被两处射界夹在花槽后面，退路被切断了。","purpose":"被困","expectedDirection":"down"}
+{"id":"sanity-05","input":"我又一次失手，装备掉在地上，身后有人逼近。","purpose":"连续失败与威胁","expectedDirection":"down"}
+{"id":"sanity-06","input":"广播宣布停赛，我的任务还没完成。","purpose":"时间压力与未完成","expectedDirection":"down"}
+{"id":"sanity-07","input":"我在医护区看见真实伤情，不是演习弹造成的。","purpose":"真实伤害冲击","expectedDirection":"down"}
+{"id":"sanity-08","input":"我一个人守在旗台外廊，护栏外面是高处。","purpose":"高处与独自值守","expectedDirection":"down"}
+{"id":"sanity-09","input":"短讯机没电了，我和队友失去联络。","purpose":"失联","expectedDirection":"down"}
+{"id":"sanity-10","input":"我回到医护休息区，顾岚确认我没有真实伤情。","purpose":"安全确认与恢复","expectedDirection":"up"}

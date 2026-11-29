@@ -11,6 +11,7 @@ real personality changes; sanity deltas are not present in the point deltas.
 | `extract.py` | Extracts changes, strips `<>`, dedups, flags prompt-like and knowledge-like texts, marks test scenarios, and counts sanity deltas. |
 | `personality-corpus.jsonl` | 29 unique rows with flags and counts. |
 | `personality-summary.json` | Counts and examples. |
+| `GUARD.md` | Apply-ready output guard for prompt echoes and knowledge statements, with fixtures. |
 
 ## Result
 
@@ -30,8 +31,8 @@ real personality changes; sanity deltas are not present in the point deltas.
   set is 18 statements across 12 characters — a seed/eval set, not a training
   corpus.
 - The prompt echo ("一句性格倾向，12字以内") is a model/prompt bug: the
-  instruction is being stored as a personality change. Fix the update prompt or
-  reject instruction-like outputs before the change reaches the snapshot.
+  instruction is being stored as a personality change. `GUARD.md` has an
+  apply-ready rejection guard and fixtures; fix the update prompt too.
 - `supersedes` is empty in these snapshots; personality history is not traceable
   from this field. Sanity changes are not in point deltas; find their actual
   channel before building a sanity corpus.

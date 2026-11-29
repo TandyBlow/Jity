@@ -10,6 +10,7 @@ No sanity corpus is built from this data.
 | --- | --- |
 | `audit.py` | Scans all evidence snapshots and turn before/after sanity. |
 | `sanity-audit.json` | Distinct values per character, change counts, placeholder transitions. |
+| `stress-turns.jsonl` | 10 player inputs designed to lower/restore sanity; run with the acceptance driver and record before/after sanity. |
 
 ## Result
 
@@ -30,7 +31,10 @@ tang 38, zhou 46, qin 61, doctor 81, shen 41, tomiyama 79, manstein 84.
 - Do not train or evaluate a sanity model on these runs; the duty is
   unexercised. Any claim of sanity capability would be unsupported.
 - Build a stress scenario that actually reduces/restores sanity (real engine
-  run) before creating a sanity corpus.
+  run) before creating a sanity corpus. `stress-turns.jsonl` is the first
+  version: 9 pressure inputs and one recovery input, each with an expected
+  direction. If the values still do not move, the sanity channel is unwired,
+  not just unexercised.
 - The registry records this as a data defect, not a dataset.
 
 ## Boundaries
