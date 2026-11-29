@@ -1,0 +1,696 @@
+{
+ "url": "http://127.0.0.1:3179/world-local?narrationModel=qwen3-1.7b-narr-v3&narrationCandidate=instruct&semanticCtx=8192",
+ "events": [
+  {
+   "at": 2610,
+   "console": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+   "at": 2761,
+   "console": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  },
+  {
+   "at": 32009,
+   "console": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  },
+  {
+   "at": 32271,
+   "console": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  },
+  {
+   "at": 229641,
+   "event": "regen-enabled",
+   "state": {
+    "status": null,
+    "text": null,
+    "turns": 1,
+    "regen": {
+     "disabled": false,
+     "text": "重新生成当前正文"
+    }
+   }
+  }
+ ],
+ "error": null,
+ "first": {
+  "status": "已接受",
+  "text": "镜带松着，垂在胸前，护目镜挂在镜带末端。\n\n路明非把护目镜凑到眼前。镜片没有裂纹，纹路整整齐齐。\n\n他把护目镜放回胸前。镜带重新垂下。",
+  "turns": 1,
+  "regen": {
+   "disabled": true,
+   "text": "重新生成当前正文"
+  }
+ },
+ "beforeRegen": {
+  "status": null,
+  "text": null,
+  "turns": 1,
+  "regen": {
+   "disabled": false,
+   "text": "重新生成当前正文"
+  }
+ },
+ "samples": [
+  {
+   "t": 230150,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 232335,
+   "phase": "streaming",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 234444,
+   "phase": "streaming",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 236515,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 238522,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 240541,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 242547,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 244564,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 246571,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 248580,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 250591,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 252640,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 254667,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 256671,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 258674,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 260679,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 262690,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 264702,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 266710,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 268716,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 270730,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 272735,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 274738,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 276753,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 278765,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 280778,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 282789,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 284793,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 286802,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 288810,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 290814,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 292829,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 294834,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 296849,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 298855,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 300864,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 302869,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 304877,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 306883,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 308890,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 310900,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 312916,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 314918,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 316928,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 318942,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 320955,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 322963,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 324979,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 326984,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 328990,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 331002,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 333005,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 335014,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 337019,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 339030,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 341039,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 343046,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 345052,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 347066,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 349070,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 351073,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 353089,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 355097,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 357103,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 359120,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 361125,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 363138,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 365150,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 367159,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 369166,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 371170,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 373179,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 375194,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 377198,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 379211,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 381216,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 383220,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 385223,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 387229,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 389241,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 391245,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 393251,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 395258,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 397263,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 399269,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 401275,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 403277,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 405292,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 407297,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  },
+  {
+   "t": 409311,
+   "phase": "ready",
+   "status": null,
+   "chars": 0,
+   "turns": 1
+  }
+ ],
+ "after": {
+  "status": null,
+  "text": null,
+  "turns": 1,
+  "regen": {
+   "disabled": false,
+   "text": "重新生成当前正文"
+  }
+ },
+ "changed": false,
+ "totalMs": 411323
+}

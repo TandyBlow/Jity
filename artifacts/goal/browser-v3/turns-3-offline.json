@@ -1,0 +1,204 @@
+{
+ "url": "http://127.0.0.1:3179/world-local?narrationModel=qwen3-1.7b-narr-v3&narrationCandidate=instruct&semanticCtx=8192",
+ "events": [
+  {
+   "at": 26009,
+   "event": "ready"
+  }
+ ],
+ "turns": [
+  {
+   "text": "路明非没有往前迈，人仍停在西侧服务巷里。\n\n他没有动，巷口的黄黑绳已经放下。\n\n诺诺在巷子里，短枪的枪口压着地面。",
+   "at": 54777,
+   "phase": "已接受",
+   "chars": 53,
+   "turns": 1,
+   "record": {
+    "modelId": "qwen3-1.7b-narr-v3-Q4_K_M.gguf",
+    "clocks": {
+     "inputAtMs": 0,
+     "inputAt": "2026-11-29T14:34:35.393Z",
+     "pointCommittedAtMs": 12457,
+     "narrationStartedAtMs": 22230,
+     "firstReadableAtMs": 22230,
+     "firstReadableSource": "model",
+     "firstAcceptedAtMs": 28542
+    },
+    "lastGeneration": {
+     "outcome": "completed",
+     "finishReason": "stop",
+     "wallMs": 15983.870000123978,
+     "firstChunkMs": 9697.545000076294,
+     "firstTokenMs": 9697.555000066757,
+     "firstReadableMs": 9697.555000066757,
+     "maxStreamGapMs": 342.58000016212463,
+     "streamChunks": 46,
+     "promptTokens": 282,
+     "cachedPromptTokens": 190,
+     "timings": {
+      "cache_n": 190,
+      "prompt_n": 282,
+      "prompt_ms": 7534.02,
+      "prompt_per_token_ms": 26.716382978723406,
+      "prompt_per_second": 37.43021653778461,
+      "predicted_n": 45,
+      "predicted_ms": 6413.12,
+      "predicted_per_token_ms": 145.75272727272727,
+      "predicted_per_second": 6.860935083079687
+     },
+     "hardStopped": false,
+     "stoppedMs": null,
+     "abortCause": null
+    }
+   }
+  },
+  {
+   "text": "话问出去，枪口压着地面。\n\n诺诺没接话，袖子上的红痕深浅不一。\n\n巷子尽头的低墙，把庭院那一侧挡在外面。",
+   "at": 198339,
+   "phase": "已接受",
+   "chars": 48,
+   "turns": 2,
+   "record": {
+    "modelId": "qwen3-1.7b-narr-v3-Q4_K_M.gguf",
+    "clocks": {
+     "inputAtMs": 0,
+     "inputAt": "2026-11-29T14:37:10.439Z",
+     "pointCommittedAtMs": 5134,
+     "narrationStartedAtMs": 11792,
+     "firstReadableAtMs": 11792,
+     "firstReadableSource": "model",
+     "firstAcceptedAtMs": 16987
+    },
+    "lastGeneration": {
+     "outcome": "completed",
+     "finishReason": "stop",
+     "wallMs": 11729.164999961853,
+     "firstChunkMs": 6569.77999997139,
+     "firstTokenMs": 6569.77999997139,
+     "firstReadableMs": 6569.77999997139,
+     "maxStreamGapMs": 287.4849998950958,
+     "streamChunks": 42,
+     "promptTokens": 314,
+     "cachedPromptTokens": 190,
+     "timings": {
+      "cache_n": 190,
+      "prompt_n": 314,
+      "prompt_ms": 5925.485,
+      "prompt_per_token_ms": 18.87097133757962,
+      "prompt_per_second": 52.99144289454787,
+      "predicted_n": 41,
+      "predicted_ms": 5376.324,
+      "predicted_per_token_ms": 134.4081,
+      "predicted_per_second": 7.4400277959438466
+     },
+     "hardStopped": false,
+     "stoppedMs": null,
+     "abortCause": null
+    }
+   }
+  },
+  {
+   "text": "镜带松着，垂在胸前。护目镜挂在胸前，镜片没有裂纹。\n\n检查没成功。护目镜还在胸前，镜带仍旧垂着。",
+   "at": 343431,
+   "phase": "已接受",
+   "chars": 46,
+   "turns": 3,
+   "record": {
+    "modelId": "qwen3-1.7b-narr-v3-Q4_K_M.gguf",
+    "clocks": {
+     "inputAtMs": 0,
+     "inputAt": "2026-11-29T14:39:17.683Z",
+     "pointCommittedAtMs": 22764,
+     "narrationStartedAtMs": 29456,
+     "firstReadableAtMs": 29456,
+     "firstReadableSource": "model",
+     "firstAcceptedAtMs": 34835
+    },
+    "lastGeneration": {
+     "outcome": "completed",
+     "finishReason": "stop",
+     "wallMs": 11906.305000066757,
+     "firstChunkMs": 6542.850000143051,
+     "firstTokenMs": 6542.8550000190735,
+     "firstReadableMs": 6542.8550000190735,
+     "maxStreamGapMs": 392.27500009536743,
+     "streamChunks": 39,
+     "promptTokens": 306,
+     "cachedPromptTokens": 190,
+     "timings": {
+      "cache_n": 190,
+      "prompt_n": 306,
+      "prompt_ms": 5986.411,
+      "prompt_per_token_ms": 19.563434640522875,
+      "prompt_per_second": 51.11576869680348,
+      "predicted_n": 38,
+      "predicted_ms": 5476.06,
+      "predicted_per_token_ms": 148.00162162162164,
+      "predicted_per_second": 6.756682724440564
+     },
+     "hardStopped": false,
+     "stoppedMs": null,
+     "abortCause": null
+    }
+   }
+  }
+ ],
+ "regen": {
+  "before": "镜带松着，垂在胸前。护目镜挂在胸前，镜片没有裂纹。\n\n检查没成功。护目镜还在胸前，镜带仍旧垂着。",
+  "after": {
+   "phase": "已接受",
+   "text": "镜带松着，垂在胸前。护目镜挂在胸前，镜片没有裂纹。\n\n检查没成功。护目镜还在胸前，镜带仍旧垂着。",
+   "chars": 46,
+   "turns": 3
+  },
+  "changed": false,
+  "at": 353625
+ },
+ "offline": {
+  "text": "路明非退到服务巷里，靠着墙。\n\n外面的动静隔着这道墙，留在巷子里。\n\n诺诺在巷子里，短枪的枪口压向地面。",
+  "at": 494619,
+  "phase": "已接受",
+  "chars": 48,
+  "turns": 4,
+  "record": {
+   "modelId": "qwen3-1.7b-narr-v3-Q4_K_M.gguf",
+   "clocks": {
+    "inputAtMs": 0,
+    "inputAt": "2026-11-29T14:41:53.696Z",
+    "pointCommittedAtMs": 17033,
+    "narrationStartedAtMs": 23641,
+    "firstReadableAtMs": 23641,
+    "firstReadableSource": "model",
+    "firstAcceptedAtMs": 29880
+   },
+   "lastGeneration": {
+    "outcome": "completed",
+    "finishReason": "stop",
+    "wallMs": 12625.244999885559,
+    "firstChunkMs": 6407.6449999809265,
+    "firstTokenMs": 6407.649999856949,
+    "firstReadableMs": 6407.649999856949,
+    "maxStreamGapMs": 433.8550000190735,
+    "streamChunks": 41,
+    "promptTokens": 279,
+    "cachedPromptTokens": 202,
+    "timings": {
+     "cache_n": 202,
+     "prompt_n": 279,
+     "prompt_ms": 5506.386,
+     "prompt_per_token_ms": 19.73615053763441,
+     "prompt_per_second": 50.66844205981926,
+     "predicted_n": 40,
+     "predicted_ms": 6252.634,
+     "predicted_per_token_ms": 160.32394871794872,
+     "predicted_per_second": 6.23737132222996
+    },
+    "hardStopped": false,
+    "stoppedMs": null,
+    "abortCause": null
+   }
+  }
+ },
+ "error": null,
+ "totalMs": 494631
+}
