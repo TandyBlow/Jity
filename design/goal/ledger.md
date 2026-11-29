@@ -267,4 +267,5 @@ G1 之后新增：
 - 开放解析端口（2026-11-29，S43）：`ActionStructure` 扩展条件/否定/指代/意图变化/隐含目标/依赖；`readActionStructure` 只校验 id 与形状；`actionParser` 端口接入行动处理，模型结构合法即用并记录 source，程序结构器保留为对照。数据需求（300–500 条、能力切片、独立标注）与整体/共享/专用头三臂实验已列。S43。
 - 离线验收（2026-11-29）：micro-only 两回合、`--offline`、COMPLETED、0 failures、两回合均有正文（156/136 字）；页面加载后断网仍可结算与本地保存。证据 `smoke-offline-micro-20261129.json`。R16 离线项。
 - 两设备分叉（2026-11-29）：micro-only 臂 + standalone progress service（8000，sqlite），`two-device-fork.mjs` PASSED、failures=0；B2 恢复 `restored=true` 并显示 A 分支正文，保留本地分叉。证据 `two-device-20261129.json`。R16 两设备项。
+- 服务器关闭（2026-11-29）：停止 progress service 8000，网络仍在；micro-only 两回合 COMPLETED、0 failures、正文 140/193 字，游戏与本地保存不依赖保存服务。证据 `smoke-server-blocked-micro-20261129.json`。R16 服务器关闭项。
 
