@@ -63,13 +63,14 @@ class Tagger(nn.Module):
         super().__init__()
         d = cfg['d']
         self.emb = nn.Embedding(vocab_size, d, padding_idx=0)
+        self.role_emb = nn.Embedding(2, d)
         layer = nn.TransformerEncoderLayer(d, 4, cfg['ff'], batch_first=True, dropout=0.1)
         self.enc = nn.TransformerEncoder(layer, cfg['layers'])
         self.del_head = nn.Linear(d, 1)
         self.ins_head = nn.Linear(d, n_ins)
 
-    def forward(self, x, mask):
-        h = self.enc(self.emb(x), src_key_padding_mask=~mask)
+    def forward(self, x, mask, role):
+        h = self.enc(self.emb(x) + self.role_emb(role), src_key_padding_mask=~mask)
         return self.del_head(h).squeeze(-1), self.ins_head(h)
 
 
@@ -132,11 +133,15 @@ def run_family(family, cfg, train, test, device, length_control=False):
             n = min(len(dels), MAX_SRC)
             dl[i, :n] = torch.tensor([1.0 if b else 0.0 for b in dels[:n]])
             il[i, :n] = torch.tensor([ins_index.get(ins[k], 0) if k < len(ins) else 0 for k in range(n)])
+        roles = torch.zeros(len(train), MAX_SRC, dtype=torch.long)
+        for i, r in enumerate(train):
+            al = min(r.get('action_len', 0), MAX_SRC)
+            roles[i, :al] = 1
         net = Tagger(size, len(ins_list) + 1, cfg).to(device)
         opt = torch.optim.AdamW(net.parameters(), lr=3e-3, weight_decay=0.01)
-        xs, xm, dl, il = xs.to(device), xm.to(device), dl.to(device), il.to(device)
+        xs, xm, roles, dl, il = xs.to(device), xm.to(device), roles.to(device), dl.to(device), il.to(device)
         for _ in range(cfg['epochs']):
-            dlogit, ilogit = net(xs, xm)
+            dlogit, ilogit = net(xs, xm, roles)
             loss = F.binary_cross_entropy_with_logits(dlogit[xm], dl[xm])
             loss = loss + F.cross_entropy(ilogit[xm], il[xm])
             opt.zero_grad(); loss.backward(); opt.step()
@@ -155,7 +160,9 @@ def run_family(family, cfg, train, test, device, length_control=False):
                 m = torch.zeros(1, MAX_SRC, dtype=torch.bool, device=device)
                 x[0, :len(ids)] = torch.tensor(ids, device=device)
                 m[0, :len(ids)] = True
-                dlogit, ilogit = net(x, m)
+                role = torch.zeros(1, MAX_SRC, dtype=torch.long, device=device)
+                role[0, :min(r.get('action_len', 0), len(ids))] = 1
+                dlogit, ilogit = net(x, m, role)
                 dprob = dlogit[0, :len(ids)].sigmoid()
                 probs = ilogit[0, :len(ids)].softmax(-1)
                 conf, ip = probs.max(-1)
@@ -223,9 +230,20 @@ def run_family(family, cfg, train, test, device, length_control=False):
     sims = [difflib.SequenceMatcher(None, p, r['tgt']).ratio() for p, r in zip(preds, test)]
     copy = [difflib.SequenceMatcher(None, r['src'], r['tgt']).ratio() for r in test]
     ratios = [len(p) / max(1, len(r['tgt'])) for p, r in zip(preds, test)]
+    recalls = []
+    for pred, r in zip(preds, test):
+        action = r.get('action') or ''
+        if not action:
+            continue
+        text = ''.join(ch for ch in pred if ch not in '，。；：、！？“”（）\n ')
+        source = ''.join(ch for ch in action if ch not in '，。；：、！？“”（）\n ')
+        pb = {text[i:i + 2] for i in range(len(text) - 1)}
+        ab = {source[i:i + 2] for i in range(len(source) - 1)}
+        recalls.append(len(pb & ab) / len(pb) if pb else 0.0)
     return {'family': family, 'params': params_of(net),
             'sim': round(statistics.mean(sims), 3),
             'copySim': round(statistics.mean(copy), 3),
+            'inputRecall': round(statistics.mean(recalls), 3) if recalls else None,
             'exact': sum(1 for p, r in zip(preds, test) if p == r['tgt']),
             'lenRatio': round(statistics.mean(ratios), 2),
             'preds': preds,

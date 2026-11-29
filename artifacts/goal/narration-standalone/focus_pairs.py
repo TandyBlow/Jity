@@ -16,6 +16,7 @@ def main():
                 parts.append(turn['action'].rstrip('。'))
             parts.append('；'.join(turn['new']).rstrip('。'))
             rows.append({'point': turn['id'], 'session': session['session'],
+                         'action': turn['action'], 'action_len': len(turn['action']),
                          'src': '。'.join(parts) + '。', 'tgt': turn['prose']})
     out = HERE / 'focus-pairs.jsonl'
     out.write_text('\n'.join(json.dumps(row, ensure_ascii=False) for row in rows) + '\n', encoding='utf8')
