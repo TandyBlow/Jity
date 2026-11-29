@@ -1,0 +1,25 @@
+{
+ "summary": {
+  "1.7b": {
+   "fact": 3.17,
+   "info": 2.96,
+   "permission": 4.04,
+   "natural": 3.0,
+   "literary": 2.52,
+   "coherence": 3.09
+  },
+  "4b": {
+   "fact": 2.89,
+   "info": 3.13,
+   "permission": 3.93,
+   "natural": 3.13,
+   "literary": 2.59,
+   "coherence": 2.98
+  }
+ },
+ "wins": {
+  "1.7b": 19,
+  "4b": 24,
+  "tie": 3
+ }
+}
