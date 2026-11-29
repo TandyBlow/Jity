@@ -1,0 +1,11 @@
+{
+ "path": "artifacts\\goal\\subtask-validity\\rows.jsonl",
+ "rows": 120,
+ "ids": 120,
+ "bySplit": {
+  "train": 92,
+  "test": 28
+ },
+ "problems": [],
+ "problemCount": 0
+}

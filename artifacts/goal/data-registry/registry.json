@@ -769,6 +769,17 @@
    "bytes": 61566,
    "sha256": "f3d7608affb06d139b921fd99752a50dcda4f0416e42e092d3d94168d3a82547",
    "note": "120 rows, 30 scenes; proposal/event each appear twice; proposal-only 0.429 removes shortcut"
+  },
+  {
+   "name": "subtask-validity-rows",
+   "path": "artifacts/goal/subtask-validity/rows.jsonl",
+   "task": "semantic",
+   "world": "general-zh",
+   "split": "train 96 / test 24 (grouped by scene)",
+   "rows": 120,
+   "bytes": 64573,
+   "sha256": "b9fe6a5e798961774a20bb8af2142e1925faa982b3b7cdb4f1f747ead1c6ebf9",
+   "note": "120 rows, 30 scenes x4 proposals; blind label/update 32/32"
   }
  ],
  "checks": [
@@ -991,6 +1002,10 @@
   {
    "check": "T57 counterfactual env rows / scenes / full",
    "result": "120/30/59"
+  },
+  {
+   "check": "T59 subtask validity rows / scenes / labels",
+   "result": "120/30/4"
   }
  ]
 }

@@ -36,7 +36,8 @@
 | 开放行动解析（语义） | 行动理解易退化为关键词/正则 | 自然输入 + 完整 actions[]（复合/条件/否定/指代/隐含目标/意图） | 助手撰写，span 子串与 flag 机器校验 | `open-action/`（T49）：120 行/194 行动 | — | 0 结构问题；cancel=0、continue=3 是缺口 | 下一批补改口/取消与嵌套 |
 | NPC 行动价值（语义） | 缺同状态下多候选评分 | 3–4 候选 × 合理性/可执行/收益/风险 + 选择依据 | 助手按 rubric 撰写 | `npc-value/`（T49）：100 组/400 候选 | — | 0 结构问题；无 1 分负例 | 补负例 + 双人盲评一致性 |
 | 角色自主决策（语义） | 同输入不同人格/理智/任务/知识/经历缺条件矩阵 | 24 场景 × 5 条件 = 120，accept/adjust/hesitate/refuse/delay | 助手撰写；同场景同 input | `decision-grid/`（T49）：120 行 | — | 每场景恰五种 decision；95/25 按场景切分 | 接 S31c/S40 条件输入做对照 |
-| 任务演化（语义） | 跨回合达成/子任务/多条件/协作/失败改计划缺数据 | `{conditions[],result,newSubtasks[],planChange,collaboration}` | 助手撰写 8 会话 × 8 回 | `task-evolution/`（T53）：64 行 | — | 0 结构问题；achieved 28/partial 18/failed 11/blocked 7 | 扩到 30 会话；补多角色并行子任务 |
+| 任务演化（语义） | 跨回合达成/子任务/多条件/协作/失败改计划缺数据 | `{conditions[],result,newSubtasks[],planChange,collaboration}` | 助手撰写 8 会话 × 8 回 | `task-evolution/`（T53）：64 行 | — | 0 结构问题；achieved 28/partial 18/failed 11/blocked 7；盲标 24/24 | 扩到 30 会话；补多角色并行子任务 |
+| 子任务有效性（语义） | 旧数据为程序结构验证，不能作开放语义金标 | `{parentGoal,state,event,proposal,label(valid/restatement/wrong_owner/parent_conflict),update}` | 助手撰写 30 场景 ×4 | `subtask-validity/`（T59）：120 条 | — | 盲标 label/update 32/32；四类各 30 | 明确 wrong_owner/parent_conflict 优先级；接 T27 对照 |
 | Support 对比训练（T07–T10） | info 模型低于规则，env 高于规则 | 匹配 claim/facts 对 | 真实结算 + 检查 | `support-hardneg/` | 未见采用证据 | T07 env 0.532→0.705；info 0.663→0.782 < 规则 0.871 | 语义 Agent 若采用需先过规则基线 |
 
 ## 标签来源与规则边界（2026-11-29 架构约束后）
@@ -71,6 +72,7 @@
 | 人格/理智 | 30 行 | update 30/30；delta exact 22/30、±2 内 29/30；人格是否变 30/30；探针 update 0.767 vs 0.600，delta 回归无信号 |
 | 伤情跨世界 | 60 条 | self 59/60（0.983）；other_injured 0.233 是约定差异，不用于评价 |
 | 环境变化 | 32 行 | partial/full/wrong 24/24；none/wrong 8 行是约定边界；update 按定义 32/32 |
+| 子任务有效性 | 32 行 | label 32/32、update 32/32 |
 
 全局违规清单与替换计划：`design/research/rule-boundary-audit.md`（2026-11-29）。数据侧
 整改：选择 217 回合全部改为独立标注（`rows.jsonl` 0 coverage-silver）；T46 标注为结构

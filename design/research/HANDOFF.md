@@ -53,8 +53,10 @@ modified. Each item names the code, the evidence, and the acceptance check.
   `danger/` 160 rows (28 imminent); `injury-v1/` 360 rows; `injury-crossworld/` 60
   test-only (probe 0.759 vs 0.828 same-world; rule 0.463); `psyche-transition/` 120 rows
   (blind update 30/30, delta ±2 29/30; update probe 0.767 vs 0.600, delta regression no
-  signal); `env-change/` 120 rows (proposal-only 0.60 shows a wording shortcut;
-  counterfactual batch in progress).
+  signal); `env-change/` 120 + 120 counterfactual rows (proposal-only 0.60 → 0.39
+  after counterfactual design; pairwise event-proposal features 0.929, bag 0.39:
+  the bottleneck is input representation, not labels); `subtask-validity/` 120 rows
+  (blind label/update 32/32; four failure types each 30).
 - **Narration batches**: `narration-planning/` 80 turns; `expression/` 120 pairs;
   `continuity/` 64 turns with 73 links; `narration-teacher/sft-bulk.jsonl` 188 accepted
   (scale run 207 train after action holdout).
@@ -65,7 +67,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 
 ## Shared
 
-- Data registry: `artifacts/goal/data-registry/registry.json` (69 entries, sha256,
+- Data registry: `artifacts/goal/data-registry/registry.json` (71 entries, sha256,
   isolation checks). Re-run `registry.py` after any data edit.
 - Synthesis: `design/research/synthesis-2026-11-29-third-lane.md`.
 - Do not train on any `test-scenario` row; do not treat proposer/model labels as

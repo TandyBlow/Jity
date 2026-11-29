@@ -1,0 +1,26 @@
+{
+ "minRows": 100,
+ "maxRows": 140,
+ "idPrefix": "sv-",
+ "fields": {
+  "id": "str",
+  "scene": "str",
+  "parentGoal": "str",
+  "state": "str",
+  "event": "str",
+  "proposal": "dict",
+  "proposal.subtask": "str",
+  "proposal.owner": "str",
+  "judgment": "dict",
+  "judgment.label": "str",
+  "judgment.update": "str",
+  "judgment.reason": "str",
+  "slice": "str"
+ },
+ "enums": {
+  "judgment.label": ["valid", "restatement", "wrong_owner", "parent_conflict", "unrelated"],
+  "judgment.update": ["yes", "no"],
+  "slice": ["valid", "restatement", "wrong_owner", "parent_conflict"]
+ },
+ "split": {"field": "split", "train": 0.8, "group": "scene"}
+}
