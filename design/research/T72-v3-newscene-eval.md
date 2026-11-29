@@ -39,6 +39,15 @@ dev-n2 约 85 字。把它放到 T66 的三个新世界（未参与训练）上�
 - 这一结果说明“新场景数据”本身是必要的，但仅有数据不够：模型仍需要事实/权限约束或
   更强的输入表示；T66 的 45 条目标可作为训练或对照，但不能证明模型已具备新世界能力。
 
+## Training-gain attempt
+
+- 已按训练模板生成 `artifacts/goal/new-scene-narration/sft-t66.jsonl`：30 条 train
+  （sea+station）、15 条 dev-market（留出整世界），字段 prompt/target/split。
+- 计划在同一 Qwen3-1.7B 上做 LoRA 增量（8 epochs，r16/alpha32），先跑 base 再跑 LoRA，
+  在 dev-market 上对比盲评/长度/charF1。
+- 提交时集群从当前网络不可达（DNS 回退后连接超时），任务未提交、未排队；本地提交脚本
+  保持不跟踪。等网络可达时重试；在此之前不能声称有训练增益。
+
 ## Interpretation
 
 - 产品候选的新世界能力尚未建立：长度失控 + 新增事件。S50/N91 若要在新世界上线，
