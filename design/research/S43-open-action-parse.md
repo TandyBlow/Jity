@@ -54,4 +54,17 @@
 3. 专用头分工：切分器 + 每类字段头。
 指标：整条结构 exact、对象绑定 F1、顺序准确、依赖准确、条件遵守率、端到端结算成功率；程序基线并列。
 
-**Artifacts.** `micro/action-parse.ts`、`action-parse.test.ts`、`actions/index.ts`（端口）、本文件。
+## 输入表示实验（2026-11-29）
+
+同一批 60 条模板、四个 flag，比较 char n-gram TF-IDF 与 MiniRBT-H256 多任务头（4 logits、BCE、24 epoch、lr 2e-5，单配置，无外部调参）：
+
+| 外部集 | 字段 | TF-IDF | MiniRBT |
+| --- | --- | --- | --- |
+| v2（24 条条件/意图） | 否定 | 0.875 | 0.917（预测 0 正例） |
+| v2 | 条件 | 0.75（2/8） | 0.75（2/8） |
+| v2 | 复合 | 0.042 | 0.0 |
+| v1（50 条真实） | 复合 | 0.38 | 0.34 |
+
+T38 训练集上 MiniRBT 条件/指代/复合全 1.0、否定 0.8，说明它记住了模板；换到自然输入后没有迁移增益。结论：瓶颈是数据与输入表示（复合标签来自标注切分、条件需要显式标记），不是编码器容量；不采用该头，先解决自然改写数据与可操作标签。
+
+**Artifacts.** `micro/action-parse.ts`、`action-parse.test.ts`、`actions/index.ts`（端口）、`artifacts/goal/open-semantics-adapt/{train_minirbt.py,report-minirbt.json}`、本文件。
