@@ -10,7 +10,8 @@ Date: 2026-11-29.
 | Cross-world narration set and transfer probe | done | T02: 8 points, 13 references, 0 checker problems; grouping AUC 0.56-0.65; projection 4/37; multi-reference label agreement 0.731. Next: expand to 20 points and 2 annotators. |
 | Multi-reference evaluation protocol | done (pilot) | T02 19/26 + T05 19/31 = 38/57 (0.667); surface delta 0.014-0.046. Report the band beside every grouping arm. |
 | Entity-renaming invariance of env/info heads | done | T01 (HPC 283128): env 0.955/0.962, 1.9% flips; info 0.919/0.912, 3.4% flips (local 11.5%); rename augmentation loses to the duplication control. |
-| Cross-world semantic heads | open | Reuse `cross-world/world.json` (mistport names) for env/info existence probes; needs engine-format rows, not narration rows. |
+| Cross-world semantic heads | partial | T08 mistport support: positives transfer (6/6), negatives do not (0/6 baseline, 2/6 contrastive); T01 existence heads are name-robust. Next: program `信息=` feature or world-specific negatives. |
+| Matched-pair contrastive support training | done (positive) | T07: CV acc +0.119 info / +0.173 env, hard-negative recall +0.32; pairs manifest + `HANDOFF.md`. Cross-world T08 weak. |
 | Semantic partial-state data (env_partial) | open | One train positive from E26; the partial-to-complete transition still yields a conflict fix set. |
 | Teacher-label quality without an external teacher | open | Current "teacher" frames are search-fitted from hand gold (N40/N43). Next: compare search-fitted frames vs hand-written frames on the same fact sets. |
 | Data-size curve on the narration corpus | paused | E41/E43/E46: 290 vs 339 rows no gain; needs new human/verified targets, not more template variants. |
