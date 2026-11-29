@@ -13,11 +13,11 @@ ROOT = HERE.parents[2]
 
 ENTRIES = [
     ('semantic-existence', 'artifacts/goal/micro-workflow/semantic-existence.jsonl', 'semantic', 'dragon',
-     'train (holdout sm6- env, sm10- info)', 'env/info existence labels; built by build_existence_data.py'),
+     'train (rule labels; control, not gold)', 'env/info existence labels; built by build_existence_data.py'),
     ('semantic-support', 'artifacts/goal/micro-workflow/semantic-support.jsonl', 'semantic', 'dragon',
-     'train (holdout per field)', 'claim-vs-settled support labels'),
+     'train (rule labels; control, not gold)', 'claim-vs-settled support labels'),
     ('semantic-extraction', 'artifacts/goal/micro-workflow/semantic-extraction.jsonl', 'semantic', 'dragon',
-     'train', 'action + appearance -> content span'),
+     'train (rule/model labels; not gold)', 'action + appearance -> content span'),
     ('real-semantic-train', 'artifacts/goal/micro-workflow/real-semantic-train.jsonl', 'semantic', 'dragon',
      'train', '20-input real pipeline; scenario runs excluded'),
     ('real-semantic-test', 'artifacts/goal/micro-workflow/real-semantic-test.jsonl', 'semantic', 'dragon',
@@ -27,7 +27,7 @@ ENTRIES = [
     ('behavior-data', 'artifacts/goal/micro-workflow/behavior-data.jsonl', 'semantic', 'dragon',
      'baseline-only', '124 accepted 0.6B NPC actions, 29 unique; not gold'),
     ('continuation-data', 'artifacts/goal/micro-workflow/continuation-data.jsonl', 'semantic', 'dragon',
-     'train (grouped holdout)', 'continuation heads; 432 rows per ledger'),
+     'weak labels (model+rule; control)', 'continuation heads; 432 rows per ledger'),
     ('narration-w1-gold', 'artifacts/goal/narration-standalone/natural-reference.json', 'narration', 'dragon',
      'train+eval', '20 hand gold points + one 策略B variant'),
     ('narration-w1-pairs', 'artifacts/goal/narration-standalone/pairs.jsonl', 'narration', 'dragon',
@@ -41,7 +41,7 @@ ENTRIES = [
     ('action-realization', 'artifacts/goal/action-realization/structures.jsonl', 'semantic', 'dragon',
      'pilot-train', '13 structures + 39 hand realizations + 31 template texts'),
     ('support-pairs', 'artifacts/goal/support-hardneg/support-pairs.jsonl', 'semantic', 'dragon',
-     'training-view', '105 matched claim/facts pairs (54 info, 51 env)'),
+     'control/weak labels', '105 matched claim/facts pairs (54 info, 51 env)'),
     ('support-mistport-test', 'artifacts/goal/support-hardneg/mistport-support.jsonl', 'semantic', 'mistport',
      'test-only', '12 hand claims/facts; lexical rule 1.0'),
     ('env-partial-seed', 'artifacts/goal/partial-state/seed.jsonl', 'semantic', 'mistport',
@@ -51,13 +51,13 @@ ENTRIES = [
     ('real-actions-structured', 'artifacts/goal/action-realization/real-actions-structured.jsonl', 'semantic', 'dragon',
      'training-view', '166 of the clean actions with structured.category'),
     ('task-cross-turn', 'artifacts/goal/task-cross-turn/task-cross-turn.jsonl', 'semantic', 'dragon',
-     'training/eval-view', '130 unique task supports, 122 cross_turn; verifier labels joined'),
+     'program-verifier labels (control)', '130 unique task supports, 122 cross_turn; verifier labels joined'),
     ('targets-corpus', 'artifacts/goal/targets-corpus/targets-corpus.jsonl', 'semantic', 'dragon',
-     'training/eval-view', '113 unique action->target rows; model/program labels; 19 test-scenario'),
+     'model/program labels (not gold)', '113 unique action->target rows; 19 test-scenario'),
     ('subtask-corpus', 'artifacts/goal/subtask-corpus/subtask-corpus.jsonl', 'semantic', 'dragon',
      'failure/hard-negative', '71 unique added subtasks; 50 action-like goals; 4 test-scenario'),
     ('personality-corpus', 'artifacts/goal/personality-corpus/personality-corpus.jsonl', 'semantic', 'dragon',
-     'eval/seed; 18 clean', '29 unique personality changes; 6 prompt echoes, 5 knowledge-like; sanity absent'),
+     'seed (model labels; not gold)', '29 unique personality changes; 6 prompt echoes, 5 knowledge-like; sanity absent'),
     ('sanity-audit', 'artifacts/goal/sanity-audit/sanity-audit.json', 'semantic', 'dragon',
      'audit', '0 sanity changes in 186 evidence files; values static'),
     ('sanity-recalc-events', 'artifacts/goal/sanity-recalc/events.jsonl', 'semantic', 'dragon',
@@ -144,6 +144,10 @@ ENTRIES = [
      'train 56 / test 8 (grouped by session)', '64 turns / 8 sessions; >=4 tasks per session; achieved/partial/failed/blocked'),
     ('continuity-rows', 'artifacts/goal/continuity/rows.jsonl', 'narration', 'general-zh',
      'train 40 / test 24 (grouped by session)', '64 turns / 8 sessions; introduced/changed and 73 cross-turn links'),
+    ('injury-crossworld-rows', 'artifacts/goal/injury-crossworld/rows.jsonl', 'semantic', 'crossworld-3',
+     'test-only; never train', '60 rows, 10 per slice, three new worlds; blind self agreement 0.983'),
+    ('psyche-transition-rows', 'artifacts/goal/psyche-transition/rows.jsonl', 'semantic', 'general-zh',
+     'train 60 / test 60 (grouped by character)', '120 rows, 5 slices x24; update yes48/no72; blind update 30/30'),
 ]
 
 
@@ -305,6 +309,10 @@ def main():
                                            encoding='utf8') if l.strip()]
     cn_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/continuity/rows.jsonl',
                                            encoding='utf8') if l.strip()]
+    xw_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/injury-crossworld/rows.jsonl',
+                                           encoding='utf8') if l.strip()]
+    ps_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/psyche-transition/rows.jsonl',
+                                           encoding='utf8') if l.strip()]
     n_eval = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/eval-samples.jsonl',
                                           encoding='utf8') if l.strip()]
     n_checked = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/teacher-checked.jsonl',
@@ -412,6 +420,11 @@ def main():
         {'check': 'T54 continuity sessions/rows/links',
          'result': f'{len({r["session"] for r in cn_rows})}/{len(cn_rows)}/'
                    f'{sum(len(r["links"]) for r in cn_rows)}'},
+        {'check': 'T55 crossworld injury rows / slices',
+         'result': f'{len(xw_rows)}/{len({r["slice"] for r in xw_rows})}'},
+        {'check': 'T56 psyche rows / slices / updates',
+         'result': f'{len(ps_rows)}/{len({r["slice"] for r in ps_rows})}/'
+                   f'{sum(1 for r in ps_rows if r["judgment"]["update"] == "yes")}'},
     ]
     out = {'datasets': entries, 'checks': checks}
     (HERE / 'registry.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')

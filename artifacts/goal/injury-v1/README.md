@@ -36,6 +36,7 @@ severe 21 / unknown 14。
   other 0.794。`other_injured` 的分歧主要是约定不同（没提别人时作者记 no、复核记
   unknown），不是事实冲突；5 条 self 分歧在 `verify/agreement.json` 列出并已人工裁定。
 - 作者标签不是人工金标；`test` 60 条只用于本线评价，不用于按条修改实现。
+- 近重复检查：test 与 train 的最大 4-gram Jaccard 0.25、均值 0.044；无近似重复。
 
 ## 基线（train 300 / test 60）
 

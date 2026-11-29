@@ -1,0 +1,11 @@
+{
+ "path": "artifacts\\goal\\psyche-transition\\rows.jsonl",
+ "rows": 120,
+ "ids": 120,
+ "bySplit": {
+  "train": 60,
+  "test": 60
+ },
+ "problems": [],
+ "problemCount": 0
+}

@@ -1,0 +1,30 @@
+{
+ "minRows": 100,
+ "maxRows": 140,
+ "idPrefix": "ps-",
+ "fields": {
+  "id": "str",
+  "character": "str",
+  "baseline": "dict",
+  "baseline.personality": "str",
+  "baseline.sanity": "int",
+  "baseline.relationships": "str",
+  "event": "str",
+  "judgment": "dict",
+  "judgment.sanityDelta": "int",
+  "judgment.personalityChange": "str",
+  "judgment.relationshipChange": "str",
+  "judgment.update": "str",
+  "judgment.reason": "str",
+  "slice": "str"
+ },
+ "enums": {
+  "judgment.update": ["yes", "no"],
+  "slice": ["change", "no_change", "error_update", "persistence", "recovery"]
+ },
+ "ranges": {
+  "baseline.sanity": [0, 100],
+  "judgment.sanityDelta": [-25, 10]
+ },
+ "split": {"field": "split", "train": 0.8, "group": "character"}
+}

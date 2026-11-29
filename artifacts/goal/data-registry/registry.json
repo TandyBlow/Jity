@@ -5,7 +5,7 @@
    "path": "artifacts/goal/micro-workflow/semantic-existence.jsonl",
    "task": "semantic",
    "world": "dragon",
-   "split": "train (holdout sm6- env, sm10- info)",
+   "split": "train (rule labels; control, not gold)",
    "rows": 383,
    "bytes": 405916,
    "sha256": "4cff2354b8e5b8398961648e7ad12941563030fbd2ca1b2741e30d3a19e1231d",
@@ -16,7 +16,7 @@
    "path": "artifacts/goal/micro-workflow/semantic-support.jsonl",
    "task": "semantic",
    "world": "dragon",
-   "split": "train (holdout per field)",
+   "split": "train (rule labels; control, not gold)",
    "rows": 273,
    "bytes": 325397,
    "sha256": "04180df9bd55bcf8ab56e40fc7ba989f06f1ab60a998f3d537f84ad4d8afcc95",
@@ -27,7 +27,7 @@
    "path": "artifacts/goal/micro-workflow/semantic-extraction.jsonl",
    "task": "semantic",
    "world": "dragon",
-   "split": "train",
+   "split": "train (rule/model labels; not gold)",
    "rows": 55,
    "bytes": 18411,
    "sha256": "0cf72a0532b6cc5a0ee8e4cd1e26218e4dd03202b5b496a614167a4d7e28bc05",
@@ -82,7 +82,7 @@
    "path": "artifacts/goal/micro-workflow/continuation-data.jsonl",
    "task": "semantic",
    "world": "dragon",
-   "split": "train (grouped holdout)",
+   "split": "weak labels (model+rule; control)",
    "rows": 432,
    "bytes": 262774,
    "sha256": "66d08b89965751c18554e39b4ca3ca8e8e86be95f7a584f8d67199be4da865f5",
@@ -159,7 +159,7 @@
    "path": "artifacts/goal/support-hardneg/support-pairs.jsonl",
    "task": "semantic",
    "world": "dragon",
-   "split": "training-view",
+   "split": "control/weak labels",
    "rows": 105,
    "bytes": 225209,
    "sha256": "8a409ff3530a247a02e00d2fde544c3cd41d7e91d6cc873c3a642f5d21f21f1e",
@@ -214,7 +214,7 @@
    "path": "artifacts/goal/task-cross-turn/task-cross-turn.jsonl",
    "task": "semantic",
    "world": "dragon",
-   "split": "training/eval-view",
+   "split": "program-verifier labels (control)",
    "rows": 130,
    "bytes": 66053,
    "sha256": "ffb952c195ce0cee0077b607eda773c01ae5d28c3d5f93c8f607496f9e3a451c",
@@ -225,11 +225,11 @@
    "path": "artifacts/goal/targets-corpus/targets-corpus.jsonl",
    "task": "semantic",
    "world": "dragon",
-   "split": "training/eval-view",
+   "split": "model/program labels (not gold)",
    "rows": 113,
    "bytes": 28067,
    "sha256": "367f9a2ae68476e803f56833a73eaeadfc8ddc22f7becfcfb1f2d3d6b6dee307",
-   "note": "113 unique action->target rows; model/program labels; 19 test-scenario"
+   "note": "113 unique action->target rows; 19 test-scenario"
   },
   {
    "name": "subtask-corpus",
@@ -247,7 +247,7 @@
    "path": "artifacts/goal/personality-corpus/personality-corpus.jsonl",
    "task": "semantic",
    "world": "dragon",
-   "split": "eval/seed; 18 clean",
+   "split": "seed (model labels; not gold)",
    "rows": 29,
    "bytes": 8926,
    "sha256": "1ede076bc71b8258230fe579bf5342cd005c07e34298131fe561d1044c3c807a",
@@ -725,6 +725,28 @@
    "bytes": 60062,
    "sha256": "689e15d816a8c4ce70ca6eebcce84b39c7524fe666cef33e12b27c3d9a427df2",
    "note": "64 turns / 8 sessions; introduced/changed and 73 cross-turn links"
+  },
+  {
+   "name": "injury-crossworld-rows",
+   "path": "artifacts/goal/injury-crossworld/rows.jsonl",
+   "task": "semantic",
+   "world": "crossworld-3",
+   "split": "test-only; never train",
+   "rows": 60,
+   "bytes": 19106,
+   "sha256": "d3724fe2c9764d46bdf1ffd078e081d7a5575aa5ba9936860ee14c3f155de65c",
+   "note": "60 rows, 10 per slice, three new worlds; blind self agreement 0.983"
+  },
+  {
+   "name": "psyche-transition-rows",
+   "path": "artifacts/goal/psyche-transition/rows.jsonl",
+   "task": "semantic",
+   "world": "general-zh",
+   "split": "train 60 / test 60 (grouped by character)",
+   "rows": 120,
+   "bytes": 57945,
+   "sha256": "f88af830df4dd44a61e3759a94adad0ae61492d76bcb2682272a13d2e7c8bf90",
+   "note": "120 rows, 5 slices x24; update yes48/no72; blind update 30/30"
   }
  ],
  "checks": [
@@ -931,6 +953,14 @@
   {
    "check": "T54 continuity sessions/rows/links",
    "result": "8/64/73"
+  },
+  {
+   "check": "T55 crossworld injury rows / slices",
+   "result": "60/6"
+  },
+  {
+   "check": "T56 psyche rows / slices / updates",
+   "result": "120/5/48"
   }
  ]
 }

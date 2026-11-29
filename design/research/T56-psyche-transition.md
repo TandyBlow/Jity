@@ -1,0 +1,46 @@
+# T56 人格/理智变化：120 行，盲标 update 30/30，delta 幅度 ±2 内 29/30
+
+**Question.** 人格与理智变化长期由程序规则或成功率代理；能否用独立标注给出“是否更新、
+更新多少、是否持续/恢复”的判断数据，并验证其可复核性？
+
+## Setup
+
+- 120 行，五类各 24：change、no_change、error_update、persistence、recovery。
+- 12 个角色各 10 行；按角色分组 60 train / 60 test。
+- 每行给 baseline（人格/理智/关系）、事件、判断（sanityDelta、人格/关系变化、update、
+  理由）。数值范围按用户 2026-11-29 的设计表：正常失败 0；预期危险 0~-2；突发严重
+  威胁 -3~-8；目睹重大死亡 -10~-25； relief +3~+10；恢复 +1~+3。
+- 助手撰写；`pipeline/validate.py` 0 problems；update yes 48 / no 72。
+
+## Results
+
+- 盲标 30 行（每类 6）：update 30/30 一致；sanityDelta exact 22/30、±2 以内 29/30；
+  人格是否变化 30/30 一致。
+- 分歧集中在幅度：-3 vs -1、-5 vs -4、-10 vs -15、+3 vs +2；方向和“是否更新”稳定。
+
+## Observation
+
+- “是否更新”比“更新多少”更可复核；幅度需要区间标签或软标签，不宜当精确回归目标。
+- error_update 切片让模型学习拒绝“戏剧性但不成比例”的更新；这类负例在旧数据里缺失。
+- persistence/recovery 切片覆盖“事件后仍受人格支配”和“安全环境缓慢恢复”，不是一次性
+  重置。
+
+## Interpretation
+
+- 人格/理智数据应分两层：离散判断（update yes/no、人格是否变）与幅度区间（0、-1~-3、
+  -4~-8、-10~-25、+1~+3）。精确 delta 只作辅助。
+- 训练时程序只执行数值更新与范围校验；语义判断由模型给出，不能用规则兜底。
+
+## Conditions
+
+120 行、助手单轮标注 + 30 行盲标；场景为合成；未训练模型；角色/事件仍偏短。
+
+## Principle
+
+理智/人格变化的关键不是“给一个数”，而是判断该不该变、变的是人格还是状态、是否持续
+或恢复。把幅度当唯一标签，会把分歧误当模型错误。
+
+## Artifacts
+
+`artifacts/goal/psyche-transition/{rows.jsonl,README.md}`；schema
+`artifacts/goal/pipeline/schemas/psyche-transition.json`。T56。

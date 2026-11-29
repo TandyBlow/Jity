@@ -17,7 +17,7 @@
 | 篇章规划（v3 第 3 项） | 事件顺序/段落/职责/焦点/详略未标 | `order/paragraphs/functions/focus/detail` | 助手撰写 10 会话 × 8 回 | `narration-planning/`（T49）：80 行 | — | 结构核验 0 problems；会话留出 48/32 | 下一批扩会话与多参考 |
 | 语言表达（v3 第 4/5 项） | 表达未分型；对话/心理授权边界缺样本 | 结构化表示 → 正文 | 助手撰写五类各 24 | `expression/`（T52）：120 对 | — | 0 结构问题；单参考 | 补未授权心理/新增对白反例与第二参考 |
 | 连续叙事（v3 第 6 项） | 缺已介绍/变化/回扣标注 | `{introduced,changed,links[]}` + 正文 | 助手撰写 8 会话 × 8 回 | `continuity/`（T54）：64 行 | — | 0 结构问题；73 条 links 全部指向更早回合；40/24 按会话 | 加第二参考与 12 回会话 |
-| 教师正文扩量（T49） | 小模型仅 69 条教师行，规模不足 | 产品 prompt + 教师正文 | 4B 生成 + 助手逐条事实复核 | `narration-teacher/`：229 复核/188 accept；`sft-scale` 207 行 | HPC 283333/334/335 | harbor 0.719、检查 4/16（53 行 B：0.891、13/16）；雪站 0.899、检查 5/8（B：0.861、7/8） | 扩量把风格推向长改写；表面相似升、结构绑定降；需语义审查区分改写/错误 |
+| 教师正文扩量（T49） | 小模型仅 69 条教师行，规模不足 | 产品 prompt + 教师正文 | 4B 生成 + 助手逐条事实复核 | `narration-teacher/`：229 复核/188 accept；53/103/207 行三臂 | HPC 283333/334/335 + 283377/380/381 | harbor 0.891/0.851/0.719，检查 13/9/4；雪站 0.861/0.920/0.899，检查 7/7/5 | 不是单调：103 行雪站最好，207 行过拟合长改写；绑定指标随扩量下降 |
 | 焦点/排序/对话/文学/衔接（v3 第 2–6 项） | 任务拆分是否值得尚未定 | 按 v3 请求逐项 | 待与叙事侧确认标注格式 | 计划：分批 | — | — | 先做 selection + continuity，再看实验 |
 
 ## 语义方向
@@ -26,7 +26,9 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 人物自主决策（S31/S31c/S40） | 复杂意图被风格替换（S33）；结构化条件下判断 | 意图保持对：动词+对象是否仍在 | 程序构造 80 行，验证器 0 误判 | `intent-preservation/`（T35） | 未见采用证据 | — | 把 S33 真实输入接入做同格式测试 |
 | 伤情与危险理解（S40） | 76 行种子太小；正则 0.513、字符分类器 0.658，否定/归属/恢复切片失败 | `{text, labels{self,other,certainty,temporal,negated,hypothetical,severity}, evidence, slice, split}` | 助手撰写 360 条自然句 + 盲标复核（self 一致 0.986） | `injury-v1/`（T47）：360 条，300 train/60 test | 字符分类器 0.80（同分布）、切片留出 0.669；规则 0.55/0.60 | 主标签可复核；role 0.433、temporal/pretense 0.583 仍是能力缺口 | 下一批专做归属/长上下文 |
-| 危险理解（S40 danger） | dangerKnown 只读结构化条件，文本臂无标签 | `{text,danger,target,basis,slice}` | 助手撰写 120 条，六类各 20 | `danger/`（T51）：120 条，96/24 | — | 0 结构问题；imminent 仅 8 条 | 补 imminent；抽 40 条盲标 |
+| 危险理解（S40 danger） | dangerKnown 只读结构化条件，文本臂无标签 | `{text,danger,target,basis,slice}` | 助手撰写 120 条 + 补 40 条高危险 | `danger/`（T51）：160 条，131/29 | — | 0 结构问题；imminent 28；盲标相邻档 29/30 | 补长上下文与 imminent 真实场景 |
+| 伤情跨世界（S40） | 同分布 0.828，需测新世界 | 同 `injury-v1` 格式 | 作者只读 rubric，三套新世界 | `injury-crossworld/`（T55）：60 条 test-only | 字符探针训练 300 | 跨世界 0.759 vs 同分布 0.828；规则 0.463；盲标 self 0.983 | 补 negation/synonym 跨世界表达 |
+| 人格/理智变化（S36/S35） | 旧机制=成功率；缺“是否更新/幅度/恢复”标签 | `{baseline,event,judgment{sanityDelta,personalityChange,update,reason}}` | 助手撰写 120 条，五类各 24 | `psyche-transition/`（T56）：120 条，60/60 | — | 盲标 update 30/30、delta ±2 内 29/30 | 幅度改区间/软标签；接 S35/S36 |
 | 人格变化（S36） | 持续影响、恢复、提示词污染 | 变化文本/操作序列/契约 | T29 守卫 84 行；T39 24 序列 | `personality-contract/`、`personality-persistence/` | 未见采用证据 | — | S36 实现后接真实回合 |
 | 理智变化（S35） | 旧机制=成功率；需事件严重程度 | 事件类别 + 幅度区间 + 数值 | T31 设计种子 48 行；T30 v2 契约 264 行 | `sanity-policy/`、`sanity-contract-v2/` | 未见采用证据 | — | 与 S35/S36 对照；值策略未验证 |
 | 任务合理性 / 子任务 | 动作句冒充目标；父任务/归属错误 | 目标/契约行 | T27 459 行，验证器 0 误判 | `subtask-contract/` | 未见采用证据 | — | 接 T15 真实生成输出 |
@@ -65,6 +67,8 @@
 | 表达 | 25 对 | 18 accept / 7 reject（unsupported_action 4、new_fact 3、unauthorized_psych 1）；已删 7 条 |
 | 任务演化 | 24 行 | result/subtasks/plan/collab 24/24 accept |
 | 选择 | 58 回合 | exact 27、Jaccard authored 0.880 / 非作者 0.757；探针 F1 0.581 < keep-all 0.617 |
+| 人格/理智 | 30 行 | update 30/30；delta exact 22/30、±2 内 29/30；人格是否变 30/30 |
+| 伤情跨世界 | 60 条 | self 59/60（0.983）；other_injured 0.233 是约定差异，不用于评价 |
 
 全局违规清单与替换计划：`design/research/rule-boundary-audit.md`（2026-11-29）。数据侧
 整改：选择 217 回合全部改为独立标注（`rows.jsonl` 0 coverage-silver）；T46 标注为结构

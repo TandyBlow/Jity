@@ -50,18 +50,20 @@ modified. Each item names the code, the evidence, and the acceptance check.
   transfer. `prose-complex/` T50 has 120 natural pairs (60/60, five error types ×12).
 - **Semantic batches**: `open-action/` 120 inputs/194 actions; `npc-value/` 100 sets/400
   candidates; `decision-grid/` 24 scenarios × 5 conditions; `task-evolution/` 64 turns;
-  `danger/` 120 rows; `injury-v1/` 360 rows.
+  `danger/` 160 rows (28 imminent); `injury-v1/` 360 rows; `injury-crossworld/` 60
+  test-only (probe 0.759 vs 0.828 same-world; rule 0.463); `psyche-transition/` 120 rows
+  (blind update 30/30, delta ±2 29/30).
 - **Narration batches**: `narration-planning/` 80 turns; `expression/` 120 pairs;
   `continuity/` 64 turns with 73 links; `narration-teacher/sft-bulk.jsonl` 188 accepted
   (scale run 207 train after action holdout).
-- **Scale result**: 207-row arm harbor 0.719/check 4-16 vs 53-row B 0.891/13-16; snow
-  0.899/5-8 vs 0.861/7-8. More same-world teacher text shifts style to paraphrase;
-  surface similarity alone is not quality.
+- **Scale result**: 53/103/207 rows → harbor 0.891/0.851/0.719 (check 13/9/4 of 16);
+  snow 0.861/0.920/0.899 (check 7/7/5 of 8). Non-monotonic: 103 is the snow peak, 207
+  overfits the long-paraphrase style; same-world growth is not free.
 - Shared validator/schemas: `artifacts/goal/pipeline/`.
 
 ## Shared
 
-- Data registry: `artifacts/goal/data-registry/registry.json` (66 entries, sha256,
+- Data registry: `artifacts/goal/data-registry/registry.json` (68 entries, sha256,
   isolation checks). Re-run `registry.py` after any data edit.
 - Synthesis: `design/research/synthesis-2026-11-29-third-lane.md`.
 - Do not train on any `test-scenario` row; do not treat proposer/model labels as

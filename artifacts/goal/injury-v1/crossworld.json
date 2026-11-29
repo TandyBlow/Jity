@@ -1,0 +1,40 @@
+{
+ "train": 300,
+ "test": {
+  "rows": 60,
+  "acc3": 0.8,
+  "binaryAcc": 0.828,
+  "pred": {
+   "yes": 31,
+   "no": 29
+  },
+  "bySlice": {
+   "degree": 0.9,
+   "negation": 0.778,
+   "pretense": 1.0,
+   "role": 0.7,
+   "synonym": 0.9,
+   "temporal": 0.667
+  },
+  "ruleBinary": 0.621
+ },
+ "crossworld": {
+  "rows": 60,
+  "acc3": 0.717,
+  "binaryAcc": 0.759,
+  "pred": {
+   "no": 31,
+   "yes": 27,
+   "unknown": 2
+  },
+  "bySlice": {
+   "degree": 0.778,
+   "negation": 0.556,
+   "pretense": 0.889,
+   "role": 0.778,
+   "synonym": 0.556,
+   "temporal": 1.0
+  },
+  "ruleBinary": 0.463
+ }
+}
