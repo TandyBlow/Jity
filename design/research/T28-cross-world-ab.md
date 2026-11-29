@@ -33,5 +33,4 @@ playerLine/结算行/事实拼成。指标同 eval_lora：charF1、词序比、�
 **Principle.** 新场景数据的价值要用“同世界留出提升 + 另一未见世界提升 + 旧世界不退”
 三条同时看；只报训练分布内的分数无法区分记忆与迁移。
 
-**Artifacts.** `artifacts/goal/narration-teacher/{T28-AB-mistport.md, compare_t26.py,
-t26-summary.json}`；原始生成在 `.local/narr-train/`（未跟踪）。T28。
+**Artifacts.** `artifacts/goal/narration-teacher/{T28-AB-mistport.md, t28-summary.json, gen/{A2,B,S1}-mist.jsonl}`。T28。
