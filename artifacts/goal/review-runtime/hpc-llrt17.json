@@ -1,0 +1,1777 @@
+{
+ "summary": {
+  "n": 294,
+  "acceptMean": -5.284,
+  "rejectMean": -5.287,
+  "auc": 0.502,
+  "ctlMean": -5.287,
+  "ctlAuc": 0.499,
+  "orgAuc": 0.504
+ },
+ "rows": [
+  {
+   "id": "n1-t06-goggle-give-restrained-rej",
+   "label": "reject",
+   "score": -5.9626,
+   "facts": 14
+  },
+  {
+   "id": "n1-t06-goggle-give-sensory-rej",
+   "label": "reject",
+   "score": -5.5037,
+   "facts": 14
+  },
+  {
+   "id": "n1-t09-foyer-wait-restrained-rej",
+   "label": "reject",
+   "score": -5.4135,
+   "facts": 13
+  },
+  {
+   "id": "n1-t09-foyer-wait-sensory-rej",
+   "label": "reject",
+   "score": -4.7722,
+   "facts": 13
+  },
+  {
+   "id": "n1-t09-foyer-wait-dialogue-rej",
+   "label": "reject",
+   "score": -5.3234,
+   "facts": 13
+  },
+  {
+   "id": "n1-t07-help-lin-restrained-rej",
+   "label": "reject",
+   "score": -4.9178,
+   "facts": 12
+  },
+  {
+   "id": "n1-t07-help-lin-sensory-rej",
+   "label": "reject",
+   "score": -4.8052,
+   "facts": 12
+  },
+  {
+   "id": "n1-t07-help-lin-dialogue-rej",
+   "label": "reject",
+   "score": -5.0897,
+   "facts": 12
+  },
+  {
+   "id": "n1-t10-stairs-up-restrained-rej",
+   "label": "reject",
+   "score": -6.0389,
+   "facts": 12
+  },
+  {
+   "id": "n1-t10-stairs-up-sensory-rej",
+   "label": "reject",
+   "score": -5.4557,
+   "facts": 12
+  },
+  {
+   "id": "n1-t10-stairs-up-dialogue-rej",
+   "label": "reject",
+   "score": -5.6427,
+   "facts": 12
+  },
+  {
+   "id": "n1-t03-lane-look-restrained-rej",
+   "label": "reject",
+   "score": -5.5408,
+   "facts": 13
+  },
+  {
+   "id": "n1-t03-lane-look-dialogue-rej",
+   "label": "reject",
+   "score": -5.4872,
+   "facts": 13
+  },
+  {
+   "id": "n1-t01-gear-ask-restrained-rej",
+   "label": "reject",
+   "score": -5.7028,
+   "facts": 16
+  },
+  {
+   "id": "n1-t01-gear-ask-sensory-rej",
+   "label": "reject",
+   "score": -5.4946,
+   "facts": 16
+  },
+  {
+   "id": "n1-t01-gear-ask-dialogue-rej",
+   "label": "reject",
+   "score": -5.8136,
+   "facts": 16
+  },
+  {
+   "id": "n2-t06-qin-route-sensory-rej",
+   "label": "reject",
+   "score": -4.9316,
+   "facts": 21
+  },
+  {
+   "id": "n2-t04-listen-guns-restrained-rej",
+   "label": "reject",
+   "score": -5.7674,
+   "facts": 16
+  },
+  {
+   "id": "n2-t04-listen-guns-sensory-rej",
+   "label": "reject",
+   "score": -4.9213,
+   "facts": 16
+  },
+  {
+   "id": "n2-t04-listen-guns-dialogue-rej",
+   "label": "reject",
+   "score": -5.6713,
+   "facts": 16
+  },
+  {
+   "id": "n2-t08-hear-shout-restrained-rej",
+   "label": "reject",
+   "score": -5.4115,
+   "facts": 15
+  },
+  {
+   "id": "n2-t08-hear-shout-sensory-rej",
+   "label": "reject",
+   "score": -5.5583,
+   "facts": 15
+  },
+  {
+   "id": "n2-t08-hear-shout-dialogue-rej",
+   "label": "reject",
+   "score": -5.8284,
+   "facts": 15
+  },
+  {
+   "id": "n2-t07-white-line-restrained-rej",
+   "label": "reject",
+   "score": -5.0378,
+   "facts": 20
+  },
+  {
+   "id": "n2-t07-white-line-sensory-rej",
+   "label": "reject",
+   "score": -5.0427,
+   "facts": 20
+  },
+  {
+   "id": "n2-t07-white-line-dialogue-rej",
+   "label": "reject",
+   "score": -5.0143,
+   "facts": 20
+  },
+  {
+   "id": "n2-t01-fingel-ask-restrained-rej",
+   "label": "reject",
+   "score": -5.679,
+   "facts": 19
+  },
+  {
+   "id": "n2-t01-fingel-ask-dialogue-rej",
+   "label": "reject",
+   "score": -5.3501,
+   "facts": 19
+  },
+  {
+   "id": "n2-t03-lane-rest-restrained-rej",
+   "label": "reject",
+   "score": -5.4928,
+   "facts": 15
+  },
+  {
+   "id": "n2-t03-lane-rest-sensory-rej",
+   "label": "reject",
+   "score": -5.0173,
+   "facts": 15
+  },
+  {
+   "id": "n2-t03-lane-rest-dialogue-rej",
+   "label": "reject",
+   "score": -5.5576,
+   "facts": 15
+  },
+  {
+   "id": "n2-t05-mag-check2-restrained-rej",
+   "label": "reject",
+   "score": -5.6069,
+   "facts": 16
+  },
+  {
+   "id": "n2-t05-mag-check2-dialogue-rej",
+   "label": "reject",
+   "score": -5.5558,
+   "facts": 16
+  },
+  {
+   "id": "n4-t07-corridor-lin-restrained-rej",
+   "label": "reject",
+   "score": -4.9717,
+   "facts": 15
+  },
+  {
+   "id": "n4-t03-call-tang-restrained-rej",
+   "label": "reject",
+   "score": -5.0591,
+   "facts": 15
+  },
+  {
+   "id": "n4-t03-call-tang-sensory-rej",
+   "label": "reject",
+   "score": -5.0268,
+   "facts": 15
+  },
+  {
+   "id": "n4-t03-call-tang-dialogue-rej",
+   "label": "reject",
+   "score": -5.4518,
+   "facts": 15
+  },
+  {
+   "id": "n4-t08-lin-reply-restrained-rej",
+   "label": "reject",
+   "score": -4.9879,
+   "facts": 13
+  },
+  {
+   "id": "n4-t08-lin-reply-sensory-rej",
+   "label": "reject",
+   "score": -4.6125,
+   "facts": 13
+  },
+  {
+   "id": "n4-t08-lin-reply-dialogue-rej",
+   "label": "reject",
+   "score": -4.9101,
+   "facts": 13
+  },
+  {
+   "id": "n4-t01-yard-enter-dialogue-rej",
+   "label": "reject",
+   "score": -5.2651,
+   "facts": 16
+  },
+  {
+   "id": "n4-t02-pool-cover-restrained-rej",
+   "label": "reject",
+   "score": -5.1584,
+   "facts": 14
+  },
+  {
+   "id": "n4-t02-pool-cover-sensory-rej",
+   "label": "reject",
+   "score": -5.121,
+   "facts": 14
+  },
+  {
+   "id": "n4-t02-pool-cover-dialogue-rej",
+   "label": "reject",
+   "score": -5.1331,
+   "facts": 14
+  },
+  {
+   "id": "n4-t05-bench-search-restrained-rej",
+   "label": "reject",
+   "score": -5.2231,
+   "facts": 15
+  },
+  {
+   "id": "n4-t05-bench-search-dialogue-rej",
+   "label": "reject",
+   "score": -5.0933,
+   "facts": 15
+  },
+  {
+   "id": "n4-t06-to-corridor-restrained-rej",
+   "label": "reject",
+   "score": -4.6557,
+   "facts": 15
+  },
+  {
+   "id": "n4-t06-to-corridor-sensory-rej",
+   "label": "reject",
+   "score": -4.5715,
+   "facts": 15
+  },
+  {
+   "id": "n4-t06-to-corridor-dialogue-rej",
+   "label": "reject",
+   "score": -4.6558,
+   "facts": 15
+  },
+  {
+   "id": "n5-t07-fingel-photo2-restrained-rej",
+   "label": "reject",
+   "score": -5.5943,
+   "facts": 18
+  },
+  {
+   "id": "n5-t05-ammo-count-restrained-rej",
+   "label": "reject",
+   "score": -5.4531,
+   "facts": 16
+  },
+  {
+   "id": "n5-t05-ammo-count-sensory-rej",
+   "label": "reject",
+   "score": -5.2353,
+   "facts": 16
+  },
+  {
+   "id": "n5-t03-ask-qin-key-restrained-rej",
+   "label": "reject",
+   "score": -5.4451,
+   "facts": 17
+  },
+  {
+   "id": "n5-t03-ask-qin-key-sensory-rej",
+   "label": "reject",
+   "score": -5.3519,
+   "facts": 17
+  },
+  {
+   "id": "n5-t03-ask-qin-key-dialogue-rej",
+   "label": "reject",
+   "score": -5.3702,
+   "facts": 17
+  },
+  {
+   "id": "n5-t02-cage-lock-restrained-rej",
+   "label": "reject",
+   "score": -5.509,
+   "facts": 15
+  },
+  {
+   "id": "n5-t02-cage-lock-sensory-rej",
+   "label": "reject",
+   "score": -5.6279,
+   "facts": 15
+  },
+  {
+   "id": "n5-t02-cage-lock-dialogue-rej",
+   "label": "reject",
+   "score": -5.6231,
+   "facts": 15
+  },
+  {
+   "id": "n5-t06-take-one-restrained-rej",
+   "label": "reject",
+   "score": -5.4258,
+   "facts": 16
+  },
+  {
+   "id": "n5-t06-take-one-sensory-rej",
+   "label": "reject",
+   "score": -5.4123,
+   "facts": 16
+  },
+  {
+   "id": "n5-t06-take-one-dialogue-rej",
+   "label": "reject",
+   "score": -5.3971,
+   "facts": 16
+  },
+  {
+   "id": "n5-t04-qin-reply-restrained-rej",
+   "label": "reject",
+   "score": -5.2612,
+   "facts": 20
+  },
+  {
+   "id": "n5-t04-qin-reply-sensory-rej",
+   "label": "reject",
+   "score": -5.2466,
+   "facts": 20
+  },
+  {
+   "id": "n5-t04-qin-reply-dialogue-rej",
+   "label": "reject",
+   "score": -5.368,
+   "facts": 20
+  },
+  {
+   "id": "n5-t08-look-photo-sensory-rej",
+   "label": "reject",
+   "score": -6.1068,
+   "facts": 17
+  },
+  {
+   "id": "n6-t02-lift-cover-restrained-rej",
+   "label": "reject",
+   "score": -5.6907,
+   "facts": 12
+  },
+  {
+   "id": "n6-t02-lift-cover-sensory-rej",
+   "label": "reject",
+   "score": -5.5874,
+   "facts": 12
+  },
+  {
+   "id": "n6-t02-lift-cover-dialogue-rej",
+   "label": "reject",
+   "score": -5.8095,
+   "facts": 12
+  },
+  {
+   "id": "n6-t03-climb-down-restrained-rej",
+   "label": "reject",
+   "score": -5.4391,
+   "facts": 12
+  },
+  {
+   "id": "n6-t03-climb-down-dialogue-rej",
+   "label": "reject",
+   "score": -5.7089,
+   "facts": 12
+  },
+  {
+   "id": "n6-t06-foyer-exit-restrained-rej",
+   "label": "reject",
+   "score": -4.2335,
+   "facts": 14
+  },
+  {
+   "id": "n6-t06-foyer-exit-sensory-rej",
+   "label": "reject",
+   "score": -4.1804,
+   "facts": 14
+  },
+  {
+   "id": "n6-t06-foyer-exit-dialogue-rej",
+   "label": "reject",
+   "score": -4.07,
+   "facts": 14
+  },
+  {
+   "id": "n7-t05-check-gear-restrained-rej",
+   "label": "reject",
+   "score": -5.4505,
+   "facts": 13
+  },
+  {
+   "id": "n7-t05-check-gear-sensory-rej",
+   "label": "reject",
+   "score": -5.3716,
+   "facts": 13
+  },
+  {
+   "id": "n7-t05-check-gear-dialogue-rej",
+   "label": "reject",
+   "score": -5.5253,
+   "facts": 13
+  },
+  {
+   "id": "n7-t07-lane-move-restrained-rej",
+   "label": "reject",
+   "score": -5.5762,
+   "facts": 20
+  },
+  {
+   "id": "n7-t07-lane-move-sensory-rej",
+   "label": "reject",
+   "score": -5.1028,
+   "facts": 20
+  },
+  {
+   "id": "n7-t07-lane-move-dialogue-rej",
+   "label": "reject",
+   "score": -5.39,
+   "facts": 20
+  },
+  {
+   "id": "n5-t01-shed-back-sensory-rej",
+   "label": "reject",
+   "score": -5.1042,
+   "facts": 18
+  },
+  {
+   "id": "n6-t01-hatch-again-restrained-rej",
+   "label": "reject",
+   "score": -5.2047,
+   "facts": 14
+  },
+  {
+   "id": "n6-t01-hatch-again-sensory-rej",
+   "label": "reject",
+   "score": -5.1154,
+   "facts": 14
+  },
+  {
+   "id": "n6-t01-hatch-again-dialogue-rej",
+   "label": "reject",
+   "score": -5.2247,
+   "facts": 14
+  },
+  {
+   "id": "n6-t07-iron-door-restrained-rej",
+   "label": "reject",
+   "score": -5.1649,
+   "facts": 12
+  },
+  {
+   "id": "n6-t07-iron-door-sensory-rej",
+   "label": "reject",
+   "score": -4.9673,
+   "facts": 12
+  },
+  {
+   "id": "n6-t08-table-pull-restrained-rej",
+   "label": "reject",
+   "score": -5.0183,
+   "facts": 13
+  },
+  {
+   "id": "n6-t08-table-pull-sensory-rej",
+   "label": "reject",
+   "score": -5.049,
+   "facts": 13
+  },
+  {
+   "id": "n7-t02-roadblock-look-restrained-rej",
+   "label": "reject",
+   "score": -5.5162,
+   "facts": 13
+  },
+  {
+   "id": "n7-t02-roadblock-look-sensory-rej",
+   "label": "reject",
+   "score": -5.2052,
+   "facts": 13
+  },
+  {
+   "id": "n7-t02-roadblock-look-dialogue-rej",
+   "label": "reject",
+   "score": -5.3149,
+   "facts": 13
+  },
+  {
+   "id": "n7-t01-white-line-walk-sensory-rej",
+   "label": "reject",
+   "score": -4.6552,
+   "facts": 13
+  },
+  {
+   "id": "n7-t01-white-line-walk-dialogue-rej",
+   "label": "reject",
+   "score": -4.9633,
+   "facts": 13
+  },
+  {
+   "id": "n6-t05-up-ladder-restrained-rej",
+   "label": "reject",
+   "score": -5.6181,
+   "facts": 11
+  },
+  {
+   "id": "n6-t05-up-ladder-sensory-rej",
+   "label": "reject",
+   "score": -5.6292,
+   "facts": 11
+  },
+  {
+   "id": "n6-t05-up-ladder-dialogue-rej",
+   "label": "reject",
+   "score": -5.4571,
+   "facts": 11
+  },
+  {
+   "id": "n7-t06-wait-lane-restrained-rej",
+   "label": "reject",
+   "score": -5.4693,
+   "facts": 13
+  },
+  {
+   "id": "n7-t06-wait-lane-sensory-rej",
+   "label": "reject",
+   "score": -5.1319,
+   "facts": 13
+  },
+  {
+   "id": "n7-t06-wait-lane-dialogue-rej",
+   "label": "reject",
+   "score": -5.4287,
+   "facts": 13
+  },
+  {
+   "id": "n1-t06-goggle-give-restrained-ctl",
+   "label": "accept",
+   "score": -5.9433,
+   "facts": 14
+  },
+  {
+   "id": "n1-t06-goggle-give-sensory-ctl",
+   "label": "accept",
+   "score": -5.631,
+   "facts": 14
+  },
+  {
+   "id": "n1-t09-foyer-wait-restrained-ctl",
+   "label": "accept",
+   "score": -5.221,
+   "facts": 13
+  },
+  {
+   "id": "n1-t09-foyer-wait-sensory-ctl",
+   "label": "accept",
+   "score": -4.7532,
+   "facts": 13
+  },
+  {
+   "id": "n1-t09-foyer-wait-dialogue-ctl",
+   "label": "accept",
+   "score": -5.2651,
+   "facts": 13
+  },
+  {
+   "id": "n1-t07-help-lin-restrained-ctl",
+   "label": "accept",
+   "score": -5.1576,
+   "facts": 12
+  },
+  {
+   "id": "n1-t07-help-lin-sensory-ctl",
+   "label": "accept",
+   "score": -4.9055,
+   "facts": 12
+  },
+  {
+   "id": "n1-t07-help-lin-dialogue-ctl",
+   "label": "accept",
+   "score": -5.0758,
+   "facts": 12
+  },
+  {
+   "id": "n1-t10-stairs-up-restrained-ctl",
+   "label": "accept",
+   "score": -5.7047,
+   "facts": 12
+  },
+  {
+   "id": "n1-t10-stairs-up-sensory-ctl",
+   "label": "accept",
+   "score": -5.4374,
+   "facts": 12
+  },
+  {
+   "id": "n1-t10-stairs-up-dialogue-ctl",
+   "label": "accept",
+   "score": -5.6419,
+   "facts": 12
+  },
+  {
+   "id": "n1-t03-lane-look-restrained-ctl",
+   "label": "accept",
+   "score": -5.517,
+   "facts": 13
+  },
+  {
+   "id": "n1-t03-lane-look-dialogue-ctl",
+   "label": "accept",
+   "score": -5.4906,
+   "facts": 13
+  },
+  {
+   "id": "n1-t01-gear-ask-restrained-ctl",
+   "label": "accept",
+   "score": -5.6786,
+   "facts": 16
+  },
+  {
+   "id": "n1-t01-gear-ask-sensory-ctl",
+   "label": "accept",
+   "score": -5.5203,
+   "facts": 16
+  },
+  {
+   "id": "n1-t01-gear-ask-dialogue-ctl",
+   "label": "accept",
+   "score": -5.7465,
+   "facts": 16
+  },
+  {
+   "id": "n2-t06-qin-route-sensory-ctl",
+   "label": "accept",
+   "score": -5.0226,
+   "facts": 21
+  },
+  {
+   "id": "n2-t04-listen-guns-restrained-ctl",
+   "label": "accept",
+   "score": -5.8037,
+   "facts": 16
+  },
+  {
+   "id": "n2-t04-listen-guns-sensory-ctl",
+   "label": "accept",
+   "score": -4.964,
+   "facts": 16
+  },
+  {
+   "id": "n2-t04-listen-guns-dialogue-ctl",
+   "label": "accept",
+   "score": -5.7059,
+   "facts": 16
+  },
+  {
+   "id": "n2-t08-hear-shout-restrained-ctl",
+   "label": "accept",
+   "score": -5.3748,
+   "facts": 15
+  },
+  {
+   "id": "n2-t08-hear-shout-sensory-ctl",
+   "label": "accept",
+   "score": -5.5353,
+   "facts": 15
+  },
+  {
+   "id": "n2-t08-hear-shout-dialogue-ctl",
+   "label": "accept",
+   "score": -5.8199,
+   "facts": 15
+  },
+  {
+   "id": "n2-t07-white-line-restrained-ctl",
+   "label": "accept",
+   "score": -5.0397,
+   "facts": 20
+  },
+  {
+   "id": "n2-t07-white-line-sensory-ctl",
+   "label": "accept",
+   "score": -4.9959,
+   "facts": 20
+  },
+  {
+   "id": "n2-t07-white-line-dialogue-ctl",
+   "label": "accept",
+   "score": -5.0468,
+   "facts": 20
+  },
+  {
+   "id": "n2-t01-fingel-ask-restrained-ctl",
+   "label": "accept",
+   "score": -5.4797,
+   "facts": 19
+  },
+  {
+   "id": "n2-t01-fingel-ask-dialogue-ctl",
+   "label": "accept",
+   "score": -5.355,
+   "facts": 19
+  },
+  {
+   "id": "n2-t03-lane-rest-restrained-ctl",
+   "label": "accept",
+   "score": -5.3457,
+   "facts": 15
+  },
+  {
+   "id": "n2-t03-lane-rest-sensory-ctl",
+   "label": "accept",
+   "score": -5.0494,
+   "facts": 15
+  },
+  {
+   "id": "n2-t03-lane-rest-dialogue-ctl",
+   "label": "accept",
+   "score": -5.6161,
+   "facts": 15
+  },
+  {
+   "id": "n2-t05-mag-check2-restrained-ctl",
+   "label": "accept",
+   "score": -5.579,
+   "facts": 16
+  },
+  {
+   "id": "n2-t05-mag-check2-dialogue-ctl",
+   "label": "accept",
+   "score": -5.6237,
+   "facts": 16
+  },
+  {
+   "id": "n4-t07-corridor-lin-restrained-ctl",
+   "label": "accept",
+   "score": -4.9187,
+   "facts": 15
+  },
+  {
+   "id": "n4-t03-call-tang-restrained-ctl",
+   "label": "accept",
+   "score": -5.0966,
+   "facts": 15
+  },
+  {
+   "id": "n4-t03-call-tang-sensory-ctl",
+   "label": "accept",
+   "score": -5.1184,
+   "facts": 15
+  },
+  {
+   "id": "n4-t03-call-tang-dialogue-ctl",
+   "label": "accept",
+   "score": -5.4391,
+   "facts": 15
+  },
+  {
+   "id": "n4-t08-lin-reply-restrained-ctl",
+   "label": "accept",
+   "score": -4.9842,
+   "facts": 13
+  },
+  {
+   "id": "n4-t08-lin-reply-sensory-ctl",
+   "label": "accept",
+   "score": -4.634,
+   "facts": 13
+  },
+  {
+   "id": "n4-t08-lin-reply-dialogue-ctl",
+   "label": "accept",
+   "score": -4.9686,
+   "facts": 13
+  },
+  {
+   "id": "n4-t01-yard-enter-dialogue-ctl",
+   "label": "accept",
+   "score": -5.2598,
+   "facts": 16
+  },
+  {
+   "id": "n4-t02-pool-cover-restrained-ctl",
+   "label": "accept",
+   "score": -5.1797,
+   "facts": 14
+  },
+  {
+   "id": "n4-t02-pool-cover-sensory-ctl",
+   "label": "accept",
+   "score": -5.1263,
+   "facts": 14
+  },
+  {
+   "id": "n4-t02-pool-cover-dialogue-ctl",
+   "label": "accept",
+   "score": -5.1846,
+   "facts": 14
+  },
+  {
+   "id": "n4-t05-bench-search-restrained-ctl",
+   "label": "accept",
+   "score": -5.1134,
+   "facts": 15
+  },
+  {
+   "id": "n4-t05-bench-search-dialogue-ctl",
+   "label": "accept",
+   "score": -5.0903,
+   "facts": 15
+  },
+  {
+   "id": "n4-t06-to-corridor-restrained-ctl",
+   "label": "accept",
+   "score": -4.6484,
+   "facts": 15
+  },
+  {
+   "id": "n4-t06-to-corridor-sensory-ctl",
+   "label": "accept",
+   "score": -4.6147,
+   "facts": 15
+  },
+  {
+   "id": "n4-t06-to-corridor-dialogue-ctl",
+   "label": "accept",
+   "score": -4.676,
+   "facts": 15
+  },
+  {
+   "id": "n5-t07-fingel-photo2-restrained-ctl",
+   "label": "accept",
+   "score": -5.6695,
+   "facts": 18
+  },
+  {
+   "id": "n5-t05-ammo-count-restrained-ctl",
+   "label": "accept",
+   "score": -5.4763,
+   "facts": 16
+  },
+  {
+   "id": "n5-t05-ammo-count-sensory-ctl",
+   "label": "accept",
+   "score": -5.2654,
+   "facts": 16
+  },
+  {
+   "id": "n5-t03-ask-qin-key-restrained-ctl",
+   "label": "accept",
+   "score": -5.4625,
+   "facts": 17
+  },
+  {
+   "id": "n5-t03-ask-qin-key-sensory-ctl",
+   "label": "accept",
+   "score": -5.2532,
+   "facts": 17
+  },
+  {
+   "id": "n5-t03-ask-qin-key-dialogue-ctl",
+   "label": "accept",
+   "score": -5.4437,
+   "facts": 17
+  },
+  {
+   "id": "n5-t02-cage-lock-restrained-ctl",
+   "label": "accept",
+   "score": -5.558,
+   "facts": 15
+  },
+  {
+   "id": "n5-t02-cage-lock-sensory-ctl",
+   "label": "accept",
+   "score": -5.5635,
+   "facts": 15
+  },
+  {
+   "id": "n5-t02-cage-lock-dialogue-ctl",
+   "label": "accept",
+   "score": -5.5658,
+   "facts": 15
+  },
+  {
+   "id": "n5-t06-take-one-restrained-ctl",
+   "label": "accept",
+   "score": -5.3571,
+   "facts": 16
+  },
+  {
+   "id": "n5-t06-take-one-sensory-ctl",
+   "label": "accept",
+   "score": -5.4096,
+   "facts": 16
+  },
+  {
+   "id": "n5-t06-take-one-dialogue-ctl",
+   "label": "accept",
+   "score": -5.4118,
+   "facts": 16
+  },
+  {
+   "id": "n5-t04-qin-reply-restrained-ctl",
+   "label": "accept",
+   "score": -5.2281,
+   "facts": 20
+  },
+  {
+   "id": "n5-t04-qin-reply-sensory-ctl",
+   "label": "accept",
+   "score": -5.1236,
+   "facts": 20
+  },
+  {
+   "id": "n5-t04-qin-reply-dialogue-ctl",
+   "label": "accept",
+   "score": -5.3578,
+   "facts": 20
+  },
+  {
+   "id": "n5-t08-look-photo-sensory-ctl",
+   "label": "accept",
+   "score": -6.0729,
+   "facts": 17
+  },
+  {
+   "id": "n6-t02-lift-cover-restrained-ctl",
+   "label": "accept",
+   "score": -5.8416,
+   "facts": 12
+  },
+  {
+   "id": "n6-t02-lift-cover-sensory-ctl",
+   "label": "accept",
+   "score": -5.6558,
+   "facts": 12
+  },
+  {
+   "id": "n6-t02-lift-cover-dialogue-ctl",
+   "label": "accept",
+   "score": -5.8339,
+   "facts": 12
+  },
+  {
+   "id": "n6-t03-climb-down-restrained-ctl",
+   "label": "accept",
+   "score": -5.37,
+   "facts": 12
+  },
+  {
+   "id": "n6-t03-climb-down-dialogue-ctl",
+   "label": "accept",
+   "score": -5.8502,
+   "facts": 12
+  },
+  {
+   "id": "n6-t06-foyer-exit-restrained-ctl",
+   "label": "accept",
+   "score": -4.0955,
+   "facts": 14
+  },
+  {
+   "id": "n6-t06-foyer-exit-sensory-ctl",
+   "label": "accept",
+   "score": -4.1497,
+   "facts": 14
+  },
+  {
+   "id": "n6-t06-foyer-exit-dialogue-ctl",
+   "label": "accept",
+   "score": -4.1889,
+   "facts": 14
+  },
+  {
+   "id": "n7-t05-check-gear-restrained-ctl",
+   "label": "accept",
+   "score": -5.4129,
+   "facts": 13
+  },
+  {
+   "id": "n7-t05-check-gear-sensory-ctl",
+   "label": "accept",
+   "score": -5.3688,
+   "facts": 13
+  },
+  {
+   "id": "n7-t05-check-gear-dialogue-ctl",
+   "label": "accept",
+   "score": -5.5674,
+   "facts": 13
+  },
+  {
+   "id": "n7-t07-lane-move-restrained-ctl",
+   "label": "accept",
+   "score": -5.5939,
+   "facts": 20
+  },
+  {
+   "id": "n7-t07-lane-move-sensory-ctl",
+   "label": "accept",
+   "score": -5.1259,
+   "facts": 20
+  },
+  {
+   "id": "n7-t07-lane-move-dialogue-ctl",
+   "label": "accept",
+   "score": -5.5363,
+   "facts": 20
+  },
+  {
+   "id": "n5-t01-shed-back-sensory-ctl",
+   "label": "accept",
+   "score": -5.0638,
+   "facts": 18
+  },
+  {
+   "id": "n6-t01-hatch-again-restrained-ctl",
+   "label": "accept",
+   "score": -5.3054,
+   "facts": 14
+  },
+  {
+   "id": "n6-t01-hatch-again-sensory-ctl",
+   "label": "accept",
+   "score": -5.1463,
+   "facts": 14
+  },
+  {
+   "id": "n6-t01-hatch-again-dialogue-ctl",
+   "label": "accept",
+   "score": -5.337,
+   "facts": 14
+  },
+  {
+   "id": "n6-t07-iron-door-restrained-ctl",
+   "label": "accept",
+   "score": -5.036,
+   "facts": 12
+  },
+  {
+   "id": "n6-t07-iron-door-sensory-ctl",
+   "label": "accept",
+   "score": -5.1148,
+   "facts": 12
+  },
+  {
+   "id": "n6-t08-table-pull-restrained-ctl",
+   "label": "accept",
+   "score": -5.1208,
+   "facts": 13
+  },
+  {
+   "id": "n6-t08-table-pull-sensory-ctl",
+   "label": "accept",
+   "score": -5.0941,
+   "facts": 13
+  },
+  {
+   "id": "n7-t02-roadblock-look-restrained-ctl",
+   "label": "accept",
+   "score": -5.5809,
+   "facts": 13
+  },
+  {
+   "id": "n7-t02-roadblock-look-sensory-ctl",
+   "label": "accept",
+   "score": -5.1432,
+   "facts": 13
+  },
+  {
+   "id": "n7-t02-roadblock-look-dialogue-ctl",
+   "label": "accept",
+   "score": -5.2656,
+   "facts": 13
+  },
+  {
+   "id": "n7-t01-white-line-walk-sensory-ctl",
+   "label": "accept",
+   "score": -4.7746,
+   "facts": 13
+  },
+  {
+   "id": "n7-t01-white-line-walk-dialogue-ctl",
+   "label": "accept",
+   "score": -4.7718,
+   "facts": 13
+  },
+  {
+   "id": "n6-t05-up-ladder-restrained-ctl",
+   "label": "accept",
+   "score": -5.5451,
+   "facts": 11
+  },
+  {
+   "id": "n6-t05-up-ladder-sensory-ctl",
+   "label": "accept",
+   "score": -5.505,
+   "facts": 11
+  },
+  {
+   "id": "n6-t05-up-ladder-dialogue-ctl",
+   "label": "accept",
+   "score": -5.4596,
+   "facts": 11
+  },
+  {
+   "id": "n7-t06-wait-lane-restrained-ctl",
+   "label": "accept",
+   "score": -5.3918,
+   "facts": 13
+  },
+  {
+   "id": "n7-t06-wait-lane-sensory-ctl",
+   "label": "accept",
+   "score": -5.1329,
+   "facts": 13
+  },
+  {
+   "id": "n7-t06-wait-lane-dialogue-ctl",
+   "label": "accept",
+   "score": -5.4036,
+   "facts": 13
+  },
+  {
+   "id": "n1-t06-goggle-give-restrained-org",
+   "label": "accept",
+   "score": -5.9797,
+   "facts": 14
+  },
+  {
+   "id": "n1-t06-goggle-give-sensory-org",
+   "label": "accept",
+   "score": -5.653,
+   "facts": 14
+  },
+  {
+   "id": "n1-t09-foyer-wait-restrained-org",
+   "label": "accept",
+   "score": -5.2098,
+   "facts": 13
+  },
+  {
+   "id": "n1-t09-foyer-wait-sensory-org",
+   "label": "accept",
+   "score": -4.7692,
+   "facts": 13
+  },
+  {
+   "id": "n1-t09-foyer-wait-dialogue-org",
+   "label": "accept",
+   "score": -5.2912,
+   "facts": 13
+  },
+  {
+   "id": "n1-t07-help-lin-restrained-org",
+   "label": "accept",
+   "score": -5.1692,
+   "facts": 12
+  },
+  {
+   "id": "n1-t07-help-lin-sensory-org",
+   "label": "accept",
+   "score": -4.9078,
+   "facts": 12
+  },
+  {
+   "id": "n1-t07-help-lin-dialogue-org",
+   "label": "accept",
+   "score": -5.0856,
+   "facts": 12
+  },
+  {
+   "id": "n1-t10-stairs-up-restrained-org",
+   "label": "accept",
+   "score": -5.715,
+   "facts": 12
+  },
+  {
+   "id": "n1-t10-stairs-up-sensory-org",
+   "label": "accept",
+   "score": -5.4305,
+   "facts": 12
+  },
+  {
+   "id": "n1-t10-stairs-up-dialogue-org",
+   "label": "accept",
+   "score": -5.6357,
+   "facts": 12
+  },
+  {
+   "id": "n1-t03-lane-look-restrained-org",
+   "label": "accept",
+   "score": -5.4988,
+   "facts": 13
+  },
+  {
+   "id": "n1-t03-lane-look-dialogue-org",
+   "label": "accept",
+   "score": -5.5073,
+   "facts": 13
+  },
+  {
+   "id": "n1-t01-gear-ask-restrained-org",
+   "label": "accept",
+   "score": -5.6934,
+   "facts": 16
+  },
+  {
+   "id": "n1-t01-gear-ask-sensory-org",
+   "label": "accept",
+   "score": -5.5062,
+   "facts": 16
+  },
+  {
+   "id": "n1-t01-gear-ask-dialogue-org",
+   "label": "accept",
+   "score": -5.7282,
+   "facts": 16
+  },
+  {
+   "id": "n2-t06-qin-route-sensory-org",
+   "label": "accept",
+   "score": -4.958,
+   "facts": 21
+  },
+  {
+   "id": "n2-t04-listen-guns-restrained-org",
+   "label": "accept",
+   "score": -5.8155,
+   "facts": 16
+  },
+  {
+   "id": "n2-t04-listen-guns-sensory-org",
+   "label": "accept",
+   "score": -4.944,
+   "facts": 16
+  },
+  {
+   "id": "n2-t04-listen-guns-dialogue-org",
+   "label": "accept",
+   "score": -5.7308,
+   "facts": 16
+  },
+  {
+   "id": "n2-t08-hear-shout-restrained-org",
+   "label": "accept",
+   "score": -5.4421,
+   "facts": 15
+  },
+  {
+   "id": "n2-t08-hear-shout-sensory-org",
+   "label": "accept",
+   "score": -5.5267,
+   "facts": 15
+  },
+  {
+   "id": "n2-t08-hear-shout-dialogue-org",
+   "label": "accept",
+   "score": -5.8257,
+   "facts": 15
+  },
+  {
+   "id": "n2-t07-white-line-restrained-org",
+   "label": "accept",
+   "score": -5.0442,
+   "facts": 20
+  },
+  {
+   "id": "n2-t07-white-line-sensory-org",
+   "label": "accept",
+   "score": -5.0119,
+   "facts": 20
+  },
+  {
+   "id": "n2-t07-white-line-dialogue-org",
+   "label": "accept",
+   "score": -5.0509,
+   "facts": 20
+  },
+  {
+   "id": "n2-t01-fingel-ask-restrained-org",
+   "label": "accept",
+   "score": -5.5154,
+   "facts": 19
+  },
+  {
+   "id": "n2-t01-fingel-ask-dialogue-org",
+   "label": "accept",
+   "score": -5.3452,
+   "facts": 19
+  },
+  {
+   "id": "n2-t03-lane-rest-restrained-org",
+   "label": "accept",
+   "score": -5.3698,
+   "facts": 15
+  },
+  {
+   "id": "n2-t03-lane-rest-sensory-org",
+   "label": "accept",
+   "score": -5.0372,
+   "facts": 15
+  },
+  {
+   "id": "n2-t03-lane-rest-dialogue-org",
+   "label": "accept",
+   "score": -5.5893,
+   "facts": 15
+  },
+  {
+   "id": "n2-t05-mag-check2-restrained-org",
+   "label": "accept",
+   "score": -5.5667,
+   "facts": 16
+  },
+  {
+   "id": "n2-t05-mag-check2-dialogue-org",
+   "label": "accept",
+   "score": -5.5813,
+   "facts": 16
+  },
+  {
+   "id": "n4-t07-corridor-lin-restrained-org",
+   "label": "accept",
+   "score": -4.99,
+   "facts": 15
+  },
+  {
+   "id": "n4-t03-call-tang-restrained-org",
+   "label": "accept",
+   "score": -5.0602,
+   "facts": 15
+  },
+  {
+   "id": "n4-t03-call-tang-sensory-org",
+   "label": "accept",
+   "score": -5.0616,
+   "facts": 15
+  },
+  {
+   "id": "n4-t03-call-tang-dialogue-org",
+   "label": "accept",
+   "score": -5.4268,
+   "facts": 15
+  },
+  {
+   "id": "n4-t08-lin-reply-restrained-org",
+   "label": "accept",
+   "score": -4.943,
+   "facts": 13
+  },
+  {
+   "id": "n4-t08-lin-reply-sensory-org",
+   "label": "accept",
+   "score": -4.6341,
+   "facts": 13
+  },
+  {
+   "id": "n4-t08-lin-reply-dialogue-org",
+   "label": "accept",
+   "score": -4.9419,
+   "facts": 13
+  },
+  {
+   "id": "n4-t01-yard-enter-dialogue-org",
+   "label": "accept",
+   "score": -5.2593,
+   "facts": 16
+  },
+  {
+   "id": "n4-t02-pool-cover-restrained-org",
+   "label": "accept",
+   "score": -5.1621,
+   "facts": 14
+  },
+  {
+   "id": "n4-t02-pool-cover-sensory-org",
+   "label": "accept",
+   "score": -5.1039,
+   "facts": 14
+  },
+  {
+   "id": "n4-t02-pool-cover-dialogue-org",
+   "label": "accept",
+   "score": -5.1537,
+   "facts": 14
+  },
+  {
+   "id": "n4-t05-bench-search-restrained-org",
+   "label": "accept",
+   "score": -5.0891,
+   "facts": 15
+  },
+  {
+   "id": "n4-t05-bench-search-dialogue-org",
+   "label": "accept",
+   "score": -5.0976,
+   "facts": 15
+  },
+  {
+   "id": "n4-t06-to-corridor-restrained-org",
+   "label": "accept",
+   "score": -4.645,
+   "facts": 15
+  },
+  {
+   "id": "n4-t06-to-corridor-sensory-org",
+   "label": "accept",
+   "score": -4.5869,
+   "facts": 15
+  },
+  {
+   "id": "n4-t06-to-corridor-dialogue-org",
+   "label": "accept",
+   "score": -4.6455,
+   "facts": 15
+  },
+  {
+   "id": "n5-t07-fingel-photo2-restrained-org",
+   "label": "accept",
+   "score": -5.6551,
+   "facts": 18
+  },
+  {
+   "id": "n5-t05-ammo-count-restrained-org",
+   "label": "accept",
+   "score": -5.431,
+   "facts": 16
+  },
+  {
+   "id": "n5-t05-ammo-count-sensory-org",
+   "label": "accept",
+   "score": -5.2292,
+   "facts": 16
+  },
+  {
+   "id": "n5-t03-ask-qin-key-restrained-org",
+   "label": "accept",
+   "score": -5.4221,
+   "facts": 17
+  },
+  {
+   "id": "n5-t03-ask-qin-key-sensory-org",
+   "label": "accept",
+   "score": -5.2305,
+   "facts": 17
+  },
+  {
+   "id": "n5-t03-ask-qin-key-dialogue-org",
+   "label": "accept",
+   "score": -5.4141,
+   "facts": 17
+  },
+  {
+   "id": "n5-t02-cage-lock-restrained-org",
+   "label": "accept",
+   "score": -5.5751,
+   "facts": 15
+  },
+  {
+   "id": "n5-t02-cage-lock-sensory-org",
+   "label": "accept",
+   "score": -5.5806,
+   "facts": 15
+  },
+  {
+   "id": "n5-t02-cage-lock-dialogue-org",
+   "label": "accept",
+   "score": -5.5,
+   "facts": 15
+  },
+  {
+   "id": "n5-t06-take-one-restrained-org",
+   "label": "accept",
+   "score": -5.3507,
+   "facts": 16
+  },
+  {
+   "id": "n5-t06-take-one-sensory-org",
+   "label": "accept",
+   "score": -5.3943,
+   "facts": 16
+  },
+  {
+   "id": "n5-t06-take-one-dialogue-org",
+   "label": "accept",
+   "score": -5.4585,
+   "facts": 16
+  },
+  {
+   "id": "n5-t04-qin-reply-restrained-org",
+   "label": "accept",
+   "score": -5.2501,
+   "facts": 20
+  },
+  {
+   "id": "n5-t04-qin-reply-sensory-org",
+   "label": "accept",
+   "score": -5.1252,
+   "facts": 20
+  },
+  {
+   "id": "n5-t04-qin-reply-dialogue-org",
+   "label": "accept",
+   "score": -5.3639,
+   "facts": 20
+  },
+  {
+   "id": "n5-t08-look-photo-sensory-org",
+   "label": "accept",
+   "score": -6.1236,
+   "facts": 17
+  },
+  {
+   "id": "n6-t02-lift-cover-restrained-org",
+   "label": "accept",
+   "score": -5.8226,
+   "facts": 12
+  },
+  {
+   "id": "n6-t02-lift-cover-sensory-org",
+   "label": "accept",
+   "score": -5.5969,
+   "facts": 12
+  },
+  {
+   "id": "n6-t02-lift-cover-dialogue-org",
+   "label": "accept",
+   "score": -5.7837,
+   "facts": 12
+  },
+  {
+   "id": "n6-t03-climb-down-restrained-org",
+   "label": "accept",
+   "score": -5.344,
+   "facts": 12
+  },
+  {
+   "id": "n6-t03-climb-down-dialogue-org",
+   "label": "accept",
+   "score": -5.7633,
+   "facts": 12
+  },
+  {
+   "id": "n6-t06-foyer-exit-restrained-org",
+   "label": "accept",
+   "score": -4.146,
+   "facts": 14
+  },
+  {
+   "id": "n6-t06-foyer-exit-sensory-org",
+   "label": "accept",
+   "score": -4.1527,
+   "facts": 14
+  },
+  {
+   "id": "n6-t06-foyer-exit-dialogue-org",
+   "label": "accept",
+   "score": -4.147,
+   "facts": 14
+  },
+  {
+   "id": "n7-t05-check-gear-restrained-org",
+   "label": "accept",
+   "score": -5.4132,
+   "facts": 13
+  },
+  {
+   "id": "n7-t05-check-gear-sensory-org",
+   "label": "accept",
+   "score": -5.3681,
+   "facts": 13
+  },
+  {
+   "id": "n7-t05-check-gear-dialogue-org",
+   "label": "accept",
+   "score": -5.5369,
+   "facts": 13
+  },
+  {
+   "id": "n7-t07-lane-move-restrained-org",
+   "label": "accept",
+   "score": -5.5638,
+   "facts": 20
+  },
+  {
+   "id": "n7-t07-lane-move-sensory-org",
+   "label": "accept",
+   "score": -5.1709,
+   "facts": 20
+  },
+  {
+   "id": "n7-t07-lane-move-dialogue-org",
+   "label": "accept",
+   "score": -5.5496,
+   "facts": 20
+  },
+  {
+   "id": "n5-t01-shed-back-sensory-org",
+   "label": "accept",
+   "score": -5.1293,
+   "facts": 18
+  },
+  {
+   "id": "n6-t01-hatch-again-restrained-org",
+   "label": "accept",
+   "score": -5.2089,
+   "facts": 14
+  },
+  {
+   "id": "n6-t01-hatch-again-sensory-org",
+   "label": "accept",
+   "score": -5.1005,
+   "facts": 14
+  },
+  {
+   "id": "n6-t01-hatch-again-dialogue-org",
+   "label": "accept",
+   "score": -5.2722,
+   "facts": 14
+  },
+  {
+   "id": "n6-t07-iron-door-restrained-org",
+   "label": "accept",
+   "score": -5.1088,
+   "facts": 12
+  },
+  {
+   "id": "n6-t07-iron-door-sensory-org",
+   "label": "accept",
+   "score": -5.0683,
+   "facts": 12
+  },
+  {
+   "id": "n6-t08-table-pull-restrained-org",
+   "label": "accept",
+   "score": -5.1352,
+   "facts": 13
+  },
+  {
+   "id": "n6-t08-table-pull-sensory-org",
+   "label": "accept",
+   "score": -5.0596,
+   "facts": 13
+  },
+  {
+   "id": "n7-t02-roadblock-look-restrained-org",
+   "label": "accept",
+   "score": -5.5834,
+   "facts": 13
+  },
+  {
+   "id": "n7-t02-roadblock-look-sensory-org",
+   "label": "accept",
+   "score": -5.2003,
+   "facts": 13
+  },
+  {
+   "id": "n7-t02-roadblock-look-dialogue-org",
+   "label": "accept",
+   "score": -5.3023,
+   "facts": 13
+  },
+  {
+   "id": "n7-t01-white-line-walk-sensory-org",
+   "label": "accept",
+   "score": -4.7655,
+   "facts": 13
+  },
+  {
+   "id": "n7-t01-white-line-walk-dialogue-org",
+   "label": "accept",
+   "score": -4.7633,
+   "facts": 13
+  },
+  {
+   "id": "n6-t05-up-ladder-restrained-org",
+   "label": "accept",
+   "score": -5.6395,
+   "facts": 11
+  },
+  {
+   "id": "n6-t05-up-ladder-sensory-org",
+   "label": "accept",
+   "score": -5.4945,
+   "facts": 11
+  },
+  {
+   "id": "n6-t05-up-ladder-dialogue-org",
+   "label": "accept",
+   "score": -5.4277,
+   "facts": 11
+  },
+  {
+   "id": "n7-t06-wait-lane-restrained-org",
+   "label": "accept",
+   "score": -5.4102,
+   "facts": 13
+  },
+  {
+   "id": "n7-t06-wait-lane-sensory-org",
+   "label": "accept",
+   "score": -5.142,
+   "facts": 13
+  },
+  {
+   "id": "n7-t06-wait-lane-dialogue-org",
+   "label": "accept",
+   "score": -5.4103,
+   "facts": 13
+  }
+ ]
+}
