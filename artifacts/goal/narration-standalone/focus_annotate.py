@@ -21,25 +21,32 @@ SESSIONS = [
            's06-legal-failure', 's07-partial', 's08-joint-move']),
     ('B', ['g8-t1-look-lane', 'g8-t2-move-shed', 'g8-t3-talk-lin']),
 ]
-# 世界 2 选点：p01–p03 连续，p07 为后段单点
-WORLD2 = ['w2-p01-arrive', 'w2-p02-ask', 'w2-p03-take', 'w2-p07-tide']
+# 世界 2 两段：p01–p03 到达/询问/取物；p04–p08 灯塔段（p05 无玩家输入）
+WORLD2_SESSIONS = [
+    ('C', ['w2-p01-arrive', 'w2-p02-ask', 'w2-p03-take']),
+    ('D', ['w2-p04-coil', 'w2-p05-rope', 'w2-p06-net', 'w2-p07-tide', 'w2-p08-deliver']),
+]
 
 PROSE = {
     's01-act-move': '黄黑绳已经放下，过了它就是演习区。器材棚的门开着。\n\n诺诺在巷子里，左臂缠着红色识别带，短枪枪口朝下。',
     's02-act-observe': '看清的是诺诺左臂上的红色识别带。',
-    's03-act-talk': '没有人回答。远处枪声响了一阵，又停了。',
+    's03-act-talk': '没有人回答。远处枪声断断续续，隔着几道墙，听起来有些沉闷。',
     's04-act-wait': '远处断断续续地传来枪声，倒也听不出过去了多久。',
     's05-act-inventory': '护目镜挂在胸前，镜片没有裂纹。肩上没有识别带。',
     's06-legal-failure': '路明非把红色电台递向阿豹。诺诺没有马上接，先看了看他。',
     's07-partial': '箱子在地面上蹭出一声闷响，只挪了一点。',
     's08-joint-move': '他沿器材棚外侧到了西回廊，在廊柱边停下。身后没有人跟上来。\n\n廊柱下坐着林亦舟。蓝色识别带沾着灰，左脚踝在鞋帮上方肿着，演习枪放在他右手够不到的地上。',
     'g8-t1-look-lane': '林亦舟还坐在廊柱下。他背后的第三根柱子脚下压着一条折断的蓝布带，断口散着。\n\n往钟楼去的石板是湿的。',
-    'g8-t2-move-shed': '他朝器材棚走了几步，又停住。林亦舟正看着他。\n\n他也看回去。',
+    'g8-t2-move-shed': '路明非没有动。林亦舟正看着他。\n\n他也看回去。',
     'g8-t3-talk-lin': '林亦舟没有马上回答。\n\n他先看了看四周。',
     'w2-p01-arrive': '风里带着盐味。码头边有一座栈桥，桥头挂着一盏旧风灯。\n\n灯塔立在礁石滩上方，白漆剥落了几处。',
     'w2-p02-ask': '博林说：“海图在仓库西侧木柜的第二层。”',
     'w2-p03-take': '海图卷在一只布袋里，图角已经磨毛，礁石航线上留着旧墨痕，落款是十年前。\n\n柜里还有一盏风灯，玻璃罩裂了一道细缝，灯座里没有油。博林站在门口，没有阻拦。',
+    'w2-p04-coil': '缆绳盘在桥头。卡斯蹲在旁边，正看那块翘起的木板。\n\n塔顶的灯亮了一下，又暗下去。阿莉亚在灯室里擦灯罩。灯罩内侧有一道裂纹，火光一照，散成两片。',
+    'w2-p05-rope': '桥头的系缆桩松了半寸，缆绳磨断一股，断口翘着毛刺。卡斯膝盖压住绳子，把断股重新编了回去。\n\n潮水开始往礁石滩漫，浪头一次比一次高。',
+    'w2-p06-net': '渔网卡在石缝里，网眼撕开一段，浮子上缠着海草。沈砚站在浅水里，裤脚湿到膝盖，拽了几下，网没有动。\n\n温婆婆坐在礁石上，膝头摊着渔网，补好了网的一角。\n\n栈桥上的卡斯朝这边看，抬手比了个方向。',
     'w2-p07-tide': '潮水漫过礁石滩的低处，石缝里只剩几处还露着。他退回栈桥，桥桩上留着一道湿痕。测绘包还挂在胸前，海图在包里。\n\n灯塔的灯亮着，光柱打在雾里。卡斯在桥头喊：“潮头到了，别走礁石！”',
+    'w2-p08-deliver': '海图摊在桌上，四角用铅块压住。旧墨痕被重新描过，礁石航线与三处浅滩都标在图上。\n\n阿莉亚握着调灯杆，把灯对准礁石外的航道。光柱落在海面上。\n\n沈砚站在门边，测绘包空了。',
 }
 
 ANNOTATION = {
@@ -63,7 +70,7 @@ ANNOTATION = {
         'type': 'ask', 'focus': ['问红蓝局势'],
         'known': ['玩家问红蓝两方活动区域'],
         'new': ['没有回答（无结算）'],
-        'literary': ['远处枪声响了一阵又停'],
+        'literary': ['枪声断断续续、隔墙发闷（不增方向与事件）'],
         'omitted': [],
         'introduced': [],
     },
@@ -119,7 +126,7 @@ ANNOTATION = {
         'type': 'move', 'focus': ['去器材棚未成', '互相观察'],
         'known': ['玩家意图进器材棚'],
         'new': ['移动没有实现（位置未变）', '林亦舟观察路明非、路明非观察林亦舟'],
-        'literary': ['朝器材棚走了几步又停住（未成移动的呈现）'],
+        'literary': [],
         'omitted': ['器材棚内部、领用台后（未到达）'],
         'introduced': [],
     },
@@ -163,6 +170,38 @@ ANNOTATION = {
         'omitted': ['温婆婆与渔网（不在本点）'],
         'introduced': ['潮水的速度', '灯塔夜灯'],
     },
+    'w2-p04-coil': {
+        'type': 'move', 'focus': ['盘绳', '阿莉亚试灯'],
+        'known': ['玩家把缆绳盘到栈桥、帮阿莉亚试灯'],
+        'new': ['缆绳盘在桥头', '卡斯在看翘板', '阿莉亚试灯只完成一部分', '灯罩裂纹使火光散成两片'],
+        'literary': ['塔顶的灯亮了一下又暗下去（部分试灯的呈现）'],
+        'omitted': ['窄梯积沙', '灯架与油壶'],
+        'introduced': ['阿莉亚与灯罩裂纹', '卡斯'],
+    },
+    'w2-p05-rope': {
+        'type': 'observe', 'focus': ['卡斯修绳', '潮水上涨'],
+        'known': [],
+        'new': ['系缆桩松了半寸、缆绳磨断一股', '卡斯重新编接（达到目的）', '潮水开始漫上礁石滩'],
+        'literary': [],
+        'omitted': ['工具箱与木槌、短绳（未用）'],
+        'introduced': ['系缆桩与缆绳的状态', '潮水上涨'],
+    },
+    'w2-p06-net': {
+        'type': 'use', 'focus': ['拖网失败', '温婆婆补网'],
+        'known': ['玩家要把渔网拖回岸上'],
+        'new': ['渔网卡在石缝、网眼撕开、浮子缠海草', '拖动没有成功', '温婆婆补好一角（部分）', '卡斯抬手比方向'],
+        'literary': ['拽了几下（失败的呈现）'],
+        'omitted': ['退潮露石的经过（已见）'],
+        'introduced': ['温婆婆', '渔网的状态'],
+    },
+    'w2-p08-deliver': {
+        'type': 'use', 'focus': ['交付海图', '校准灯位'],
+        'known': ['玩家把海图送到灯塔顶层交给阿莉亚'],
+        'new': ['海图摊在桌上、铅块压角、航线与浅滩标注', '阿莉亚按图校准灯位', '灯光对准航道、光柱落在海面', '测绘包空了'],
+        'literary': [],
+        'omitted': ['铜哨（未强调）'],
+        'introduced': ['校准后的灯光'],
+    },
 }
 
 
@@ -198,21 +237,23 @@ def main():
             })
         out['sessions'].append({'session': name, 'turns': turns})
     world2 = {p['id']: p for p in (json.loads(line) for line in open(W2_POINTS, encoding='utf8') if line.strip())}
-    turns = []
-    for index, pid in enumerate(WORLD2, 1):
-        point, meta = world2[pid], ANNOTATION[pid]
-        turns.append({
-            'turn': index, 'id': pid, 'action': point['playerLine'].split('：', 1)[-1],
-            'type': meta['type'], 'focus': meta['focus'],
-            'facts': [s.strip() for s in point['factsText'].split('。') if s.strip()],
-            'results': point['resultLines'],
-            'retrieved': [], 'skipped': 0,
-            'prose': PROSE[pid],
-            'known': meta['known'], 'new': meta['new'],
-            'literary': meta['literary'],
-            'omitted': meta['omitted'], 'introduced': meta['introduced'],
-        })
-    out['sessions'].append({'session': 'C', 'note': '世界 2 选点：p01–p03 连续，p07 后段单点；N55 检索器未适配', 'turns': turns})
+    for name, ids in WORLD2_SESSIONS:
+        turns = []
+        for index, pid in enumerate(ids, 1):
+            point, meta = world2[pid], ANNOTATION[pid]
+            turns.append({
+                'turn': index, 'id': pid, 'action': point['playerLine'].split('：', 1)[-1],
+                'type': meta['type'], 'focus': meta['focus'],
+                'facts': [s.strip() for s in point['factsText'].split('。') if s.strip()],
+                'results': point['resultLines'],
+                'retrieved': [], 'skipped': 0,
+                'prose': PROSE[pid],
+                'known': meta['known'], 'new': meta['new'],
+                'literary': meta['literary'],
+                'omitted': meta['omitted'], 'introduced': meta['introduced'],
+            })
+        note = '世界 2 p01–p03 连续' if name == 'C' else '世界 2 p04–p08 连续；p05 无玩家输入'
+        out['sessions'].append({'session': name, 'note': note, 'turns': turns})
     (HERE / 'focus-annotation.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')
     for session in out['sessions']:
         for turn in session['turns']:
