@@ -1,0 +1,87 @@
+{
+ "note": "blind P01-P08; arms: gold, rules (product), prose17 (1.7B); judge ranks mapped via key",
+ "arm1_means": {
+  "gold": [
+   4.0,
+   4.0,
+   3.0
+  ],
+  "rules": [
+   1.88,
+   2.88,
+   1.88
+  ],
+  "prose17": [
+   2.0,
+   2.0,
+   1.5
+  ]
+ },
+ "rankings": {
+  "arm1": {
+   "P01": [
+    "gold",
+    "rules",
+    "prose17"
+   ],
+   "P02": [
+    "gold",
+    "rules",
+    "prose17"
+   ],
+   "P03": [
+    "gold",
+    "rules",
+    "prose17"
+   ],
+   "P04": [
+    "gold",
+    "rules",
+    "prose17"
+   ],
+   "P05": [
+    "gold",
+    "rules",
+    "prose17"
+   ],
+   "P06": [
+    "gold",
+    "rules",
+    "prose17"
+   ],
+   "P07": [
+    "gold",
+    "rules",
+    "prose17"
+   ],
+   "P08": [
+    "gold",
+    "rules",
+    "prose17"
+   ]
+  },
+  "arm2": {
+   "P01": [
+    "gold",
+    "rules",
+    "prose17"
+   ],
+   "P04": [
+    "gold",
+    "rules",
+    "prose17"
+   ],
+   "P07": [
+    "gold",
+    "rules",
+    "prose17"
+   ]
+  }
+ },
+ "auto": {
+  "rules_gold_sim": "0.70-0.84",
+  "prose17_gold_sim": "0.28-0.69",
+  "rules_len": "250-349",
+  "prose17_len": "90-243"
+ }
+}
