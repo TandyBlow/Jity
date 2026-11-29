@@ -35,6 +35,8 @@ import { buildActionStructure, type ActionStructure } from './structure';
 import { behaviorCandidates } from './candidates';
 import { judgeContext } from '../../micro/judges';
 import { resolveRuleTargets } from '../../micro/targets';
+import { structuredActionCandidates } from '../../micro/action-space';
+import { rankStructuredActions } from '../../micro/action-policy';
 import { checkActionText, checkReactionText, checkTargets, type CheckOptions } from './checks';
 import { longestSharedSpan } from './text';
 import { readActionCall, readReactionCall, readTargetsCall } from './inputs';
@@ -274,6 +276,32 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
           : '主角没有新的输入；本机会不行动',
       });
       return evidence('action', key, { kind: 'skip' }, 'program', started, issues, [], '');
+    }
+
+    // W1 experiment arm: enumerate structured NPC candidates over the scene
+    // and pick the best legal one by task relevance + recent-action novelty.
+    if (options.actionSpace) {
+      const history = options.actionHistory;
+      const recentRows = history?.get(scene.actorId) ?? [];
+      const rows = structuredActionCandidates(scene, call.state, recentRows.map((row) => row.text));
+      const nameOf = (id: string): string => call.state.initial.characters[id]?.name
+        ?? call.state.initial.items[id]?.name ?? call.state.initial.locations[id]?.name ?? id;
+      const ranked = rankStructuredActions(rows, recentRows, nameOf);
+      for (const entry of ranked) {
+        const checked = checkActionText(entry.row.text, scene, call.state, checkOptions);
+        if (checked.issues.some((issue) => issue.severity === 'error')) continue;
+        history?.push(scene.actorId, entry.row);
+        issues.push({
+          code: 'space_action', severity: 'info',
+          message: `${scene.actorName}由结构化候选打分器选中（${entry.reasons.join('+') || 'base'}）`,
+        });
+        return evidence('action', key, {
+          kind: 'act', text: checked.value,
+          ...(options.structuredActions
+            ? { structured: asJson(buildActionStructure(checked.value, scene, call.state, checkOptions.maxTargets)) }
+            : {}),
+        }, 'program', started, issues, [], '');
+      }
     }
 
     // Reuse the judge's ranked candidates as the task-goal fallback: the first

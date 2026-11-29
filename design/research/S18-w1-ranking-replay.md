@@ -40,8 +40,8 @@ NPC 合计：原实际 16 条（玩家另有 20 条），打分器重放 58 条�
 
 **下一步**
 
-- 把该打分器接到 `action=space` 实验臂（页面可选），跑二十输入 + 六场景，确认回合完成、非法动作 0、去重动作数；
+- 已完成：接到 `action=space` 实验臂并在额外六场景真实页面验证（S19）——85 次 action 全部 program、6 回合内每 NPC 4–7 条不同动作、0 新增任务；
 - 打分器加人格/场景/目的特征，并允许 top-k 采样（temperature）而不是纯 argmax；
-- 用真实回合的 0.6B 动作做人工价值评分，校准打分器。
+- 用真实回合的 0.6B 动作做人工价值评分，校准打分器；文本实现去模板化。
 
 **Artifacts.** `action-space.ts`、`action-policy.ts`、`behavior-candidates.probe.test.ts`、`action-policy.test.ts`；S15/S14 W1。

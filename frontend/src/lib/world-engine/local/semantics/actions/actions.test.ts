@@ -777,3 +777,28 @@ describe('template-only arms (S05)', () => {
     expect(negated.source).toBe('fallback');
   });
 });
+
+describe('structured action-space arm (W1)', () => {
+  const entry = (text: string, verb: string) => ({ text, verb });
+  it('picks a program candidate without the model and varies the next choice', async () => {
+    const state = buildTestWorld();
+    const engine = new ScriptedEngine([]);
+    const rows = new Map<string, ReturnType<typeof entry>[]>();
+    const actionHistory = {
+      get: (id: string) => rows.get(id) ?? [],
+      push: (id: string, row: ReturnType<typeof entry>) => {
+        const list = rows.get(id) ?? [];
+        list.push(row);
+        rows.set(id, list.slice(-3));
+      },
+    };
+    const handlers = createActionHandlers({ engine, options: { actionSpace: true, actionHistory } });
+    const first = await handlers.action('ally', actInput(state, 'ally', null));
+    expect(first.source).toBe('program');
+    expect(codes(first)).toContain('space_action');
+    const second = await handlers.action('ally', actInput(state, 'ally', null));
+    expect(second.source).toBe('program');
+    expect((second.value as { text: string }).text).not.toBe((first.value as { text: string }).text);
+    expect(engine.prompts).toEqual([]);
+  });
+});

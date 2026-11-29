@@ -57,6 +57,7 @@ export type ActionIssueCode =
   | 'micro_failed'
   | 'rule_targets_kept'
   | 'template_action'
+  | 'space_action'
   | 'template_failed'
   | 'action_abstained'
   | 'micro_reaction'
@@ -115,6 +116,19 @@ export interface HandlerResult {
   calls: ActionCallEvidence[];
 }
 
+export interface ActionSpaceHistoryEntry {
+  text: string;
+  verb: string;
+  objectId?: Id;
+  targetId?: Id;
+  locationId?: Id;
+}
+
+export interface ActionSpaceHistory {
+  get(actorId: Id): ActionSpaceHistoryEntry[];
+  push(actorId: Id, entry: ActionSpaceHistoryEntry): void;
+}
+
 export interface ActionHandlerOptions {
   /** Calls per task: 1 = no repair retry, 2 = generation + one repair. */
   attempts?: number;
@@ -140,6 +154,10 @@ export interface ActionHandlerOptions {
    * destination/conditions to an accepted act. Default off keeps the value
    * shape `{kind,text}` every caller and test already relies on. */
   structuredActions?: boolean;
+  /** W1 experiment arm: NPC actions come from structured candidates ranked by
+   * task relevance and recent-action novelty, instead of fixed templates. */
+  actionSpace?: boolean;
+  actionHistory?: ActionSpaceHistory;
   /** Experimental NPC behavior arm: the head picks a routine category and the
    * template writes the text; null/other falls back to the LLM. */
   behavior?: (request: { input: string }) => Promise<string | null> | string | null;

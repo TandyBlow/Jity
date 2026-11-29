@@ -18,7 +18,7 @@ function signature(row: Pick<StructuredAction, 'verb' | 'objectId' | 'targetId' 
 
 export function rankStructuredActions(
   rows: readonly StructuredAction[],
-  recent: readonly StructuredAction[],
+  recent: ReadonlyArray<Pick<StructuredAction, 'verb' | 'objectId' | 'targetId' | 'locationId'>>,
   nameOf: (id: string) => string,
 ): ActionRanking[] {
   const recentSignatures = new Set(recent.map(signature));

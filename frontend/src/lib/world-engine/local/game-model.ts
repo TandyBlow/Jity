@@ -84,6 +84,9 @@ export interface GameModelOptions {
   /** Experimental NPC behavior head: category → template action; null → LLM. */
   behavior?: import('./semantics/actions').ActionHandlerOptions['behavior'];
   judge?: import('./semantics/actions').ActionHandlerOptions['judge'];
+  /** W1 experiment arm: structured NPC action candidates + program ranking. */
+  actionSpace?: boolean;
+  actionHistory?: import('./semantics/actions').ActionHandlerOptions['actionHistory'];
   /** Evaluation arm (S05): action/targets never fall back to the LLM. */
   templateOnly?: boolean;
   targetsNoLlm?: boolean;
@@ -290,6 +293,8 @@ export class LocalGameModel implements WorldModelPort {
       targetsNoLlm: this.options.targetsNoLlm,
       microOnly: this.options.microOnly,
       structuredActions: this.options.structuredActions,
+      actionSpace: this.options.actionSpace,
+      actionHistory: this.options.actionHistory,
       templateFallback: this.options.templateFallback,
       behavior: this.options.behavior,
       judge: this.options.judge,

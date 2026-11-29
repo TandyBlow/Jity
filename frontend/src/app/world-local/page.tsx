@@ -643,6 +643,20 @@ export default function WorldLocalPage() {
   // Action-family template-only arms (S05): never call the semantic LLM.
   const [actionTemplateOnly] = useState(() => typeof window !== 'undefined'
     && new URLSearchParams(window.location.search).get('action') === 'template');
+  // W1 experiment arm: structured NPC action candidates + program ranking.
+  const [actionSpace] = useState(() => typeof window !== 'undefined'
+    && new URLSearchParams(window.location.search).get('action') === 'space');
+  const [actionHistory] = useState(() => {
+    const rows = new Map<string, Array<{ text: string; verb: string; objectId?: string; targetId?: string; locationId?: string }>>();
+    return {
+      get: (actorId: string) => rows.get(actorId) ?? [],
+      push: (actorId: string, entry: { text: string; verb: string; objectId?: string; targetId?: string; locationId?: string }) => {
+        const list = rows.get(actorId) ?? [];
+        list.push(entry);
+        rows.set(actorId, list.slice(-3));
+      },
+    };
+  });
   const [targetsRuleOnly] = useState(() => typeof window !== 'undefined'
     && new URLSearchParams(window.location.search).get('targets') === 'rule');
   // Evaluation arms (D-123): rules = program ports only, no classifier and no
@@ -1113,7 +1127,7 @@ export default function WorldLocalPage() {
             armInfo.taskStage = taskStageGoal || microOnly ? 'goal' : 'llm';
             armInfo.taskJudge = taskJudgeProgram || microOnly ? 'program' : 'model';
             armInfo.subtasks = subtasksProgram || microOnly ? 'program' : 'llm';
-            armInfo.action = actionTemplateOnly || microOnly ? 'template' : 'llm';
+            armInfo.action = actionSpace ? 'space' : (actionTemplateOnly || microOnly ? 'template' : 'llm');
             armInfo.targets = targetsRuleOnly || microOnly ? 'rule' : 'llm';
             armInfo.microOnly = microOnly;
             armInfo.semanticEngine = microOnly ? 'absent' : 'present';
@@ -1155,6 +1169,7 @@ export default function WorldLocalPage() {
           : engine);
         const model = new LocalGameModel(recordEngine(blockSemantic(semantic)), {
           ...(microTargets ? { microTargets } : {}),
+          ...(actionSpace ? { actionSpace: true, actionHistory } : {}),
           ...(actionTemplateOnly || microOnly ? { templateOnly: true } : {}),
           ...(targetsRuleOnly || microOnly ? { targetsNoLlm: true } : {}),
           ...(microOnly ? { microOnly: true } : {}),
