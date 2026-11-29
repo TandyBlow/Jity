@@ -9,7 +9,7 @@
 | 子任务生成 | S52 T59 MiniRBT 0.976；页面拒绝「确认西回廊是否仍能通行」 | restatement/wrong_owner/parent_conflict 各 30 | 无提议不调用；重复抑制 | 两回合不重复 | `smoke-subtask-judge(2)` | **部分**：有效性判定有模型；**生成仍是程序** |
 | 任务达成 | goal-verifier 单条件/严格模式；跨回合累积测试；页面任务达成 | 低分不达成；target-only 条件程序拒绝 | 条件全覆盖才达成；部分覆盖 | 跨回合测试通过；T13 跨回合 0.769 未作自动门 | `smoke-offline-micro`、S41 | **部分**：跨事件/跨回合机制有测试；时间约束未实现 |
 | 角色行动（NPC） | S50 排序器页面 12 NPC/回合；S47 生成端口 | 非法/未知 id 丢弃；abstain 回退模板 | 无合法候选→不行动 | 多回合 NPC 行动 | `smoke-npc-ranker` | **部分**：选择有模型；生成仍是模板；委派/反馈未页面验证 |
-| 开放解析 | ActionStructure 结构器；S43 校验 | 未知 id/非法结构拒绝 | 复合/条件/否定/指代 | 页面只走程序结构 | S41（T38 不迁移） | **失败**：解析仍是程序；无训练模型 |
+| 开放解析 | ActionStructure 结构器；S43 校验 | 未知 id/非法结构拒绝 | 复合/条件/否定/指代 | 页面只走程序结构 | S41（T38 不迁移） | **失败**：解析仍是程序；无训练模型；T63 真实 50 行/81 谓词 vs 程序 47 动作、compound 0/22、move 无 destination 9、target 无 target 28、无解析 3、other-only 11；检查 0 问题 |
 | 行动结算 | 角色移动/外貌；S46 env 端口 | 物品位置 **失败**：`map` 始终在 lane | 物品冲突仅 transport 单测 | 两回合携带/放置事实达到目的但状态不动 | `smoke-item-move`、S51 | **失败**：facts/结果模型不表达物品位置 |
 | 反应/自动推进/交还 | micro reaction/continuation 测试；页面 handback | no-progress 停止；取消 | 玩家重新获得交互 | 多回合 | `smoke-*-extra6` | **通过（micro 机制）** |
 | 知识/记忆 | S38 重放账本 7 条；POV 过滤 | 别处事实不进叙事 | 移动闸门回退记录 | POV 6/6 | `smoke-pov` | **实验 sidecar**，非产品知识库 |

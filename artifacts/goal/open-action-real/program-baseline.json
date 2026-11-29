@@ -1,0 +1,26 @@
+{
+ "stats": {
+  "rows": 50,
+  "programActions": 47,
+  "authoredActions": 81,
+  "noProgramParse": 3,
+  "programOtherOnly": 11,
+  "compoundAuthored": 22,
+  "compoundProgramMissed": 22,
+  "moveWithoutProgramDestination": 9,
+  "targetWithoutProgramTarget": 28,
+  "negatedAuthored": 1
+ },
+ "moveWithoutProgramDestinationIds": [
+  "oar-001",
+  "oar-013",
+  "oar-018",
+  "oar-020",
+  "oar-021",
+  "oar-034",
+  "oar-038",
+  "oar-044",
+  "oar-050"
+ ],
+ "note": "program parse is a baseline, not gold; counts describe coverage gaps only"
+}
