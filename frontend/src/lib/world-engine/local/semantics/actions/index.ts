@@ -323,6 +323,18 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
       const nameOf = (id: string): string => call.state.initial.characters[id]?.name
         ?? call.state.initial.items[id]?.name ?? call.state.initial.locations[id]?.name ?? id;
       const ranked = rankStructuredActions(rows, recentRows, nameOf, scene.actor.personality, scene.recentEvents);
+      // S30b follow-up: keep the unselected candidates and their scores so the
+      // action-value data is not limited to the chosen action.
+      if (ranked.length) {
+        const top = ranked.slice(0, 5).map(({ row, score, reasons }) => ({
+          id: row.id, verb: row.verb, category: row.category,
+          task: row.taskId ?? null, stage: row.planStage ?? null,
+          object: row.objectId ?? null, target: row.targetId ?? null,
+          location: row.locationId ?? null, delegated: row.delegated ?? false,
+          benefit: row.benefit ?? null, score: Math.round(score * 100) / 100, reasons,
+        }));
+        console.info(`[world-local space-candidates] ${scene.actorId} ${JSON.stringify(top)}`);
+      }
       for (const entry of ranked) {
         const checked = checkActionText(entry.row.text, scene, call.state, checkOptions);
         if (checked.issues.some((issue) => issue.severity === 'error')) continue;

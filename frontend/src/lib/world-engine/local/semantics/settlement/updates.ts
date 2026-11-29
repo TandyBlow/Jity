@@ -1105,6 +1105,22 @@ async function stageAppearance(ctx: StageContext): Promise<StageOutcome> {
   // merged prompt did not list), so the leftover ids get their own small
   // question; the answer covers only those ids.
   if (ctx.options.microOnly) {
+    // Program env patches are an experiment arm, but they must not be computed
+    // and then discarded by the micro-only skip.
+    const changes = mergeAppearanceChanges(env.changes, reused);
+    if (Object.keys(changes).length) {
+      projectStage(ctx.state, 'appearance', changes);
+      return {
+        changes,
+        detail: {
+          scannedEntityIds: scanned, changedEntityIds: Object.keys(changes).sort(),
+          appearanceScope: scope, environmentPatches: env.patches,
+          ...(pending ? { mergedWithPosition: true, leftoverIds: leftover } : {}),
+        },
+        fallback: false,
+        calls: [],
+      };
+    }
     return {
       changes: {},
       detail: { scannedEntityIds: scanned, skipped: 'micro_only_no_change' },
