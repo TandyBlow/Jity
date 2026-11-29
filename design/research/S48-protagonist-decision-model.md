@@ -4,7 +4,7 @@
 
 ## 数据
 
-- 来源：`artifacts/goal/decision-grid/rows.jsonl`（agent 分支，提交 `47138be5`），sha256 `54dccb5d…f7ca08`，120 行。
+- 来源：`artifacts/goal/decision-grid/rows.jsonl`（agent 分支），sha256 `54dccb5d…f7ca08`，120 行。提交 `47138be5` 的同一路径 blob 是 `16e2784f…`，说明数据在该提交后又被重生成；训练实际使用的是本次复制的 `54dccb5d` 版本，sha256 才是身份。
 - 24 个场景 × 5 种条件变体；同一场景同一 `input`，条件为人格/理智/任务/知识/经历，五种 decision（accept/adjust/hesitate/refuse/delay）每场景各一行。
 - 标签为助手撰写，非程序输出；盲标 30 行 decision 30/30 一致。
 - 切分按场景分组：95 train / 25 test，测试场景 5 个。

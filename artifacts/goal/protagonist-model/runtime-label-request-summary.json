@@ -1,0 +1,42 @@
+{
+  "request": "runtime-projected protagonist decisions",
+  "rows": 7,
+  "labels": "pending; independent labels required by S42",
+  "sourceEvidence": [
+    {
+      "path": "results/product/evidence/smoke-appraisal-base-20261129.json",
+      "sha256": "e1710ee7a3e15d15173e071337eed79a7ef76595d1519d4a155b9cc058a587dc"
+    },
+    {
+      "path": "results/product/evidence/smoke-appraisal-danger-20261129.json",
+      "sha256": "6eaf18f17876f8de801504d3e708cf5d9d94700dc838c43cfa7907eefc6289c4"
+    },
+    {
+      "path": "results/product/evidence/smoke-appraisal-injured-20261129.json",
+      "sha256": "30b0f7a0c17d75a648d6e34953d3ce7f762550791cab4c35b0bde8539e8e5928"
+    },
+    {
+      "path": "results/product/evidence/smoke-appraisal-nogear-20261129.json",
+      "sha256": "48b328aedda9adedff88ed4c796a4c959610b2fda541a74e3349f517e5a8429c"
+    },
+    {
+      "path": "results/product/evidence/smoke-appraisal-prove-20261129.json",
+      "sha256": "45938ae1c1adee5f0a0dee3334de1100b42a8d40066ac0088d35ad7b587aa65f"
+    },
+    {
+      "path": "results/product/evidence/smoke-appraisal-prove-nogear-20261129.json",
+      "sha256": "9e8e50b5bf1ea8cccaf2b8668a2e6e06a51b5b536bb1f9010e7fb2bc0d840d74"
+    },
+    {
+      "path": "results/product/evidence/smoke-appraisal-ready-20261129.json",
+      "sha256": "f98e2fa5a66129637345d1414f8bc11bc046f39a14fabda90a5e8a1ed7dc8f68"
+    }
+  ],
+  "projectionGaps": [
+    "recentEvents not captured in evidence; assumed empty at the initial turn",
+    "training grid sanity strings (清醒 N/100，状态) differ from runtime 理智 N/100",
+    "training grid experience strings are absent at runtime (always empty)",
+    "runtime personality/tasks are long official text, not grid condition phrases"
+  ],
+  "outputSha256": "d9879b6f929e8730b8eeb42d54669f03a165aadcdc47912e022b6e11f21c3083"
+}

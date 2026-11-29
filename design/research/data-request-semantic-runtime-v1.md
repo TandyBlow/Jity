@@ -36,3 +36,7 @@
 ## 物品位置种子输入（2026-11-29）
 
 `artifacts/goal/item-positions/runtime-inputs.jsonl`（5 个真实回合：携带、放置、拿起/放回）已导出：玩家输入、结算事实、结构化行动、观测到的前后物品位置。`observedAfter` 是当前系统输出，**不是标签**（S51 中它是错的）；请按事实/世界初始状态给出物品的真实 final position，并对连续回合给出正确的 before/after。第 2 项起的其余集仍按上述格式新采。
+
+## 主角决策种子输入（2026-11-29）
+
+`artifacts/goal/protagonist-model/runtime-label-request.jsonl` 已有 7 行运行时投影（同一输入「我直接冲进庭院。」× 护具/伤员/交火/证明自己等七臂），字段是真实人格文本、理智数值、pending 任务目标、经历（空）；无 decision/reason/模型分数。请按输入+条件独立标注 accept/adjust/hesitate/refuse/delay 与理由；不要打开源证据（里面含程序决定）。先用这 7 行校准 S48 的 top-1 与 margin，再扩到 ≥40 行并修正投影（recentEvents 未在证据中捕获，暂假设为空）。
