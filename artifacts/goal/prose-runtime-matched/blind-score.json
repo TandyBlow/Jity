@@ -1,0 +1,20 @@
+{
+ "rows": 30,
+ "sideCorrect": 30,
+ "typeCorrect": 28,
+ "sideAcc": 1.0,
+ "typeAcc": 0.933,
+ "typeMismatches": [
+  {
+   "pairId": "prm-n1-t03-lane-look",
+   "truth": "unsettled",
+   "judge": "negation"
+  },
+  {
+   "pairId": "prm-n5-t04-qin-reply",
+   "truth": "negation",
+   "judge": "unsettled"
+  }
+ ],
+ "method": "fresh assistant, blind A/B, default reject; truth is the author defectType"
+}

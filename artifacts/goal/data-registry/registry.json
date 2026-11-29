@@ -764,11 +764,22 @@
    "path": "artifacts/goal/narration-runtime-ctx/rows.jsonl",
    "task": "narration",
    "world": "dragon",
-   "split": "train 21 / test 21 (grouped by session)",
+   "split": "train 20 / test 20 (grouped by session)",
    "rows": 40,
    "bytes": 76033,
    "sha256": "4af081f4fb103940aea1be29391db246b44c902e00190f1bfbe5ed6b6e73d0d5",
-   "note": "42 real runtime turns t02-t08 with prev context; authored prose; name after sentence 1 on 42/42"
+   "note": "40 real runtime turns t02-t08 with prev context; authored prose; blind 40/40; name after sentence 1 on 40/40"
+  },
+  {
+   "name": "prose-runtime-pair",
+   "path": "artifacts/goal/prose-runtime-matched/rows.jsonl",
+   "task": "narration",
+   "world": "dragon",
+   "split": "train 17 / test 13 (grouped by turn)",
+   "rows": 30,
+   "bytes": 56804,
+   "sha256": "1796c87dc6533783a0a0620671fa4f4f66caddf038213cf7106f8271c4cddac8",
+   "note": "30 real-base pairs: 6 per defect type; min similarity 0.862; blind side 30/30, type 28/30"
   },
   {
    "name": "env-change-rows",
@@ -1036,6 +1047,10 @@
   {
    "check": "T61 runtime cross-turn rows / sessions / test rows",
    "result": "40/6/20"
+  },
+  {
+   "check": "T62 runtime defect pairs / types / test rows",
+   "result": "30/5/13"
   }
  ]
 }

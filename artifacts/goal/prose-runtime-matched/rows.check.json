@@ -1,0 +1,13 @@
+{
+ "rows": 30,
+ "defectType": {
+  "attribution": 6,
+  "causal": 6,
+  "knowledge": 6,
+  "negation": 6,
+  "unsettled": 6
+ },
+ "minSimilarity": 0.862,
+ "problemCount": 0,
+ "problems": []
+}

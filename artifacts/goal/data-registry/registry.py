@@ -151,7 +151,9 @@ ENTRIES = [
     ('sanity-runtime-rows', 'artifacts/goal/sanity-runtime/rows.jsonl', 'semantic', 'dragon',
      'runtime projection; 27 train-run / 6 test-scenario', '33 real recalc contexts; assistant labels, 1 update (-2); program emitted identity 33/33'),
     ('narration-runtime-ctx-rows', 'artifacts/goal/narration-runtime-ctx/rows.jsonl', 'narration', 'dragon',
-     'train 21 / test 21 (grouped by session)', '42 real runtime turns t02-t08 with prev context; authored prose; name after sentence 1 on 42/42'),
+     'train 20 / test 20 (grouped by session)', '40 real runtime turns t02-t08 with prev context; authored prose; blind 40/40; name after sentence 1 on 40/40'),
+    ('prose-runtime-pair', 'artifacts/goal/prose-runtime-matched/rows.jsonl', 'narration', 'dragon',
+     'train 17 / test 13 (grouped by turn)', '30 real-base pairs: 6 per defect type; min similarity 0.862; blind side 30/30, type 28/30'),
     ('env-change-rows', 'artifacts/goal/env-change/rows.jsonl', 'semantic', 'general-zh',
      'train 80 / test 40 (grouped by scene)', '120 rows, 30 scenes x4 proposals; proposal-only probe 0.60 flags wording shortcut'),
     ('env-counterfactual-rows', 'artifacts/goal/env-change/rows-counterfactual.jsonl', 'semantic', 'general-zh',
@@ -333,6 +335,8 @@ def main():
                                            encoding='utf8') if l.strip()]
     nc_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-runtime-ctx/rows.jsonl',
                                            encoding='utf8') if l.strip()]
+    rp_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/prose-runtime-matched/rows.jsonl',
+                                           encoding='utf8') if l.strip()]
     n_eval = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/eval-samples.jsonl',
                                           encoding='utf8') if l.strip()]
     n_checked = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/teacher-checked.jsonl',
@@ -460,6 +464,9 @@ def main():
         {'check': 'T61 runtime cross-turn rows / sessions / test rows',
          'result': f'{len(nc_rows)}/{len({r["session"] for r in nc_rows})}/'
                    f'{sum(1 for r in nc_rows if r["split"] == "test")}'},
+        {'check': 'T62 runtime defect pairs / types / test rows',
+         'result': f'{len(rp_rows)}/{len({r["defectType"] for r in rp_rows})}/'
+                   f'{sum(1 for r in rp_rows if r["split"] == "test")}'},
     ]
     out = {'datasets': entries, 'checks': checks}
     (HERE / 'registry.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')

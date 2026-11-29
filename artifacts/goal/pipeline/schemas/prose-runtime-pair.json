@@ -1,0 +1,33 @@
+{
+ "minRows": 24,
+ "maxRows": 36,
+ "idField": "pairId",
+ "idPrefix": "prm-",
+ "fields": {
+  "pairId": "str",
+  "turn": "str",
+  "action": "str",
+  "facts": "str",
+  "style": "str",
+  "accept": "str",
+  "reject": "str",
+  "defectType": "str",
+  "editNote": "str",
+  "source": "str"
+ },
+ "enums": {
+  "defectType": [
+   "causal",
+   "attribution",
+   "negation",
+   "knowledge",
+   "unsettled"
+  ]
+ },
+ "uniqueText": "reject",
+ "split": {
+  "field": "split",
+  "train": 0.4,
+  "group": "turn"
+ }
+}
