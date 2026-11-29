@@ -151,4 +151,5 @@ Artifacts     evidence files, manifests, commits
 | T07 | Matched-pair contrastive support: CV acc 0.663->0.782 (info), 0.532->0.705 (env); fixed holdout 5/10 -> 9/10 (3 seeds) | done |
 | T08 | Cross-world support on mistport: baseline 0.500, contrastive 0.667; positives transfer, negatives do not | done (negative) |
 | T09 | Support pair-count curve: hard-negative recall saturates at 50% (0.825 vs 0.807), acc/F1 still rise at 100% (0.736/0.626 -> 0.798/0.723) | done |
+| synthesis 2026-11-29 third lane | T07 positive support contrastive; cross-world T02/T08; T03/T04 data quality; T06 registry; handoffs | done |
 | status 2026-11-29 | Goal completion checklist with evidence and open items | done |
