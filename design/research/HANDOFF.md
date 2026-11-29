@@ -103,8 +103,9 @@ modified. Each item names the code, the evidence, and the acceptance check.
   `result_unbound` (cue vocabulary, not fact defects); blind 15/15 after fixes.
 - **Product model on new scenes** (T72): `model-eval-newscene/` — 1.7B v3; default
   full input 1/18 fact, 1/18 length; per-result-line rewrite + state assembly on all 45
-  T66 prompts reaches **26/45 facts, 32/45 length, 20/45 joint (44%)**, permission 0.
-  Pipeline evidence; the padding still copies state sentences.
+  T66 prompts reaches **26/45 facts, 32/45 length, 20/45 joint (44%)**, permission 0;
+  a final model polish (J) drops length to 6/45, so padding stays deterministic.
+  Pipeline evidence; the padding copies state sentences.
 - **Cross-world decisions** (T68): `decision-grid-crossworld/` — 120 test-only rows in 3
   new worlds (space/siege/rig); T49-train transfer input-only 0.200/0.067 vs
   text+condition 0.458/0.465 (per world 0.50/0.45/0.425). Free-text conditions transfer

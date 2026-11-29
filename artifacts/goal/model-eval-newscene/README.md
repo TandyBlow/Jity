@@ -67,6 +67,9 @@ sentences (`assemble_lines.py`):
 - This is the strongest pipeline: vs G45 (14/45 facts, 10/45 joint) and the
   product default (1/18 facts, ~0 joint). Finer decomposition raises fact
   acceptance while the deterministic padding fixes length.
+- A final model polish of the assembled text (J) shortens it again (median 61,
+  **6/45** in 85–100), so the padding stage cannot yet be replaced by the model
+  at prompt level; J was not judged for facts because it failed the length gate.
 - No invented 2+ digit numbers in either run.
 - Example (legacy, `ns-market-001`): 「绕过夜市街口…两盏红绿灯…把名字贴到门上」 —
   unrelated to the market scene and invents events; the settlement result is not
@@ -97,5 +100,6 @@ only as a smoke test and is not counted here.
 | `prompts-H.jsonl` / `v3-H-outputs.jsonl` | model-driven merge arm (length gate failed) |
 | `prompts-D45.jsonl` / `v3-D45-outputs.jsonl` / `v3-G45-outputs.jsonl` / `judge-G45-out.jsonl` | full 45-prompt pipeline run |
 | `prompts-I.jsonl` / `v3-I-outputs.jsonl` / `assemble_lines.py` / `v3-I-assembled.jsonl` / `judge-I-out.jsonl` | per-result-line rewriting pipeline |
+| `prompts-J.jsonl` / `v3-J-outputs.jsonl` | final polish arm (length gate failed) |
 
 Source data: `artifacts/goal/new-scene-narration/` (T66).
