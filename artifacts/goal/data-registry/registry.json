@@ -298,6 +298,28 @@
    "note": "16/27 changed; test-scenario excluded"
   },
   {
+   "name": "narration-teacher-harbor-train",
+   "path": "artifacts/goal/narration-teacher/train-samples.jsonl",
+   "task": "narration",
+   "world": "harbor-synth",
+   "split": "train (synthetic+teacher)",
+   "rows": 43,
+   "bytes": 16174,
+   "sha256": "056814adbc958694acf742a293c0958478caf2bc7f83b9224211f8e196c50d07",
+   "note": "43 teacher paragraphs; strict free-text checks pass"
+  },
+  {
+   "name": "narration-teacher-harbor-eval",
+   "path": "artifacts/goal/narration-teacher/eval-samples.jsonl",
+   "task": "narration",
+   "world": "harbor-synth",
+   "split": "eval-only (synthetic+teacher)",
+   "rows": 15,
+   "bytes": 5406,
+   "sha256": "900d934c39abc9f4a220a31742e095ebca419a618e318e7ac3a1ef51123fde35",
+   "note": "15 paragraphs; 堆沙袋/查看闸门/换电池 held out"
+  },
+  {
    "name": "narration-expansion-batch1",
    "path": "artifacts/goal/narration-expansion/batch1.json",
    "task": "narration",
@@ -452,6 +474,14 @@
   {
    "check": "T22 teacher train rows with test-scenario",
    "result": "0/27"
+  },
+  {
+   "check": "T23 teacher narration kept / points",
+   "result": "58/60"
+  },
+  {
+   "check": "T23 train/eval action overlap and max text similarity",
+   "result": "0; 0.703"
   }
  ]
 }

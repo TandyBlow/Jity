@@ -66,6 +66,10 @@ ENTRIES = [
      'teacher-only eval view; 6 test-scenario', '33 teacher values on rebuilt prompts; 20 changed; not gold'),
     ('sanity-teacher-train', 'artifacts/goal/sanity-teacher/train-seed.jsonl', 'semantic', 'dragon',
      'teacher-only train view; 27 rows', '16/27 changed; test-scenario excluded'),
+    ('narration-teacher-harbor-train', 'artifacts/goal/narration-teacher/train-samples.jsonl', 'narration',
+     'harbor-synth', 'train (synthetic+teacher)', '43 teacher paragraphs; strict free-text checks pass'),
+    ('narration-teacher-harbor-eval', 'artifacts/goal/narration-teacher/eval-samples.jsonl', 'narration',
+     'harbor-synth', 'eval-only (synthetic+teacher)', '15 paragraphs; 堆沙袋/查看闸门/换电池 held out'),
     ('narration-expansion-batch1', 'artifacts/goal/narration-expansion/batch1.json', 'narration', 'dragon',
      'train/eval', '6 new verified refs; 0 N16 problems; delta style'),
     ('narration-expansion-batch2', 'artifacts/goal/narration-expansion/batch2.json', 'narration', 'dragon',
@@ -168,6 +172,18 @@ def main():
                                            encoding='utf8') if l.strip()]
     st_train = [json.loads(l) for l in open(ROOT / 'artifacts/goal/sanity-teacher/train-seed.jsonl',
                                             encoding='utf8') if l.strip()]
+    n_points = {r['id']: r for r in (json.loads(l) for l in open(
+        ROOT / 'artifacts/goal/narration-teacher/synth-points.jsonl', encoding='utf8') if l.strip())}
+    n_train = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/train-samples.jsonl',
+                                           encoding='utf8') if l.strip()]
+    n_eval = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/eval-samples.jsonl',
+                                          encoding='utf8') if l.strip()]
+    n_checked = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/teacher-checked.jsonl',
+                                             encoding='utf8') if l.strip()]
+    n_cross = max((difflib.SequenceMatcher(None, a['text'], b['text']).ratio()
+                   for a in n_train for b in n_eval), default=0.0)
+    n_train_actions = {n_points[s['pointId']]['action'] for s in n_train}
+    n_eval_actions = {n_points[s['pointId']]['action'] for s in n_eval}
     checks = [
         {'check': 'real-semantic test ids in existence training data', 'result': f'{len(test_ids & ex_ids)}/{len(test_ids)}'},
         {'check': 'real-semantic train ids in existence data', 'result': f'{len(train_ids & ex_ids)}/{len(train_ids)}'},
@@ -195,6 +211,10 @@ def main():
          'result': f'{sum(1 for r in st_seed if r["teacherChanged"])}/{len(st_seed)}'},
         {'check': 'T22 teacher train rows with test-scenario',
          'result': f'{sum(1 for r in st_train if r["split"] == "test-scenario")}/{len(st_train)}'},
+        {'check': 'T23 teacher narration kept / points',
+         'result': f'{len(n_checked)}/{len(n_points)}'},
+        {'check': 'T23 train/eval action overlap and max text similarity',
+         'result': f'{len(n_train_actions & n_eval_actions)}; {round(n_cross, 3)}'},
     ]
     out = {'datasets': entries, 'checks': checks}
     (HERE / 'registry.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')

@@ -1,0 +1,31 @@
+{
+ "points": 60,
+ "samples": 58,
+ "passed": 58,
+ "passRate": 1.0,
+ "train": 43,
+ "eval": 15,
+ "evalActions": [
+  "堆沙袋",
+  "查看闸门",
+  "换电池"
+ ],
+ "length": {
+  "mean": 104.2,
+  "min": 68,
+  "max": 169
+ },
+ "uniqueTexts": 58,
+ "outcomes": {
+  "达到目的": 26,
+  "只完成一部分": 14,
+  "没有成功": 18
+ },
+ "actors": {
+  "周砚": 12,
+  "阿澈": 12,
+  "老鲁": 20,
+  "林鸥": 14
+ },
+ "maxCrossSplitSimilarity": 0.703
+}

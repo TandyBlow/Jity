@@ -9,7 +9,7 @@ cd D:/others/Jity
 PYTHONUTF8=1 python -X utf8 artifacts/goal/data-registry/registry.py
 ```
 
-## Datasets (33)
+## Datasets (35)
 
 | name | rows | role | world |
 | --- | --- | --- | --- |
@@ -40,6 +40,8 @@ PYTHONUTF8=1 python -X utf8 artifacts/goal/data-registry/registry.py
 | sanity-recalc-events | 33 | eval/negative view; 257 observations, all keep the current value; 6 test-scenario | dragon |
 | sanity-teacher-seed | 33 | **teacher-only** eval view; 20/33 changed values; 6 test-scenario; not gold | dragon |
 | sanity-teacher-train | 27 | **teacher-only** train view; 16/27 changed; test-scenario excluded | dragon |
+| narration-teacher-harbor-train | 43 | train (synthetic+teacher); strict free-text checks pass | harbor-synth |
+| narration-teacher-harbor-eval | 15 | **eval-only** (synthetic+teacher); 3 actions held out | harbor-synth |
 | narration-expansion-batch1 | 6 | train/eval; 25 clauses, 0 N16 problems, delta style | dragon |
 | narration-expansion-batch2 | 3 | train/eval; 28 clauses, 0 N16 problems, second refs | dragon |
 | narration-expansion-batch3 | 4 | train/eval; 19 clauses, 0 N16 problems, delta refs | dragon |
@@ -76,6 +78,8 @@ and input rows that reuse it.
 | T21 sanity recalc events with changed value / test-scenario | 0/33; test 6 |
 | T22 teacher seed changed values / rows | 20/33 |
 | T22 teacher train rows with test-scenario | 0/27 |
+| T23 teacher narration kept / points | 58/60 |
+| T23 train/eval action overlap and max text similarity | 0; 0.703 |
 | semantic test scenarios also used by narration W1 gold points | **6/8** (sc02, sc03, sc05, sc06, sc07, sc08) |
 | semantic test scenarios appearing in narration input rows | **8/8** (6-16 rows each) |
 

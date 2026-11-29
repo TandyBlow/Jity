@@ -26,11 +26,12 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Multi-reference protocol | `artifacts/goal/multi-reference/` | Report the second-reference band beside every grouping arm (64/99 agree; same-world 45/73). |
 | Narration expansion | `artifacts/goal/narration-expansion/batch{1,2,3,4}.json` | 13 new points + 3 second refs, 88 clauses, 0 N16 problems; avoid the truncated `:1` points; dedupe 6 repeated clauses. |
 | Synthetic-scene set | `artifacts/goal/synthetic-narration/` | **Train-only**; 4 points/19 clauses in a new scene, 0 N16 problems; use only to test transfer on mistport, never as eval. |
+| Teacher narration batch 1 | `artifacts/goal/narration-teacher/` | 60 synthetic points, 58 kept (43 train / 15 eval by action), strict free-text checks; teacher+synthetic, not gold; scale before claiming gains. |
 | Scenario tags | `artifacts/goal/data-registry/scenario-tags.json` | Keep sc01-08 semantic test-only; proposed policy included. |
 
 ## Shared
 
-- Data registry: `artifacts/goal/data-registry/registry.json` (33 entries, sha256,
+- Data registry: `artifacts/goal/data-registry/registry.json` (35 entries, sha256,
   isolation checks). Re-run `registry.py` after any data edit.
 - Synthesis: `design/research/synthesis-2026-11-29-third-lane.md`.
 - Do not train on any `test-scenario` row; do not treat proposer/model labels as
