@@ -274,6 +274,17 @@
    "bytes": 6514,
    "sha256": "b73208c3e914764f1b07b5284e25fac29795030eb9114811a38084281dbe3a39",
    "note": "6 new verified refs; 0 N16 problems; delta style"
+  },
+  {
+   "name": "narration-expansion-batch2",
+   "path": "artifacts/goal/narration-expansion/batch2.json",
+   "task": "narration",
+   "world": "dragon",
+   "split": "train/eval",
+   "rows": 3,
+   "bytes": 5310,
+   "sha256": "827c7b3e636b071e731838dc729201a88521f2375a957cfa17c337d66d89a616",
+   "note": "3 second refs for gold points; 0 N16 problems; full coverage"
   }
  ],
  "checks": [
@@ -343,7 +354,7 @@
   },
   {
    "check": "T18 expansion refs from frozen scenarios",
-   "result": "0/6"
+   "result": "0/9"
   }
  ]
 }

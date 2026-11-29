@@ -178,7 +178,7 @@ Artifacts     evidence files, manifests, commits
 | T15 | Added-subtask corpus: 328 rows -> 71 unique (78.4% dup); 63/71 action/command-like (88.7%); only 6 clean goal candidates; parents resolve 71/71 | done |
 | T16 | Personality corpus: 257 rows -> 29 unique; 6 prompt echoes, 5 knowledge-like, 18 clean; sanity deltas 0; 6 test-scenario | done (partial) |
 | T17 | Sanity audit: 186 files, 14 characters, 1 distinct sanity value each, 0 change events; duty unexercised, no corpus | done (negative) |
-| T18 | Narration expansion batch 1: 6 new real points, 25 clauses, N16 checker 0 problems; delta style 4.17 clauses/point | done |
+| T18 | Narration expansion: batch 1 (6 new points, 25 clauses) + batch 2 (3 second refs, 28 clauses), all N16 checker 0 | done |
 | synthesis 2026-11-29 third lane | T07 positive support contrastive; cross-world T02/T08; T03/T04 data quality; T06 registry; handoffs | done |
 | handoff 2026-11-29 | Apply-ready handoff index: support pair patch, 8-char guard, projection fixtures, data list | ready |
 | status 2026-11-29 | Goal completion checklist with evidence and open items | done |

@@ -26,6 +26,6 @@ Date: 2026-11-29.
 | Subtask generation corpus | done | T15: 71 unique; 63/71 action/command-like (88.7%), only 6 clean goal candidates, parents resolve 71/71; failure/guard data. |
 | Personality/sanity corpus | done (partial) | T16: 29 unique, 18 clean; 6 prompt echoes, 5 knowledge-like; `GUARD.md` ready. |
 | Sanity channel | blocked (no data) | T17: 0 changes in 186 files; `stress-turns.jsonl` (9 pressure + 1 recovery) ready to run. |
-| Narration training-data expansion | batch 1 done | T18: 6 real points, 25 clauses, 0 checker problems; truncated-result points flagged; next batch needed. |
+| Narration training-data expansion | batch 1+2 done | T18: 6 new points (25 clauses) + 3 second refs (28 clauses), all checker 0; truncated-result points flagged; next batch needed. |
 | NPC action text realization (semantic S19, issue 1) | pilot + real corpus | T04 hand seed (39 texts); T12 real corpus (251 clean, 166 structured) but only 258 unique from 8,946 rows. Candidate space must change; pair real distribution with hand tail. |
 | Action-scorer value ratings (semantic S19, next step) | blocked (human) | Human 1-5 ratings on real 0.6B NPC actions; needs the user/independent rater. |

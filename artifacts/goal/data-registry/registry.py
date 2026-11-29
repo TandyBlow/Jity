@@ -62,6 +62,8 @@ ENTRIES = [
      'audit', '0 sanity changes in 186 evidence files; duty unexercised'),
     ('narration-expansion-batch1', 'artifacts/goal/narration-expansion/batch1.json', 'narration', 'dragon',
      'train/eval', '6 new verified refs; 0 N16 problems; delta style'),
+    ('narration-expansion-batch2', 'artifacts/goal/narration-expansion/batch2.json', 'narration', 'dragon',
+     'train/eval', '3 second refs for gold points; 0 N16 problems; full coverage'),
 ]
 
 
@@ -136,7 +138,9 @@ def main():
     personality_test = sum(1 for r in personality_rows if r.get('split') == 'test-scenario')
     personality_clean = sum(1 for r in personality_rows if not r.get('promptLike') and not r.get('knowledgeLike'))
     sanity = json.load(open(ROOT / 'artifacts/goal/sanity-audit/sanity-audit.json', encoding='utf8'))
-    expand = json.load(open(ROOT / 'artifacts/goal/narration-expansion/batch1.json', encoding='utf8'))
+    expand = []
+    for b in ('batch1.json', 'batch2.json'):
+        expand += json.load(open(ROOT / f'artifacts/goal/narration-expansion/{b}', encoding='utf8'))
     expand_test = sum(1 for r in expand if re.search(r'sc0[1-8]', r['id']))
     checks = [
         {'check': 'real-semantic test ids in existence training data', 'result': f'{len(test_ids & ex_ids)}/{len(test_ids)}'},

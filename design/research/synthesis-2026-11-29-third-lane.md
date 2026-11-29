@@ -52,9 +52,10 @@
   5 条知识句，干净 18；supersedes 全空；point 差分 sanityDelta 0；6 条冻结场景。
 - **T17 理智审计**：186 个运行、14 个角色，每角色只有一个 sanity 取值、0 次变化；
   643 个主角 before/after 仅 1 次占位初始化。理智职责未被触发，不能建语料/宣称能力。
-- **T18 叙事扩充 batch 1**：6 个无 gold 的真实点、25 条子句，N16 检查器 0 problems；
-  delta 风格 4.17 句/point、省略 3.17 条事实、218 字；verbatim 0.839。另发现 20 输入
-  bundle 的 `:1` 点结果行被截断，不能用于写参考。
+- **T18 叙事扩充 batch 1+2**：batch1 是 6 个无 gold 的真实点、25 条子句，delta 风格
+  4.17 句/point、省略 3.17 条、218 字；batch2 是 3 个 gold 点的第二参考、28 条子句、
+  0 omitted、均值 9.33 句/317 字。两批 N16 检查器均 0 problems；另发现 20 输入 bundle
+  的 `:1` 点结果行被截断，不能用于写参考。
 - **T06 数据登记**：T06 时 14 个数据集带 sha256，现 21 个（新增 support pairs、mistport
   support、partial seed、real actions、task cross-turn、targets）；语义测试 0/8 进存在性
   训练；W1/W2 参考 0 重复；8/8 语义测试场景有叙事输入、6/8 有 gold；

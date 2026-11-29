@@ -1,4 +1,4 @@
-# T18 叙事扩充 batch 1：6 个新真实点、25 条子句、N16 检查器 0 problems
+# T18 叙事扩充：6 个新真实点 + 3 个第二参考，N16 检查器 0 problems
 
 **Question.** 除了现有 20 个 gold，能否为没有参考正文的真实 point 主动写出可训练、
 可核验的自然叙事？结果约束与选择策略能否同时满足？
@@ -25,6 +25,18 @@
   相似度 0.839（gold 20 是 0.812，口径接近）。
 - 覆盖了 gold 里较少的失败/部分/交还结果类型。
 
+**Batch 2（第二参考）.** 给 3 个已有 gold、结果完整的点写第二份表达（同事实、不同合并/
+顺序）：
+
+| point | 子句 | 省略 | 字数 |
+| --- | --- | --- | --- |
+| s08-joint-move:2 | 9 | 0 | 283 |
+| g8-t2-move-shed:0 | 8 | 0 | 302 |
+| s09-confront:1 | 11 | 0 | 367 |
+
+28 条子句，0 problems；均值 9.33 句/point、317 字、verbatim 0.852。A 参考 6–8 句、
+B 8–11 句，覆盖同一事实集的不同组织；用于多参考训练/评价，不是新事实。
+
 **Data defect.** 20 输入 bundle 里有些 `:1` 点的 `resultLines` 被截断（例如
 `s01-act-move:1` 的结果以“林亦舟在西回廊的”结束），无法写有依据的参考。batch 1 避开了
 这些点；它们应从 evidence 的完整回合重新生成后再用，不能直接进训练。
@@ -39,5 +51,5 @@
 **Conditions.** 6 个点、一个 20 输入会话、单标注者；delta 风格；N16 检查器 0；
 未做人工盲评；不是 sc01-08 冻结场景。
 
-**Artifacts.** `artifacts/goal/narration-expansion/{batch1.json, check_batch1.py, README.md,
-fragments.txt, fragments2.txt}`。T18。
+**Artifacts.** `artifacts/goal/narration-expansion/{batch1.json, batch2.json,
+check_batch1.py, check_batches.py, README.md, fragments.txt, fragments2.txt}`。T18。

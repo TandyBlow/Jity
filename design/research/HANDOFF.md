@@ -24,12 +24,12 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Cross-world set | `artifacts/goal/cross-world/` | Test-only mistport; run `cross_world_eval.py`; do not train on it. |
 | Projection regressions | `artifacts/goal/cross-world/PROJECTION_FIXTURES.json` | Container-drop and multi-entity cases for `fact-projection.ts`. |
 | Multi-reference protocol | `artifacts/goal/multi-reference/` | Report the second-reference band beside every grouping arm (38/57 agree). |
-| Narration expansion batch 1 | `artifacts/goal/narration-expansion/batch1.json` | 6 new verified refs, 25 clauses, 0 N16 problems; add to training/eval; avoid the truncated `:1` points. |
+| Narration expansion | `artifacts/goal/narration-expansion/{batch1,batch2}.json` | 6 new points + 3 second refs, 53 clauses, 0 N16 problems; avoid the truncated `:1` points. |
 | Scenario tags | `artifacts/goal/data-registry/scenario-tags.json` | Keep sc01-08 semantic test-only; proposed policy included. |
 
 ## Shared
 
-- Data registry: `artifacts/goal/data-registry/registry.json` (24 entries, sha256,
+- Data registry: `artifacts/goal/data-registry/registry.json` (26 entries, sha256,
   isolation checks). Re-run `registry.py` after any data edit.
 - Synthesis: `design/research/synthesis-2026-11-29-third-lane.md`.
 - Do not train on any `test-scenario` row; do not treat proposer/model labels as
