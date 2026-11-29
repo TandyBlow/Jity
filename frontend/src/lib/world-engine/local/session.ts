@@ -28,7 +28,7 @@ export interface NarrationSourceNote { source: 'model' | 'mixed' | 'program' | '
 
 import type { TaskLedgerSnapshot } from './micro/task-proposer';
 import type { GoalTaskLedgerSnapshot } from './micro/goal-verifier';
-import { rebuildKnowledge, knowledgeView as buildKnowledgeView, type KnowledgeView } from './micro/knowledge';
+import { rebuildKnowledge, knowledgeView as buildKnowledgeView, type KnowledgeFact, type KnowledgeView } from './micro/knowledge';
 
 export interface LocalGameSnapshot {
   transport: ReturnType<LocalWorldTransport['snapshot']>;
@@ -45,6 +45,10 @@ export interface LocalGameSnapshot {
   /** Command index → committed player point id (null when that command never
    * committed). Optional for older saves; history falls back to counting. */
   commandPointIds?: (string | null)[];
+  /** S58: told/read/heard notes that cannot be rebuilt from the points. Opaque
+   * to the transport and server; dropped on restore when their point is absent
+   * or after the head. */
+  knowledgeNotes?: KnowledgeFact[];
 }
 
 export type LocalPersistenceState = 'off' | 'saving' | 'saved' | 'error' | 'conflict' | 'lease_lost';
@@ -96,6 +100,9 @@ export interface LocalGameOptions {
   /** Strict goal-task condition ledger (S06), saved beside the proposer ledger. */
   goalTaskLedgerOf?: () => GoalTaskLedgerSnapshot | undefined;
   onRestoreGoalTaskLedger?: (ledger: GoalTaskLedgerSnapshot | null) => void;
+  /** S58: told/read/heard notes produced by the settlement/task ports. */
+  knowledgeNotesOf?: () => KnowledgeFact[] | undefined;
+  onRestoreKnowledgeNotes?: (notes: KnowledgeFact[] | null) => void;
 }
 
 interface ResolvedOptions extends LocalGameOptions {
@@ -178,6 +185,8 @@ export class LocalGameSession {
   private restoredSources: Record<string, NarrationSourceNote> = {};
   /** S57: one-subject read-only knowledge view cache, keyed by the head point. */
   private knowledgeCache: { headPointId: Id; subjectId: Id; view: KnowledgeView } | null = null;
+  /** S58: notes restored from the saved snapshot; the live options add new ones. */
+  private knowledgeNotes: KnowledgeFact[] = [];
 
   private constructor(transport: LocalWorldTransport, model: WorldModelPort, initial: InitialTemplate | null,
     commands: string[], options: ResolvedOptions, state?: ResumeServedState, memory?: ControllerMemory) {
@@ -302,6 +311,12 @@ export class LocalGameSession {
       // Provenance saved with the previous page must survive a reload: the
       // in-memory source ref is empty on a fresh page.
       session.restoredSources = restoredSources;
+      const restoredRecord = transport.snapshot();
+      const pointIds = new Set(Object.keys(restoredRecord.points ?? {}));
+      const headSequence = restoredRecord.points?.[restoredRecord.headPointId]?.sequence ?? 0;
+      session.knowledgeNotes = (snapshot.knowledgeNotes ?? []).filter((note) =>
+        (note.pointId === 'initial' || pointIds.has(note.pointId)) && note.sequence <= headSequence);
+      options.onRestoreKnowledgeNotes?.(snapshot.knowledgeNotes ? session.knowledgeNotes : null);
       options.onRestoreTaskLedger?.(snapshot.taskLedger ?? null);
       options.onRestoreGoalTaskLedger?.(snapshot.goalTaskLedger ?? null);
       const savedIds = snapshot.commandPointIds;
@@ -367,6 +382,8 @@ export class LocalGameSession {
     if (ledger) snapshot.taskLedger = ledger;
     const goalLedger = this.options.goalTaskLedgerOf?.();
     if (goalLedger) snapshot.goalTaskLedger = goalLedger;
+    const notes = [...this.knowledgeNotes, ...(this.options.knowledgeNotesOf?.() ?? [])];
+    if (notes.length) snapshot.knowledgeNotes = notes;
     if (this.commandPointIds.length === this.commands.length) snapshot.commandPointIds = [...this.commandPointIds];
     return snapshot;
   }
@@ -378,7 +395,8 @@ export class LocalGameSession {
     const record = this.transport.snapshot();
     const cache = this.knowledgeCache;
     if (cache && cache.headPointId === record.headPointId && cache.subjectId === subjectId) return cache.view;
-    const ledger = rebuildKnowledge(record.initial, Object.values(record.points ?? {}));
+    const notes = [...this.knowledgeNotes, ...(this.options.knowledgeNotesOf?.() ?? [])];
+    const ledger = rebuildKnowledge(record.initial, Object.values(record.points ?? {}), notes);
     const view = buildKnowledgeView(ledger, subjectId);
     this.knowledgeCache = { headPointId: record.headPointId, subjectId, view };
     return view;

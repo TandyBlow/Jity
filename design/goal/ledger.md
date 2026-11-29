@@ -309,3 +309,4 @@ G1 之后新增：
 - 主角运行时预注册（2026-11-29）：S48 权重对 5 行真实投影（no_gear/injured/danger/prove/ready）全部预测 hesitate，margin 0.013–0.044；模型对条件不敏感，运行时「同输入×条件」实验未通过。标签仍待数据 Agent 独立标注；修复顺序为输入表示/数据，不继续训练。产物 `runtime-request-predictions.json`。
 - 知识/委派协议（2026-11-29，S58/S59）：S58 定 told/read/heard/delegation/briefed 的产出者（results/task 模型）、record-level 结构校验、投影型 v1、`knowledgeNotes` 持久化；S59 定委派 100–200 行标注请求与答复通道（单状态权威、annotations、eventsFor 投影）。无代码；S38/S39 已更新。
 - 主角投影变体（2026-11-29）：同权重下 short/grid_like/knowledge_only 可把决定数从 1 提到 2–3，但方向不合理（交火→accept、无护具→refuse/adjust），不采纳；根因是 decision-grid 条件空间与页面五旗标不同，需页面条件标注而非继续调投影。`projection-variants.json`。
+- told 知识持久化（2026-11-29，S58）：`LocalGameSnapshot.knowledgeNotes` 可选字段；恢复时丢弃 pointId 缺失或 sequence>head 的 note；`knowledgeView` 把 restored+live notes 传给 `rebuildKnowledge`；单测 told hall 恢复可见、stale 丢弃、状态不变（30 测试）。生产者（results/task 模型）与投影接入仍未实现。

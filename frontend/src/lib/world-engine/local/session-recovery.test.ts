@@ -204,6 +204,21 @@ describe('LocalGameSession durability', () => {
     expect(session.snapshot.commands).toEqual([]);
   });
 
+  it('persists told knowledge notes across restore and drops stale ones (S58)', async () => {
+    const session = await LocalGameSession.create(template(), scriptedModel([]), { roll: () => 13 });
+    const base = session.snapshot;
+    const note = {
+      id: 'location:person_a:hall', subjectId: 'person_a', kind: 'location' as const,
+      objectId: 'hall', role: 'told' as const, confidence: 0.8,
+      pointId: 'initial', sequence: 0, time: '2026-11-09T12:00:00',
+    };
+    const restored = await LocalGameSession.restore({ ...base, knowledgeNotes: [note] }, scriptedModel([]), { roll: () => 13 });
+    expect(restored.knowledgeView('person_a').knowsLocation('hall')).toBe(true);
+    const stale = { ...note, pointId: 'missing_point', sequence: 999 };
+    const dropped = await LocalGameSession.restore({ ...base, knowledgeNotes: [stale] }, scriptedModel([]), { roll: () => 13 });
+    expect(dropped.knowledgeView('person_a').knowsLocation('hall')).toBe(false);
+  });
+
   it('keeps playing after a failed save and catches up on the next checkpoint', async () => {
     const backend = new MemoryProgressBackend();
     const store = createLocalProgressStore(backend);

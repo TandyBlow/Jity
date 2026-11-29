@@ -66,3 +66,8 @@ interface KnowledgeNote {
 4. 同一 (subject, kind, object) 多来源冲突：提议保留最高 confidence、平手最早 sequence，审计保留全部。
 5. results note 锚定放宽到「subject 或 via 在 group」是否覆盖 radio/off-screen 告知？
 6. 未来行为门控（known set 拒绝动作）需要什么证据才允许开启？完整知识源 + 未见样本评测 + 有界回退。
+
+## 实现状态（2026-11-29）
+
+- S57 只读访问器已落地（`8ee4b13a`）；本轮落地快照持久化：`LocalGameSnapshot.knowledgeNotes` 可选字段、恢复时按 `pointId` 缺失或 `sequence > head` 丢弃、`knowledgeView` 把 restored+live notes 传给 `rebuildKnowledge`；单测 told `hall` 恢复可见、stale note 丢弃、transport 状态不变。
+- 未实现：results/task 模型的 `knowledge[]`/`delegation` 产出、record-level 校验、投影型输入接入；notes 目前只在测试/未来生产者提供时才有内容。
