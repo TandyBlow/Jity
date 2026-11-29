@@ -44,7 +44,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Runtime cross-turn (T61) | `artifacts/goal/narration-runtime-ctx/` | 40 real runtime turns (t02–t08 of 6 sessions) with `prev` = last two sentences of the previous committed prose; authored targets, blind 40/40; 20/20 by session; names after sentence 1 on 40/40; similarity to reference max 0.458 / mean 0.215. Train with and without `prev` for the ablation. |
 | Runtime defect pairs (T62) | `artifacts/goal/prose-runtime-matched/` | 30 same-base pairs on real accepted runtime prose (6 per type); similarity mean 0.944 / min 0.862; blind side 30/30, type 28/30 (negation/unsettled boundary). Use for review training/eval; keep separate from natural rejected rows. |
 | New-scene narration (T66) | `artifacts/goal/new-scene-narration/` | 45 train-only points in 3 new worlds (sea/station/market), targets 86–94 chars in product `src` format; consumer checker 24/45 `result_unbound` (natural failure cues not in its list); blind 15/15 after 4 fixes. For `scale-pairs` training, not eval. |
-| Product model new-scene eval (T72) | `artifacts/goal/model-eval-newscene/` | 1.7B v3 on 18 T66 prompts: legacy median 146, instruct 143, explicit length 92 (6/18 in 85–100), length+checklist 115; all four arms 1/18 accept; fact failures 17/18. Length is prompt-fixable, facts are not. |
+| Product model new-scene eval (T72) | `artifacts/goal/model-eval-newscene/` | 1.7B v3 on 18 T66 prompts: full-input arms all 1/18 accept; result-only input raises accept to 5–6/18 but median length ~50; length prompt on full input reaches 6/18 in range without fixing facts. Facts and length need separate stages. |
 
 ## 2026-11-29 parallel batches (T46–T54)
 
@@ -102,9 +102,9 @@ modified. Each item names the code, the evidence, and the acceptance check.
   worlds, targets 86–94 chars in product `src` format; consumer checker 24/45
   `result_unbound` (cue vocabulary, not fact defects); blind 15/15 after fixes.
 - **Product model on new scenes** (T72): `model-eval-newscene/` — 1.7B v3, 18 T66
-  prompts: legacy median 146, instruct 143, explicit length 92 (6/18 in range),
-  length+checklist 115; all four arms 1/18 accept; fact failures 17/18. Length can be
-  fixed by prompt, facts cannot; training or a structural fact constraint is needed.
+  prompts: full-input arms all 1/18 accept; result-only input raises accept to 5–6/18
+  but median length ~50; length prompt on full input reaches 6/18 in range without
+  fixing facts. Facts and length need separate stages.
 - **Cross-world decisions** (T68): `decision-grid-crossworld/` — 120 test-only rows in 3
   new worlds (space/siege/rig); T49-train transfer input-only 0.200/0.067 vs
   text+condition 0.458/0.465 (per world 0.50/0.45/0.425). Free-text conditions transfer

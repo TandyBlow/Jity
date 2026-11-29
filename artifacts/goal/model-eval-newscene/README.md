@@ -21,12 +21,16 @@ rule out a prompt mismatch.
 | instruct | 80 / 143 / 260 | 1/18 | 1/18 | fact 17, result 10, permission 9 |
 | instruct + “85–100 字，分 2 段” (B) | 36 / 92 / 124 | **6/18** | 1/18 | fact 17, result 12 |
 | instruct + length + checklist (C) | 58 / 115 / 268 | 1/18 | 1/18 | fact 17, result 12 |
+| result-only rewrite (D) | 9 / 50 / 91 | 2/18 | **5/18** | fact 13, result 9, permission 4 |
+| result-only + length (E) | 24 / 50 / 69 | 0/18 | **6/18** | fact 12, result 4, permission 3 |
 
-- The explicit length instruction works for length only: median 92 and 6/18 in
-  range (vs 1/18), but fact failures stay 17/18. Adding the “check each fact”
-  checklist (C) hurts length (median 115) without improving facts.
-- No prompt wording tested here lifts fact acceptance; the model needs training
-  on new scenes or a structural fact constraint, not more prompt clauses.
+- Feeding only the settlement results (D/E) is the fact lever: acceptance rises
+  from 1/18 to **5–6/18**, and permission failures drop. The cost is length:
+  outputs shrink to a median ~50 and the length instruction does not expand
+  them (E 0/18 in range).
+- Length is fixable on the full input (B) but not on the result-only input; the
+  two prompt fixes do not compose. A two-stage pipeline (fact-safe rewrite,
+  then a separate length/state step) or training is needed.
 - No invented 2+ digit numbers in either run.
 - Example (legacy, `ns-market-001`): 「绕过夜市街口…两盏红绿灯…把名字贴到门上」 —
   unrelated to the market scene and invents events; the settlement result is not
@@ -51,5 +55,7 @@ only as a smoke test and is not counted here.
 | `judge-instruct-out.jsonl` | instruct verdicts |
 | `prompts-B.jsonl` / `v3-B-outputs.jsonl` / `judge-B-out.jsonl` | length-constrained arm |
 | `prompts-C.jsonl` / `v3-C-outputs.jsonl` / `judge-C-out.jsonl` | length + checklist arm |
+| `prompts-D.jsonl` / `v3-D-outputs.jsonl` / `judge-D-out.jsonl` | result-only rewrite arm |
+| `prompts-E.jsonl` / `v3-E-outputs.jsonl` / `judge-E-out.jsonl` | result-only + length arm |
 
 Source data: `artifacts/goal/new-scene-narration/` (T66).

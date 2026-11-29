@@ -1,0 +1,18 @@
+{"id": "ns-sea-008", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-sea-012", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-sea-009", "verdict": "reject", "types": ["fact"], "reasons": ["凭空写没经验", "只做一半与原文冲"]}
+{"id": "ns-sea-001", "verdict": "reject", "types": ["fact", "result"], "reasons": ["编出船闸时间", "结果写成确定"]}
+{"id": "ns-sea-014", "verdict": "reject", "types": ["fact", "result"], "reasons": ["编造船上动作", "灯没亮与原文反", "漏断缆结果"]}
+{"id": "ns-sea-015", "verdict": "reject", "types": ["fact", "result"], "reasons": ["编造小满说法", "未传都用此缆"]}
+{"id": "ns-station-005", "verdict": "reject", "types": ["fact"], "reasons": ["指示灯写反了"]}
+{"id": "ns-station-009", "verdict": "reject", "types": ["fact", "result"], "reasons": ["编造阿真台词", "编出玻璃窗", "阿真结果未做"]}
+{"id": "ns-station-014", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-station-003", "verdict": "reject", "types": ["fact", "permission"], "reasons": ["稻草写成空箱", "虚构收箱动作"]}
+{"id": "ns-station-008", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-station-011", "verdict": "reject", "types": ["fact", "result"], "reasons": ["钥匙落桌下不符", "松开与按住矛盾"]}
+{"id": "ns-market-006", "verdict": "reject", "types": ["fact", "result"], "reasons": ["锁着却掀开箱盖", "新锁原因缺失"]}
+{"id": "ns-market-004", "verdict": "reject", "types": ["fact", "permission", "result"], "reasons": ["虚构人物黄羊", "结算未体现"]}
+{"id": "ns-market-005", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-market-015", "verdict": "reject", "types": ["fact", "permission"], "reasons": ["虚构阿碧台词", "沈禾发言称他"]}
+{"id": "ns-market-014", "verdict": "reject", "types": ["fact", "permission", "result"], "reasons": ["虚构长凳解手", "搬运白印未提"]}
+{"id": "ns-market-007", "verdict": "reject", "types": ["fact", "result"], "reasons": ["箱内干货写成空", "全开说成半开"]}

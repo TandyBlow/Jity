@@ -1,0 +1,18 @@
+{"id": "ns-sea-008", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-sea-012", "verdict": "reject", "types": ["fact", "permission"], "reasons": ["臆造阿岚内心结论", "私加阿岚决定"]}
+{"id": "ns-sea-009", "verdict": "reject", "types": ["fact", "result"], "reasons": ["红线为臆造", "拉不动与失败矛盾"]}
+{"id": "ns-sea-001", "verdict": "reject", "types": ["fact"], "reasons": ["下午四点为臆造"]}
+{"id": "ns-sea-014", "verdict": "reject", "types": ["fact", "permission"], "reasons": ["擅自收回断缆", "断缆入舱为臆造"]}
+{"id": "ns-sea-015", "verdict": "reject", "types": ["fact", "permission"], "reasons": ["臆造父亲纸条", "私加摊开纸条"]}
+{"id": "ns-station-005", "verdict": "reject", "types": ["fact"], "reasons": ["多出一次拧钥匙"]}
+{"id": "ns-station-009", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-station-014", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-station-003", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-station-008", "verdict": "reject", "types": ["fact", "result"], "reasons": ["虚构平台与通道", "漏掉打滑"]}
+{"id": "ns-station-011", "verdict": "reject", "types": ["fact"], "reasons": ["点头与摇头相反", "杜撰松手动作"]}
+{"id": "ns-market-006", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-market-004", "verdict": "reject", "types": ["fact", "result"], "reasons": ["虚构父亲与对话", "结果相反"]}
+{"id": "ns-market-005", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-market-015", "verdict": "reject", "types": ["fact"], "reasons": ["虚构摊主木板"]}
+{"id": "ns-market-014", "verdict": "reject", "types": ["fact", "result"], "reasons": ["地点错成街心", "杜撰阿顺离队", "漏白印结果"]}
+{"id": "ns-market-007", "verdict": "reject", "types": ["fact"], "reasons": ["箱盖应已翻开", "杜撰关门动作"]}
