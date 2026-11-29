@@ -1,0 +1,10 @@
+[
+  {"id": "n5-t01-shed-back", "input": "我从服务巷走进器材棚，绕过领用台，到器材笼旁边。", "purpose": "进入器材棚"},
+  {"id": "n5-t02-cage-lock", "input": "我蹲下看器材笼的挂锁，试着拉了拉锁梁。", "purpose": "检查挂锁"},
+  {"id": "n5-t03-ask-qin-key", "input": "我站起来问秦越，器材笼的钥匙能不能借我用一下。", "purpose": "对话/借钥匙"},
+  {"id": "n5-t04-qin-reply", "input": "我听完秦越的回答，把手从笼门上收回来。", "purpose": "回应/收手"},
+  {"id": "n5-t05-ammo-count", "input": "我打开备用弹药箱，数了数里面还剩几只弹匣。", "purpose": "清点物品"},
+  {"id": "n5-t06-take-one", "input": "我从箱里取出一只弹匣，放进演习证件的内袋。", "purpose": "取物"},
+  {"id": "n5-t07-fingel-photo2", "input": "我走到芬格尔旁边，问他刚才在棚里拍了些什么。", "purpose": "对话/芬格尔"},
+  {"id": "n5-t08-look-photo", "input": "我凑过去看芬格尔相机屏幕上的照片。", "purpose": "查看照片"}
+]

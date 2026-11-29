@@ -1,0 +1,10 @@
+[
+  {"id": "n4-t01-yard-enter", "input": "我从服务巷的巷口跨过黄黑绳，沿庭院西侧的墙根走进庭院。", "purpose": "进入演习区"},
+  {"id": "n4-t02-pool-cover", "input": "我在喷泉池沿后面蹲下，探头看东侧集结点那边的动静。", "purpose": "找掩体观察"},
+  {"id": "n4-t03-call-tang", "input": "我朝倒放长椅那边喊，问唐骁蓝方现在守在哪几条通道。", "purpose": "对话/喊话"},
+  {"id": "n4-t04-tang-answer", "input": "我听完唐骁的回答，点头示意，退回喷泉后面。", "purpose": "回应与移动"},
+  {"id": "n4-t05-bench-search", "input": "我绕到长椅背面，查看地上散落的空弹匣和断掉的椅腿。", "purpose": "检查现场"},
+  {"id": "n4-t06-to-corridor", "input": "我离开喷泉，低身穿过庭院，往西回廊的柱子那边移动。", "purpose": "穿越空地"},
+  {"id": "n4-t07-corridor-lin", "input": "我在西回廊的柱子边停下，问林亦舟刚才有没有人从这里经过。", "purpose": "对话/询问"},
+  {"id": "n4-t08-lin-reply", "input": "我听完林亦舟的话，靠柱子站着，看庭院方向的烟尘。", "purpose": "等待/观察"}
+]

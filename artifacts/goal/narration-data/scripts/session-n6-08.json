@@ -1,0 +1,10 @@
+[
+  {"id": "n6-t01-hatch-again", "input": "我沿服务巷走到检修口，蹲下来看井盖周围的缝隙。", "purpose": "检查检修口"},
+  {"id": "n6-t02-lift-cover", "input": "我抓住拉环，把检修盖往上提，先开一条缝听下面的声音。", "purpose": "开盖/听觉"},
+  {"id": "n6-t03-climb-down", "input": "我把盖子推到一边，扶着梯子下到检修通道里。", "purpose": "下梯/移动"},
+  {"id": "n6-t04-tunnel-walk", "input": "我沿检修通道往钟楼方向走，注意脚下的管线和头顶的灯。", "purpose": "通道行进"},
+  {"id": "n6-t05-up-ladder", "input": "我在通道尽头停下，抬头看通往钟楼的短梯。", "purpose": "观察出口"},
+  {"id": "n6-t06-foyer-exit", "input": "我爬上短梯，推开顶上的盖板，先探出头看门厅。", "purpose": "进入门厅"},
+  {"id": "n6-t07-iron-door", "input": "我从盖板下到门厅地面，走到那道紧闭的铁门前查看。", "purpose": "检查铁门"},
+  {"id": "n6-t08-table-pull", "input": "我回到楼梯口，抓住长桌的桌沿试着把它拖开。", "purpose": "搬动长桌"}
+]

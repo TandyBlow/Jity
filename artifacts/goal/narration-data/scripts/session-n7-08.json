@@ -1,0 +1,10 @@
+[
+  {"id": "n7-t01-white-line-walk", "input": "我沿白线撤离路往庭院北侧走，看路边有没有标记。", "purpose": "沿撤离路移动"},
+  {"id": "n7-t02-roadblock-look", "input": "我在撤离路拐角停下，观察前面有没有人把守。", "purpose": "观察路障"},
+  {"id": "n7-t03-ask-nono-route", "input": "我退回服务巷，问诺诺撤离路尽头通向哪里。", "purpose": "对话/路线"},
+  {"id": "n7-t04-nono-answer", "input": "我听完诺诺的话，低头看了一遍赛区图。", "purpose": "查看地图"},
+  {"id": "n7-t05-check-gear", "input": "我把护目镜重新戴到眼前，拉紧镜带。", "purpose": "佩戴装备"},
+  {"id": "n7-t06-wait-lane", "input": "我靠墙站了一会儿，等庭院方向的枪声停下来。", "purpose": "等待"},
+  {"id": "n7-t07-lane-move", "input": "枪声没停，我沿服务巷往器材棚方向退回。", "purpose": "撤退"},
+  {"id": "n7-t08-shed-again", "input": "我回到器材棚门口，靠在门框上喘了口气。", "purpose": "休息/状态"}
+]
