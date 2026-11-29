@@ -203,8 +203,13 @@ v3 保持最佳；审查、焦点、加数据、约束四条线在 1.7B 上都�
   页面只在 busy/failed 时渲染实时 `narration-status/content` 卡片；
   点击“重新生成当前正文”后 feed 文本确实被替换（changed=true）。
   以结算探针为准：本轮正文 49.8 s 出现（≤60 s），187.6 s 完成（≤300 s）。
-- 仍缺：状态隔离的页面级 digest 对照（组件测试已有）；两设备分叉已有
+- 状态隔离（页面级，重生成）：重新生成前后 IndexedDB 记录的
+  `metadata.stateDigest` 完全一致（3f65452d…），`transport` 仅 narration 载荷变化
+  （180,137→186,031 字节），`commands`/`narrationSources`/`commandPointIds` 不变。
+  证据：`artifacts/goal/browser-v3/state-isolation-regen.json`。
+- 两设备分叉已有
   `artifacts/goal/permission-isolation/device-two-browser-2026-11-29.json`。
+- 浏览器验收剩余：真人试玩签字（无真人结果，如实记录）。
 
 **实验 6：运行时审查语料.** 98 条真实已接受正文各配一条单错误改写（五类：因果 20、
 归属 21、否定 20、知识越权 19、未结算 18）与一条无错改写（风格匹配对照），
