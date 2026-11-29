@@ -1,0 +1,39 @@
+{
+ "rows": {
+  "train": 110,
+  "test": 60
+ },
+ "eventTypes": {
+  "other": 36,
+  "death": 22,
+  "neutral": 20,
+  "failure": 14,
+  "loss": 5,
+  "recovery": 24,
+  "severe_threat": 24,
+  "relief": 6,
+  "expected_danger": 6,
+  "isolation": 2,
+  "injury": 11
+ },
+ "textOnly": {
+  "acc": 0.633,
+  "f1macro": 0.447,
+  "pred": {
+   "neg_large": 12,
+   "zero": 28,
+   "neg_small": 9,
+   "positive": 11
+  }
+ },
+ "textPlusType": {
+  "acc": 0.867,
+  "f1macro": 0.783,
+  "pred": {
+   "neg_small": 9,
+   "neg_large": 5,
+   "zero": 31,
+   "positive": 15
+  }
+ }
+}

@@ -16,15 +16,48 @@
   "judgment.relationshipChange": "str",
   "judgment.update": "str",
   "judgment.reason": "str",
-  "slice": "str"
+  "slice": "str",
+  "eventType": "str"
  },
  "enums": {
-  "judgment.update": ["yes", "no"],
-  "slice": ["change", "no_change", "error_update", "persistence", "recovery"]
+  "judgment.update": [
+   "yes",
+   "no"
+  ],
+  "slice": [
+   "change",
+   "no_change",
+   "error_update",
+   "persistence",
+   "recovery"
+  ],
+  "eventType": [
+   "death",
+   "severe_threat",
+   "injury",
+   "expected_danger",
+   "failure",
+   "loss",
+   "relief",
+   "recovery",
+   "isolation",
+   "neutral",
+   "other"
+  ]
  },
  "ranges": {
-  "baseline.sanity": [0, 100],
-  "judgment.sanityDelta": [-25, 10]
+  "baseline.sanity": [
+   0,
+   100
+  ],
+  "judgment.sanityDelta": [
+   -25,
+   10
+  ]
  },
- "split": {"field": "split", "train": 0.8, "group": "character"}
+ "split": {
+  "field": "split",
+  "train": 0.8,
+  "group": "character"
+ }
 }

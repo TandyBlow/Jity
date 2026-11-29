@@ -25,6 +25,11 @@
   回归 acc 0.567 / macro-F1 0.429，GBM 0.483 / 0.375；**平衡并没有带来提升**。
 - 负向 20 条盲标：bin 16/20 一致；分歧在 -4/-5 边界与死亡事件幅度（作者 -20/-22，
   盲标 -8/-10）。幅度应按区间 + 不确定度使用；精确 delta 不是可靠目标。
+- 补 `eventType`（death/severe_threat/injury/expected_danger/failure/loss/relief/
+  recovery/isolation/neutral/other，助手标注 170 行）。区间探针：text-only acc 0.633 /
+  macro-F1 0.447；text + eventType acc **0.867** / macro-F1 **0.783**。**幅度不是标签
+  噪声，是输入表示缺了事件类型**；S49 的 severity 头接近机会水平，原因是没有事件类型
+  输入，不是数据不可学。精确 delta 仍不可回归；区间 + 事件类型可用。
 
 ## Observation
 

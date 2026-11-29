@@ -744,9 +744,9 @@
    "world": "general-zh",
    "split": "train 110 / test 60 (grouped by character)",
    "rows": 170,
-   "bytes": 83790,
-   "sha256": "abf2befc217a91f2aad2d1a4b2d4322072c5a7a8a22b0f8a33ff9d189ecb0f89",
-   "note": "170 rows: 120 base + 50 negative; update yes98/no72; blind update 30/30; negative bins 16/20"
+   "bytes": 87942,
+   "sha256": "e0be783659ce3aad07fadc5329d0606ffc22c794ed86eb2c4d35ad1c876b3e67",
+   "note": "170 rows: 120 base + 50 negative; eventType 11 classes; text+type interval 0.867/0.783"
   },
   {
    "name": "env-change-rows",
