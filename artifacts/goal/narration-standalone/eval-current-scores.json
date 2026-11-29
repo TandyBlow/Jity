@@ -1,0 +1,68 @@
+{
+ "judges": 5,
+ "note": "mean of five independent evaluators; raw reports in transcript",
+ "turns": [
+  {
+   "id": "s01-act-move",
+   "naturalness": 1.2,
+   "readability": 1.4,
+   "narrative": 1.2,
+   "factual": 2.0
+  },
+  {
+   "id": "s05-act-inventory",
+   "naturalness": 3.2,
+   "readability": 3.6,
+   "narrative": 2.2,
+   "factual": 5.0
+  },
+  {
+   "id": "s09-confront",
+   "naturalness": 2.0,
+   "readability": 2.6,
+   "narrative": 2.0,
+   "factual": 4.0
+  },
+  {
+   "id": "s11-task-ask",
+   "naturalness": 1.0,
+   "readability": 1.4,
+   "narrative": 1.2,
+   "factual": 2.6
+  },
+  {
+   "id": "sc02-conflict-yard-cover",
+   "naturalness": 1.2,
+   "readability": 1.6,
+   "narrative": 1.2,
+   "factual": 3.0
+  },
+  {
+   "id": "sc07-move-foyer",
+   "naturalness": 2.8,
+   "readability": 3.4,
+   "narrative": 2.4,
+   "factual": 4.6
+  },
+  {
+   "id": "w2-p02-ask",
+   "naturalness": 1.2,
+   "readability": 2.4,
+   "narrative": 1.6,
+   "factual": 2.6
+  },
+  {
+   "id": "w2-p07-tide",
+   "naturalness": 1.0,
+   "readability": 1.0,
+   "narrative": 1.0,
+   "factual": 1.6
+  }
+ ],
+ "means": {
+  "naturalness": 1.7,
+  "readability": 2.17,
+  "narrative": 1.6,
+  "factual": 3.17
+ }
+}
