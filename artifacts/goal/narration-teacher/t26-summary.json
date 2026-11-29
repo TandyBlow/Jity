@@ -1,0 +1,286 @@
+{
+ "A": {
+  "holdout": {
+   "charF1Mean": 0.798,
+   "wordRatioMean": 0.708,
+   "coverageMean": 0.806,
+   "inventedMean": 6.4,
+   "empty": 0,
+   "rows": 58
+  },
+  "harbor": {
+   "meanCharF1": 0.417,
+   "checkPass": 0,
+   "meanChars": 39.2,
+   "detail": [
+    {
+     "id": "synth-harbor-t003",
+     "charF1": 0.295,
+     "problems": [
+      "length:27",
+      "result_unbound:阿澈:堆沙袋，缺口只堵住一半，"
+     ],
+     "chars": 27
+    },
+    {
+     "id": "synth-harbor-t012",
+     "charF1": 0.349,
+     "problems": [
+      "length:49",
+      "low_grounding_sentence:她试着拧，手忙脚乱",
+      "low_grounding_sentence:泵房里没有别人，她把能做的事",
+      "result_unbound:林鸥:换电池，接线柱已经锈死，"
+     ],
+     "chars": 49
+    },
+    {
+     "id": "synth-harbor-t016",
+     "charF1": 0.409,
+     "problems": [
+      "low_grounding_sentence:他先去拿电池，把备用电池从配"
+     ],
+     "chars": 63
+    },
+    {
+     "id": "synth-harbor-t019",
+     "charF1": 0.576,
+     "problems": [
+      "length:42",
+      "result_unbound:阿澈:查看闸门，闸门卡在导轨里"
+     ],
+     "chars": 42
+    },
+    {
+     "id": "synth-harbor-t023",
+     "charF1": 0.476,
+     "problems": [
+      "length:34",
+      "low_grounding_sentence:闸门这边没有别的动作"
+     ],
+     "chars": 34
+    },
+    {
+     "id": "synth-harbor-t032",
+     "charF1": 0.643,
+     "problems": [
+      "length:40",
+      "result_unbound:周砚:查看闸门"
+     ],
+     "chars": 40
+    },
+    {
+     "id": "synth-harbor-t037",
+     "charF1": 0.308,
+     "problems": [
+      "length:44",
+      "result_unbound:阿澈:换电池，接线柱已经锈死，"
+     ],
+     "chars": 44
+    },
+    {
+     "id": "synth-harbor-t039",
+     "charF1": 0.296,
+     "problems": [
+      "length:22",
+      "result_unbound:老鲁:查看闸门，闸门卡在导轨里"
+     ],
+     "chars": 22
+    },
+    {
+     "id": "synth-harbor-t040",
+     "charF1": 0.333,
+     "problems": [
+      "length:42",
+      "result_unbound:林鸥:换电池，接线柱已经锈死，"
+     ],
+     "chars": 42
+    },
+    {
+     "id": "synth-harbor-t042",
+     "charF1": 0.404,
+     "problems": [
+      "length:39"
+     ],
+     "chars": 39
+    },
+    {
+     "id": "synth-harbor-t044",
+     "charF1": 0.605,
+     "problems": [
+      "length:51"
+     ],
+     "chars": 51
+    },
+    {
+     "id": "synth-harbor-t047",
+     "charF1": 0.376,
+     "problems": [
+      "length:28"
+     ],
+     "chars": 28
+    },
+    {
+     "id": "synth-harbor-t056",
+     "charF1": 0.356,
+     "problems": [
+      "length:32",
+      "result_unbound:周砚:查看闸门，闸门卡在导轨里"
+     ],
+     "chars": 32
+    },
+    {
+     "id": "synth-harbor-t058",
+     "charF1": 0.253,
+     "problems": [
+      "length:32",
+      "result_unbound:老鲁:换电池，接线柱已经锈死，"
+     ],
+     "chars": 32
+    },
+    {
+     "id": "synth-harbor-t060",
+     "charF1": 0.425,
+     "problems": [
+      "length:41",
+      "low_grounding_sentence:他摸了摸闸门，确认自己在正确"
+     ],
+     "chars": 41
+    },
+    {
+     "id": "synth-harbor-t064",
+     "charF1": 0.574,
+     "problems": [
+      "length:41",
+      "result_unbound:周砚:堆沙袋，缺口只堵住一半，"
+     ],
+     "chars": 41
+    }
+   ]
+  }
+ },
+ "B": {
+  "holdout": {
+   "charF1Mean": 0.803,
+   "wordRatioMean": 0.709,
+   "coverageMean": 0.795,
+   "inventedMean": 6.3,
+   "empty": 0,
+   "rows": 58
+  },
+  "harbor": {
+   "meanCharF1": 0.891,
+   "checkPass": 13,
+   "meanChars": 84.8,
+   "detail": [
+    {
+     "id": "synth-harbor-t003",
+     "charF1": 0.823,
+     "problems": [],
+     "chars": 97
+    },
+    {
+     "id": "synth-harbor-t012",
+     "charF1": 0.857,
+     "problems": [],
+     "chars": 93
+    },
+    {
+     "id": "synth-harbor-t016",
+     "charF1": 1.0,
+     "problems": [],
+     "chars": 74
+    },
+    {
+     "id": "synth-harbor-t019",
+     "charF1": 1.0,
+     "problems": [],
+     "chars": 97
+    },
+    {
+     "id": "synth-harbor-t023",
+     "charF1": 0.928,
+     "problems": [],
+     "chars": 67
+    },
+    {
+     "id": "synth-harbor-t032",
+     "charF1": 0.932,
+     "problems": [],
+     "chars": 73
+    },
+    {
+     "id": "synth-harbor-t037",
+     "charF1": 0.722,
+     "problems": [
+      "low_grounding_sentence:他握着扳手，用力拧紧螺丝，金",
+      "result_unbound:阿澈:换电池，接线柱已经锈死，"
+     ],
+     "chars": 142
+    },
+    {
+     "id": "synth-harbor-t039",
+     "charF1": 0.989,
+     "problems": [],
+     "chars": 93
+    },
+    {
+     "id": "synth-harbor-t040",
+     "charF1": 0.833,
+     "problems": [],
+     "chars": 96
+    },
+    {
+     "id": "synth-harbor-t042",
+     "charF1": 1.0,
+     "problems": [],
+     "chars": 75
+    },
+    {
+     "id": "synth-harbor-t044",
+     "charF1": 0.928,
+     "problems": [],
+     "chars": 70
+    },
+    {
+     "id": "synth-harbor-t047",
+     "charF1": 1.0,
+     "problems": [],
+     "chars": 73
+    },
+    {
+     "id": "synth-harbor-t056",
+     "charF1": 0.863,
+     "problems": [],
+     "chars": 97
+    },
+    {
+     "id": "synth-harbor-t058",
+     "charF1": 0.479,
+     "problems": [
+      "length:59",
+      "result_unbound:老鲁:换电池，接线柱已经锈死，"
+     ],
+     "chars": 59
+    },
+    {
+     "id": "synth-harbor-t060",
+     "charF1": 1.0,
+     "problems": [],
+     "chars": 72
+    },
+    {
+     "id": "synth-harbor-t064",
+     "charF1": 0.908,
+     "problems": [
+      "result_unbound:周砚:堆沙袋，缺口只堵住一半，"
+     ],
+     "chars": 79
+    }
+   ]
+  }
+ },
+ "decision": {
+  "harborWin": true,
+  "holdoutDelta": 0.005
+ }
+}

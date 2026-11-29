@@ -39,8 +39,12 @@ free-text check before it is kept.
 **Memory stop.** The 240-point batch (t061-t300) was stopped by the system memory
 guard after 11 samples; those 11 passed and are merged. 229 prepared points have
 no teacher text. Do not restart the server/batch without the user asking.
-A product-model baseline run (`eval_product.py` on 16 held-out prompts) was also
-killed by the memory guard before writing output; no baseline numbers exist yet.
+
+## A/B result (T26)
+
+Same base (Qwen3-1.7B), same LoRA recipe: A = 348-row base SFT, B = +53 harbor
+teacher rows. Drill holdout charF1 0.798 → 0.803 (flat); harbor held-out-action
+charF1 0.417 → 0.891, free-text check pass 0/16 → 13/16. Details in `T26-AB.md`.
 
 The first pass with a laxer prompt kept 60/60 but included outcome
 contradictions and invented scenery; the stricter prompt plus sentence

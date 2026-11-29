@@ -26,7 +26,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Multi-reference protocol | `artifacts/goal/multi-reference/` | Report the second-reference band beside every grouping arm (64/99 agree; same-world 45/73). |
 | Narration expansion | `artifacts/goal/narration-expansion/batch{1,2,3,4}.json` | 13 new points + 3 second refs, 88 clauses, 0 N16 problems; avoid the truncated `:1` points; dedupe 6 repeated clauses. |
 | Synthetic-scene set | `artifacts/goal/synthetic-narration/` | **Train-only**; 4 points/19 clauses in a new scene, 0 N16 problems; use only to test transfer on mistport, never as eval. |
-| Teacher narration batch 1+2 | `artifacts/goal/narration-teacher/` | 71 attempted, 69 kept (53 train / 16 eval by action), strict free-text checks; teacher+synthetic, not gold; batch 2 stopped by memory at 11/240. |
+| Teacher narration batch 1+2 | `artifacts/goal/narration-teacher/` | 71 attempted, 69 kept (53 train / 16 eval by action), strict free-text checks. A/B: +53 rows lift harbor charF1 0.417→0.891 (check 0/16→13/16), drill holdout flat 0.798→0.803 (T26). |
 | Scenario tags | `artifacts/goal/data-registry/scenario-tags.json` | Keep sc01-08 semantic test-only; proposed policy included. |
 
 ## Shared
