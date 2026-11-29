@@ -32,6 +32,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 
 | item | artifact | apply / check |
 | --- | --- | --- |
+| Pipeline recipe (T76–T80) | `design/research/pipeline-recipe-2026-11-30.md` | Copy-paste prompts/params: JSON settlement records for single-actor rows; anchored per-clause split for multi-actor rows. Salt 13/15 accept, 9/15 joint; ferry/mine gains; known limits and next steps. |
 | Cross-world set | `artifacts/goal/cross-world/` | Test-only mistport; run `cross_world_eval.py`; do not train on it. |
 | Projection regressions | `artifacts/goal/cross-world/PROJECTION_FIXTURES.json` | Container-drop and multi-entity cases for `fact-projection.ts`. |
 | Multi-reference protocol | `artifacts/goal/multi-reference/` | Report the second-reference band beside every grouping arm (64/99 agree; same-world 45/73). |
