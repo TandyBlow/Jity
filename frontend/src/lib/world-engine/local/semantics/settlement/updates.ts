@@ -1055,6 +1055,58 @@ function programEnvironmentPatches(ctx: StageContext, scanned: Id[]): {
   return { changes, patches };
 }
 
+/** S46: model-decided environment/appearance text for the scanned entities. */
+async function programEnvironmentModel(ctx: StageContext, scanned: Id[]): Promise<StageOutcome | null> {
+  const model = ctx.options.environmentModel;
+  if (!model) return null;
+  const appearanceText = (id: Id): string => {
+    const records = activeRecords(ctx.state, 'appearance', id).filter((record) => record.active)
+      .map((record) => record.text ?? '').filter(Boolean);
+    const initial = ctx.state.initial.characters[id]?.initialAppearance
+      ?? ctx.state.initial.items[id]?.initialAppearance
+      ?? ctx.state.initial.locations[id]?.initialAppearance ?? '';
+    return [initial, ...records].filter(Boolean).join('；');
+  };
+  const entities = scanned.map((id) => ({
+    id,
+    kind: (ctx.state.characters[id] ? 'character' : ctx.state.items[id] ? 'item' : 'location') as 'character' | 'item' | 'location',
+    name: ctx.state.initial.characters[id]?.name ?? ctx.state.initial.items[id]?.name
+      ?? ctx.state.initial.locations[id]?.name ?? id,
+    appearance: appearanceText(id),
+  }));
+  let answer;
+  try {
+    answer = await model({ facts: resultFacts(ctx.results).map((fact) => fact.text), entities });
+  } catch {
+    return null;
+  }
+  if (!answer || !Array.isArray(answer.changes)) return null;
+  const changes: Record<Id, Partial<EntityDelta>> = {};
+  const rejected: Array<{ entityId: string; reason: string }> = [];
+  const used = activeChangeIds(ctx.state);
+  for (const raw of answer.changes.slice(0, 6)) {
+    if (!raw || typeof raw.entityId !== 'string' || !scanned.includes(raw.entityId)) {
+      rejected.push({ entityId: raw?.entityId ?? '?', reason: 'entity' });
+      continue;
+    }
+    const entityId = raw.entityId;
+    const text = normalizeChangeText(raw.text ?? '');
+    if (!text || text.length > 60) { rejected.push({ entityId, reason: 'text' }); continue; }
+    const active = activeRecords(ctx.state, 'appearance', entityId).filter((record) => record.active);
+    if (active.some((record) => sameChangeText(record.text, text))) continue;
+    if ((changes[entityId]?.appearanceChanges ?? []).some((change) => sameChangeText(change.text, text))) continue;
+    const change: Change = { id: ctx.allocator.changeId('appearance', entityId, used), text, supersedes: [] };
+    used.add(change.id);
+    changes[entityId] = { appearanceChanges: [...(changes[entityId]?.appearanceChanges ?? []), change] };
+  }
+  return {
+    changes,
+    detail: { scannedEntityIds: scanned, changedEntityIds: Object.keys(changes).sort(), source: 'model_environment', rejected },
+    fallback: false,
+    calls: [],
+  };
+}
+
 async function stageAppearance(ctx: StageContext): Promise<StageOutcome> {
   const projection = projectPoint(ctx.state, ctx.baselineState, ctx.results, ctx.priorChanges, ctx.mode);
   const scanned = projection.affectedAppearance;
@@ -1072,6 +1124,11 @@ async function stageAppearance(ctx: StageContext): Promise<StageOutcome> {
     return { changes: {}, detail: { scannedEntityIds: [], appearanceScope: scope, skipped: 'no_affected_appearance' }, fallback: false, calls: [] };
   }
   const env = programEnvironmentPatches(ctx, scanned);
+  if (ctx.options.microOnly && ctx.options.environmentModel) {
+    const modeled = await programEnvironmentModel(ctx, scanned);
+    if (modeled) return modeled;
+    console.info('[world-local appearance] model fallback to program');
+  }
   let leftover = scanned.filter((id) => !env.changes[id]);
   const pending = ctx.shared?.pendingAppearance;
   let reused: Record<Id, Partial<EntityDelta>> = {};

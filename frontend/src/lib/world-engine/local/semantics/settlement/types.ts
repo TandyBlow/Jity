@@ -54,6 +54,24 @@ export interface PersonalityModelChange {
 export type PersonalityModel = (input: PersonalityModelInput) =>
   Promise<{ changes: PersonalityModelChange[] } | null> | { changes: PersonalityModelChange[] } | null;
 
+export interface EnvironmentEntity {
+  id: Id;
+  kind: 'character' | 'item' | 'location';
+  name: string;
+  appearance: string;
+}
+
+export interface EnvironmentModelInput {
+  facts: string[];
+  entities: EnvironmentEntity[];
+}
+
+/** S46: environment/appearance change is a model port. `changes: []` is valid;
+ * null/malformed triggers the program env-patch control and is recorded. */
+export type EnvironmentModel = (input: EnvironmentModelInput) =>
+  Promise<{ changes: Array<{ entityId: Id; text: string; reason?: string }> } | null>
+  | { changes: Array<{ entityId: Id; text: string; reason?: string }> } | null;
+
 export interface SettlementOptions {
   /** Strict micro-only arm (S06): no semantic LLM may be called; stages that
    * would fall back to the model return a recorded conservative result. */
@@ -63,6 +81,8 @@ export interface SettlementOptions {
   sanityModel?: SanityModel;
   /** S45 experiment port: decide trait add/remove from facts and active traits. */
   personalityModel?: PersonalityModel;
+  /** S46 experiment port: decide environment/appearance text changes. */
+  environmentModel?: EnvironmentModel;
   continuation?: ContinuationPolicyOptions;
   maxTokens?: Partial<Record<SettlementTask, number>>;
   temperature?: number;

@@ -288,3 +288,4 @@ G1 之后新增：
 - R12：知识账本（S38）为实验 sidecar，不作为 R12 的产品知识库；产品叙事仍只读已提交状态/POV 投影。
 - R15：两个静态世界（龙族、mistport）均严格加载。
 - R16：离线 2/2、服务器关闭 2/2、两设备分叉 PASSED、跨世界 mistport 2/2+恢复；移动模拟 82.0/83.6 s，60 s 未过。
+- 环境模型端口（2026-11-29，S46）：SettlementOptions.environmentModel 输入结算事实+扫描实体（id/kind/name/appearance），输出外貌/环境文本变更（≤6 条、entity 必须在扫描内、文本 1–60 字、去重）；null/异常回退 EFFECTS 对照并记录。位置仍由位置阶段负责。单测 2 条。

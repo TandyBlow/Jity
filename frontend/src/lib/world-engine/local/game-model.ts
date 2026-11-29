@@ -108,6 +108,7 @@ export interface GameModelOptions {
    * severity rule as the control. */
   sanityModel?: import('./semantics/settlement/types').SanityModel;
   personalityModel?: import('./semantics/settlement/types').PersonalityModel;
+  environmentModel?: import('./semantics/settlement/types').EnvironmentModel;
   /** Experimental micro workflow: a rules+scorer targets port. When it returns
    * null or a rejected proposal, the existing LLM path runs and the reason is
    * recorded on the task evidence. Default off (undefined = LLM only). */
@@ -290,6 +291,7 @@ export class LocalGameModel implements WorldModelPort {
       microOnly: this.options.microOnly,
       sanityModel: this.options.sanityModel,
       personalityModel: this.options.personalityModel,
+      environmentModel: this.options.environmentModel,
       microResults: settledResults,
       microUpdates: this.options.microUpdates,
       microContinuation: this.options.microContinuation,

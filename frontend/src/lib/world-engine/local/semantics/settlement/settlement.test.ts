@@ -1231,6 +1231,27 @@ describe('common-group results', () => {
     expect((outcome.value as UpdatesCall).changes).toEqual({});
   });
 
+  it('micro-only environment model adds appearance text and rejects unknown entities', async () => {
+    const engine = new ScriptedEngine([]);
+    const state = world();
+    const modeled = await createSettlementHandlers({
+      engine,
+      options: { microOnly: true, environmentModel: () => ({ changes: [{ entityId: 'a', text: '手上沾了灰' }] }) },
+    }).updates('model_env#appearance', {
+      groupId: 'model_env', mode: 'group', stage: 'appearance', priorStages: [], appliedDelta: {},
+      results: { a: '甲把工具擦净（达到目的）。' }, workingState: state,
+    } as unknown as Json);
+    expect((modeled.value as UpdatesCall).changes.a?.appearanceChanges?.[0]?.text).toBe('手上沾了灰');
+    const rejected = await createSettlementHandlers({
+      engine,
+      options: { microOnly: true, environmentModel: () => ({ changes: [{ entityId: 'ghost', text: '不存在' }] }) },
+    }).updates('bad_env#appearance', {
+      groupId: 'bad_env', mode: 'group', stage: 'appearance', priorStages: [], appliedDelta: {},
+      results: { a: '甲把工具擦净（达到目的）。' }, workingState: world(),
+    } as unknown as Json);
+    expect((rejected.value as UpdatesCall).changes).toEqual({});
+  });
+
   // Each settlement point has its own clock; the personality ledger counts
   // points, not group stage calls.
   const atMinute = (state: WorldState, minute: number): WorldState => ({
