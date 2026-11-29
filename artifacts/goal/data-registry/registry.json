@@ -307,6 +307,28 @@
    "bytes": 3165,
    "sha256": "1fcd90f924e950e6ffd005dc9b71e74c57598b56b3e8552a96ddaed27fb19e9e",
    "note": "3 new refs: full NPC schedule, injury explanation, no-action round; 0 N16 problems"
+  },
+  {
+   "name": "synthetic-harbor-points",
+   "path": "artifacts/goal/synthetic-narration/points.jsonl",
+   "task": "narration",
+   "world": "harbor-synth",
+   "split": "train-only (synthetic)",
+   "rows": 4,
+   "bytes": 2179,
+   "sha256": "f8ded729b6ca5265c9c083c32e5e1183b421121221007f6086195cfa93e00ce9",
+   "note": "4 program-constructed points; new scene and characters; never eval"
+  },
+  {
+   "name": "synthetic-harbor-refs",
+   "path": "artifacts/goal/synthetic-narration/references.json",
+   "task": "narration",
+   "world": "harbor-synth",
+   "split": "train-only (synthetic)",
+   "rows": 4,
+   "bytes": 2842,
+   "sha256": "8a08cc9114441d1e9238744ce7b897e1f9b245cee7904d8b09a0188f86dfeafb",
+   "note": "4 references, 19 clauses, 0 N16 problems (names extended locally)"
   }
  ],
  "checks": [
@@ -381,6 +403,10 @@
   {
    "check": "T18 expansion duplicate clause texts across refs",
    "result": "7/88"
+  },
+  {
+   "check": "T19 synthetic refs/clauses and clause overlap with W1/W2 refs",
+   "result": "4/19; overlap 0"
   }
  ]
 }

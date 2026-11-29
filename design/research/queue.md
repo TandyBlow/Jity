@@ -27,5 +27,6 @@ Date: 2026-11-29.
 | Personality/sanity corpus | done (partial) | T16: 29 unique, 18 clean; 6 prompt echoes, 5 knowledge-like; `GUARD.md` ready. |
 | Sanity channel | blocked (no data) | T17: 0 changes in 186 files; `stress-turns.jsonl` (9 pressure + 1 recovery) ready to run. |
 | Narration training-data expansion | batch 1-4 done | T18: 13 new points + 3 second refs, 88 clauses, all checker 0; 6 duplicate clause texts to dedupe; truncated-result points flagged; next batch needs new scenes. |
+| Synthetic-scene narration training set | seed ready | T19: 4 program-constructed points/19 clauses in a new scene, 0 N16 problems; train-only; next: train with vs without, evaluate on mistport (test-only). |
 | NPC action text realization (semantic S19, issue 1) | pilot + real corpus | T04 hand seed (39 texts); T12 real corpus (251 clean, 166 structured) but only 258 unique from 8,946 rows. Candidate space must change; pair real distribution with hand tail. |
 | Action-scorer value ratings (semantic S19, next step) | blocked (human) | Human 1-5 ratings on real 0.6B NPC actions; needs the user/independent rater. |

@@ -68,6 +68,10 @@ ENTRIES = [
      'train/eval', '4 new delta refs; 0 N16 problems; two NPC-only/partial points'),
     ('narration-expansion-batch4', 'artifacts/goal/narration-expansion/batch4.json', 'narration', 'dragon',
      'train/eval', '3 new refs: full NPC schedule, injury explanation, no-action round; 0 N16 problems'),
+    ('synthetic-harbor-points', 'artifacts/goal/synthetic-narration/points.jsonl', 'narration', 'harbor-synth',
+     'train-only (synthetic)', '4 program-constructed points; new scene and characters; never eval'),
+    ('synthetic-harbor-refs', 'artifacts/goal/synthetic-narration/references.json', 'narration', 'harbor-synth',
+     'train-only (synthetic)', '4 references, 19 clauses, 0 N16 problems (names extended locally)'),
 ]
 
 
@@ -148,6 +152,10 @@ def main():
     expand_test = sum(1 for r in expand if re.search(r'sc0[1-8]', r['id']))
     expand_texts = [c['text'] for r in expand for c in r['clauses']]
     expand_dups = len(expand_texts) - len(set(expand_texts))
+    synth_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/synthetic-narration/points.jsonl',
+                                             encoding='utf8') if l.strip()]
+    synth_refs = json.load(open(ROOT / 'artifacts/goal/synthetic-narration/references.json', encoding='utf8'))
+    synth_texts = {c['text'] for r in synth_refs for c in r['clauses']}
     checks = [
         {'check': 'real-semantic test ids in existence training data', 'result': f'{len(test_ids & ex_ids)}/{len(test_ids)}'},
         {'check': 'real-semantic train ids in existence data', 'result': f'{len(train_ids & ex_ids)}/{len(train_ids)}'},
@@ -167,6 +175,8 @@ def main():
         {'check': 'T17 sanity change events in evidence', 'result': f"{sanity['changeEvents'] or 0}"},
         {'check': 'T18 expansion refs from frozen scenarios', 'result': f'{expand_test}/{len(expand)}'},
         {'check': 'T18 expansion duplicate clause texts across refs', 'result': f'{expand_dups}/{len(expand_texts)}'},
+        {'check': 'T19 synthetic refs/clauses and clause overlap with W1/W2 refs',
+         'result': f'{len(synth_refs)}/{len(synth_texts)}; overlap {len(synth_texts & (w1t | w2t))}'},
     ]
     out = {'datasets': entries, 'checks': checks}
     (HERE / 'registry.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')
