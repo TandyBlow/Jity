@@ -1718,24 +1718,67 @@ function programPersonality(ctx: StageContext, characters: Id[]): StageOutcome {
   };
 }
 
-function sanityDeltaForFact(text: string): number {
-  if (FAILED_FACT.test(text)) return -2;
-  const danger = DANGER_FACT.test(text);
-  if (PARTIAL_FACT.test(text)) return danger ? -1 : 0;
-  if (ACHIEVED_FACT.test(text)) {
-    if (danger) return -1;
-    if (CARE_FACT.test(text)) return 1;
+const DEATH_FACT = /死亡|死了|断气|阵亡|没了呼吸|不再动弹/u;
+const SUDDEN_FACT = /突然|骤然|猛地|毫无预兆|来不及|猛然/u;
+const RELIEF_FACT = /获救|脱险|安全了|解除|松了口气|危险过去/u;
+const THREAT_FACT = /受伤|交火|枪声|爆炸|危险|倒下|追捕|威胁/u;
+const CAUTION_TRAIT = /遇事先退半步/u;
+const CARE_TRAIT = /愿意照护同伴/u;
+
+interface SanityEvent { delta: number; kind: string }
+
+/** S37: sanity tracks event severity, not action success. Routine failure and
+ * routine care settle no psychological event. */
+function sanityEvent(text: string): SanityEvent {
+  if (DEATH_FACT.test(text)) return { delta: -10, kind: 'death' };
+  if (RELIEF_FACT.test(text)) return { delta: 3, kind: 'relief' };
+  if (THREAT_FACT.test(text)) {
+    if (SUDDEN_FACT.test(text)) return { delta: -5, kind: 'sudden_threat' };
+    if (FAILED_FACT.test(text) || PARTIAL_FACT.test(text)) return { delta: -1, kind: 'expected_danger' };
+    return { delta: 0, kind: 'danger_handled' };
   }
-  return 0;
+  return { delta: 0, kind: 'none' };
 }
 
-/** micro-only sanity: deterministic outcome-driven change, clamped to 0..100. */
+/** Appraisal: a cautious trait and low sanity amplify threats, a care trait
+ * amplifies a death. These are proxies, not relationship values. */
+function appraiseSanity(state: WorldState, actor: Id, event: SanityEvent): number {
+  if (event.delta >= 0) return event.delta;
+  let delta = event.delta;
+  const traits = activeRecords(state, 'personality', actor).filter((record) => record.active)
+    .map((record) => record.text ?? '').join('，');
+  if (CAUTION_TRAIT.test(traits)) delta -= 1;
+  if (CARE_TRAIT.test(traits) && event.kind === 'death') delta -= 2;
+  if (state.characters[actor].sanity < 40) delta -= 1;
+  return delta;
+}
+
+/** micro-only sanity: severity x appraisal, clamped to 0..100. An idle
+ * time-scan point is the slow-recovery case (+1). */
 function programSanity(ctx: StageContext): StageOutcome {
+  const facts = resultFacts(ctx.results);
+  if (ctx.mode === 'time_scan' && !facts.length) {
+    const changes: Record<Id, Partial<EntityDelta>> = {};
+    const values: Record<Id, number> = {};
+    for (const id of Object.keys(ctx.state.characters)) {
+      const current = ctx.state.characters[id].sanity;
+      if (current >= 100) continue;
+      const next = Math.min(100, current + 1);
+      changes[id] = { sanitySet: next };
+      values[id] = next;
+    }
+    return { changes, detail: { owners: Object.keys(values).sort(), values, source: 'program_idle_recovery' }, fallback: false, calls: [] };
+  }
   const totals = new Map<Id, number>();
-  for (const fact of resultFacts(ctx.results)) {
-    const delta = sanityDeltaForFact(fact.text);
-    if (!delta || !ctx.state.characters[fact.memberId]) continue;
+  const events: Record<Id, string[]> = {};
+  for (const fact of facts) {
+    if (!ctx.state.characters[fact.memberId]) continue;
+    const event = sanityEvent(fact.text);
+    if (event.kind === 'none') continue;
+    const delta = appraiseSanity(ctx.state, fact.memberId, event);
+    if (!delta) continue;
     totals.set(fact.memberId, (totals.get(fact.memberId) ?? 0) + delta);
+    events[fact.memberId] = [...(events[fact.memberId] ?? []), event.kind];
   }
   const changes: Record<Id, Partial<EntityDelta>> = {};
   const values: Record<Id, number> = {};
@@ -1747,7 +1790,7 @@ function programSanity(ctx: StageContext): StageOutcome {
     values[id] = next;
   }
   // Every personality owner must carry its sanity recalculation; the current
-  // value keeps the pair legal without inventing an emotional change.
+  // value keeps the pair legal without inventing a psychological change.
   for (const owner of ctx.personalityOwners) {
     if (changes[owner] || !ctx.state.characters[owner]) continue;
     changes[owner] = { sanitySet: ctx.state.characters[owner].sanity };
@@ -1755,7 +1798,7 @@ function programSanity(ctx: StageContext): StageOutcome {
   }
   return {
     changes,
-    detail: { owners: Object.keys(values).sort(), values, source: 'program_outcome' },
+    detail: { owners: Object.keys(values).sort(), values, events, source: 'program_severity' },
     fallback: false,
     calls: [],
   };

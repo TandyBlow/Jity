@@ -1079,10 +1079,9 @@ describe('common-group results', () => {
     expect(detail.stageDetail?.skipped).toBe('micro_only_no_change');
   });
 
-  it('micro-only sanity drops after a failed outcome without the engine', async () => {
+  it('micro-only sanity does not move on an ordinary failed outcome', async () => {
     const engine = new ScriptedEngine([]);
     const state = world();
-    const before = state.characters.a.sanity;
     const outcome = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('group_1#sanity', {
       groupId: 'group_1', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
       results: { a: '甲把工具拿到手（没有成功）。' }, workingState: state,
@@ -1090,7 +1089,13 @@ describe('common-group results', () => {
     expect(engine.prompts).toHaveLength(0);
     const call = outcome.value as UpdatesCall;
     expect(call.stage).toBe('sanity');
-    expect(call.changes.a?.sanitySet).toBe(Math.max(0, before - 2));
+    expect(call.changes.a?.sanitySet).toBeUndefined();
+    // A failure inside an expected danger is a real event: -1 (S37).
+    const danger = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('group_2#sanity', {
+      groupId: 'group_2', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: '甲冲进交火区（没有成功）。' }, workingState: state,
+    } as unknown as Json);
+    expect((danger.value as UpdatesCall).changes.a?.sanitySet).toBe(Math.max(0, state.characters.a.sanity - 1));
   });
 
   it('micro-only sanity ignores an ordinary partial result', async () => {
@@ -1108,22 +1113,65 @@ describe('common-group results', () => {
     expect((danger.value as UpdatesCall).changes.a?.sanitySet).toBe(Math.max(0, state.characters.a.sanity - 1));
   });
 
-  it('micro-only sanity rises after care and clamps at 100', async () => {
+  it('micro-only sanity rises on relief, not on routine care, and clamps at 100', async () => {
     const engine = new ScriptedEngine([]);
     const state = world();
     const before = state.characters.a.sanity;
-    const lifted = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('group_1#sanity', {
-      groupId: 'group_1', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+    const care = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('care#sanity', {
+      groupId: 'care', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
       results: { a: '甲扶起乙并包扎（达到目的）。' }, workingState: state,
     } as unknown as Json);
-    expect((lifted.value as UpdatesCall).changes.a?.sanitySet).toBe(Math.min(100, before + 1));
+    expect((care.value as UpdatesCall).changes.a?.sanitySet).toBeUndefined();
+    const lifted = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('group_1#sanity', {
+      groupId: 'group_1', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: '甲把乙从火场里背出来，两人脱险（达到目的）。' }, workingState: state,
+    } as unknown as Json);
+    expect((lifted.value as UpdatesCall).changes.a?.sanitySet).toBe(Math.min(100, before + 3));
     const full = world();
-    full.characters.a.sanity = 100;
+    full.characters.a.sanity = 98;
     const capped = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('group_2#sanity', {
       groupId: 'group_2', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
-      results: { a: '甲扶起乙并包扎（达到目的）。' }, workingState: full,
+      results: { a: '甲把乙从火场里背出来，两人脱险（达到目的）。' }, workingState: full,
     } as unknown as Json);
-    expect((capped.value as UpdatesCall).changes.a?.sanitySet).toBeUndefined();
+    expect((capped.value as UpdatesCall).changes.a?.sanitySet).toBe(100);
+  });
+
+  it('micro-only sanity scales with severity and appraisal', async () => {
+    const engine = new ScriptedEngine([]);
+    const state = world();
+    const before = state.characters.a.sanity;
+    const sudden = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('sudden#sanity', {
+      groupId: 'sudden', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: '甲突然撞见交火，枪声贴着耳边（只完成一部分）。' }, workingState: state,
+    } as unknown as Json);
+    expect((sudden.value as UpdatesCall).changes.a?.sanitySet).toBe(Math.max(0, before - 5));
+    const death = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('death#sanity', {
+      groupId: 'death', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: '甲看见乙倒下，没了呼吸（没有成功）。' }, workingState: state,
+    } as unknown as Json);
+    expect((death.value as UpdatesCall).changes.a?.sanitySet).toBe(Math.max(0, before - 10));
+    // Cautious trait: one extra point on the same threat.
+    const cautious = world();
+    cautious.characters.a.personalityChanges = [{
+      id: 'change_1', text: '遇事先退半步', supersedes: [], sourcePointId: 'p0', sourceSequence: 1, active: true,
+    }];
+    const amplified = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('caution#sanity', {
+      groupId: 'caution', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: '甲突然撞见交火，枪声贴着耳边（只完成一部分）。' }, workingState: cautious,
+    } as unknown as Json);
+    expect((amplified.value as UpdatesCall).changes.a?.sanitySet).toBe(Math.max(0, before - 6));
+  });
+
+  it('micro-only sanity recovers one point on an idle time scan', async () => {
+    const engine = new ScriptedEngine([]);
+    const state = world();
+    const outcome = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('time_scan_1', {
+      mode: 'time_scan', workingState: state, results: {},
+    } as unknown as Json);
+    const calls = outcome.value as UpdatesCall[];
+    const sanity = calls.find((call) => call.stage === 'sanity')!;
+    expect(sanity.changes.a?.sanitySet).toBe(state.characters.a.sanity + 1);
+    expect(sanity.changes.c?.sanitySet).toBe(state.characters.c.sanity + 1);
   });
 
   // Each settlement point has its own clock; the personality ledger counts
@@ -1148,12 +1196,13 @@ describe('common-group results', () => {
     const third = (await personality('g3', 3)).value as UpdatesCall;
     expect(third.changes.a?.personalityChanges?.map((change) => change.text)).toEqual(['愿意照护同伴']);
     expect(engine.prompts).toHaveLength(0);
-    // Care raises sanity by 1, and the trait's point carries its recalculation.
+    // Routine care no longer moves sanity (S37); the trait's point still carries
+    // the pairing with the current value.
     const sanity = (await handlers.updates('g3#sanity', {
       groupId: 'g3', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
       results: care, workingState: atMinute(state, 3),
     } as unknown as Json)).value as UpdatesCall;
-    expect(sanity.changes.a?.sanitySet).toBe(Math.min(100, state.characters.a.sanity + 1));
+    expect(sanity.changes.a?.sanitySet).toBe(state.characters.a.sanity);
   });
 
   it('micro-only personality does not add a trait from three groups of one point', async () => {
