@@ -48,6 +48,12 @@ not the number of worlds, is the bottleneck. (This experiment consumes T68 for
 development; a future independent cross-world set is needed before a product
 claim.)
 
+**Representation test** (`probe_fields.py`): concatenated 0.458/0.465;
+field-separated TF-IDF 0.458/0.475 (space 0.575, siege 0.425, rig 0.375);
+field-separated + parsed sanity scalar 0.458/0.471. Preserving field identity
+or adding the sanity number does not close the gap; the conditions need a
+semantic abstraction like T64's `eventType`, not a different bag-of-text layout.
+
 ## Blind labeling
 
 12 rows (4 per world), fresh assistant, input+condition only: **9/12 agree**.

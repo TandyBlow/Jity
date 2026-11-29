@@ -1,0 +1,23 @@
+{
+ "concat": {
+  "acc": 0.458,
+  "f1macro": 0.465,
+  "space": 0.5,
+  "siege": 0.45,
+  "rig": 0.425
+ },
+ "fields": {
+  "acc": 0.458,
+  "f1macro": 0.475,
+  "space": 0.575,
+  "siege": 0.425,
+  "rig": 0.375
+ },
+ "fields+sanity": {
+  "acc": 0.458,
+  "f1macro": 0.471,
+  "space": 0.55,
+  "siege": 0.45,
+  "rig": 0.375
+ }
+}
