@@ -27,8 +27,17 @@ describe('instruct narration input', () => {
     expect(prompt).toContain('主角只拿自己持有的物品');
     expect(prompt).toContain('只有结算结果里实际发生的动作才算发生');
   });
-  it('hides a settled fact whose actor is in another room (S38)', () => {
+  it('carries the protagonist decision into the brief (S32)', () => {
     const state = buildInitialState(structuredClone(SHORT_STATE.initial) as unknown as InitialState);
+    const { brief } = instructNarrationInput(
+      null, {}, state, 'person_c', '我直接冲进书房。', '', '', 'scene', false,
+      { decision: 'hesitate', reason: '没有护具', preservesIntent: false },
+    );
+    expect(brief).toContain('主角本回合的决定：hesitate');
+    expect(brief).toContain('本回合没有行动');
+    expect(brief).toContain('改变了行动意图');
+  });
+  it('hides a settled fact whose actor is in another room (S38)', () => {    const state = buildInitialState(structuredClone(SHORT_STATE.initial) as unknown as InitialState);
     expect(factVisibleToPov(state, { actorId: 'person_a' }, 'person_c')).toBe(true);
     const moved = {
       ...state,

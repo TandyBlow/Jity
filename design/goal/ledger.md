@@ -272,3 +272,4 @@ G1 之后新增：
 - 跨世界第二世界（2026-11-29）：新增静态世界 `mistport-research`（5 角色/4 地点/5 物品/7 任务），由 InitialTemplate 经 `buildInitialState` 生成，loader 同口径校验；页面 `?world=mistport-research` 选择，标题与存档 worldId 跟随。2 回合 COMPLETED、0 failures、刷新恢复 `overallRestored=true`；证据 `smoke-mistport2-20261129.json`。首跑暴露页标题 hydration mismatch，已改为挂载后设置。
 - 候选翻转筛查（2026-11-29，S30b）：79 次 space 决策里 60 次（75.9%）学习价值近似会改变规则 top-1，19 次同分；特征含身份、标签是结算分类器意见，不能当模型更好，但说明规则 top-1 不稳定，下一步开 ε=0.1 探索臂收集未选候选的真实结算。
 - 探索臂首跑（2026-11-29，S30b）：space 臂 + ε=0.1，6/6、0 失败；78 次决策 7 次探索，探索结果 completed 3/partial 2/blocked 1，规则 top 为 completed 18/partial 44/failed 3/blocked 1；未选候选开始获得真实结算标签，样本太小不作价值结论。证据 。
+- 主角决定→叙事（2026-11-29，S32）：决定写入点快照，narration prompt 新增只读行；真页 autonomy+gear=0 输入「我直接冲进庭院」得到 hesitate，prompt 含决定行，1 回合 COMPLETED、0 失败。authorizedInnerState 待叙事 Agent 确认。证据 smoke-handoff-20261129.json。

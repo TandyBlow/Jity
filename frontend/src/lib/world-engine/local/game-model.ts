@@ -191,6 +191,7 @@ interface PointNarrationSnapshot {
   resultsText: string;
   facts: SettledFactRecord[];
   playerInput: string;
+  decision?: { decision: string; reason: string; text?: string; preservesIntent?: boolean } | null;
 }
 
 /** Violations that mean the text asserts something the settlement did not
@@ -215,6 +216,7 @@ export class LocalGameModel implements WorldModelPort {
    * world) and refreshed from any working state a settlement handler sees. */
   private protagonistId: Id | null = null;
   private lastPlayerInput = '';
+  private lastProtagonistDecision: import('./micro/protagonist').ProtagonistVerdict | null = null;
   private lastResultsText = '';
   /** Structured settled results for the current point (04's actor/action/target/
    * outcome records), used by the candidate so it checks meaning, not wording. */
@@ -336,6 +338,7 @@ export class LocalGameModel implements WorldModelPort {
       protagonistPersonalityOverride: this.options.protagonistPersonalityOverride,
       protagonistSanityOverride: this.options.protagonistSanityOverride,
       protagonistConditions: this.options.protagonistConditions,
+      onProtagonistDecision: (verdict) => { this.lastProtagonistDecision = verdict; },
       actionHistory: this.options.actionHistory,
       onActionChosen: (entry) => {
         // Delegations are registered from settled results; choosing the
@@ -378,6 +381,7 @@ export class LocalGameModel implements WorldModelPort {
     this.seenFactTexts.clear();
     this.narrationSnapshots.clear();
     this.plannedActors.clear();
+    this.lastProtagonistDecision = null;
   }
 
   /** The controller committed this point. Freeze the settlement material that
@@ -390,6 +394,14 @@ export class LocalGameModel implements WorldModelPort {
       resultsText,
       facts: facts.map((fact) => ({ ...fact })),
       playerInput: this.lastPlayerInput,
+      decision: this.lastProtagonistDecision
+        ? {
+          decision: this.lastProtagonistDecision.decision,
+          reason: this.lastProtagonistDecision.reason,
+          ...(this.lastProtagonistDecision.text ? { text: this.lastProtagonistDecision.text } : {}),
+          ...(this.lastProtagonistDecision.preservesIntent === undefined ? {} : { preservesIntent: this.lastProtagonistDecision.preservesIntent }),
+        }
+        : null,
     });
   }
   endSubmission(): PortSubmission | null { return this.settlement.endSubmission(); }
@@ -699,7 +711,7 @@ export class LocalGameModel implements WorldModelPort {
 
     // In-model writer: one call with the settled state as its only material.
     const baseBrief = this.options.narrationMode === 'instruct'
-      ? instructNarrationInput(before, delta, after, view, playerInput, resultsText, '', 'scene', this.options.narrationProjection === 'compact')
+      ? instructNarrationInput(before, delta, after, view, playerInput, resultsText, '', 'scene', this.options.narrationProjection === 'compact', snapshot?.decision ?? null)
       : { prompt: legacyNarrationInput(before, delta, after, view), brief: legacyNarrationInput(before, delta, after, view) };
     const brief = this.options.narrationMode === 'instruct' && this.options.narrationFewShot
       ? { ...baseBrief, prompt: withNarrationExample(baseBrief.prompt) }

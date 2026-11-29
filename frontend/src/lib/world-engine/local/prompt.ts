@@ -198,7 +198,7 @@ function legacyDelta(time: TimeAdvance | null, delta: Record<Id, EntityDelta>, b
 /** Instruct-model narration brief. A small instruct model copies long rule
  * lists and bullet dumps back out, so the brief is one short paragraph of
  * facts and two sentences of task. Nothing here invents state. */
-export function instructNarrationInput(before: WorldState | null, delta: { timeAdvance?: TimeAdvance | null; entityDeltas?: Record<Id, EntityDelta> }, after: WorldState, view: Id, actionText = '', resultsText = '', draft = '', mode: 'scene' | 'repair' = 'scene', compact = false): { prompt: string; brief: string } {
+export function instructNarrationInput(before: WorldState | null, delta: { timeAdvance?: TimeAdvance | null; entityDeltas?: Record<Id, EntityDelta> }, after: WorldState, view: Id, actionText = '', resultsText = '', draft = '', mode: 'scene' | 'repair' = 'scene', compact = false, decision: { decision: string; reason: string; text?: string; preservesIntent?: boolean } | null = null): { prompt: string; brief: string } {
   const name = after.initial.characters[view]?.name ?? view;
   const room = roomOf(after, view);
   const sentences: string[] = [];
@@ -218,6 +218,13 @@ export function instructNarrationInput(before: WorldState | null, delta: { timeA
   const declaredSafe = declared.split(/(?<=[，,；;。！？!?])/u)
     .filter((clause) => !namesElsewhere(clause)).join('').trim();
   if (declaredSafe) sentences.push(`玩家这回合让${name}做的事：${declaredSafe}。`);
+  // S32: the semantic decision is read-only material; the writer may show the
+  // hesitation but must not turn a skip into a settled action.
+  if (decision) {
+    sentences.push(`主角本回合的决定：${decision.decision}（${decision.reason}）`
+      + `${decision.text ? `；实际动作：${decision.text}` : '；本回合没有行动'}`
+      + `${decision.preservesIntent === false ? '；改变了行动意图' : ''}。`);
+  }
   // Judgment clauses («…的骰点资格为false», «…未被掀开袖口，未获得任何效果») are
   // settlement mechanics, not scene facts; feeding them to the writer made it
   // dramatize dice (d101) and print judgments (page runs 2026-11-10). Keep only

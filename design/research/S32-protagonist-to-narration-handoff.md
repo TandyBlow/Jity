@@ -28,9 +28,10 @@
 2. 内心活动约束改为：只能写 `authorizedInnerState` 给出的内容或由其改写；不得新增未授权的心理。
 3. 结算事实仍来自世界状态；叙事不能把「决定」写成「已经发生」。
 
-## 当前状态
+## 当前状态（2026-11-29 更新）
 
-- 决策层与实验臂已验证（S31）；叙事提示未接入，等待叙事 Agent 确认字段与约束。
-- 在接入前，默认（直接控制）行为不变；实验臂只影响行动选择，不改变叙事提示。
+- 语义侧已把决定写入点快照：`onProtagonistDecision` → `PointNarrationSnapshot.decision`；`instructNarrationInput` 新增只读行「主角本回合的决定：decision（reason）；实际动作/本回合没有行动；改变了行动意图」。
+- 真页验证：`?protagonist=autonomy&protagonistGear=0`，输入「我直接冲进庭院。」→ 决定 hesitate（没有护具），narration prompt 含该决定行；1 回合 COMPLETED、0 失败。证据 `smoke-handoff-20261129.json`。
+- `authorizedInnerState` 仍未生成；内心活动授权规则需与叙事 Agent 确认。默认（直接控制）行为不变。
 
-**Artifacts.** S31；`micro/protagonist.ts`；`actions/index.ts` 的 `protagonist_autonomy` 证据。
+**Artifacts.** S31；`micro/protagonist.ts`；`game-model.ts` 的 `decision` 快照；`prompt.ts` 的只读决定行；`smoke-handoff-20261129.json`。

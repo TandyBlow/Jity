@@ -279,6 +279,7 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
           }
           : scene;
         const verdict = decideProtagonistAction({ text: call.inputText, scene: decisionScene, state: call.state, conditions: options.protagonistConditions });
+        options.onProtagonistDecision?.(verdict);
         console.info(`[world-local protagonist] decision=${verdict.decision} reason=${verdict.reason}`
           + `${verdict.preservesIntent === undefined ? '' : ` preservesIntent=${verdict.preservesIntent}`}`);
         issues.push({

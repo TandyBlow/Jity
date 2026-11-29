@@ -174,6 +174,8 @@ export interface ActionHandlerOptions {
   /** S31c: force one situation flag so the same input can be replayed across
    * gear / injured ally / known danger / motive conditions. */
   protagonistConditions?: import('../../micro/protagonist').ProtagonistConditions;
+  /** S32: hand the verdict to the narration snapshot (read-only material). */
+  onProtagonistDecision?: (verdict: import('../../micro/protagonist').ProtagonistVerdict) => void;
   /** W1 experiment arm: NPC actions come from structured candidates ranked by
    * task relevance and recent-action novelty, instead of fixed templates. */
   actionSpace?: boolean;
