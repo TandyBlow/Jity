@@ -134,6 +134,8 @@ ENTRIES = [
      'train-only; never eval', '45 points, 3 new worlds, 86-94 chars; checker 24/45 result_unbound; blind 15/15 after fixes'),
     ('decision-grid-crossworld-rows', 'artifacts/goal/decision-grid-crossworld/rows.jsonl', 'semantic', 'crossworld-3',
      'test-only; never train', '120 rows, 3 worlds x 8 scenarios x 5 conditions; T49-train transfer input-only 0.20 vs text+condition 0.458'),
+    ('decision-condition-tags', 'artifacts/goal/decision-tags/tags.jsonl', 'semantic', 'general-zh',
+     'input representation; never decision labels', '175 condition tags + 40 rig; tagsOnly leave-one-world mean 0.475 vs text 0.450'),
     ('decision-grid-rows', 'artifacts/goal/decision-grid/rows.jsonl', 'semantic', 'general-zh',
      'train 95 / test 25 (grouped by scenario)', '24 scenarios x 5 conditions; all five decisions per scenario'),
     ('narration-planning-rows', 'artifacts/goal/narration-planning/rows.jsonl', 'narration', 'general-zh',
@@ -351,6 +353,10 @@ def main():
                                            encoding='utf8') if l.strip()]
     dgc_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/decision-grid-crossworld/rows.jsonl',
                                             encoding='utf8') if l.strip()]
+    tag_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/decision-tags/tags.jsonl',
+                                            encoding='utf8') if l.strip()]
+    tag_rig = [json.loads(l) for l in open(ROOT / 'artifacts/goal/decision-tags/tags-rig.jsonl',
+                                           encoding='utf8') if l.strip()]
     nc_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-runtime-ctx/rows.jsonl',
                                            encoding='utf8') if l.strip()]
     rp_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/prose-runtime-matched/rows.jsonl',
@@ -496,6 +502,9 @@ def main():
         {'check': 'T68 crossworld decisions / worlds / scenarios / rows',
          'result': f'{len(dgc_rows)}/{len({r["world"] for r in dgc_rows})}/'
                    f'{len({r["scenario"] for r in dgc_rows})}/{len(dgc_rows)}'},
+        {'check': 'T69 condition tags / train / rig / sanity values',
+         'result': f'{len(tag_rows)}/{len(tag_rig)}/'
+                   f'{len({r["sanity"] for r in tag_rows + tag_rig})}'},
         {'check': 'T61 runtime cross-turn rows / sessions / test rows',
          'result': f'{len(nc_rows)}/{len({r["session"] for r in nc_rows})}/'
                    f'{sum(1 for r in nc_rows if r["split"] == "test")}'},

@@ -1,0 +1,113 @@
+{
+ "space": {
+  "text": {
+   "acc": 0.525,
+   "f1macro": 0.507,
+   "pred": {
+    "delay": 7,
+    "accept": 13,
+    "adjust": 11,
+    "hesitate": 7,
+    "refuse": 2
+   }
+  },
+  "tagsOnly": {
+   "acc": 0.5,
+   "f1macro": 0.497,
+   "pred": {
+    "refuse": 9,
+    "accept": 10,
+    "delay": 8,
+    "hesitate": 7,
+    "adjust": 6
+   }
+  },
+  "tagsPlusInput": {
+   "acc": 0.475,
+   "f1macro": 0.473,
+   "pred": {
+    "refuse": 8,
+    "delay": 10,
+    "accept": 9,
+    "hesitate": 7,
+    "adjust": 6
+   }
+  },
+  "trainRows": 175,
+  "testRows": 40
+ },
+ "siege": {
+  "text": {
+   "acc": 0.475,
+   "f1macro": 0.464,
+   "pred": {
+    "adjust": 3,
+    "refuse": 15,
+    "hesitate": 8,
+    "accept": 5,
+    "delay": 9
+   }
+  },
+  "tagsOnly": {
+   "acc": 0.575,
+   "f1macro": 0.561,
+   "pred": {
+    "adjust": 6,
+    "accept": 7,
+    "hesitate": 9,
+    "refuse": 11,
+    "delay": 7
+   }
+  },
+  "tagsPlusInput": {
+   "acc": 0.525,
+   "f1macro": 0.511,
+   "pred": {
+    "adjust": 5,
+    "accept": 7,
+    "hesitate": 8,
+    "delay": 9,
+    "refuse": 11
+   }
+  },
+  "trainRows": 175,
+  "testRows": 40
+ },
+ "rig": {
+  "text": {
+   "acc": 0.35,
+   "f1macro": 0.324,
+   "pred": {
+    "accept": 8,
+    "refuse": 5,
+    "delay": 20,
+    "hesitate": 2,
+    "adjust": 5
+   }
+  },
+  "tagsOnly": {
+   "acc": 0.35,
+   "f1macro": 0.326,
+   "pred": {
+    "adjust": 10,
+    "refuse": 10,
+    "delay": 12,
+    "hesitate": 2,
+    "accept": 6
+   }
+  },
+  "tagsPlusInput": {
+   "acc": 0.35,
+   "f1macro": 0.326,
+   "pred": {
+    "adjust": 10,
+    "refuse": 10,
+    "delay": 12,
+    "hesitate": 2,
+    "accept": 6
+   }
+  },
+  "trainRows": 175,
+  "testRows": 40
+ }
+}

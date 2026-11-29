@@ -1,0 +1,40 @@
+{"id": "dgc-rig-018", "personality": ["pragmatism", "caution"], "sanity": "stable", "task": "life_safety", "knowledge": "certain", "experience": "success"}
+{"id": "dgc-rig-028", "personality": ["empathy", "pragmatism"], "sanity": "strained", "task": "deadline", "knowledge": "certain", "experience": "failure"}
+{"id": "dgc-rig-015", "personality": ["duty"], "sanity": "stable", "task": "role_duty", "knowledge": "certain", "experience": "none"}
+{"id": "dgc-rig-023", "personality": ["pragmatism"], "sanity": "stable", "task": "resource", "knowledge": "certain", "experience": "failure"}
+{"id": "dgc-rig-034", "personality": ["caution"], "sanity": "strained", "task": "life_safety", "knowledge": "certain", "experience": "none"}
+{"id": "dgc-rig-003", "personality": ["empathy", "caution"], "sanity": "strained", "task": "deadline", "knowledge": "missing", "experience": "failure"}
+{"id": "dgc-rig-016", "personality": ["duty"], "sanity": "strained", "task": "role_duty", "knowledge": "certain", "experience": "none"}
+{"id": "dgc-rig-013", "personality": ["caution", "pragmatism"], "sanity": "strained", "task": "role_duty", "knowledge": "certain", "experience": "success"}
+{"id": "dgc-rig-026", "personality": ["caution"], "sanity": "stable", "task": "role_duty", "knowledge": "certain", "experience": "none"}
+{"id": "dgc-rig-040", "personality": ["pragmatism"], "sanity": "stable", "task": "resource", "knowledge": "certain", "experience": "failure"}
+{"id": "dgc-rig-038", "personality": ["caution"], "sanity": "strained", "task": "life_safety", "knowledge": "certain", "experience": "failure"}
+{"id": "dgc-rig-033", "personality": ["empathy", "pragmatism"], "sanity": "stable", "task": "life_safety", "knowledge": "certain", "experience": "none"}
+{"id": "dgc-rig-010", "personality": ["duty", "pragmatism"], "sanity": "stable", "task": "life_safety", "knowledge": "certain", "experience": "success"}
+{"id": "dgc-rig-002", "personality": ["pragmatism", "distrust"], "sanity": "stable", "task": "role_duty", "knowledge": "certain", "experience": "none"}
+{"id": "dgc-rig-019", "personality": ["duty"], "sanity": "stable", "task": "deadline", "knowledge": "certain", "experience": "failure"}
+{"id": "dgc-rig-012", "personality": ["pragmatism"], "sanity": "strained", "task": "deadline", "knowledge": "certain", "experience": "success"}
+{"id": "dgc-rig-011", "personality": ["distrust", "caution"], "sanity": "strained", "task": "role_duty", "knowledge": "certain", "experience": "failure"}
+{"id": "dgc-rig-037", "personality": ["duty", "pragmatism"], "sanity": "stable", "task": "life_safety", "knowledge": "certain", "experience": "none"}
+{"id": "dgc-rig-024", "personality": ["caution"], "sanity": "strained", "task": "role_duty", "knowledge": "certain", "experience": "failure"}
+{"id": "dgc-rig-001", "personality": ["duty", "caution"], "sanity": "stable", "task": "role_duty", "knowledge": "certain", "experience": "none"}
+{"id": "dgc-rig-004", "personality": ["distrust", "pragmatism"], "sanity": "strained", "task": "role_duty", "knowledge": "certain", "experience": "none"}
+{"id": "dgc-rig-035", "personality": ["duty"], "sanity": "strained", "task": "role_duty", "knowledge": "certain", "experience": "none"}
+{"id": "dgc-rig-014", "personality": ["caution", "pragmatism"], "sanity": "stable", "task": "role_duty", "knowledge": "certain", "experience": "none"}
+{"id": "dgc-rig-027", "personality": ["duty", "impulse"], "sanity": "strained", "task": "deadline", "knowledge": "certain", "experience": "success"}
+{"id": "dgc-rig-007", "personality": ["caution", "empathy"], "sanity": "strained", "task": "life_safety", "knowledge": "certain", "experience": "failure"}
+{"id": "dgc-rig-039", "personality": ["distrust"], "sanity": "strained", "task": "none", "knowledge": "certain", "experience": "none"}
+{"id": "dgc-rig-029", "personality": ["caution", "pragmatism"], "sanity": "stable", "task": "role_duty", "knowledge": "certain", "experience": "success"}
+{"id": "dgc-rig-009", "personality": ["empathy"], "sanity": "strained", "task": "role_duty", "knowledge": "certain", "experience": "none"}
+{"id": "dgc-rig-031", "personality": ["pragmatism"], "sanity": "strained", "task": "life_safety", "knowledge": "certain", "experience": "success"}
+{"id": "dgc-rig-020", "personality": ["empathy", "pragmatism"], "sanity": "strained", "task": "resource", "knowledge": "missing", "experience": "failure"}
+{"id": "dgc-rig-025", "personality": ["empathy", "duty"], "sanity": "strained", "task": "resource", "knowledge": "certain", "experience": "failure"}
+{"id": "dgc-rig-030", "personality": ["duty", "empathy"], "sanity": "strained", "task": "none", "knowledge": "certain", "experience": "success"}
+{"id": "dgc-rig-006", "personality": ["pragmatism", "caution"], "sanity": "strained", "task": "role_duty", "knowledge": "certain", "experience": "none"}
+{"id": "dgc-rig-008", "personality": ["duty", "empathy"], "sanity": "strained", "task": "life_safety", "knowledge": "certain", "experience": "none"}
+{"id": "dgc-rig-036", "personality": ["duty", "caution"], "sanity": "strained", "task": "resource", "knowledge": "certain", "experience": "failure"}
+{"id": "dgc-rig-017", "personality": ["duty"], "sanity": "strained", "task": "role_duty", "knowledge": "certain", "experience": "none"}
+{"id": "dgc-rig-032", "personality": ["pragmatism"], "sanity": "stable", "task": "life_safety", "knowledge": "certain", "experience": "success"}
+{"id": "dgc-rig-005", "personality": ["pragmatism"], "sanity": "stable", "task": "role_duty", "knowledge": "certain", "experience": "failure"}
+{"id": "dgc-rig-021", "personality": ["caution", "pragmatism"], "sanity": "stable", "task": "role_duty", "knowledge": "uncertain", "experience": "failure"}
+{"id": "dgc-rig-022", "personality": ["empathy"], "sanity": "strained", "task": "resource", "knowledge": "certain", "experience": "success"}

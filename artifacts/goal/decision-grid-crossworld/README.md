@@ -54,6 +54,11 @@ field-separated + parsed sanity scalar 0.458/0.471. Preserving field identity
 or adding the sanity number does not close the gap; the conditions need a
 semantic abstraction like T64's `eventType`, not a different bag-of-text layout.
 
+**Coarse condition tags** (T69, `../decision-tags/`): leave-one-world-out
+`tagsOnly` mean **0.475** vs text 0.450, but only siege gains (+0.10); space
+−0.025 and rig 0. The five-field coarse taxonomy is too blunt; see
+`design/research/T69-condition-tags.md`.
+
 ## Blind labeling
 
 12 rows (4 per world), fresh assistant, input+condition only: **9/12 agree**.

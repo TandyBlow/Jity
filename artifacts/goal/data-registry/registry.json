@@ -672,6 +672,17 @@
    "note": "120 rows, 3 worlds x 8 scenarios x 5 conditions; T49-train transfer input-only 0.20 vs text+condition 0.458"
   },
   {
+   "name": "decision-condition-tags",
+   "path": "artifacts/goal/decision-tags/tags.jsonl",
+   "task": "semantic",
+   "world": "general-zh",
+   "split": "input representation; never decision labels",
+   "rows": 175,
+   "bytes": 24702,
+   "sha256": "595e0938d6f0f515558d65569566fbda16237791c5d3afddf4cbfa2adcf2aab6",
+   "note": "175 condition tags + 40 rig; tagsOnly leave-one-world mean 0.475 vs text 0.450"
+  },
+  {
    "name": "decision-grid-rows",
    "path": "artifacts/goal/decision-grid/rows.jsonl",
    "task": "semantic",
@@ -1118,6 +1129,10 @@
   {
    "check": "T68 crossworld decisions / worlds / scenarios / rows",
    "result": "120/3/24/120"
+  },
+  {
+   "check": "T69 condition tags / train / rig / sanity values",
+   "result": "175/40/3"
   },
   {
    "check": "T61 runtime cross-turn rows / sessions / test rows",
