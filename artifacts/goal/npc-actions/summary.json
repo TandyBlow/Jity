@@ -1,0 +1,35 @@
+{
+ "files": 186,
+ "events": 9485,
+ "unique": 496,
+ "actorSource": {
+  "program": 286,
+  "micro": 61,
+  "model": 149
+ },
+ "fallback": 0,
+ "withError": 87,
+ "issueTypes": {
+  "protagonist_command": 286,
+  "absent_character_in_action": 17,
+  "template_action": 61,
+  "action_is_task_goal": 81,
+  "repair_requested": 81,
+  "absent_item_in_action": 13,
+  "attribution_swap": 4,
+  "template_failed": 5
+ },
+ "categories": {
+  "other": 74,
+  "wait": 4,
+  "guard": 10,
+  "observe": 133,
+  "communicate": 46,
+  "move": 106,
+  "use": 38,
+  "assist": 15,
+  "hide": 3,
+  "null": 67
+ },
+ "protagonistRows": 286
+}

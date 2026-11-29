@@ -408,6 +408,28 @@
    "note": "60 rows: 12 each of simple/negation/compound/conditional/reference"
   },
   {
+   "name": "personality-persistence-rows",
+   "path": "artifacts/goal/personality-persistence/rows.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "eval/regression (program-verified)",
+   "rows": 24,
+   "bytes": 7414,
+   "sha256": "f29c058e79d593d7071f7c2f21b1c2d996d72d4870eab4dbdaf5cecd83729c48",
+   "note": "24 rows: 6 chars x persist/replace/remove/recovery"
+  },
+  {
+   "name": "npc-action-records",
+   "path": "artifacts/goal/npc-actions/npc-actions.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "eval/training view (program labels)",
+   "rows": 496,
+   "bytes": 188987,
+   "sha256": "bdfe4227413cadf5441d34c5a1bfa66502a9ec5d48ce26e405716d07b6fda742",
+   "note": "496 unique from 9,485 events; 286 protagonist, 87 with error"
+  },
+  {
    "name": "subtask-contract-rows",
    "path": "artifacts/goal/subtask-contract/rows.jsonl",
    "task": "semantic",
@@ -628,6 +650,14 @@
   {
    "check": "T38 open semantics rows / types",
    "result": "60/5"
+  },
+  {
+   "check": "T39 personality persistence rows / scenarios",
+   "result": "24/4"
+  },
+  {
+   "check": "T40 NPC action rows / sources",
+   "result": "496/3"
   }
  ]
 }

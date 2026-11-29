@@ -22,10 +22,11 @@ Date: 2026-11-29.
 | Action goal-copy audit (baseline NPC actions) | done | T03: 61/124 rows (11/29 unique) copy >=8 goal chars; the current guard passes 17; fix = contiguous span >=8 plus the 5 PASS fixtures. |
 | Real action corpus diversity | done | T12: 8,946 rows -> 258 unique (97.1%), median 3 texts/file; 251 clean / 166 structured; candidate/acceptance is the bottleneck, not run count. |
 | Task achievement cross-turn corpus | done | T13: 130 unique, 122 cross_turn; 16 frozen-scenario rows excluded, 114 train-run; verifier yes 85 / no 9 / partial 4 / none 32. |
+| NPC action records + failure feedback | done | T40: 9,485 events → 496 unique; program/model/micro sources; 87 with error; 286 protagonist rows to exclude for NPC-only. |
 | Target recognition corpus | done | T14: 113 unique from 1,360 (91.7% dup); model 64/program 46; 19 test-scenario; 5 shared actions 5/5 agree. |
 | Subtask generation corpus | done | T15: 71 unique; 63/71 action/command-like (88.7%), only 6 clean goal candidates, parents resolve 71/71; failure/guard data. |
 | Subtask contract set | done | T27: 65 valid + 6 real invalid + 388 mutations, validator 0 mismatches; owner/parent/copy/echo guard rows. |
-| Personality/sanity corpus | done (partial) | T16: 29 unique, 18 clean; 6 prompt echoes, 5 knowledge-like. T29: guard rules leave 11 valid of 29; 84-row program-verified contract set. |
+| Personality/sanity corpus | done (partial) | T16: 29 unique; T29 guard 11 valid + 84-row contract set; T39 24 persistence/recovery sequences; T31 sanity policy seed. |
 | Sanity channel | S35 real changes + v2 contract + policy seed | T34: 24 real transitions (+1/-2 only, rule baseline). T22 teacher 20/33; T24 probe 6.17 vs 9.50; T30 v2 66/198; T31 48 design-range rows. Next: compare the new policy on the same six turns. |
 | Narration training-data expansion | batch 1-4 done | T18: 13 new points + 3 second refs, 88 clauses, all checker 0; 6 duplicate clause texts to dedupe; truncated-result points flagged; next batch needs new scenes. |
 | Synthetic-scene narration training set | seed ready | T19: 4 program-constructed points/19 clauses in a new scene, 0 N16 problems; train-only; next: train with vs without, evaluate on mistport (test-only). |

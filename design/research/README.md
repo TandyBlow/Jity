@@ -199,8 +199,10 @@ Artifacts     evidence files, manifests, commits
 | T34 | S35 real sanity changes: 6 turns, 24 transitions, +1×10 / -2×14 only; rule-generated baseline, not gold | done |
 | T35 | Protagonist intent-preservation rows: 80 program rows (8 intents × 5 personas × kept/replaced), validator 0 mismatches; encodes the S33 failure | done |
 | T36 | Self-augmented arm C (348+53+183): harbor 0.904 / 16 of 16 checks, drill 0.815, mistport 0.848; small gain over B, no holdout cost | done |
-| T37 | Tagger micro-model (0.5M): harbor 0.599→0.781 with 53 harbor rows (copy 0.683); drill E 0.440→0.449, no regression | done (positive) |
+| T37 | Tagger micro-model (0.5M) two seeds: harbor 0.599→0.781 / 0.545→0.792 (copy 0.683); drill E up both seeds | done (positive) |
 | T38 | Open-semantics rows: 60 program sentences (negation/compound/condition/reference), validator 0 mismatches | done |
+| T39 | Personality persistence rows: 24 program sequences (persist/replace/remove/recovery), validator 0 mismatches | done |
+| T40 | NPC action records: 9,485 events → 496 unique, sources program/model/micro, 87 with error, 0 field problems | done |
 | synthesis 2026-11-29 third lane | T07 positive support contrastive; cross-world T02/T08; T03/T04 data quality; T06 registry; handoffs | done |
 | handoff 2026-11-29 | Apply-ready handoff index: support pair patch, 8-char guard, projection fixtures, data list | ready |
 | status 2026-11-29 | Goal completion checklist with evidence and open items | done |

@@ -1,0 +1,10 @@
+{
+ "rows": 24,
+ "scenarios": {
+  "persist": 6,
+  "replace": 6,
+  "remove": 6,
+  "recovery": 6
+ },
+ "characters": 6
+}
