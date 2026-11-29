@@ -1,0 +1,12 @@
+{
+ "content": {
+  "pairAcc": 0.667,
+  "rows": 30,
+  "inSampleAcc": 1.0
+ },
+ "style": {
+  "pairAcc": 0.667,
+  "rows": 30,
+  "inSampleAcc": 0.617
+ }
+}

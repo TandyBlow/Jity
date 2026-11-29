@@ -4,6 +4,7 @@
  "idPrefix": "cx-",
  "fields": {
   "id": "str",
+  "pairId": "str",
   "facts": "list",
   "facts[].id": "str",
   "facts[].text": "str",
@@ -16,5 +17,5 @@
  "enums": {
   "label": ["accept", "reject"]
  },
- "split": {"field": "split", "train": 0.8, "group": "id"}
+ "split": {"field": "split", "train": 0.8, "group": "pairId"}
 }

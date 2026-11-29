@@ -1,0 +1,57 @@
+{
+ "content": {
+  "t50train_to_t50test": {
+   "pairAcc": 0.846,
+   "pairs": 13,
+   "trainRows": 94
+  },
+  "t50train_to_t62test": {
+   "pairAcc": 0.769,
+   "pairs": 13,
+   "trainRows": 94
+  },
+  "t50train_to_t62all": {
+   "pairAcc": 0.667,
+   "pairs": 30,
+   "trainRows": 94
+  },
+  "t62train_to_t62test": {
+   "pairAcc": 0.385,
+   "pairs": 13,
+   "trainRows": 34
+  },
+  "t62train_to_t50test": {
+   "pairAcc": 0.538,
+   "pairs": 13,
+   "trainRows": 34
+  }
+ },
+ "style": {
+  "t50train_to_t50test": {
+   "pairAcc": 0.692,
+   "pairs": 13,
+   "trainRows": 94
+  },
+  "t50train_to_t62test": {
+   "pairAcc": 0.615,
+   "pairs": 13,
+   "trainRows": 94
+  },
+  "t50train_to_t62all": {
+   "pairAcc": 0.5,
+   "pairs": 30,
+   "trainRows": 94
+  },
+  "t62train_to_t62test": {
+   "pairAcc": 0.692,
+   "pairs": 13,
+   "trainRows": 34
+  },
+  "t62train_to_t50test": {
+   "pairAcc": 0.692,
+   "pairs": 13,
+   "trainRows": 34
+  }
+ },
+ "note": "T50 pairId split: 47 train / 13 test pairs, 0 pairs leaked across the split (the old id-hash split had 21/60 pairs split)."
+}

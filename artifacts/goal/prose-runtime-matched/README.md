@@ -42,6 +42,31 @@ the pair.
   an untouched site, so those tensions do not overlap the injected clause; the
   clean side inside each pair is still consistent with the result status.
 
+## Transfer pilot
+
+`probe_transfer.py` trains a char 1–3 gram logistic reviewer on T50 pairs and
+tests pair ordering (P(score_reject > score_accept)) on T62; a 20-dim style
+baseline runs beside it.
+
+| train → test | content | style |
+| --- | --- | --- |
+| T50 train → T50 test (13 pairs) | 0.846 | 0.692 |
+| T50 train → T62 test (13 pairs) | **0.769** | 0.615 |
+| T50 train → T62 all (30 pairs) | 0.667 | 0.500 |
+| T62 train → T62 test (13 pairs) | 0.385 | 0.692 |
+| T62 train → T50 test (13 pairs) | 0.538 | 0.692 |
+
+T62-only training (34 rows) is too small to be stable. The T50→T62 content
+transfer above the style baseline suggests some content cue generalizes from
+authored to real-base pairs, but this is a linear pilot, not the LoRA result.
+`probe_style.py` (leave-one-turn-out on T62 alone) gives 0.667 for both content
+and style, i.e. inconclusive at n=30.
+
+**T50 split fix.** The old T50 split hashed ids independently, so 21/60 pairs
+had accept in one split and reject in the other. T50 now carries `pairId` and
+splits 47/13 pairs (94/26 rows), 0 leaked. Any T50 experiment that used the
+stored `split` must be rerun; N91's fact-grouped 5-fold is unaffected.
+
 ## Boundaries
 
 One world, one build; defects are assistant-injected, not a sample of natural
