@@ -41,3 +41,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 - Synthesis: `design/research/synthesis-2026-11-29-third-lane.md`.
 - Do not train on any `test-scenario` row; do not treat proposer/model labels as
   gold; always report the rule baseline beside a support/target model.
+- Independent audit (2026-11-29): the 58-row drill holdout overlaps the 161-input
+  bundle in 15 rows (8 ids unresolved); both arms share it, so comparisons stand
+  but it is not independent. Result-line truncation root cause is
+  `local/prompt.ts:229` (120-char settlement slice).

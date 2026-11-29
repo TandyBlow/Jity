@@ -38,7 +38,9 @@ free-text check before it is kept.
 
 **Memory stop.** The 240-point batch (t061-t300) was stopped by the system memory
 guard after 11 samples; those 11 passed and are merged. 229 prepared points have
-no teacher text. Do not restart the server/batch without the user asking.
+no teacher text (the `pi` sub-thread is generating them on HPC). The real-point
+result-line truncation we flagged has a root cause: `local/prompt.ts:229` slices
+the joined settlement to 120 chars (independent audit, 2026-11-29).
 
 ## Cross-scene augmentation (for narration-data)
 
