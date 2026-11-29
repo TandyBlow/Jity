@@ -1,0 +1,330 @@
+{
+ "url": "http://127.0.0.1:3179/world-local?narrationModel=qwen3-1.7b-narr-v3&narrationCandidate=instruct&semanticCtx=8192",
+ "startedAt": "2026-11-29T14:23:33.529Z",
+ "events": [
+  {
+   "at": 2503,
+   "error": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+   "at": 2658,
+   "error": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  },
+  {
+   "at": 29590,
+   "event": "ready"
+  },
+  {
+   "at": 30009,
+   "error": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  },
+  {
+   "at": 30011,
+   "event": "submitted"
+  },
+  {
+   "at": 30286,
+   "error": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  },
+  {
+   "at": 42205,
+   "event": "turn-done"
+  }
+ ],
+ "turn": {
+  "index": 1,
+  "input": "我沿着服务巷的墙根往器材棚方向走，脚步放轻，注意前面的门口。",
+  "acceptedMs": null,
+  "draftMs": null,
+  "programMs": null,
+  "mixedMs": null,
+  "cancelled": false,
+  "source": null,
+  "modelId": "qwen3-1.7b-narr-v3-Q4_K_M.gguf",
+  "narrationModel": "qwen3-1.7b-narr-v3",
+  "promptShape": null,
+  "engines": [
+   {
+    "label": "semantic",
+    "loadCount": 0,
+    "workersCreated": 1,
+    "workersExited": 0,
+    "generations": 0,
+    "contextSize": 8192,
+    "backend": "wllama",
+    "gpuLayers": 99999,
+    "lastLoadMs": null,
+    "lastLoadFetchMs": null,
+    "lastLoadCompileMs": null,
+    "lastLoadFromCache": null,
+    "lastGeneration": null
+   },
+   {
+    "label": "narration",
+    "loadCount": 1,
+    "workersCreated": 1,
+    "workersExited": 0,
+    "generations": 1,
+    "contextSize": 2048,
+    "backend": "wllama",
+    "gpuLayers": 99999,
+    "lastLoadMs": 17776.81500005722,
+    "lastLoadFetchMs": 9485.120000123978,
+    "lastLoadCompileMs": 8269.514999866486,
+    "lastLoadFromCache": false,
+    "lastGeneration": {
+     "outcome": "completed",
+     "finishReason": "stop",
+     "wallMs": 9055.655000209808,
+     "firstChunkMs": 6295.390000104904,
+     "firstTokenMs": 6295.515000104904,
+     "firstReadableMs": 6295.515000104904,
+     "maxStreamGapMs": 105.09499979019165,
+     "streamChunks": 33,
+     "promptTokens": 427,
+     "cachedPromptTokens": 0,
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 427,
+      "prompt_ms": 6123.315,
+      "prompt_per_token_ms": 14.340316159250584,
+      "prompt_per_second": 69.73346953406775,
+      "predicted_n": 32,
+      "predicted_ms": 2879.016,
+      "predicted_per_token_ms": 92.87148387096775,
+      "predicted_per_second": 10.767567807889918
+     },
+     "hardStopped": false,
+     "stoppedMs": null,
+     "abortCause": null
+    }
+   }
+  ],
+  "clocks": {
+   "inputAtMs": 0,
+   "inputAt": "2026-11-29T14:24:03.437Z",
+   "pointCommittedAtMs": null,
+   "narrationStartedAtMs": null,
+   "firstReadableAtMs": null,
+   "firstReadableSource": null,
+   "firstAcceptedAtMs": null
+  },
+  "semanticCalls": [
+   {
+    "task": "action",
+    "key": "lu",
+    "ms": 6,
+    "fallback": false,
+    "raw": "",
+    "value": {
+     "kind": "act",
+     "text": "我沿着服务巷的墙根往器材棚方向走，脚步放轻，注意前面的门口。",
+     "structured": {
+      "category": "other",
+      "actorId": "lu",
+      "targetIds": [],
+      "itemIds": [
+       "hatch_cover"
+      ],
+      "destination": null,
+      "conditions": [],
+      "subActions": [
+       {
+        "id": "sa1",
+        "text": "我沿着服务巷的墙根往器材棚方向走，脚步放轻，注意前面的门口。",
+        "category": "other",
+        "targetIds": [],
+        "itemIds": [
+         "hatch_cover"
+        ],
+        "destination": null,
+        "order": 1,
+        "dependsOn": []
+       }
+      ]
+     }
+    },
+    "issues": [
+     "protagonist_command"
+    ],
+    "error": null,
+    "promptChars": null,
+    "source": "program",
+    "attempts": 0,
+    "stages": null,
+    "stageMs": null,
+    "scope": null,
+    "attempt": false
+   },
+   {
+    "task": "targets",
+    "key": "lu",
+    "ms": 3,
+    "fallback": false,
+    "raw": "",
+    "value": {
+     "targets": []
+    },
+    "issues": [
+     "micro_targets",
+     "anaphora_present",
+     "empty_targets"
+    ],
+    "error": null,
+    "promptChars": null,
+    "source": "program",
+    "attempts": 0,
+    "stages": null,
+    "stageMs": null,
+    "scope": null,
+    "attempt": false
+   },
+   {
+    "task": "results",
+    "key": "group_5",
+    "ms": 1550,
+    "fallback": false,
+    "raw": "",
+    "value": null,
+    "issues": [],
+    "error": null,
+    "promptChars": 0,
+    "source": "micro",
+    "attempts": null,
+    "stages": null,
+    "stageMs": null,
+    "scope": null,
+    "attempt": false
+   }
+  ],
+  "actions": [
+   {
+    "task": "action",
+    "key": "lu",
+    "ms": 6,
+    "fallback": false,
+    "error": null,
+    "source": "program",
+    "issues": [
+     "protagonist_command"
+    ],
+    "recordKind": "result",
+    "raw": "",
+    "value": {
+     "kind": "act",
+     "text": "我沿着服务巷的墙根往器材棚方向走，脚步放轻，注意前面的门口。",
+     "structured": {
+      "category": "other",
+      "actorId": "lu",
+      "targetIds": [],
+      "itemIds": [
+       "hatch_cover"
+      ],
+      "destination": null,
+      "conditions": [],
+      "subActions": [
+       {
+        "id": "sa1",
+        "text": "我沿着服务巷的墙根往器材棚方向走，脚步放轻，注意前面的门口。",
+        "category": "other",
+        "targetIds": [],
+        "itemIds": [
+         "hatch_cover"
+        ],
+        "destination": null,
+        "order": 1,
+        "dependsOn": []
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "issueDetails": []
+   },
+   {
+    "task": "targets",
+    "key": "lu",
+    "ms": 3,
+    "fallback": false,
+    "error": null,
+    "source": "program",
+    "issues": [
+     "micro_targets",
+     "anaphora_present",
+     "empty_targets"
+    ],
+    "recordKind": "result",
+    "raw": "",
+    "value": {
+     "targets": []
+    },
+    "calls": [],
+    "issueDetails": []
+   }
+  ],
+  "microStats": [
+   {
+    "port": "targets",
+    "source": "rules",
+    "buildMs": 0.3599998950958252,
+    "tokenizeMs": 0,
+    "inferMs": 0,
+    "loadMs": 0,
+    "calls": 0
+   },
+   {
+    "port": "results",
+    "members": 1,
+    "inferences": 1,
+    "ms": 1542,
+    "loadMs": 1395,
+    "source": "micro"
+   }
+  ],
+  "semanticPrompts": [
+   {
+    "at": 1795962253552,
+    "prompt": "你是中文跑团游戏的位置结算器。只输出 JSON。\n实体：路明非（id=lu）当前：lane/slot_wall\n本组事实：路明非沿着服务巷的墙根往器材棚方向走，脚步放轻，注意前面的门口。（只完成一部分）\n只判断这个实体本轮是否改变位置。没有变化输出 {\"changes\":[]}；有变化输出 {\"changes\":[{\"entityId\":\"lu\",\"containerId\":\"地点id\"}]}，进入槽位再加 \"slotId\"（必须是该地点的槽位 id）。不要新增实体。\n地点：campus=卡塞尔学院演习区；west=西侧器材区；lane=西侧服务巷；shed=器材棚；cage=器材笼内；yard=中央庭院；fountain=停水喷泉池；west_arcade=西回廊；east_arcade=东回廊；bridge=跨溪小桥；tower=钟楼；foyer=钟楼门厅；lower_stairs=钟楼下层楼梯；landing=钟楼二层平台；bell_room=值钟间；upper_stairs=钟楼上层楼梯；top=钟楼顶层；balcony=钟楼旗台外廊；red_rally=红方集结点；blue_rally=蓝方集结点；tunnel=地下检修通道；hatch=服务巷检修口；annex=医护附楼；aid=演习医护处置室；rest=医护休息区；control=演习观察席\n相关槽位：\n- shed 槽位：slot_counter=领用台前，slot_cage=器材笼外"
+   }
+  ]
+ },
+ "error": null,
+ "arm": {
+  "candidate": "instruct",
+  "mode": null,
+  "shape": null,
+  "offscreenPolicy": "judge",
+  "narrationModel": "qwen3-1.7b-narr-v3",
+  "narrationFile": "/models/qwen3-1.7b-narr-v3-Q4_K_M.gguf",
+  "semanticCtx": 8192,
+  "kv": "q8_0",
+  "nBatch": null,
+  "narrationBytes": 1107408832,
+  "narrationSha256": "4fe07e5839bec84c6430367d69c3518e969fafd32e0fb4353eb1f84e39173bcc",
+  "narrationTemperature": null,
+  "narrationFewShot": null,
+  "narrationProjection": null,
+  "schedHandback": null,
+  "settlementUnknownRule": null,
+  "compactSettlement": null,
+  "settlementUnknownExample": null,
+  "strictKnownEntities": true,
+  "runtime": "wllama",
+  "webllmModel": null,
+  "webllmLocal": false,
+  "webllmCache": "indexeddb",
+  "micro": true,
+  "microContinuation": "heads",
+  "microReaction": true,
+  "microTaskVerifier": false,
+  "taskVerifier": "llm",
+  "taskProposer": "micro",
+  "semanticArm": null
+ },
+ "turnCount": 1,
+ "stateDigest": null,
+ "narration": "路明非还站在西侧服务巷里，脚没有往巷口方向迈。\n\n巷口的黄黑绳已经放下，往演习区去，鞋底先触到地面。\n\n诺诺也在巷子里，短枪的枪口压着地面。",
+ "narrationStatus": "已接受",
+ "bodyText": "龙族 · 自由一日\n全部在浏览器本地运行 · 服务器只负责存档\n重新生成当前正文\n暂停\n重新开始\n本轮正文\n\n时间点 point_round_3_1\n\n已接受\n已写入 · 31.7 秒 · 66 字\n\n本轮正文已生成，共 66 字。\n\n路明非还站在西侧服务巷里，脚没有往巷口方向迈。\n\n巷口的黄黑绳已经放下，往演习区去，鞋底先触到地面。\n\n诺诺也在巷子里，短枪的枪口压着地面。\n\n2009-10-17 15:20 · 西侧服务巷\n本地世界已就绪。取消本轮\n你：我沿着服务巷的墙根往器材棚方向走，脚步放轻，注意前面的门口。 · 正文完成 31.7s（原样显示，未经核对） · 正文出现 23.3s\n路明非还站在西侧服务巷里，脚没有往巷口方向迈。\n\n巷口的黄黑绳已经放下，往演习区去，鞋底先触到地面。\n\n诺诺也在巷子里，短枪的枪口压着地面。\n模型正文（原样显示，未做内容核对）\nCtrl/⌘ + Enter 提交 · 模型只读取已结算状态\n结算中…\n路明非\n精神值：43\n地点：西侧服务巷\n在附近\n诺诺\n当前任务\n在自由一日结束前作出自己的参赛选择，并完成一次能由在场人确认的有效行动后安全离场\n向诺诺问清当前红蓝两方局势和自己是否可以保持中立\n在进入交火区前拿到可用的护目镜与演习装备\n把胸前护目镜戴好并确认镜片没有裂纹\n在庭院正路、西回廊和地下检修通道之间选择一条有掩护的路线\n历史时间点\n0 个\n\n只列出已经提交的时间点。正文缺失或失败时，可以请求重新生成。\n\n本局还没有已提交的时间点。\n\n本地存档\n每次完整结算后写入浏览器 IndexedDB；刷新页面会恢复。中途刷新会回到上一次完整结算。\n已行动：1 次\n本地进度\n已保存\n保存位置\n这台设备的浏览器\n最近保存\n22:24:15\n进度同步\n离线等待\n立即同步\n\n同步连接尚未恢复",
+ "totalMs": 66781
+}

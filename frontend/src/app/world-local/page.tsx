@@ -68,6 +68,12 @@ const NARRATION_MODELS = {
     url: '/models/qwen3-1.7b-narr-lora-Q4_K_M.gguf', bytes: 1_107_408_768, contextSize: 2048,
     sha256: '82e513db5f76c8008fd90c3a67ffa4fe7f88de0d01b8969b78aaae704acf525a',
   },
+  // Research arm: Qwen3-1.7B LoRA trained on 705 verified fact->prose rows
+  // (v3 data, 2026-11-29). Blind panel: fact 3.25, permission 4.04 vs 0.6B 2.33/3.00.
+  'qwen3-1.7b-narr-v3': {
+    url: '/models/qwen3-1.7b-narr-v3-Q4_K_M.gguf', bytes: 1_107_408_832, contextSize: 2048,
+    sha256: '4fe07e5839bec84c6430367d69c3518e969fafd32e0fb4353eb1f84e39173bcc',
+  },
   // Evaluation arm: a 1.5B checkpoint trained on the page narration format
   // (page-v3, local build 2026-11-10). Not a product default.
   'qwen15b-page-v3': {

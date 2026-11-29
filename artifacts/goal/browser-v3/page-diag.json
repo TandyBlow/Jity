@@ -1,0 +1,97 @@
+{
+ "url": "http://127.0.0.1:3179/world-local?narrationModel=qwen3-1.7b-narr-v3&narrationCandidate=instruct&semanticCtx=8192",
+ "events": [
+  {
+   "at": 1045,
+   "t": "console",
+   "level": "info",
+   "msg": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+  },
+  {
+   "at": 2034,
+   "t": "console",
+   "level": "warning",
+   "msg": "The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"
+  },
+  {
+   "at": 2034,
+   "t": "console",
+   "level": "error",
+   "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+   "at": 2112,
+   "t": "console",
+   "level": "info",
+   "msg": "[world-local] gpu probe {\"hasGpu\":true,\"jspi\":true,\"adapter\":{\"vendor\":\"intel\",\"architecture\":\"gen-12lp\",\"device\":\"\",\"description\":\"\"},\"device\":true,\"features\":[\"depth32float-stencil8\",\"rg11b10ufloat-renderable\",\"texture-formats-tier1\",\"bgra8unorm-storage\",\"texture-compression-bc\",\"dual-source-blend"
+  },
+  {
+   "at": 2124,
+   "t": "reqfail",
+   "url": "http://127.0.0.1:8000/local-progress/worlds/world_dragon_raja_free_day/head",
+   "err": "net::ERR_CONNECTION_REFUSED"
+  },
+  {
+   "at": 2124,
+   "t": "console",
+   "level": "error",
+   "msg": "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  },
+  {
+   "at": 11109,
+   "t": "console",
+   "level": "log",
+   "msg": "ggml_webgpu: adapter_info: vendor_id: 0 | vendor: intel | architecture: gen-12lp | device_id: 0 | name:  | device_desc: "
+  },
+  {
+   "at": 11992,
+   "t": "console",
+   "level": "warning",
+   "msg": "load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden"
+  },
+  {
+   "at": 32764,
+   "t": "console",
+   "level": "info",
+   "msg": "[world-local task] narration point_root_world_dragon_raja_free_day 30579ms fallback=false "
+  }
+ ],
+ "phase": {
+  "phase": "ready",
+  "arm": {
+   "candidate": "instruct",
+   "mode": null,
+   "shape": null,
+   "offscreenPolicy": "judge",
+   "narrationModel": "qwen3-1.7b-narr-v3",
+   "narrationFile": "/models/qwen3-1.7b-narr-v3-Q4_K_M.gguf",
+   "semanticCtx": 8192,
+   "kv": "q8_0",
+   "nBatch": null,
+   "narrationBytes": 1107408832,
+   "narrationSha256": "4fe07e5839bec84c6430367d69c3518e969fafd32e0fb4353eb1f84e39173bcc",
+   "narrationTemperature": null,
+   "narrationFewShot": null,
+   "narrationProjection": null,
+   "schedHandback": null,
+   "settlementUnknownRule": null,
+   "compactSettlement": null,
+   "settlementUnknownExample": null,
+   "strictKnownEntities": true,
+   "runtime": "wllama",
+   "webllmModel": null,
+   "webllmLocal": false,
+   "webllmCache": "indexeddb",
+   "micro": true,
+   "microContinuation": "heads",
+   "microReaction": true,
+   "microTaskVerifier": false,
+   "taskVerifier": "llm",
+   "taskProposer": "micro",
+   "semanticArm": null
+  },
+  "iso": true
+ },
+ "text": "龙族 · 自由一日\n全部在浏览器本地运行 · 服务器只负责存档\n重新生成当前正文\n暂停\n重新开始\n— · —\n正在加载本地模型（Qwen3-0.6B + qwen3-1.7b-narr-v3）…\n等待输入…\nCtrl/⌘ + Enter 提交 · 模型只读取已结算状态\n行动\n路明非\n精神值：—\n地点：—\n在附近\n没有别人\n当前任务\n历史时间点\n0 个\n\n只列出已经提交的时间点。正文缺失或失败时，可以请求重新生成。\n\n本局还没有已提交的时间点。\n\n本地存档\n每次完整结算后写入浏览器 IndexedDB；刷新页面会恢复。中途刷新会回到上一次完整结算。\n已行动：0 次\n本地进度\n尚未写入存档\n保存位置\n这台设备的浏览器\n进度同步\n仅本机保存\n立即同步",
+ "totalMs": 38944
+}
