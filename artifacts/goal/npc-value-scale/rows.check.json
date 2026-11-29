@@ -1,0 +1,12 @@
+{
+ "rows": 80,
+ "candidates": 240,
+ "realChosen": 10,
+ "reasonable1": 80,
+ "splits": {
+  "test": 17,
+  "train": 63
+ },
+ "problemCount": 0,
+ "problems": []
+}

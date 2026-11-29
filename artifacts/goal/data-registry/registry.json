@@ -650,6 +650,17 @@
    "note": "40 real-action sets/120 candidates; real chosen 18/40; blind best 16/20, worst 20/20"
   },
   {
+   "name": "npc-value-scale-sets",
+   "path": "artifacts/goal/npc-value-scale/rows.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "train 63 / test 17 (grouped by source file)",
+   "rows": 80,
+   "bytes": 128108,
+   "sha256": "a7eab5bccb336b9887408ffaa3e47990179ea1556172538b995e3ac59dbb5f20",
+   "note": "80 real-action sets/240 candidates; real chosen 10/80; scale-only held-out 0.882; blind best 11/12, worst 12/12"
+  },
+  {
    "name": "new-scene-narration",
    "path": "artifacts/goal/new-scene-narration/rows.jsonl",
    "task": "narration",
@@ -1121,6 +1132,10 @@
   {
    "check": "T65 real NPC sets / candidates / real chosen",
    "result": "40/120/18"
+  },
+  {
+   "check": "T70 scaled NPC sets / candidates / real chosen",
+   "result": "80/240/10"
   },
   {
    "check": "T66 new-scene rows / worlds / total chars",

@@ -1,0 +1,48 @@
+{
+ "minRows": 70,
+ "maxRows": 90,
+ "idPrefix": "nvs-",
+ "fields": {
+  "id": "str",
+  "world": "str",
+  "actorName": "str",
+  "actorId": "str",
+  "goal": "str",
+  "context": "str",
+  "realAction": "str",
+  "sourceFile": "str",
+  "candidates": "list",
+  "candidates[].action": "str",
+  "candidates[].reasonable": "int",
+  "candidates[].executable": "int",
+  "candidates[].taskGain": "int",
+  "candidates[].risk": "int",
+  "candidates[].reason": "str",
+  "choice": "str",
+  "choiceReason": "str",
+  "source": "str"
+ },
+ "ranges": {
+  "candidates[].reasonable": [
+   1,
+   5
+  ],
+  "candidates[].executable": [
+   1,
+   5
+  ],
+  "candidates[].taskGain": [
+   1,
+   5
+  ],
+  "candidates[].risk": [
+   1,
+   5
+  ]
+ },
+ "split": {
+  "field": "split",
+  "train": 0.7,
+  "group": "sourceFile"
+ }
+}

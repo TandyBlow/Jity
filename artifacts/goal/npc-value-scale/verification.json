@@ -1,0 +1,26 @@
+{
+ "rows": 80,
+ "candidates": 240,
+ "realChosen": 10,
+ "sample": 12,
+ "best": 11,
+ "worst": 12,
+ "bestDisagreement": [
+  "nvs-043"
+ ],
+ "probe": {
+  "baseOnly": {
+   "scaleTest": 0.412,
+   "baseTest": 0.762
+  },
+  "basePlusScale": {
+   "scaleTest": 0.765,
+   "baseTest": 0.714
+  },
+  "scaleOnly": {
+   "scaleTest": 0.882,
+   "baseTest": 0.333
+  }
+ },
+ "method": "12 sets by sha256(id); fresh assistant; candidate order shuffled; best/worst"
+}

@@ -1,0 +1,36 @@
+{
+ "baseOnly": {
+  "scaleTest": [
+   0.412,
+   17
+  ],
+  "baseTest": [
+   0.762,
+   21
+  ],
+  "trainSets": 79
+ },
+ "basePlusScale": {
+  "scaleTest": [
+   0.765,
+   17
+  ],
+  "baseTest": [
+   0.714,
+   21
+  ],
+  "trainSets": 142
+ },
+ "scaleOnly": {
+  "scaleTest": [
+   0.882,
+   17
+  ],
+  "baseTest": [
+   0.333,
+   21
+  ],
+  "trainSets": 63
+ },
+ "note": "top-1 choice accuracy; scale 80 sets split by source file; base 79 train/21 test."
+}
