@@ -1,0 +1,26 @@
+{
+ "minRows": 110,
+ "maxRows": 130,
+ "idPrefix": "dgc-",
+ "fields": {
+  "id": "str",
+  "world": "str",
+  "scenario": "str",
+  "input": "str",
+  "condition": "dict",
+  "condition.personality": "str",
+  "condition.sanity": "str",
+  "condition.tasks": "str",
+  "condition.knowledge": "str",
+  "condition.experience": "str",
+  "decision": "str",
+  "reason": "str",
+  "affectedGoal": "str",
+  "role": "str"
+ },
+ "enums": {
+  "world": ["space", "siege", "rig"],
+  "decision": ["accept", "adjust", "hesitate", "refuse", "delay"],
+  "role": ["test-only"]
+ }
+}

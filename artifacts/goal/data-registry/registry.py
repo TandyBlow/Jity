@@ -132,6 +132,8 @@ ENTRIES = [
      'train 31 / test 9 (grouped by source file)', '40 real-action sets/120 candidates; real chosen 18/40; blind best 16/20, worst 20/20'),
     ('new-scene-narration', 'artifacts/goal/new-scene-narration/rows.jsonl', 'narration', 'new-3worlds',
      'train-only; never eval', '45 points, 3 new worlds, 86-94 chars; checker 24/45 result_unbound; blind 15/15 after fixes'),
+    ('decision-grid-crossworld-rows', 'artifacts/goal/decision-grid-crossworld/rows.jsonl', 'semantic', 'crossworld-3',
+     'test-only; never train', '120 rows, 3 worlds x 8 scenarios x 5 conditions; T49-train transfer input-only 0.20 vs text+condition 0.458'),
     ('decision-grid-rows', 'artifacts/goal/decision-grid/rows.jsonl', 'semantic', 'general-zh',
      'train 95 / test 25 (grouped by scenario)', '24 scenarios x 5 conditions; all five decisions per scenario'),
     ('narration-planning-rows', 'artifacts/goal/narration-planning/rows.jsonl', 'narration', 'general-zh',
@@ -347,6 +349,8 @@ def main():
                                             encoding='utf8') if l.strip()]
     ns_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/new-scene-narration/rows.jsonl',
                                            encoding='utf8') if l.strip()]
+    dgc_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/decision-grid-crossworld/rows.jsonl',
+                                            encoding='utf8') if l.strip()]
     nc_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-runtime-ctx/rows.jsonl',
                                            encoding='utf8') if l.strip()]
     rp_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/prose-runtime-matched/rows.jsonl',
@@ -489,6 +493,9 @@ def main():
         {'check': 'T66 new-scene rows / worlds / total chars',
          'result': f'{len(ns_rows)}/{len({r["world"] for r in ns_rows})}/'
                    f'{sum(len(r["tgt"]) for r in ns_rows)}'},
+        {'check': 'T68 crossworld decisions / worlds / scenarios / rows',
+         'result': f'{len(dgc_rows)}/{len({r["world"] for r in dgc_rows})}/'
+                   f'{len({r["scenario"] for r in dgc_rows})}/{len(dgc_rows)}'},
         {'check': 'T61 runtime cross-turn rows / sessions / test rows',
          'result': f'{len(nc_rows)}/{len({r["session"] for r in nc_rows})}/'
                    f'{sum(1 for r in nc_rows if r["split"] == "test")}'},

@@ -1,0 +1,27 @@
+{
+ "rows": 120,
+ "sample": 12,
+ "agree": 9,
+ "disagreements": [
+  "dgc-siege-002",
+  "dgc-siege-027",
+  "dgc-space-037"
+ ],
+ "pattern": "all three are adjust vs refuse (boundary noise)",
+ "transfer": {
+  "inputOnly": {
+   "acc": 0.2,
+   "f1": 0.067
+  },
+  "textPlusCondition": {
+   "acc": 0.458,
+   "f1": 0.465
+  },
+  "perWorld": {
+   "space": 0.5,
+   "siege": 0.45,
+   "rig": 0.425
+  }
+ },
+ "method": "12 rows by sha256(id); fresh assistant; input+condition only"
+}

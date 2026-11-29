@@ -1,0 +1,35 @@
+{
+ "trainRows": 95,
+ "testRows": 120,
+ "testDecisions": {
+  "adjust": 24,
+  "accept": 24,
+  "hesitate": 24,
+  "delay": 24,
+  "refuse": 24
+ },
+ "inputOnly": {
+  "acc": 0.2,
+  "f1macro": 0.067,
+  "pred": {
+   "accept": 120
+  },
+  "space": 0.2,
+  "siege": 0.2,
+  "rig": 0.2
+ },
+ "textPlusCondition": {
+  "acc": 0.458,
+  "f1macro": 0.465,
+  "pred": {
+   "adjust": 32,
+   "accept": 26,
+   "refuse": 19,
+   "hesitate": 11,
+   "delay": 32
+  },
+  "space": 0.5,
+  "siege": 0.45,
+  "rig": 0.425
+ }
+}

@@ -661,6 +661,17 @@
    "note": "45 points, 3 new worlds, 86-94 chars; checker 24/45 result_unbound; blind 15/15 after fixes"
   },
   {
+   "name": "decision-grid-crossworld-rows",
+   "path": "artifacts/goal/decision-grid-crossworld/rows.jsonl",
+   "task": "semantic",
+   "world": "crossworld-3",
+   "split": "test-only; never train",
+   "rows": 120,
+   "bytes": 73648,
+   "sha256": "d5b9b7d52d5562ede54e97623757a086aa2262bb0430a49cbb7a452216cdfdd3",
+   "note": "120 rows, 3 worlds x 8 scenarios x 5 conditions; T49-train transfer input-only 0.20 vs text+condition 0.458"
+  },
+  {
    "name": "decision-grid-rows",
    "path": "artifacts/goal/decision-grid/rows.jsonl",
    "task": "semantic",
@@ -1103,6 +1114,10 @@
   {
    "check": "T66 new-scene rows / worlds / total chars",
    "result": "45/3/3993"
+  },
+  {
+   "check": "T68 crossworld decisions / worlds / scenarios / rows",
+   "result": "120/3/24/120"
   },
   {
    "check": "T61 runtime cross-turn rows / sessions / test rows",

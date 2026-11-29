@@ -1,0 +1,18 @@
+{
+ "rows": 120,
+ "worlds": {
+  "siege": 40,
+  "rig": 40,
+  "space": 40
+ },
+ "scenarios": 24,
+ "decisions": {
+  "adjust": 24,
+  "accept": 24,
+  "hesitate": 24,
+  "delay": 24,
+  "refuse": 24
+ },
+ "problemCount": 0,
+ "problems": []
+}

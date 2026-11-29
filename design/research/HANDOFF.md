@@ -22,6 +22,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Personality | `personality-corpus/` + `personality-contract/` + `personality-persistence/` | T29 84 guard rows (11 valid); T39 24 persistence/replace/remove/recovery sequences with a state-machine validator. |
 | Sanity | `sanity-teacher/` + `sanity-recalc/` + `sanity-contract-v2/` + `sanity-policy/` + `sanity-real-s35/` + `sanity-runtime/` | S35 allows independent sanity. Real old recalcs 257 (T21); 24 real S35 transitions, +1/-2 only (T34); teacher 20/33 (T22); probe 6.17 vs 9.50 (T24); v2 contract 66/198 (T30); 48-row design-range policy seed (T31, not validated); T60 runtime projection 33 real recalc contexts, independent 1/33 update (-2, test-scenario), training view 0 positives — baseline/calibration only. T25 legacy. |
 | Cross-world psyche (T64) | `artifacts/goal/psyche-crossworld/` | 60 test-only rows in 3 new worlds (lighthouse/railway/desert); T56-train transfer: text-only 0.467/0.412 vs text+eventType 0.733/0.767; blind update 20/20, eventType 19/20, delta ±2 17/20. |
+| Cross-world decisions (T68) | `artifacts/goal/decision-grid-crossworld/` | 120 test-only rows in 3 new worlds (space/siege/rig); T49-train transfer input-only 0.200/0.067 vs text+condition 0.458/0.465; per world 0.50/0.45/0.425. Free-text conditions transfer far worse than T64's discrete eventType. |
 
 ## For the narration lane
 
@@ -89,6 +90,10 @@ modified. Each item names the code, the evidence, and the acceptance check.
 - **New-scene narration** (T66): `new-scene-narration/` — 45 train-only points in 3 new
   worlds, targets 86–94 chars in product `src` format; consumer checker 24/45
   `result_unbound` (cue vocabulary, not fact defects); blind 15/15 after fixes.
+- **Cross-world decisions** (T68): `decision-grid-crossworld/` — 120 test-only rows in 3
+  new worlds (space/siege/rig); T49-train transfer input-only 0.200/0.067 vs
+  text+condition 0.458/0.465 (per world 0.50/0.45/0.425). Free-text conditions transfer
+  far worse than T64's discrete eventType.
 - **Scale/source result** (4B source = clean run 283264; 283263 file damaged):
   53 rows harbor 0.891/13-16, snow 0.861/7-8; +assistant45
   0.859/16-16, 0.940/8-8; +4B45 0.829/9-16, 0.913/7-8; mixed 138 0.854/15-16, 0.925/7-8;
