@@ -25,5 +25,6 @@ Date: 2026-11-29.
 | Target recognition corpus | done | T14: 113 unique from 1,360 (91.7% dup); model 64/program 46; 19 test-scenario; 5 shared actions 5/5 agree. |
 | Subtask generation corpus | done | T15: 71 unique from 328; 50/71 action-like (70.4%), 43 parent missing, 4 test-scenario; failure/guard data. |
 | Personality/sanity corpus | done (partial) | T16: 29 unique personality changes, 18 clean; 6 prompt echoes, 5 knowledge-like; sanity 0, supersedes 0. |
+| Sanity channel | blocked (no data) | T17: 186 files, 14 characters, 0 sanity changes; need a stress-scenario run before any corpus. |
 | NPC action text realization (semantic S19, issue 1) | pilot + real corpus | T04 hand seed (39 texts); T12 real corpus (251 clean, 166 structured) but only 258 unique from 8,946 rows. Candidate space must change; pair real distribution with hand tail. |
 | Action-scorer value ratings (semantic S19, next step) | blocked (human) | Human 1-5 ratings on real 0.6B NPC actions; needs the user/independent rater. |

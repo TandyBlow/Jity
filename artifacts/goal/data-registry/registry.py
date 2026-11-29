@@ -57,6 +57,8 @@ ENTRIES = [
      'failure/hard-negative', '71 unique added subtasks; 50 action-like goals; 4 test-scenario'),
     ('personality-corpus', 'artifacts/goal/personality-corpus/personality-corpus.jsonl', 'semantic', 'dragon',
      'eval/seed; 18 clean', '29 unique personality changes; 6 prompt echoes, 5 knowledge-like; sanity absent'),
+    ('sanity-audit', 'artifacts/goal/sanity-audit/sanity-audit.json', 'semantic', 'dragon',
+     'audit', '0 sanity changes in 186 evidence files; duty unexercised'),
 ]
 
 
@@ -130,6 +132,7 @@ def main():
                                                    encoding='utf8') if l.strip()]
     personality_test = sum(1 for r in personality_rows if r.get('split') == 'test-scenario')
     personality_clean = sum(1 for r in personality_rows if not r.get('promptLike') and not r.get('knowledgeLike'))
+    sanity = json.load(open(ROOT / 'artifacts/goal/sanity-audit/sanity-audit.json', encoding='utf8'))
     checks = [
         {'check': 'real-semantic test ids in existence training data', 'result': f'{len(test_ids & ex_ids)}/{len(test_ids)}'},
         {'check': 'real-semantic train ids in existence data', 'result': f'{len(train_ids & ex_ids)}/{len(train_ids)}'},
@@ -146,6 +149,7 @@ def main():
         {'check': 'T14 test-scenario target rows (must be excluded from training)', 'result': f'{target_test}/{len(target_rows)}'},
         {'check': 'T15 test-scenario subtask rows (must be excluded from training)', 'result': f'{subtask_test}/{len(subtask_rows)}'},
         {'check': 'T16 test-scenario personality rows / clean unique', 'result': f'{personality_test}/{len(personality_rows)}; clean {personality_clean}'},
+        {'check': 'T17 sanity change events in evidence', 'result': f"{sanity['changeEvents'] or 0}"},
     ]
     out = {'datasets': entries, 'checks': checks}
     (HERE / 'registry.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')

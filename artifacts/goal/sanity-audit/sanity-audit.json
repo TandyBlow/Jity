@@ -1,0 +1,69 @@
+{
+ "evidenceFiles": 186,
+ "characters": 14,
+ "distinctValues": {
+  "lu": [
+   "43"
+  ],
+  "nono": [
+   "58"
+  ],
+  "fingel": [
+   "51"
+  ],
+  "chu": [
+   "72"
+  ],
+  "caesar": [
+   "76"
+  ],
+  "su": [
+   "67"
+  ],
+  "lin": [
+   "29"
+  ],
+  "tang": [
+   "38"
+  ],
+  "zhou": [
+   "46"
+  ],
+  "qin": [
+   "61"
+  ],
+  "doctor": [
+   "81"
+  ],
+  "shen": [
+   "41"
+  ],
+  "tomiyama": [
+   "79"
+  ],
+  "manstein": [
+   "84"
+  ]
+ },
+ "distinctCounts": {
+  "lu": 1,
+  "nono": 1,
+  "fingel": 1,
+  "chu": 1,
+  "caesar": 1,
+  "su": 1,
+  "lin": 1,
+  "tang": 1,
+  "zhou": 1,
+  "qin": 1,
+  "doctor": 1,
+  "shen": 1,
+  "tomiyama": 1,
+  "manstein": 1
+ },
+ "changeEvents": {},
+ "beforeAfterLuTurns": 643,
+ "placeholderTransitions": 1,
+ "changeExamples": [],
+ "conclusion": "sanity is static in the recorded runs; no sanity corpus can be built from them"
+}

@@ -252,6 +252,17 @@
    "bytes": 8926,
    "sha256": "1ede076bc71b8258230fe579bf5342cd005c07e34298131fe561d1044c3c807a",
    "note": "29 unique personality changes; 6 prompt echoes, 5 knowledge-like; sanity absent"
+  },
+  {
+   "name": "sanity-audit",
+   "path": "artifacts/goal/sanity-audit/sanity-audit.json",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "audit",
+   "rows": 1,
+   "bytes": 905,
+   "sha256": "0d0cb896a6ef777a5579a77110e2f4a3fbf1c8b288b25c83597c17d6ea5892f0",
+   "note": "0 sanity changes in 186 evidence files; duty unexercised"
   }
  ],
  "checks": [
@@ -314,6 +325,10 @@
   {
    "check": "T16 test-scenario personality rows / clean unique",
    "result": "6/29; clean 18"
+  },
+  {
+   "check": "T17 sanity change events in evidence",
+   "result": "0"
   }
  ]
 }
