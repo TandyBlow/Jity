@@ -169,7 +169,8 @@ verify-turns20-pi.json,verify-all-evidence.json,verify-holdout-v1d.json,perf-rep
   `artifacts/goal/platform/n27-audit/`。
 - **S12 语义 micro-only**：20/20、0 语义 LLM、只请求 1.7B、语义阶段 2.78 s/回合、
   控制权 20/20 ≤60 s；叙事仍是 1.7B。见 `n27-audit/s12.json`。
-- **数据校验**：`data-validation.json` 仍 6 处 malformed（两份旧 report + 4 份 HF config）、
-  84 个 >5 MB 跟踪文件、222 组重复内容；本轮新增文件无 malformed/大文件命中。
+- **数据校验**：两份旧 scenario report 已拆成合法 `.json` + `.turns.txt`，malformed 从 6 降到
+  **4**（只剩 4 份 HF config），校验整体不再 fail；84 个 >5 MB 跟踪文件、223 组重复内容
+  仍是 warn；本轮新增文件无 malformed/大文件命中。
 - **未闭合**：多事实标签、S13 六条输入的机器可读断言与结果、真机、移动 60 s、
   自建冻结 3180 首回合挂起、叙事/语义全系统无 LLM 的联合验收。

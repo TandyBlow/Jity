@@ -1,7 +1,7 @@
 {
  "schema": "jity-data-index/1",
- "generatedAt": "2026-11-28T23:46:39.140218+00:00",
- "headCommit": "909873dd6e6a53c4396845133582e9aa5335b885",
+ "generatedAt": "2026-11-29T00:01:37.905899+00:00",
+ "headCommit": "656fdc4bcd696ee06eb198f6a1de1f7e75217b48",
  "roots": [
   "artifacts/goal",
   "experiments",
@@ -13,18 +13,18 @@
   "maxHashMB": 64
  },
  "summary": {
-  "fileCount": 5298,
-  "totalBytes": 7257080424,
-  "tracked": 3640,
-  "dirty": 18,
-  "hashed": 5272,
-  "parseErrors": 6,
+  "fileCount": 5311,
+  "totalBytes": 7264402045,
+  "tracked": 3645,
+  "dirty": 20,
+  "hashed": 5285,
+  "parseErrors": 4,
   "byExt": {
-   ".json": 1528,
+   ".json": 1537,
    "(none)": 1089,
    ".py": 882,
-   ".jsonl": 638,
-   ".txt": 350,
+   ".jsonl": 640,
+   ".txt": 352,
    ".md": 253,
    ".log": 190,
    ".old": 79,
@@ -47,7 +47,7 @@
    ".body": 8
   },
   "byRole": {
-   "data": 2911,
+   "data": 2920,
    "code": 980,
    "run-record": 429,
    "report": 253,
@@ -58,9 +58,9 @@
    "train": 29,
    "weights": 24,
    "input": 24,
-   "fixture": 22,
+   "fixture": 24,
+   "labels": 20,
    "dev": 19,
-   "labels": 18,
    "cache": 10
   },
   "byFamily": {
@@ -73,16 +73,16 @@
     "bytes": 1367092304
    },
    "platform": {
-    "files": 426,
-    "bytes": 614116418
+    "files": 433,
+    "bytes": 614355203
    },
    "narration": {
     "files": 199,
     "bytes": 577731313
    },
    "narration-rules": {
-    "files": 91,
-    "bytes": 549723289
+    "files": 95,
+    "bytes": 556708770
    },
    "semantics": {
     "files": 108,
@@ -93,8 +93,8 @@
     "bytes": 157164397
    },
    "product": {
-    "files": 33,
-    "bytes": 135019549
+    "files": 34,
+    "bytes": 135027414
    },
    "timing-runs": {
     "files": 12,
@@ -180,9 +180,9 @@
     "files": 14,
     "bytes": 119631
    },
-   "memory-baseline": {
-    "files": 18,
-    "bytes": 80178
+   "semantic-micro": {
+    "files": 1,
+    "bytes": 89490
    }
   },
   "largestFiles": [
@@ -40184,6 +40184,186 @@
    }
   },
   {
+   "path": "artifacts/goal/narration-rules/n27-sc01-pov-2026-11-28T2347-605b.json",
+   "family": "narration-rules",
+   "role": "data",
+   "ext": ".json",
+   "bytes": 1750026,
+   "mtime": "2026-11-28T23:48:44.848853+00:00",
+   "tracked": false,
+   "gitBlob": null,
+   "dirty": false,
+   "untracked": true,
+   "ignored": false,
+   "lastCommit": null,
+   "sha256": "9dc331190670a62b3d7d0a65e707bb4d3a6e867ab90144eba641aa1020d43a8c",
+   "format": {
+    "topType": "dict",
+    "topKeys": [
+     "runId",
+     "outFile",
+     "kind",
+     "intent",
+     "harness",
+     "status",
+     "startedAt",
+     "base",
+     "turnsFile",
+     "integration",
+     "productState",
+     "environment",
+     "modelRequests",
+     "readyMs",
+     "readyText",
+     "turns",
+     "failures",
+     "finishes",
+     "lease",
+     "freshReset",
+     "updatedAt",
+     "pageHttp",
+     "textareaVisible",
+     "productIdentity",
+     "jsHeapAtReady",
+     "arm",
+     "restored",
+     "models",
+     "priorProseLeaks",
+     "reload"
+    ],
+    "listLengths": {
+     "modelRequests": 2,
+     "turns": 1,
+     "turnFailures": 1,
+     "submissions": 1,
+     "failures": 0
+    },
+    "runId": "2026-11-28T2347-605b",
+    "kind": "09-product-acceptance",
+    "intent": "smoke"
+   }
+  },
+  {
+   "path": "artifacts/goal/narration-rules/n27-sc01-pov-2026-11-28T2349-0dc4.json",
+   "family": "narration-rules",
+   "role": "data",
+   "ext": ".json",
+   "bytes": 1749546,
+   "mtime": "2026-11-28T23:51:19.327609+00:00",
+   "tracked": false,
+   "gitBlob": null,
+   "dirty": false,
+   "untracked": true,
+   "ignored": false,
+   "lastCommit": null,
+   "sha256": "17a63f19ad0d9f358e3349324d62a15f2680b78feb82d7470e4aa1b7cfc6c5d9",
+   "format": {
+    "topType": "dict",
+    "topKeys": [
+     "runId",
+     "outFile",
+     "kind",
+     "intent",
+     "harness",
+     "status",
+     "startedAt",
+     "base",
+     "turnsFile",
+     "integration",
+     "productState",
+     "environment",
+     "modelRequests",
+     "readyMs",
+     "readyText",
+     "turns",
+     "failures",
+     "finishes",
+     "lease",
+     "freshReset",
+     "updatedAt",
+     "pageHttp",
+     "textareaVisible",
+     "productIdentity",
+     "jsHeapAtReady",
+     "arm",
+     "restored",
+     "models",
+     "priorProseLeaks",
+     "reload"
+    ],
+    "listLengths": {
+     "modelRequests": 2,
+     "turns": 1,
+     "turnFailures": 1,
+     "submissions": 1,
+     "failures": 0
+    },
+    "runId": "2026-11-28T2349-0dc4",
+    "kind": "09-product-acceptance",
+    "intent": "smoke"
+   }
+  },
+  {
+   "path": "artifacts/goal/narration-rules/n27-sc01-pov-2026-11-28T2355-0bce.json",
+   "family": "narration-rules",
+   "role": "data",
+   "ext": ".json",
+   "bytes": 1750352,
+   "mtime": "2026-11-28T23:57:07.870891+00:00",
+   "tracked": false,
+   "gitBlob": null,
+   "dirty": false,
+   "untracked": true,
+   "ignored": false,
+   "lastCommit": null,
+   "sha256": "d2b68ac8fcaf68710175d84b6da61fb70bad901083f12bc134a815e8226b07b3",
+   "format": {
+    "topType": "dict",
+    "topKeys": [
+     "runId",
+     "outFile",
+     "kind",
+     "intent",
+     "harness",
+     "status",
+     "startedAt",
+     "base",
+     "turnsFile",
+     "integration",
+     "productState",
+     "environment",
+     "modelRequests",
+     "readyMs",
+     "readyText",
+     "turns",
+     "failures",
+     "finishes",
+     "lease",
+     "freshReset",
+     "updatedAt",
+     "pageHttp",
+     "textareaVisible",
+     "productIdentity",
+     "jsHeapAtReady",
+     "arm",
+     "restored",
+     "models",
+     "priorProseLeaks",
+     "reload"
+    ],
+    "listLengths": {
+     "modelRequests": 2,
+     "turns": 1,
+     "submissions": 1,
+     "failures": 0,
+     "finishes": 0
+    },
+    "runId": "2026-11-28T2355-0bce",
+    "kind": "09-product-acceptance",
+    "intent": "smoke"
+   }
+  },
+  {
    "path": "artifacts/goal/narration-rules/n27-sc01-pov.json",
    "family": "narration-rules",
    "role": "data",
@@ -40239,6 +40419,66 @@
      "failures": 0
     },
     "runId": "2026-11-28T2343-7ce2",
+    "kind": "09-product-acceptance",
+    "intent": "smoke"
+   }
+  },
+  {
+   "path": "artifacts/goal/narration-rules/n27-sc01-pov2.json",
+   "family": "narration-rules",
+   "role": "data",
+   "ext": ".json",
+   "bytes": 1735557,
+   "mtime": "2026-11-29T00:01:08.483182+00:00",
+   "tracked": false,
+   "gitBlob": null,
+   "dirty": false,
+   "untracked": true,
+   "ignored": false,
+   "lastCommit": null,
+   "sha256": "1b20d5ea5aee87b1c4878d116af1ab0f867d499dbcadbf78e90c7136ad59b7b4",
+   "format": {
+    "topType": "dict",
+    "topKeys": [
+     "runId",
+     "outFile",
+     "kind",
+     "intent",
+     "harness",
+     "status",
+     "startedAt",
+     "base",
+     "turnsFile",
+     "integration",
+     "productState",
+     "environment",
+     "modelRequests",
+     "readyMs",
+     "readyText",
+     "turns",
+     "failures",
+     "finishes",
+     "lease",
+     "freshReset",
+     "updatedAt",
+     "pageHttp",
+     "textareaVisible",
+     "productIdentity",
+     "jsHeapAtReady",
+     "arm",
+     "restored",
+     "models",
+     "priorProseLeaks",
+     "reload"
+    ],
+    "listLengths": {
+     "modelRequests": 2,
+     "turns": 1,
+     "submissions": 1,
+     "failures": 0,
+     "finishes": 0
+    },
+    "runId": "2026-11-28T2359-dfb0",
     "kind": "09-product-acceptance",
     "intent": "smoke"
    }
@@ -49367,15 +49607,15 @@
    "family": "platform",
    "role": "data",
    "ext": ".json",
-   "bytes": 3266043,
-   "mtime": "2026-11-28T16:23:17.558196+00:00",
+   "bytes": 3364803,
+   "mtime": "2026-11-28T23:46:39.260431+00:00",
    "tracked": true,
-   "gitBlob": "4b7dac863e863cc7ad6d0a3bc0e46f65ee09c6b6",
+   "gitBlob": "97f479607a39e75cdda90a1cbb7f1fa7b4fa2c4e",
    "dirty": false,
    "untracked": false,
    "ignored": false,
-   "lastCommit": "c4cc355f78088e39bfacfc5f95657c300ac1f48d",
-   "sha256": "a059a8c74b2cb241fdb768683155e3a0c0d2bcd071e3568c8acbe19912bbf833",
+   "lastCommit": "d5420c8cf4ca58d9ad0f56c9d09db1e91e8d4950",
+   "sha256": "b3fc874763ef3c96b606b7c1ce38577b9cc416827abdb45ce8634c4711093615",
    "format": {
     "topType": "dict",
     "topKeys": [
@@ -49388,7 +49628,7 @@
      "files"
     ],
     "listLengths": {
-     "files": 5161,
+     "files": 5298,
      "roots": 4
     }
    }
@@ -49398,15 +49638,15 @@
    "family": "platform",
    "role": "data",
    "ext": ".json",
-   "bytes": 127580,
-   "mtime": "2026-11-28T16:23:18.515650+00:00",
+   "bytes": 128529,
+   "mtime": "2026-11-29T00:01:12.177593+00:00",
    "tracked": true,
-   "gitBlob": "907bf1fba62e770d6185c130ce56ec1abd290145",
+   "gitBlob": "e881f2acb766848aee0e39634a74212da48c6e20",
    "dirty": false,
    "untracked": false,
    "ignored": false,
-   "lastCommit": "c4cc355f78088e39bfacfc5f95657c300ac1f48d",
-   "sha256": "eb4f718b6db445eb1acc4b8c6780907277ee815799613d43e685bfae3f8dd6d7",
+   "lastCommit": "d5420c8cf4ca58d9ad0f56c9d09db1e91e8d4950",
+   "sha256": "ee7c698ee03fa572e370152a9dc916ad2740451d2d03795ce51a5a7b1f7adae7",
    "format": {
     "topType": "dict",
     "topKeys": [
@@ -50042,18 +50282,63 @@
    "family": "platform",
    "role": "fixture",
    "ext": ".json",
-   "bytes": 1400,
-   "mtime": "2026-11-28T15:05:46.679825+00:00",
+   "bytes": 597,
+   "mtime": "2026-11-29T00:00:46.568913+00:00",
    "tracked": true,
    "gitBlob": "0413947fff4885e01e7b8f0a32556e09a2905bb1",
-   "dirty": false,
+   "dirty": true,
    "untracked": false,
    "ignored": false,
    "lastCommit": "54be3f6a1f4ac9ac4a984662ed45fa32dd655cf5",
-   "sha256": "04a04daa377648c069766519882db90ac67d254a8856e73da93a9be76c08b64b",
+   "sha256": "f4f78d7fb2593687a86ea5d096f559febb0bda7222006fb76966e0bca7a25596",
    "format": {
-    "parseError": "Extra data (line 28)"
+    "topType": "dict",
+    "topKeys": [
+     "evidence",
+     "status",
+     "turns",
+     "runSuccess",
+     "stateAssertions",
+     "stateAssertionRate",
+     "taskAssertions",
+     "taskAccuracy",
+     "achievementChecks",
+     "achievementRate",
+     "missedAchievements",
+     "falseAchievements",
+     "uniqueExpectedTasks",
+     "uniqueAchievedTasks",
+     "uniqueMissedTasks",
+     "uniqueFalseTasks",
+     "uniqueAchievementRate",
+     "proseIssueTurns",
+     "proseIssues",
+     "meanWaitS",
+     "maxWaitS"
+    ],
+    "listLengths": {
+     "uniqueExpectedTasks": 1,
+     "uniqueAchievedTasks": 1,
+     "uniqueMissedTasks": 0,
+     "uniqueFalseTasks": 0
+    }
    }
+  },
+  {
+   "path": "artifacts/goal/platform/eval/rules8-scenario-report.turns.txt",
+   "family": "platform",
+   "role": "fixture",
+   "ext": ".txt",
+   "bytes": 803,
+   "mtime": "2026-11-29T00:00:46.570214+00:00",
+   "tracked": false,
+   "gitBlob": null,
+   "dirty": false,
+   "untracked": true,
+   "ignored": false,
+   "lastCommit": null,
+   "sha256": "7d4677aa97650d421efbe48da0a355875311645c5249efbfec54e9238c408b72",
+   "format": {}
   },
   {
    "path": "artifacts/goal/platform/eval/rules8-soak.json",
@@ -50143,18 +50428,63 @@
    "family": "platform",
    "role": "fixture",
    "ext": ".json",
-   "bytes": 1417,
-   "mtime": "2026-11-28T15:19:15.786574+00:00",
+   "bytes": 614,
+   "mtime": "2026-11-29T00:00:46.572831+00:00",
    "tracked": true,
    "gitBlob": "a61df52aa6935a40b9eb35762625b06528f163a8",
-   "dirty": false,
+   "dirty": true,
    "untracked": false,
    "ignored": false,
    "lastCommit": "9444528c01e3d36a58973c870403d0bf899e0119",
-   "sha256": "f8163367b56460243299d67faf607d616de9f42876b3fce38ad35d6befbf1f73",
+   "sha256": "9f730ca0fc1d5f87f1f75300387584c20dc8931efe4e4961e6193d0a18554ee8",
    "format": {
-    "parseError": "Extra data (line 28)"
+    "topType": "dict",
+    "topKeys": [
+     "evidence",
+     "status",
+     "turns",
+     "runSuccess",
+     "stateAssertions",
+     "stateAssertionRate",
+     "taskAssertions",
+     "taskAccuracy",
+     "achievementChecks",
+     "achievementRate",
+     "missedAchievements",
+     "falseAchievements",
+     "uniqueExpectedTasks",
+     "uniqueAchievedTasks",
+     "uniqueMissedTasks",
+     "uniqueFalseTasks",
+     "uniqueAchievementRate",
+     "proseIssueTurns",
+     "proseIssues",
+     "meanWaitS",
+     "maxWaitS"
+    ],
+    "listLengths": {
+     "uniqueExpectedTasks": 1,
+     "uniqueAchievedTasks": 1,
+     "uniqueMissedTasks": 0,
+     "uniqueFalseTasks": 0
+    }
    }
+  },
+  {
+   "path": "artifacts/goal/platform/eval/scenarios11-micro-report.turns.txt",
+   "family": "platform",
+   "role": "fixture",
+   "ext": ".txt",
+   "bytes": 803,
+   "mtime": "2026-11-29T00:00:46.573835+00:00",
+   "tracked": false,
+   "gitBlob": null,
+   "dirty": false,
+   "untracked": true,
+   "ignored": false,
+   "lastCommit": null,
+   "sha256": "45d3ba7ff7b75c8011be4a8a690b4940626ddf2faefa48f79fcafa105a9b44a3",
+   "format": {}
   },
   {
    "path": "artifacts/goal/platform/eval/semantic-probes-v1.dev.jsonl",
@@ -56232,22 +56562,93 @@
    "family": "platform",
    "role": "manifest",
    "ext": ".json",
-   "bytes": 12372,
-   "mtime": "2026-11-28T23:44:14.691683+00:00",
+   "bytes": 37482,
+   "mtime": "2026-11-28T23:57:58.079005+00:00",
    "tracked": true,
-   "gitBlob": "993921a6f11ca53cef4c2ba5f01c031a39198554",
+   "gitBlob": "56b3302bea77f2b7abf742d85d38fb2bd2975314",
    "dirty": false,
    "untracked": false,
    "ignored": false,
-   "lastCommit": "909873dd6e6a53c4396845133582e9aa5335b885",
-   "sha256": "ecfb0b9f3cb60e8ecadfdcb444d2e2fc0957d7f13b589e00fd161d0e577e290e",
+   "lastCommit": "007abf69aa1638fabae0304c48becbc4bf9ec02d",
+   "sha256": "06b8de4bd4426e40a1d343d14ec4dd9c2b3b7c8f473b68eaca15391b4ccb532e",
    "format": {
     "topType": "dict",
     "topKeys": [
      "schema",
      "generatedAt",
+     "runs",
+     "rubric",
+     "s12",
+     "soak"
+    ]
+   }
+  },
+  {
+   "path": "artifacts/goal/platform/n27-audit/rubric.json",
+   "family": "platform",
+   "role": "data",
+   "ext": ".json",
+   "bytes": 1987,
+   "mtime": "2026-11-28T23:47:53.811925+00:00",
+   "tracked": true,
+   "gitBlob": "4bbf0bc96315ae65403d8038a255ea869a40f30c",
+   "dirty": false,
+   "untracked": false,
+   "ignored": false,
+   "lastCommit": "d5420c8cf4ca58d9ad0f56c9d09db1e91e8d4950",
+   "sha256": "20baf8cd3a3aae39d1fe5fc7c3fd57a5e929d46ddab212e7178f2571078f6742",
+   "format": {
+    "topType": "dict",
+    "topKeys": [
+     "schema",
+     "rubric",
      "runs"
     ]
+   }
+  },
+  {
+   "path": "artifacts/goal/platform/n27-audit/s12.json",
+   "family": "platform",
+   "role": "data",
+   "ext": ".json",
+   "bytes": 1056,
+   "mtime": "2026-11-28T23:50:03.709776+00:00",
+   "tracked": true,
+   "gitBlob": "dd08515ad3c3c47657a0d6a825632a2e2af0edb5",
+   "dirty": false,
+   "untracked": false,
+   "ignored": false,
+   "lastCommit": "b83c39b873604997299026f6255e8a88270c7c8d",
+   "sha256": "97bcb4edfaa7009c83581dd98db411e4b393e1db5642ec37d3109514358f4df5",
+   "format": {
+    "topType": "dict",
+    "topKeys": [
+     "schema",
+     "evidence",
+     "branch",
+     "commit",
+     "bytes",
+     "sha256",
+     "runId",
+     "status",
+     "turns",
+     "failures",
+     "models",
+     "arm",
+     "sources",
+     "narrationModels",
+     "engines",
+     "semanticPrompts",
+     "semanticMsPerTurn",
+     "acceptedMs",
+     "doneMs",
+     "firstReadableMs"
+    ],
+    "listLengths": {
+     "engines": 1,
+     "failures": 0
+    },
+    "runId": "2026-11-28T1642-bc3f"
    }
   },
   {
@@ -56342,6 +56743,33 @@
      "uniqueMissedTasks": 0,
      "uniqueFalseTasks": 0
     }
+   }
+  },
+  {
+   "path": "artifacts/goal/platform/n27-audit/soak.json",
+   "family": "platform",
+   "role": "data",
+   "ext": ".json",
+   "bytes": 20913,
+   "mtime": "2026-11-28T23:57:44.476910+00:00",
+   "tracked": true,
+   "gitBlob": "70489ae3149161520a290eea3abdde93797c8e04",
+   "dirty": false,
+   "untracked": false,
+   "ignored": false,
+   "lastCommit": "007abf69aa1638fabae0304c48becbc4bf9ec02d",
+   "sha256": "ee3a5bab4421fd71e7d845c428569878785f0013ad48bc787cb01d213a8db991",
+   "format": {
+    "topType": "dict",
+    "topKeys": [
+     "rules20",
+     "model20",
+     "rules8",
+     "model8",
+     "mobile3",
+     "offline3",
+     "s12micro20"
+    ]
    }
   },
   {
@@ -56567,7 +56995,7 @@
    "role": "data",
    "ext": ".json",
    "bytes": 3886,
-   "mtime": "2026-11-28T16:23:18.776835+00:00",
+   "mtime": "2026-11-28T23:46:40.369625+00:00",
    "tracked": true,
    "gitBlob": "6d7e47323de0db0f0d0feb445f9e201fb75a37af",
    "dirty": false,
@@ -56587,6 +57015,75 @@
      "pairs": 6,
      "findings": 0
     }
+   }
+  },
+  {
+   "path": "artifacts/goal/platform/task-gold/bench-v1-platform-labels.jsonl",
+   "family": "platform",
+   "role": "labels",
+   "ext": ".jsonl",
+   "bytes": 89490,
+   "mtime": "2026-11-28T23:56:50.079421+00:00",
+   "tracked": true,
+   "gitBlob": "27dafd622aeda6f6a2ad740d2bf616a6ace6c0ef",
+   "dirty": false,
+   "untracked": false,
+   "ignored": false,
+   "lastCommit": "b06ef4e2e25cfb0fa579d87888672e729b6d8b5d",
+   "sha256": "3d5bac4f62dc39fb94d1b0f2ee2c9cac092771d4b476d16c982c1199e09a8e6e",
+   "format": {
+    "lineCount": 120,
+    "keys": [
+     "agrees_with_bench",
+     "bench_verdict",
+     "blind_labels",
+     "case_id",
+     "committed",
+     "completion_note",
+     "completion_verdict",
+     "duplicate_of",
+     "fact",
+     "goal",
+     "id",
+     "note",
+     "platform_completion",
+     "platform_support",
+     "platform_verdict",
+     "taskId"
+    ],
+    "recordsWithId": 120
+   }
+  },
+  {
+   "path": "artifacts/goal/platform/task-gold/bench-v1-platform-labels.summary.json",
+   "family": "platform",
+   "role": "labels",
+   "ext": ".json",
+   "bytes": 520,
+   "mtime": "2026-11-28T23:56:50.080432+00:00",
+   "tracked": true,
+   "gitBlob": "ee964bc54f02db8830004e1adc7cdbfd621d25b7",
+   "dirty": false,
+   "untracked": false,
+   "ignored": false,
+   "lastCommit": "b06ef4e2e25cfb0fa579d87888672e729b6d8b5d",
+   "sha256": "f44088721e139f9625b76c2ade731697337707ba7d8775fd70404a6d282c0d15",
+   "format": {
+    "topType": "dict",
+    "topKeys": [
+     "schema",
+     "benchRows",
+     "skipped",
+     "judged",
+     "uniqueCases",
+     "duplicateRows",
+     "missing",
+     "supportDistribution",
+     "completionDistribution",
+     "supportAgree",
+     "supportAgreeRate",
+     "note"
+    ]
    }
   },
   {
@@ -79823,6 +80320,43 @@
    "lastCommit": null,
    "sha256": "4fe375e3822b75d5fa440a24502721f824960c59e9ecff9641f24ee9cf8af501",
    "format": {}
+  },
+  {
+   "path": "experiments/semantic-micro/bench-v1-platform.jsonl",
+   "family": "semantic-micro",
+   "role": "data",
+   "ext": ".jsonl",
+   "bytes": 89490,
+   "mtime": "2026-11-28T23:56:50.082427+00:00",
+   "tracked": false,
+   "gitBlob": null,
+   "dirty": false,
+   "untracked": false,
+   "ignored": true,
+   "lastCommit": null,
+   "sha256": "3d5bac4f62dc39fb94d1b0f2ee2c9cac092771d4b476d16c982c1199e09a8e6e",
+   "format": {
+    "lineCount": 120,
+    "keys": [
+     "agrees_with_bench",
+     "bench_verdict",
+     "blind_labels",
+     "case_id",
+     "committed",
+     "completion_note",
+     "completion_verdict",
+     "duplicate_of",
+     "fact",
+     "goal",
+     "id",
+     "note",
+     "platform_completion",
+     "platform_support",
+     "platform_verdict",
+     "taskId"
+    ],
+    "recordsWithId": 120
+   }
   },
   {
    "path": "experiments/test_harness.js",
@@ -118703,6 +119237,63 @@
    "lastCommit": "b18756768acf3cb4892627f787c34ef23591a322",
    "sha256": "f447c75d109f123152faba402925b704db0ffa5b7924d7b88d026ef71a7a1ad9",
    "format": {}
+  },
+  {
+   "path": "results/product/evidence/09-acceptance-2026-11-28T2351-703d.json",
+   "family": "product",
+   "role": "data",
+   "ext": ".json",
+   "bytes": 7865,
+   "mtime": "2026-11-28T23:52:39.300201+00:00",
+   "tracked": false,
+   "gitBlob": null,
+   "dirty": false,
+   "untracked": true,
+   "ignored": false,
+   "lastCommit": null,
+   "sha256": "6dcd3cdb0b0c4ac82ce41e0706cfd3d09f55c42a3f9abb443e51c18c201753f0",
+   "format": {
+    "topType": "dict",
+    "topKeys": [
+     "runId",
+     "outFile",
+     "kind",
+     "intent",
+     "harness",
+     "status",
+     "startedAt",
+     "base",
+     "turnsFile",
+     "integration",
+     "productState",
+     "environment",
+     "modelRequests",
+     "readyMs",
+     "readyText",
+     "turns",
+     "failures",
+     "finishes",
+     "lease",
+     "freshReset",
+     "updatedAt",
+     "pageHttp",
+     "textareaVisible",
+     "productIdentity",
+     "jsHeapAtReady",
+     "arm",
+     "restored",
+     "models"
+    ],
+    "listLengths": {
+     "modelRequests": 2,
+     "turns": 0,
+     "failures": 0,
+     "finishes": 0
+    },
+    "runId": "2026-11-28T2351-703d",
+    "kind": "09-product-acceptance",
+    "intent": "10-turn"
+   }
   },
   {
    "path": "results/product/evidence/09-acceptance-rules-n27-final.json",

@@ -1,20 +1,10 @@
 {
  "schema": "jity-data-validation/1",
- "headCommit": "909873dd6e6a53c4396845133582e9aa5335b885",
+ "headCommit": "656fdc4bcd696ee06eb198f6a1de1f7e75217b48",
  "checks": {
   "malformed": {
    "level": "fail",
    "findings": [
-    {
-     "path": "artifacts/goal/platform/eval/rules8-scenario-report.json",
-     "error": "Extra data (line 28)",
-     "blocking": true
-    },
-    {
-     "path": "artifacts/goal/platform/eval/scenarios11-micro-report.json",
-     "error": "Extra data (line 28)",
-     "blocking": true
-    },
     {
      "path": "experiments/narration-model-search/sources/hf/gemma3-1b-it-qat/base-config.json",
      "error": "Expecting value (line 1)",
@@ -36,8 +26,8 @@
      "blocking": false
     }
    ],
-   "count": 6,
-   "status": "fail"
+   "count": 4,
+   "status": "warn"
   },
   "empty_dataset": {
    "level": "warn",
@@ -96,6 +86,15 @@
      "paths": [
       "experiments/world-components/parallel/organize_plan/runs/r2/conformance.json",
       "experiments/world-components/parallel/organize_plan/runs/r4/conformance.json"
+     ]
+    },
+    {
+     "sha256": "3d5bac4f62dc39fb94d1b0f2ee2c9cac092771d4b476d16c982c1199e09a8e6e",
+     "bytes": 89490,
+     "count": 2,
+     "paths": [
+      "artifacts/goal/platform/task-gold/bench-v1-platform-labels.jsonl",
+      "experiments/semantic-micro/bench-v1-platform.jsonl"
      ]
     },
     {
@@ -2085,7 +2084,7 @@
      ]
     }
    ],
-   "count": 222,
+   "count": 223,
    "status": "warn"
   },
   "large_tracked": {
@@ -3811,8 +3810,8 @@
  },
  "summary": {
   "malformed": {
-   "status": "fail",
-   "count": 6
+   "status": "warn",
+   "count": 4
   },
   "empty_dataset": {
    "status": "warn",
@@ -3824,7 +3823,7 @@
   },
   "duplicate_content": {
    "status": "warn",
-   "count": 222
+   "count": 223
   },
   "large_tracked": {
    "status": "warn",
@@ -3851,5 +3850,5 @@
    "count": 168
   }
  },
- "failed": true
+ "failed": false
 }
