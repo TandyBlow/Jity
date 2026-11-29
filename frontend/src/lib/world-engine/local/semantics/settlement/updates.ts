@@ -21,6 +21,7 @@ import {
   positionFromRow, projectStage, referenceError, repeatsText, resolveCharacterId, resolveEntityId, resultFacts, roster, sameChangeText, taskIndex, taskKeyIndex, taskLine, toJson, unwrapIdBrackets,
 } from './support';
 import { isGlobalFact, projectPoint, type PointProjection } from './projection';
+import { PersonalityLedger } from '../../micro/personality-ledger';
 import { APPEARANCE_WORDS, FAILURE_WORDS, MOVEMENT_WORDS, matchLocation, readDestinations } from './fact-destinations';
 import { readEnvironments } from './fact-environments';
 import type { SettlementStage } from './support';
@@ -157,6 +158,8 @@ interface StageContext {
   recoveredAchieved: Set<Id>;
   personalityOwners: Set<Id>;
   allocator: LocalIdAllocator;
+  /** Cross-point tendency counts for the micro-only personality path. */
+  ledger: PersonalityLedger;
   options: SettlementOptions;
   /** State before this updates batch, used to diff direct changes when the
    * projection is built. */
@@ -376,11 +379,13 @@ const SANITY_SCHEMA = {
 export class UpdatesRunner {
   private readonly batches = new Map<Id, BatchMemory>();
   private readonly allocator = new LocalIdAllocator();
+  private readonly ledger = new PersonalityLedger();
 
   constructor(private readonly engine: InferenceEngine, private readonly options: SettlementOptions = {}) {}
 
   reset(): void {
     this.batches.clear();
+    this.ledger.reset();
   }
 
   async run(key: Id, input: Json): Promise<SettlementOutcome<UpdatesCall[] | UpdatesCall>> {
@@ -473,6 +478,7 @@ export class UpdatesRunner {
       recoveredAchieved: recovered,
       personalityOwners: splitPersonalityOwners,
       allocator: this.allocator,
+      ledger: this.ledger,
       options: this.options,
       baselineState: parsed.workingState,
       priorChanges: {},
@@ -1582,6 +1588,7 @@ async function stageSubtasks(ctx: StageContext): Promise<StageOutcome> {
 
 async function stagePersonality(ctx: StageContext): Promise<StageOutcome> {
   const characters = roster(ctx.state);
+  if (ctx.options.microOnly) return programPersonality(ctx, characters);
   const triggerIds = ctx.newAchieved.size > 0 ? [...ctx.newAchieved] : [...ctx.recoveredAchieved];
   if (!triggerIds.length) {
     return {
@@ -1609,14 +1616,6 @@ async function stagePersonality(ctx: StageContext): Promise<StageOutcome> {
   const uniqueOwners = [...new Set(triggerIds.map((taskId) => index.get(taskId)?.ownerId).filter((id): id is Id => Boolean(id)))];
   if (uniqueOwners.length === 1) factOwners.set('人物id', uniqueOwners[0]);
   const personalityLenient: { entityId: string; op: string; droppedText: string }[] = [];
-  if (ctx.options.microOnly) {
-    return {
-      changes: {},
-      detail: { scannedCharacterIds: scanned, triggeredByTaskIds: triggerIds.sort(), skipped: 'micro_only_no_change' },
-      fallback: false,
-      calls: [],
-    };
-  }
   const prompt = buildPersonalityPrompt(ctx, triggerIds, ctx.recoveredAchieved.size > 0, scanned);
   try {
     const answer = await callJson(ctx.engine, prompt, {
@@ -1660,13 +1659,72 @@ async function stagePersonality(ctx: StageContext): Promise<StageOutcome> {
   }
 }
 
+const FAILED_FACT = /（被阻止）|（没有成功）/u;
+const PARTIAL_FACT = /（只完成一部分）/u;
+const ACHIEVED_FACT = /（达到目的）/u;
+const DANGER_FACT = /受伤|交火|枪声|危险|倒下/u;
+const CARE_FACT = /救|扶|包扎|医护|安慰|帮|护送|守住/u;
+
+/** micro-only personality: three points of the same settled signal add one
+ * long-term trait; a trait not reinforced within the decay window is removed. */
+function programPersonality(ctx: StageContext, characters: Id[]): StageOutcome {
+  if (ctx.mode === 'time_scan') {
+    return { changes: {}, detail: { scannedCharacterIds: characters, skipped: 'time_scan_no_action' }, fallback: false, calls: [] };
+  }
+  // One point runs this stage once per group; the ledger advances on the
+  // point's own clock, so groups of one point count as one observation.
+  ctx.ledger.enter(`${ctx.state.time.dateTime}#${ctx.state.time.instantOrdinal}`);
+  const signals = new Map<Id, { care: boolean; dangerFail: boolean }>();
+  for (const fact of resultFacts(ctx.results)) {
+    if (!ctx.state.characters[fact.memberId]) continue;
+    const care = ACHIEVED_FACT.test(fact.text) && CARE_FACT.test(fact.text);
+    const dangerFail = FAILED_FACT.test(fact.text) && DANGER_FACT.test(fact.text);
+    if (!care && !dangerFail) continue;
+    const prev = signals.get(fact.memberId) ?? { care: false, dangerFail: false };
+    signals.set(fact.memberId, { care: prev.care || care, dangerFail: prev.dangerFail || dangerFail });
+  }
+  const changes: Record<Id, Partial<EntityDelta>> = {};
+  const added: Record<Id, string[]> = {};
+  const removed: Record<Id, string[]> = {};
+  const used = activeChangeIds(ctx.state);
+  for (const actor of characters) {
+    const active = activeRecords(ctx.state, 'personality', actor).filter((record) => record.active);
+    const activeTexts = new Set(active.map((record) => record.text ?? '').filter(Boolean));
+    for (const text of activeTexts) ctx.ledger.adopt(actor, text);
+    const list: Change[] = [];
+    const signal = signals.get(actor);
+    if (signal) {
+      for (const text of ctx.ledger.observe(actor, signal, activeTexts)) {
+        added[actor] = [...(added[actor] ?? []), text];
+        const change: Change = { id: ctx.allocator.changeId('personality', actor, used), text, supersedes: [] };
+        used.add(change.id);
+        list.push(change);
+      }
+    }
+    const activeRows = active.map((record) => ({ id: record.id, text: record.text ?? '' }));
+    for (const recordId of ctx.ledger.decay(actor, activeRows)) {
+      removed[actor] = [...(removed[actor] ?? []), recordId];
+      const change: Change = { id: ctx.allocator.changeId('personality', actor, used), text: null, supersedes: [recordId] };
+      used.add(change.id);
+      list.push(change);
+    }
+    if (list.length) changes[actor] = { personalityChanges: list };
+  }
+  return {
+    changes,
+    detail: { scannedCharacterIds: characters, addedTraits: added, removedTraitRecordIds: removed, source: 'program_tendency' },
+    fallback: false,
+    calls: [],
+  };
+}
+
 function sanityDeltaForFact(text: string): number {
-  if (/（被阻止）|（没有成功）/u.test(text)) return -2;
-  const danger = /受伤|交火|枪声|危险|倒下/u.test(text);
-  if (/（只完成一部分）/u.test(text)) return danger ? -1 : 0;
-  if (/（达到目的）/u.test(text)) {
+  if (FAILED_FACT.test(text)) return -2;
+  const danger = DANGER_FACT.test(text);
+  if (PARTIAL_FACT.test(text)) return danger ? -1 : 0;
+  if (ACHIEVED_FACT.test(text)) {
     if (danger) return -1;
-    if (/救|扶|包扎|医护|安慰|帮|护送|守住/u.test(text)) return 1;
+    if (CARE_FACT.test(text)) return 1;
   }
   return 0;
 }
@@ -1687,6 +1745,13 @@ function programSanity(ctx: StageContext): StageOutcome {
     if (next === current) continue;
     changes[id] = { sanitySet: next };
     values[id] = next;
+  }
+  // Every personality owner must carry its sanity recalculation; the current
+  // value keeps the pair legal without inventing an emotional change.
+  for (const owner of ctx.personalityOwners) {
+    if (changes[owner] || !ctx.state.characters[owner]) continue;
+    changes[owner] = { sanitySet: ctx.state.characters[owner].sanity };
+    values[owner] = ctx.state.characters[owner].sanity;
   }
   return {
     changes,

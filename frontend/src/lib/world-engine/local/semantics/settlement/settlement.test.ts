@@ -1126,6 +1126,85 @@ describe('common-group results', () => {
     expect((capped.value as UpdatesCall).changes.a?.sanitySet).toBeUndefined();
   });
 
+  // Each settlement point has its own clock; the personality ledger counts
+  // points, not group stage calls.
+  const atMinute = (state: WorldState, minute: number): WorldState => ({
+    ...state, time: { ...state.time, dateTime: `2026-11-09T12:${String(minute).padStart(2, '0')}:00` },
+  });
+
+  it('micro-only personality adds a care trait after three points and pairs it with sanity', async () => {
+    const engine = new ScriptedEngine([]);
+    const handlers = createSettlementHandlers({ engine, options: { microOnly: true } });
+    const care = { a: '甲扶起乙并包扎（达到目的）。' };
+    const state = world();
+    const personality = (group: string, minute: number) => handlers.updates(`${group}#personality`, {
+      groupId: group, mode: 'group', stage: 'personality', priorStages: [], appliedDelta: {},
+      results: care, workingState: atMinute(state, minute),
+    } as unknown as Json);
+    const first = (await personality('g1', 1)).value as UpdatesCall;
+    expect(first.changes).toEqual({});
+    const second = (await personality('g2', 2)).value as UpdatesCall;
+    expect(second.changes).toEqual({});
+    const third = (await personality('g3', 3)).value as UpdatesCall;
+    expect(third.changes.a?.personalityChanges?.map((change) => change.text)).toEqual(['愿意照护同伴']);
+    expect(engine.prompts).toHaveLength(0);
+    // Care raises sanity by 1, and the trait's point carries its recalculation.
+    const sanity = (await handlers.updates('g3#sanity', {
+      groupId: 'g3', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: care, workingState: atMinute(state, 3),
+    } as unknown as Json)).value as UpdatesCall;
+    expect(sanity.changes.a?.sanitySet).toBe(Math.min(100, state.characters.a.sanity + 1));
+  });
+
+  it('micro-only personality does not add a trait from three groups of one point', async () => {
+    const engine = new ScriptedEngine([]);
+    const handlers = createSettlementHandlers({ engine, options: { microOnly: true } });
+    const care = { a: '甲扶起乙并包扎（达到目的）。' };
+    const state = world();
+    for (const group of ['g1', 'g2', 'g3']) {
+      const outcome = (await handlers.updates(`${group}#personality`, {
+        groupId: group, mode: 'group', stage: 'personality', priorStages: [], appliedDelta: {},
+        results: care, workingState: atMinute(state, 4),
+      } as unknown as Json)).value as UpdatesCall;
+      expect(outcome.changes).toEqual({});
+    }
+    // Each later point adds one piece of evidence; the third one earns the trait.
+    for (const [group, minute] of [['g4', 5], ['g5', 6]] as [string, number][]) {
+      const outcome = (await handlers.updates(`${group}#personality`, {
+        groupId: group, mode: 'group', stage: 'personality', priorStages: [], appliedDelta: {},
+        results: care, workingState: atMinute(state, minute),
+      } as unknown as Json)).value as UpdatesCall;
+      if (minute === 5) expect(outcome.changes).toEqual({});
+      else expect(outcome.changes.a?.personalityChanges?.map((change) => change.text)).toEqual(['愿意照护同伴']);
+    }
+  });
+
+  it('micro-only personality keeps the sanity pair when the value is clamped', async () => {
+    const engine = new ScriptedEngine([]);
+    const handlers = createSettlementHandlers({ engine, options: { microOnly: true } });
+    const state = world();
+    state.characters.a.sanity = 100;
+    const care = { a: '甲扶起乙并包扎（达到目的）。' };
+    const minutes: Record<string, number> = { g1: 1, g2: 2, g3: 3 };
+    for (const group of ['g1', 'g2']) {
+      await handlers.updates(`${group}#personality`, {
+        groupId: group, mode: 'group', stage: 'personality', priorStages: [], appliedDelta: {},
+        results: care, workingState: atMinute(state, minutes[group]),
+      } as unknown as Json);
+    }
+    const third = (await handlers.updates('g3#personality', {
+      groupId: 'g3', mode: 'group', stage: 'personality', priorStages: [], appliedDelta: {},
+      results: care, workingState: atMinute(state, 3),
+    } as unknown as Json)).value as UpdatesCall;
+    expect(third.changes.a?.personalityChanges?.[0]?.text).toBe('愿意照护同伴');
+    const sanity = (await handlers.updates('g3#sanity', {
+      groupId: 'g3', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: care, workingState: atMinute(state, 3),
+    } as unknown as Json)).value as UpdatesCall;
+    // No emotional change at the cap, but the pair must still carry the value.
+    expect(sanity.changes.a?.sanitySet).toBe(100);
+  });
+
   it('commits a goal-level task decision without any engine call', async () => {
     const engine = new ScriptedEngine([]);
     const outcome = await createSettlementHandlers({
