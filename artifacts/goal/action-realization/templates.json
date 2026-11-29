@@ -1,0 +1,49 @@
+{
+  "communicate/示意": [
+    "{actor}朝{target}抬手，示意{object}的位置。",
+    "{actor}用{object}给{target}指了个方向。",
+    "{actor}向身边的人抬手示意。",
+    "{actor}压低声音，向最近的人说明情况。"
+  ],
+  "observe/检查": [
+    "{actor}蹲下，伸手摸向{object}。",
+    "{actor}凑近{object}，查看它的状态。",
+    "{actor}伸手摸了摸{object}。"
+  ],
+  "observe/查看": [
+    "{actor}低头查看{object}。",
+    "{actor}凑近{object}，看清它的结构。",
+    "{actor}抬手拨了拨{object}。"
+  ],
+  "use/推": [
+    "{actor}把{object}推到墙边。",
+    "{actor}拖开{object}，腾出通道。"
+  ],
+  "use/换": [
+    "{actor}取出{object}换上。",
+    "{actor}低头换好{object}。",
+    "{actor}把{object}装回原位。"
+  ],
+  "use/按": [
+    "{actor}按下{object}的按钮。",
+    "{actor}把手放到{object}上。",
+    "{actor}伸手够向{object}。"
+  ],
+  "use/翻": [
+    "{actor}翻开{object}。",
+    "{actor}把{object}摊在面前。"
+  ],
+  "use/靠": [
+    "{actor}把{object}靠在窗边。",
+    "{actor}放下{object}，空出手来。"
+  ],
+  "move/让路": [
+    "{actor}侧身让开{location}，给{target}让路。",
+    "{actor}往墙边退半步，让出通道。",
+    "{actor}朝{target}抬了抬下巴，侧身让路。"
+  ],
+  "communicate/询问": [
+    "{actor}走近对方，低声询问情况。",
+    "{actor}拉过椅子坐下，先听对方说。"
+  ]
+}

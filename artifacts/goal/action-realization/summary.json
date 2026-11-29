@@ -1,0 +1,26 @@
+{
+ "structures": 13,
+ "handRealizations": 39,
+ "templateTexts": 31,
+ "uniqueHand": 39,
+ "uniqueTemplate": 31,
+ "guardFlaggedRecorded": 12,
+ "handFailures": 0,
+ "templateFailures": 0,
+ "lengthMeanHand": 19.9,
+ "lengthMaxHand": 26,
+ "templateBestMatchMean": 0.553,
+ "byCategory": {
+  "communicate/示意": 3,
+  "communicate/询问": 1,
+  "move/让路": 1,
+  "observe/查看": 1,
+  "observe/检查": 1,
+  "use/按": 1,
+  "use/换": 2,
+  "use/推": 1,
+  "use/翻": 1,
+  "use/靠": 1
+ },
+ "failures": []
+}
