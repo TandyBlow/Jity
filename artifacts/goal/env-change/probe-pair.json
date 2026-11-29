@@ -1,0 +1,16 @@
+{
+ "rows": {
+  "train": 92,
+  "test": 28
+ },
+ "majority": 0.489,
+ "pairFeatures": {
+  "acc": 0.929,
+  "f1macro": 0.92,
+  "pred": {
+   "full": 13,
+   "none": 6,
+   "wrong": 9
+  }
+ }
+}
