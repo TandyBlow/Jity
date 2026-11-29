@@ -1,0 +1,13 @@
+{"id": "oa81a-015", "verdict": "reject", "problems": ["A1 reference 无先行词"]}
+{"id": "oa81a-016", "verdict": "accept", "problems": []}
+{"id": "oa81a-017", "verdict": "accept", "problems": []}
+{"id": "oa81a-018", "verdict": "accept", "problems": []}
+{"id": "oa81a-019", "verdict": "reject", "problems": ["A1 reference 无先行词", "A2 conditions 漏继承"]}
+{"id": "oa81a-020", "verdict": "accept", "problems": []}
+{"id": "oa81b-001", "verdict": "accept", "problems": []}
+{"id": "oa81b-002", "verdict": "accept", "problems": []}
+{"id": "oa81b-003", "verdict": "accept", "problems": []}
+{"id": "oa81b-004", "verdict": "reject", "problems": ["A2 reference 缺指代"]}
+{"id": "oa81b-005", "verdict": "accept", "problems": []}
+{"id": "oa81b-006", "verdict": "accept", "problems": []}
+{"id": "oa81b-007", "verdict": "reject", "problems": ["A1 reference 无先行词"]}

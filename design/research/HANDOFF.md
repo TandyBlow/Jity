@@ -18,6 +18,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Protagonist intent | `artifacts/goal/intent-preservation/rows.jsonl` | 80 program rows (8 intents × 5 personas × kept/replaced); verb+object validator; encodes the S33 failure. |
 | Open semantics | `artifacts/goal/open-semantics/rows.jsonl` | 60 program sentence/parse rows: negation, compound, condition, reference; marker/order validator. |
 | Real-input open actions (T63) | `artifacts/goal/open-action-real/` | 50 real train-run inputs (290 unique) parsed independently (81 actions, 22 compound); program baseline 47 actions, 22/22 compound rows ≤1 action, 9 destination gaps, 28 target gaps; blind 20/20. |
+| Conditions/reference actions (T81) | `artifacts/goal/open-action-condref/` | 40 inputs / 70 actions in two new worlds: conditions 25, reference 19, negated 11, hypothetical 16, compound 29; structural gate passes; full-coverage audit 29/40 first, 40/40 after three fix rounds. Assistant parses, independent audits; train/dev, not rule gold. |
 | Real NPC candidates (T65) | `artifacts/goal/npc-value-real/` | 40 sets/120 candidates anchored on real engine NPC actions; real action judged best in only 18/40; blind best 16/20, worst 20/20; 31/9 split. Use as distribution anchor, not choice gold. |
 | Scaled NPC candidates (T70) | `artifacts/goal/npc-value-scale/` | 80 sets/240 candidates (excluding T65 keys); real action judged best in only 10/80; scale-only held-out 0.882 (17 sets), base+scale 0.765, base-only 0.412; blind best 11/12, worst 12/12. Train for the target distribution. |
 | Cross-world NPC candidates (T71) | `artifacts/goal/npc-value-crossworld/` | 60 test-only sets in 3 new worlds; T70 scale-only transfer 0.467, base 0.533, lexical baseline 0.567, chance 0.333; blind best 9/12, worst 11/12. Same-distribution 0.882 does not generalize. |
@@ -92,6 +93,10 @@ modified. Each item names the code, the evidence, and the acceptance check.
   parsed independently: 81 actions, 22 compound, blind 20/20. Program baseline: 47 actions,
   3 rows without a protagonist parse, 11 `other`-only, 22/22 compound rows with ≤1 action,
   9 destination gaps, 28 target gaps.
+- **Conditions/reference actions** (T81): `open-action-condref/` — 40 inputs / 70 actions
+  in two new worlds: conditions 25, reference 19, negated 11, hypothetical 16, compound 29;
+  full audit 29/40 first (reference over-labeling was 7 of 11 rejects), 40/40 after fixes.
+  Assistant parses + independent audits; train/dev, not rule gold.
 - **Cross-world psyche** (T64): `psyche-crossworld/` — 60 test-only rows in 3 new worlds;
   T56-train transfer text-only 0.467/0.412 vs text+eventType 0.733/0.767; blind update
   20/20, eventType 19/20, delta ±2 17/20. The eventType gain replicates cross-world.

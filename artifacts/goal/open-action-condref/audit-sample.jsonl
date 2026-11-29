@@ -1,0 +1,16 @@
+{"id": "oa81a-018", "verdict": "reject", "problems": ["A2 再说非说话"]}
+{"id": "oa81a-014", "verdict": "reject", "problems": ["A2 conditions 漏继承", "A2 reference 缺指代"]}
+{"id": "oa81a-007", "verdict": "accept", "problems": []}
+{"id": "oa81a-020", "verdict": "accept", "problems": []}
+{"id": "oa81a-010", "verdict": "accept", "problems": []}
+{"id": "oa81a-017", "verdict": "accept", "problems": []}
+{"id": "oa81a-006", "verdict": "accept", "problems": []}
+{"id": "oa81a-011", "verdict": "accept", "problems": []}
+{"id": "oa81b-003", "verdict": "reject", "problems": ["A1 reference 无先行词"]}
+{"id": "oa81b-017", "verdict": "reject", "problems": ["A1 reference 无先行词"]}
+{"id": "oa81b-009", "verdict": "reject", "problems": ["intent 应为 new"]}
+{"id": "oa81b-011", "verdict": "reject", "problems": ["A1 reference 与动作无关"]}
+{"id": "oa81b-014", "verdict": "reject", "problems": ["A1 reference 非代词"]}
+{"id": "oa81b-013", "verdict": "accept", "problems": []}
+{"id": "oa81b-010", "verdict": "accept", "problems": []}
+{"id": "oa81b-016", "verdict": "accept", "problems": []}

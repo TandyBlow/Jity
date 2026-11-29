@@ -1,0 +1,40 @@
+{"id": "oa81a-001", "verdict": "accept", "problems": []}
+{"id": "oa81a-002", "verdict": "accept", "problems": []}
+{"id": "oa81a-003", "verdict": "accept", "problems": []}
+{"id": "oa81a-004", "verdict": "accept", "problems": []}
+{"id": "oa81a-005", "verdict": "accept", "problems": []}
+{"id": "oa81a-006", "verdict": "accept", "problems": []}
+{"id": "oa81a-007", "verdict": "accept", "problems": []}
+{"id": "oa81a-008", "verdict": "accept", "problems": []}
+{"id": "oa81a-009", "verdict": "accept", "problems": []}
+{"id": "oa81a-010", "verdict": "accept", "problems": []}
+{"id": "oa81a-011", "verdict": "accept", "problems": []}
+{"id": "oa81a-012", "verdict": "reject", "problems": ["A1 hypothetical 应为 false", "A2 hypothetical 应为 false", "A2 conditions 漏继承"]}
+{"id": "oa81a-013", "verdict": "reject", "problems": ["A1 reference 无先行词"]}
+{"id": "oa81a-014", "verdict": "accept", "problems": []}
+{"id": "oa81a-015", "verdict": "reject", "problems": ["A1 reference无先行词"]}
+{"id": "oa81a-016", "verdict": "accept", "problems": []}
+{"id": "oa81a-017", "verdict": "accept", "problems": []}
+{"id": "oa81a-018", "verdict": "reject", "problems": ["A2 条件与动作重复"]}
+{"id": "oa81a-019", "verdict": "reject", "problems": ["A1 reference无先行词", "A2 缺条件等雪小一点"]}
+{"id": "oa81a-020", "verdict": "accept", "problems": []}
+{"id": "oa81b-001", "verdict": "accept", "problems": []}
+{"id": "oa81b-002", "verdict": "accept", "problems": []}
+{"id": "oa81b-003", "verdict": "accept", "problems": []}
+{"id": "oa81b-004", "verdict": "reject", "problems": ["A2 漏留动作", "A2 reference漏标宾语"]}
+{"id": "oa81b-005", "verdict": "reject", "problems": ["A1 缺条件今晚"]}
+{"id": "oa81b-006", "verdict": "accept", "problems": []}
+{"id": "oa81b-007", "verdict": "reject", "problems": ["A1 reference无先行词"]}
+{"id": "oa81b-008", "verdict": "reject", "problems": ["A1 reference 无先行词"]}
+{"id": "oa81b-009", "verdict": "accept", "problems": []}
+{"id": "oa81b-010", "verdict": "accept", "problems": []}
+{"id": "oa81b-011", "verdict": "accept", "problems": []}
+{"id": "oa81b-012", "verdict": "reject", "problems": ["A2 reference 缺指代", "A2 intent 应为 new"]}
+{"id": "oa81b-013", "verdict": "accept", "problems": []}
+{"id": "oa81b-014", "verdict": "accept", "problems": []}
+{"id": "oa81b-015", "verdict": "reject", "problems": ["A2 location 应为井", "A2 reference 缺指代"]}
+{"id": "oa81b-016", "verdict": "accept", "problems": []}
+{"id": "oa81b-017", "verdict": "accept", "problems": []}
+{"id": "oa81b-018", "verdict": "accept", "problems": []}
+{"id": "oa81b-019", "verdict": "accept", "problems": []}
+{"id": "oa81b-020", "verdict": "accept", "problems": []}

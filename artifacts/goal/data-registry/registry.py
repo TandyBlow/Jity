@@ -144,6 +144,8 @@ ENTRIES = [
      'test-only; never train', '15 srcs by an author blind to both formats; inline 2/15 accept, structured 5/15; permission 4->0'),
     ('holdout4-salt-rows', 'artifacts/goal/holdout4-salt/salt.jsonl', 'narration', 'salt',
      'test-only; never train', '15 srcs (10 multi-actor) by an author blind to both arms; S 10/15 accept, PA 13/15; joint 5 vs 9'),
+    ('open-action-condref-rows', 'artifacts/goal/open-action-condref/rows.jsonl', 'semantic', 'general-zh',
+     'train/dev (assistant parses, independently audited)', '40 inputs / 70 actions: conditions 25, reference 19, negated 11, hypothetical 16; compound 29; audit 29/40 first, 40/40 after fixes'),
     ('decision-grid-crossworld-rows', 'artifacts/goal/decision-grid-crossworld/rows.jsonl', 'semantic', 'crossworld-3',
      'test-only; never train', '120 rows, 3 worlds x 8 scenarios x 5 conditions; T49-train transfer input-only 0.20 vs text+condition 0.458'),
     ('decision-condition-tags', 'artifacts/goal/decision-tags/tags.jsonl', 'semantic', 'general-zh',
@@ -411,6 +413,21 @@ def main():
     hs_joint = {arm: sum(1 for j, a in hs_map.items() if a == arm and hs_verdict[j]['verdict'] == 'accept'
                          and 85 <= len(hs_judge[[x['id'] for x in hs_judge].index(j)]['output']) <= 100)
                 for arm in ('S', 'PA')}
+    t81_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/open-action-condref/rows.jsonl',
+                                            encoding='utf8') if l.strip()]
+    t81_actions = sum(len(r['actions']) for r in t81_rows)
+    t81_cond = sum(1 for r in t81_rows for a in r['actions'] if a['conditions'])
+    t81_ref = sum(1 for r in t81_rows for a in r['actions'] if a['reference'] != '空')
+    t81_first = {r['id'] for r in (json.loads(l) for l in open(
+        ROOT / 'artifacts/goal/open-action-condref/audit-first.jsonl', encoding='utf8') if l.strip())
+        if r['verdict'] == 'accept'}
+    t81_recheck = {r['id'] for r in (json.loads(l) for l in open(
+        ROOT / 'artifacts/goal/open-action-condref/audit-recheck.jsonl', encoding='utf8') if l.strip())
+        if r['verdict'] == 'accept'}
+    t81_final = {r['id'] for r in (json.loads(l) for l in open(
+        ROOT / 'artifacts/goal/open-action-condref/audit-final.jsonl', encoding='utf8') if l.strip())
+        if r['verdict'] == 'accept'}
+    t81_union = t81_first | t81_recheck | t81_final
     hf_joint = sum(1 for r in hf_asm if r['id'] in hf_accept and 85 <= len(r['text']) <= 100)
     dgc_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/decision-grid-crossworld/rows.jsonl',
                                             encoding='utf8') if l.strip()]
@@ -574,6 +591,8 @@ def main():
          'result': f'{len(hm_rows)}/{hm_accept["inline"]}/{hm_accept["s"]}; joint {hm_joint["inline"]}/{hm_joint["s"]}'},
         {'check': 'T80 salt rows / S / PA accept, joint',
          'result': f'{len(hs_rows)}/{hs_accept["S"]}/{hs_accept["PA"]}; joint {hs_joint["S"]}/{hs_joint["PA"]}'},
+        {'check': 'T81 open-action rows / actions / conditions / reference, audit first->union',
+         'result': f'{len(t81_rows)}/{t81_actions}/{t81_cond}/{t81_ref}; audit {len(t81_first)}->{len(t81_union)}'},
         {'check': 'T68 crossworld decisions / worlds / scenarios / rows',
          'result': f'{len(dgc_rows)}/{len({r["world"] for r in dgc_rows})}/'
                    f'{len({r["scenario"] for r in dgc_rows})}/{len(dgc_rows)}'},

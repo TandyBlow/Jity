@@ -727,6 +727,17 @@
    "note": "15 srcs (10 multi-actor) by an author blind to both arms; S 10/15 accept, PA 13/15; joint 5 vs 9"
   },
   {
+   "name": "open-action-condref-rows",
+   "path": "artifacts/goal/open-action-condref/rows.jsonl",
+   "task": "semantic",
+   "world": "general-zh",
+   "split": "train/dev (assistant parses, independently audited)",
+   "rows": 40,
+   "bytes": 24059,
+   "sha256": "648c876af09fb6185bc0ba62935c0a593c55998e4ee44c06cd6aa12927ada200",
+   "note": "40 inputs / 70 actions: conditions 25, reference 19, negated 11, hypothetical 16; compound 29; audit 29/40 first, 40/40 after fixes"
+  },
+  {
    "name": "decision-grid-crossworld-rows",
    "path": "artifacts/goal/decision-grid-crossworld/rows.jsonl",
    "task": "semantic",
@@ -1215,6 +1226,10 @@
   {
    "check": "T80 salt rows / S / PA accept, joint",
    "result": "15/10/13; joint 5/9"
+  },
+  {
+   "check": "T81 open-action rows / actions / conditions / reference, audit first->union",
+   "result": "40/70/25/19; audit 29->40"
   },
   {
    "check": "T68 crossworld decisions / worlds / scenarios / rows",
