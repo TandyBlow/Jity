@@ -1,10 +1,10 @@
 {
  "points": 8,
- "A": {
-  "charF1Mean": 0.531,
-  "wordRatioMean": 0.352,
-  "coverageMean": 0.765,
-  "inventedMean": 9.0
+ "A2": {
+  "charF1Mean": 0.56,
+  "wordRatioMean": 0.401,
+  "coverageMean": 0.807,
+  "inventedMean": 8.5
  },
  "B": {
   "charF1Mean": 0.819,
@@ -12,6 +12,14 @@
   "coverageMean": 0.933,
   "inventedMean": 4.8
  },
- "perPointWins": 8,
- "perPointLosses": 0
+ "S1": {
+  "charF1Mean": 0.864,
+  "wordRatioMean": 0.583,
+  "coverageMean": 0.927,
+  "inventedMean": 7.1
+ },
+ "winsVsA2": {
+  "B": 8,
+  "S1": 8
+ }
 }

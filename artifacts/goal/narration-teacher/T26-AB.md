@@ -37,9 +37,9 @@ no holdout cost; 53 rows add +0.025 harbor at a small holdout cost (-0.007 to
 
 ## Cross-world check (T28)
 
-Same adapters on the 8 mistport points (different world, test-only):
-charF1 0.531 → 0.819, coverage 0.765 → 0.933, invented 9.0 → 4.8, 8/8 points
-improve. Details in `T28-AB-mistport.md`.
+Same adapters on the 8 mistport points (different world, test-only): vs the
+same-round base A2 (0.560), B scores 0.819 and S1 0.864, each winning 8/8. The
+old v13 adapter scored 0.531. Details in `T28-AB-mistport.md`.
 
 ## Reading
 
