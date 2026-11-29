@@ -1,0 +1,40 @@
+{
+ "rows": 120,
+ "aux": 714,
+ "runs": [
+  {
+   "mode": "t50",
+   "foldMean": {
+    "acc": 0.817,
+    "rejectP": 0.781,
+    "rejectR": 0.9,
+    "rejectF1": 0.834,
+    "acceptR": 0.733
+   },
+   "typeRecall": {
+    "causal": 0.92,
+    "unsettled_event": 1.0,
+    "knowledge_overreach": 0.92,
+    "attribution": 0.67,
+    "negation": 1.0
+   }
+  },
+  {
+   "mode": "t50+t46",
+   "foldMean": {
+    "acc": 0.717,
+    "rejectP": 0.846,
+    "rejectR": 0.633,
+    "rejectF1": 0.672,
+    "acceptR": 0.8
+   },
+   "typeRecall": {
+    "causal": 0.67,
+    "unsettled_event": 0.83,
+    "knowledge_overreach": 0.83,
+    "attribution": 0.17,
+    "negation": 0.67
+   }
+  }
+ ]
+}
