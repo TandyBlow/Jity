@@ -9,7 +9,7 @@ cd D:/others/Jity
 PYTHONUTF8=1 python -X utf8 artifacts/goal/data-registry/registry.py
 ```
 
-## Datasets (50)
+## Datasets (52)
 
 | name | rows | role | world |
 | --- | --- | --- | --- |
@@ -55,6 +55,8 @@ PYTHONUTF8=1 python -X utf8 artifacts/goal/data-registry/registry.py
 | me-teacher-batch1 | 15 | assistant-written; 15/15 pass the free-text check | harbor-synth |
 | me-teacher-batch2 | 15 | assistant-written; 15/15 pass | harbor-synth |
 | me-teacher-batch3 | 15 | assistant-written; 15/15 pass | harbor-synth |
+| independent-snow-points | 8 | **test-only** (built after development); 8 new actions | snow-synth |
+| independent-snow-refs | 8 | **test-only**; 0 checker problems; maxSpan 10 | snow-synth |
 | subtask-contract-rows | 459 | train/eval (program-verified); 65 valid + 394 invalid | dragon |
 | personality-contract-rows | 84 | train/eval (program-verified); 11 valid + 73 invalid | dragon |
 | narration-expansion-batch1 | 6 | train/eval; 25 clauses, 0 N16 problems, delta style | dragon |
@@ -107,6 +109,7 @@ and input rows that reuse it.
 | T39 personality persistence rows / scenarios | 24/4 |
 | T40 NPC action rows / sources | 496/3 |
 | T42 assistant teacher rows (b1+b2+b3) | 15+15+15 |
+| T45 independent snow test points/refs | 8/8 |
 | semantic test scenarios also used by narration W1 gold points | **6/8** (sc02, sc03, sc05, sc06, sc07, sc08) |
 | semantic test scenarios appearing in narration input rows | **8/8** (6-16 rows each) |
 

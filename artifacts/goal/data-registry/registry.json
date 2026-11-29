@@ -463,6 +463,28 @@
    "note": "15 more hand-written paragraphs; 15/15 pass"
   },
   {
+   "name": "independent-snow-points",
+   "path": "artifacts/goal/independent-test/points.jsonl",
+   "task": "narration",
+   "world": "snow-synth",
+   "split": "test-only (built after development)",
+   "rows": 8,
+   "bytes": 4757,
+   "sha256": "37e28261407f9cf0005302106de9d12c98ff39a56b27733523c21e2c3973f1c9",
+   "note": "8 points, 8 new actions/characters; 0 checker problems"
+  },
+  {
+   "name": "independent-snow-refs",
+   "path": "artifacts/goal/independent-test/refs.jsonl",
+   "task": "narration",
+   "world": "snow-synth",
+   "split": "test-only (built after development)",
+   "rows": 8,
+   "bytes": 2853,
+   "sha256": "30f6b4d0d030181f6bf19e5dbd6c58dd8360bbc04392b456889a83d2fef49dc9",
+   "note": "8 references; leakage maxSpan 10 vs harbor/mistport"
+  },
+  {
    "name": "subtask-contract-rows",
    "path": "artifacts/goal/subtask-contract/rows.jsonl",
    "task": "semantic",
@@ -695,6 +717,10 @@
   {
    "check": "T42 assistant teacher rows (b1+b2+b3)",
    "result": "15+15+15"
+  },
+  {
+   "check": "T45 independent snow test points/refs",
+   "result": "8/8"
   }
  ]
 }

@@ -1,0 +1,352 @@
+[
+ {
+  "arm": "A2",
+  "items": 8,
+  "meanCharF1": 0.446,
+  "checkPass": 0,
+  "meanChars": 40.1,
+  "problemTypes": {
+   "length": 8,
+   "result_unbound": 6,
+   "low_grounding_sentence": 1
+  },
+  "detail": [
+   {
+    "id": "snow-A-p1",
+    "charF1": 0.426,
+    "chars": 35,
+    "problems": [
+     "length:35",
+     "result_unbound:岑野:把站房门口的积雪铲开，铁"
+    ]
+   },
+   {
+    "id": "snow-A-p2",
+    "charF1": 0.397,
+    "chars": 28,
+    "problems": [
+     "length:28"
+    ]
+   },
+   {
+    "id": "snow-A-p3",
+    "charF1": 0.522,
+    "chars": 47,
+    "problems": [
+     "length:47",
+     "result_unbound:小满:启动缆车机房的发电机，配"
+    ]
+   },
+   {
+    "id": "snow-A-p4",
+    "charF1": 0.388,
+    "chars": 46,
+    "problems": [
+     "length:46",
+     "result_unbound:罗晴:为岑野包扎冻伤的手指，先"
+    ]
+   },
+   {
+    "id": "snow-B-p1",
+    "charF1": 0.429,
+    "chars": 44,
+    "problems": [
+     "length:44",
+     "low_grounding_sentence:她完成任务，时间到了"
+    ]
+   },
+   {
+    "id": "snow-B-p2",
+    "charF1": 0.434,
+    "chars": 37,
+    "problems": [
+     "length:37",
+     "result_unbound:老葛:拆开闸门的限位盒，接上备"
+    ]
+   },
+   {
+    "id": "snow-B-p3",
+    "charF1": 0.397,
+    "chars": 32,
+    "problems": [
+     "length:32",
+     "result_unbound:小满:翻遍储物间的木柜，找那个"
+    ]
+   },
+   {
+    "id": "snow-B-p4",
+    "charF1": 0.573,
+    "chars": 52,
+    "problems": [
+     "length:52",
+     "result_unbound:岑野:摇动缆车机房的绞盘，钢丝"
+    ]
+   }
+  ]
+ },
+ {
+  "arm": "B",
+  "items": 8,
+  "meanCharF1": 0.861,
+  "checkPass": 7,
+  "meanChars": 97.9,
+  "problemTypes": {
+   "low_grounding_sentence": 1,
+   "result_unbound": 1
+  },
+  "detail": [
+   {
+    "id": "snow-A-p1",
+    "charF1": 0.957,
+    "chars": 108,
+    "problems": []
+   },
+   {
+    "id": "snow-A-p2",
+    "charF1": 0.897,
+    "chars": 110,
+    "problems": []
+   },
+   {
+    "id": "snow-A-p3",
+    "charF1": 0.966,
+    "chars": 122,
+    "problems": []
+   },
+   {
+    "id": "snow-A-p4",
+    "charF1": 0.804,
+    "chars": 80,
+    "problems": []
+   },
+   {
+    "id": "snow-B-p1",
+    "charF1": 0.982,
+    "chars": 110,
+    "problems": []
+   },
+   {
+    "id": "snow-B-p2",
+    "charF1": 0.739,
+    "chars": 88,
+    "problems": [
+     "low_grounding_sentence:他停了一下，手还按在盒盖上",
+     "result_unbound:老葛:拆开闸门的限位盒，接上备"
+    ]
+   },
+   {
+    "id": "snow-B-p3",
+    "charF1": 0.966,
+    "chars": 101,
+    "problems": []
+   },
+   {
+    "id": "snow-B-p4",
+    "charF1": 0.58,
+    "chars": 64,
+    "problems": []
+   }
+  ]
+ },
+ {
+  "arm": "C",
+  "items": 8,
+  "meanCharF1": 0.891,
+  "checkPass": 6,
+  "meanChars": 97.6,
+  "problemTypes": {
+   "result_unbound": 1,
+   "length": 1,
+   "low_grounding_sentence": 1
+  },
+  "detail": [
+   {
+    "id": "snow-A-p1",
+    "charF1": 0.957,
+    "chars": 110,
+    "problems": []
+   },
+   {
+    "id": "snow-A-p2",
+    "charF1": 0.964,
+    "chars": 100,
+    "problems": []
+   },
+   {
+    "id": "snow-A-p3",
+    "charF1": 0.966,
+    "chars": 122,
+    "problems": []
+   },
+   {
+    "id": "snow-A-p4",
+    "charF1": 0.983,
+    "chars": 116,
+    "problems": []
+   },
+   {
+    "id": "snow-B-p1",
+    "charF1": 0.9,
+    "chars": 90,
+    "problems": []
+   },
+   {
+    "id": "snow-B-p2",
+    "charF1": 0.798,
+    "chars": 83,
+    "problems": [
+     "result_unbound:老葛:拆开闸门的限位盒，接上备"
+    ]
+   },
+   {
+    "id": "snow-B-p3",
+    "charF1": 0.995,
+    "chars": 105,
+    "problems": []
+   },
+   {
+    "id": "snow-B-p4",
+    "charF1": 0.563,
+    "chars": 55,
+    "problems": [
+     "length:55",
+     "low_grounding_sentence:窗边的冰花在风中簌簌作响"
+    ]
+   }
+  ]
+ },
+ {
+  "arm": "M",
+  "items": 8,
+  "meanCharF1": 0.738,
+  "checkPass": 4,
+  "meanChars": 72.1,
+  "problemTypes": {
+   "length": 3,
+   "result_unbound": 2
+  },
+  "detail": [
+   {
+    "id": "snow-A-p1",
+    "charF1": 0.857,
+    "chars": 81,
+    "problems": []
+   },
+   {
+    "id": "snow-A-p2",
+    "charF1": 0.726,
+    "chars": 64,
+    "problems": []
+   },
+   {
+    "id": "snow-A-p3",
+    "charF1": 0.635,
+    "chars": 56,
+    "problems": [
+     "length:56"
+    ]
+   },
+   {
+    "id": "snow-A-p4",
+    "charF1": 0.903,
+    "chars": 112,
+    "problems": []
+   },
+   {
+    "id": "snow-B-p1",
+    "charF1": 0.85,
+    "chars": 90,
+    "problems": []
+   },
+   {
+    "id": "snow-B-p2",
+    "charF1": 0.494,
+    "chars": 39,
+    "problems": [
+     "length:39",
+     "result_unbound:老葛:拆开闸门的限位盒，接上备"
+    ]
+   },
+   {
+    "id": "snow-B-p3",
+    "charF1": 0.791,
+    "chars": 78,
+    "problems": [
+     "result_unbound:小满:翻遍储物间的木柜，找那个"
+    ]
+   },
+   {
+    "id": "snow-B-p4",
+    "charF1": 0.651,
+    "chars": 57,
+    "problems": [
+     "length:57"
+    ]
+   }
+  ]
+ },
+ {
+  "arm": "S1",
+  "items": 8,
+  "meanCharF1": 0.849,
+  "checkPass": 7,
+  "meanChars": 92.5,
+  "problemTypes": {
+   "low_grounding_sentence": 1,
+   "result_unbound": 1
+  },
+  "detail": [
+   {
+    "id": "snow-A-p1",
+    "charF1": 0.957,
+    "chars": 110,
+    "problems": []
+   },
+   {
+    "id": "snow-A-p2",
+    "charF1": 0.877,
+    "chars": 78,
+    "problems": []
+   },
+   {
+    "id": "snow-A-p3",
+    "charF1": 0.966,
+    "chars": 122,
+    "problems": []
+   },
+   {
+    "id": "snow-A-p4",
+    "charF1": 0.804,
+    "chars": 80,
+    "problems": []
+   },
+   {
+    "id": "snow-B-p1",
+    "charF1": 0.982,
+    "chars": 110,
+    "problems": []
+   },
+   {
+    "id": "snow-B-p2",
+    "charF1": 0.538,
+    "chars": 71,
+    "problems": [
+     "low_grounding_sentence:他停下手，看着那截冰，又回过",
+     "result_unbound:老葛:拆开闸门的限位盒，接上备"
+    ]
+   },
+   {
+    "id": "snow-B-p3",
+    "charF1": 0.976,
+    "chars": 105,
+    "problems": []
+   },
+   {
+    "id": "snow-B-p4",
+    "charF1": 0.693,
+    "chars": 64,
+    "problems": []
+   }
+  ]
+ }
+]

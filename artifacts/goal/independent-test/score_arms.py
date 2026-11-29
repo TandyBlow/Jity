@@ -23,7 +23,7 @@ def main():
     for path in sorted((ROOT / '.local/narr-train').glob('eval-*-snow.jsonl')):
         arm = path.name.split('-')[1]
         data = [json.loads(line) for line in open(path, encoding='utf8') if line.strip()]
-        if not data or 'runs' not in data[0]:
+        if not data or 'rows' not in data[0]:
             continue
         per = []
         for rec in data[1:]:
