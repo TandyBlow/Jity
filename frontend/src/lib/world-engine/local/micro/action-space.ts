@@ -40,13 +40,24 @@ function personText(actor: string, person: string, verb: string, place: string):
 }
 
 function purposeText(actor: string, person: string, verb: string, topic: string): string {
+  const situation = /(?:情况|状态|型号|伤势|位置)$/u.test(topic) ? topic : `${topic}的情况`;
   switch (verb) {
-    case '询问': return `${actor}向${person}询问${topic}的情况。`;
+    case '询问': return `${actor}向${person}询问${situation}。`;
     case '提醒': return `${actor}提醒${person}注意${topic}。`;
-    case '报告': return `${actor}向${person}报告${topic}。`;
+    case '报告': return `${actor}向${person}报告${situation}。`;
     case '求助': return `${actor}请${person}帮忙处理${topic}。`;
     default: return `${actor}和${person}核对${topic}。`;
   }
+}
+
+/** A short, grammatical topic for purpose texts: entity names first, then the
+ * object of a goal verb; never a raw goal slice, and never across 不是/而是. */
+export function topicOf(goal: string): string {
+  const cleaned = goal.replace(/的(?:情况|事情|内容)$/u, '').replace(/[，。；、]/gu, '');
+  const clause = /(?:说明|确认|报告|查看|找到|拿到|恢复|联络|通知|处置|搬运|让)([^，。；]{1,16})/u.exec(cleaned);
+  const head = (clause?.[1] ?? cleaned).split(/(?:不是|而是|并且|并)/u)[0];
+  const topic = head.replace(/^[是了的要把将]/u, '').trim();
+  return topic.length >= 2 ? topic.slice(0, 12) : '当前情况';
 }
 
 const MAX_ACTIONS = 60;
@@ -100,14 +111,15 @@ export function structuredActionCandidates(
     const itemId = matchItems(task.goal, items, actorName)[0];
     const topic = location?.name
       ?? (itemId ? core(items.find((row) => row.id === itemId)?.name ?? itemId) : null)
-      ?? task.goal.replace(/[，。；、]/gu, '').slice(0, 10);
+      ?? topicOf(task.goal);
     if (location && location.id !== scene.roomId) {
       push({ ...purpose, category: 'move', verb: '走向', text: `${actorName}走向${location.name}。`, locationId: location.id });
     } else if (location && location.id === scene.roomId) {
       push({ ...purpose, category: 'guard', verb: '守住', text: `${actorName}守住${location.name}。`, locationId: location.id });
     }
     if (itemId) {
-      push({ ...purpose, category: 'use', verb: '查看', text: `${actorName}把${core(items.find((row) => row.id === itemId)?.name ?? itemId)}拿在手里查看。`, objectId: itemId });
+      const itemCore = core(items.find((row) => row.id === itemId)?.name ?? itemId);
+      push({ ...purpose, category: 'use', verb: '检查', text: heldIds.has(itemId) ? `${actorName}把${itemCore}拿在手里查看。` : `${actorName}检查${itemCore}。`, objectId: itemId });
     }
     for (const person of scene.visible) {
       for (const verb of ['询问', '提醒', '报告', '求助'] as const) {
