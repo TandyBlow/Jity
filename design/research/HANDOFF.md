@@ -55,6 +55,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Anchored per-clause (T79) | `artifacts/goal/anchored-per-clause/` | Each clause rewritten with its 角色 as subject: on the 10 multi-actor rows, accept **2/10 → 5/10**, result rejects 8 → 2, fact 4 → 5; length 6/10 both, joint 2/10 both. Two judges 18/20 with a clarified rubric (state block not required). Confirmed on the fourth world (T80). |
 | Salt fourth world (T80) | `artifacts/goal/holdout4-salt/` | **Test-only**, author blind to both arms, 10/15 rows multi-actor: S single record 10/15 accept, 9/15 length, 5/15 joint; PA anchored split **13/15 accept, 11/15 length, 9/15 joint**, only fact 2; two judges 28/30. Recommended: single record for single-actor rows, anchored split for multi-actor rows. |
 | State-context clause (T82) | `artifacts/goal/state-context-clause/` | Negative: append the scene-state block to each clause prompt. PA 8–10/10, PAS **0/10** (fact 9, result 5, permission 2); the model narrates the scene instead of the settlement. Keep state blocks for padding only. |
+| Clause self-check (T83) | `artifacts/goal/clause-verify/` | Negative: same 1.7B verifier judges 25/25 clause rewrites OK, zero regenerations; it passes the two rows the T80 judges reject (hd4-004, hd4-013). Same-model self-check is not a usable gate; scaffold `clause_verify.py` is ready for an independent/stronger verifier. |
 
 ## 2026-11-29 parallel batches (T46–T54)
 
@@ -155,6 +156,10 @@ modified. Each item names the code, the evidence, and the acceptance check.
   state block to each clause prompt: PA 8–10/10, PAS **0/10** (fact 9, result 5,
   permission 2). The model narrates the scene instead of the settlement; keep
   state blocks for padding only.
+- **Clause self-check** (T83): `clause-verify/` — same 1.7B verifier marks 25/25
+  clause rewrites OK (0 regenerations) and passes the two rows the T80 judges
+  reject. Same-model self-check is not a gate; `clause_verify.py` is the scaffold
+  for an independent/stronger verifier.
 - **I45 reproducibility** (T74): `design/research/T74-i45-reproducibility.md` — same
   prompts rerun on the chat endpoint give 22/45 facts, 33/45 length, 16/45 joint;
   per-row verdict agreement 38/45. Raw `/completion` is off-distribution (echo/loops)
