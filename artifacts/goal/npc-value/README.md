@@ -21,7 +21,8 @@
 ## 核验
 
 - `pipeline/validate.py`：0 problems；choice 均在候选中；每组候选评分不全相同。
-- 未做人工/第二轮评分一致性；rubric 一致性待抽样复核。
+- 盲标抽样 30 组：choice 24/30 一致；四维 exact 42–55%、±1 以内 82–89%，MAE 0.56–0.78。
+  评分可用，但 taskGain/risk 的边界仍有分歧。
 
 ## 缺口
 

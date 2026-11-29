@@ -20,6 +20,8 @@
 
 - `pipeline/validate.py`：0 problems。
 - 独立检查：turns 1–8 各 8 条；links 的 fromTurn/toTurn 均在 1..当前回合且 fromTurn 更早。
+- 盲标抽样 24 行：introduced/changed/links 24/24 accept，无错误标签。评审对语义较宽松，
+  仍需更严格的“漏标变化”检查。
 
 ## 缺口
 

@@ -21,6 +21,7 @@
 
 - 条件状态与 result 的对应是可检查的：achieved 行条件全 satisfied；failed/blocked 行
   至少一项 failed 或外部阻塞。当前数据满足该一致性（人工抽查）。
+- 盲标 24 行：result 与 newSubtasks/planChange/collaboration 24/24 accept。
 - 失败后调整计划与协作主要出现在中后段回合，说明会话结构能承载演化，而不是每回合
   重置。
 

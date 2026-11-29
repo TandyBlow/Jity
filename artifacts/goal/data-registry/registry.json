@@ -687,22 +687,22 @@
    "path": "artifacts/goal/danger/rows.jsonl",
    "task": "semantic",
    "world": "general-zh",
-   "split": "train 96 / test 24",
-   "rows": 120,
-   "bytes": 23782,
-   "sha256": "d8be06c661ae3207ab61a9f46b8758b0c62042a0ae501def07b9346c96b8b973",
-   "note": "120 rows, six slices x20; danger none/low/moderate/high/imminent"
+   "split": "train 131 / test 29",
+   "rows": 160,
+   "bytes": 32371,
+   "sha256": "9c18fab79e232701017bb083cd6eddf2a1250713c0548f5d8f506f23c6198343",
+   "note": "160 rows: six slices x20 plus 40 high/imminent; 28 imminent"
   },
   {
    "name": "expression-pairs",
    "path": "artifacts/goal/expression/rows.jsonl",
    "task": "narration",
    "world": "general-zh",
-   "split": "train 94 / test 26",
-   "rows": 120,
-   "bytes": 79579,
-   "sha256": "32884362b7c346f7a1d05c4c177c1371a8ee09ef288016010c116c52257d8ff7",
-   "note": "120 representation-to-prose pairs; 24 each action/environment/dialogue/reaction/psych"
+   "split": "train 88 / test 25",
+   "rows": 113,
+   "bytes": 75210,
+   "sha256": "c0309344198402ea8ca6725c806ebe7989acf6e31f3f15327ffffd0325d704a9",
+   "note": "113 representation-to-prose pairs after blind removal of 7 unsupported targets"
   },
   {
    "name": "task-evolution-rows",
@@ -918,11 +918,11 @@
   },
   {
    "check": "T51 danger rows / slices / imminent",
-   "result": "120/6; 8 imminent"
+   "result": "160/6; 28 imminent"
   },
   {
    "check": "T52 expression pairs / kinds",
-   "result": "120/5"
+   "result": "113/5"
   },
   {
    "check": "T53 task evolution sessions/rows/results",

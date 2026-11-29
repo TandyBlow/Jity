@@ -1,0 +1,39 @@
+{
+ "rows": {
+  "train": 95,
+  "test": 25
+ },
+ "majority": {
+  "label": "accept",
+  "acc": 0.2
+ },
+ "full": {
+  "acc": 0.8,
+  "f1macro": 0.793,
+  "pred": {
+   "delay": 4,
+   "adjust": 7,
+   "hesitate": 5,
+   "refuse": 5,
+   "accept": 4
+  }
+ },
+ "inputOnly": {
+  "acc": 0.2,
+  "f1macro": 0.067,
+  "pred": {
+   "accept": 25
+  }
+ },
+ "conditionShuffledTrain": {
+  "acc": 0.24,
+  "f1macro": 0.24,
+  "pred": {
+   "refuse": 5,
+   "adjust": 2,
+   "delay": 2,
+   "hesitate": 9,
+   "accept": 7
+  }
+ }
+}

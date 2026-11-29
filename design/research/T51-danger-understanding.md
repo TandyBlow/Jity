@@ -1,4 +1,4 @@
-# T51 危险理解：120 条，六类切片各 20，imminent 仅 8
+# T51 危险理解：160 条，imminent 补到 28；盲标相邻档 29/30
 
 **Question.** S40 的 `dangerKnown` 目前只接受结构化条件；文本臂缺独立危险标签。能否
 用自然句覆盖显性/隐含/否定/假设/时间/程度六类，并区分“当前威胁”与情绪、任务难度？
@@ -24,14 +24,16 @@
 | degree | 2 | 5 | 5 | 6 | 2 |
 | 合计 | 34 | 29 | 27 | 22 | 8 |
 
-target：self 46 / other 26 / both 14 / none 34。`validate.py` 0 problems，basis 均为
-原文子串。
+target：self 46 / other 26 / both 14 / none 34（前 120 条）。`validate.py` 0 problems，
+basis 均为原文子串。第二批 40 条专补 high/imminent（20 imminent、14 high、6 moderate），
+合并后 160 条，imminent 28。
 
 ## Observation
 
 - 否定/假设切片自然落在 none/low，说明“表面危险词但当前无威胁”的分布成立；显性/程度
   切片覆盖 high/imminent。
-- imminent 只有 8 条，是最稀缺的档；下一批应专补“正在受伤/下一刻必发生”的句子。
+- 盲标抽样 30 条：danger 完全一致 17/30、相邻档以内 29/30；target 20/30。档位边界是主要
+  分歧；第二批把 imminent 补到 28 条。
 - target 的 other/both 共 40 条，可测“他人危险不等于自身危险”的归属能力。
 
 ## Interpretation

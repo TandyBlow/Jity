@@ -1,6 +1,7 @@
-# 危险理解（T51 batch 1）
+# 危险理解（T51 batch 1+2）
 
-120 条自然中文短叙述，六类切片各 20：显性威胁、隐含威胁、否定、假设、时间、程度。
+160 条自然中文短叙述，六类切片各 20（前 120 条）：显性威胁、隐含威胁、否定、假设、
+时间、程度；第二批 40 条专补 high/imminent。
 标签是**当前对人身安全的威胁**，不是情绪、紧张感或任务难度。助手撰写，程序只校验
 结构与 basis 子串。
 
@@ -15,13 +16,14 @@
 
 ## 分布
 
-danger none 34 / low 29 / moderate 27 / high 22 / imminent 8；target self 46 / other 26 /
-both 14 / none 34。按 id 哈希 96 train / 24 test。
+danger none 34 / low 29 / moderate 33 / high 36 / imminent 28；target 前 120 条为
+self 46 / other 26 / both 14 / none 34。按 id 哈希约 131 train / 29 test。
 
 ## 核验
 
 - `pipeline/validate.py`：0 problems；六类各 20；basis 均为原文子串。
-- 未做第二轮盲标；下一批抽 40 条复核，重点看 implicit/negated 切片。
+- 盲标抽样 30 条：danger 完全一致 17/30、相邻档以内 29/30；target 20/30。
+  档位边界（low/moderate）是主要分歧；imminent 已补到 28 条。
 
 ## 与伤情数据的关系
 

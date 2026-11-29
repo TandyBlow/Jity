@@ -1,10 +1,10 @@
 {
  "path": "artifacts\\goal\\danger\\rows.jsonl",
- "rows": 120,
- "ids": 120,
+ "rows": 160,
+ "ids": 160,
  "bySplit": {
-  "train": 96,
-  "test": 24
+  "train": 131,
+  "test": 29
  },
  "problems": [],
  "problemCount": 0

@@ -1,6 +1,6 @@
 {
  "minRows": 100,
- "maxRows": 140,
+ "maxRows": 200,
  "idPrefix": "dn-",
  "fields": {
   "id": "str",

@@ -19,6 +19,7 @@ blocked 7。按 session 哈希 56 train / 8 test。
 
 - `pipeline/validate.py`：0 problems；turns 1–8 唯一。
 - 人工抽查条件-结果一致：achieved 行条件全满足；failed/blocked 行至少一项失败或阻塞。
+- 盲标 24 行：result 与 newSubtasks/planChange/collaboration 24/24 accept。
 
 ## 缺口
 

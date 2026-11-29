@@ -1,10 +1,10 @@
 {
  "path": "artifacts\\goal\\expression\\rows.jsonl",
- "rows": 120,
- "ids": 120,
+ "rows": 113,
+ "ids": 113,
  "bySplit": {
-  "train": 94,
-  "test": 26
+  "train": 88,
+  "test": 25
  },
  "problems": [],
  "problemCount": 0

@@ -53,6 +53,19 @@
 
 新增数据必须在 README 写明 `labelSource`；程序标签不得冒充开放语义答案。
 
+**盲标核验（2026-11-29 本轮）**
+
+| 数据 | 抽样 | 结果 |
+| --- | --- | --- |
+| 决策矩阵 | 30（6 场景×5） | decision 30/30 一致；字符探针 0.80 vs 多数类 0.20、条件打乱 0.24 |
+| NPC 价值 | 30 组 | choice 24/30；四维 exact 42–55%、±1 82–89% |
+| 规划 | 20 回合 | selected Jaccard 0.769；order exact 5/20；paragraphs exact 4/20 |
+| 连续叙事 | 24 行 | introduced/changed/links 24/24 accept |
+| 危险 | 30 条 | danger exact 17/30、相邻档 29/30；target 20/30 |
+| 表达 | 25 对 | 18 accept / 7 reject（unsupported_action 4、new_fact 3、unauthorized_psych 1）；已删 7 条 |
+| 任务演化 | 24 行 | result/subtasks/plan/collab 24/24 accept |
+| 选择 | 58 回合 | exact 27、Jaccard authored 0.880 / 非作者 0.757；探针 F1 0.581 < keep-all 0.617 |
+
 全局违规清单与替换计划：`design/research/rule-boundary-audit.md`（2026-11-29）。数据侧
 整改：选择 217 回合全部改为独立标注（`rows.jsonl` 0 coverage-silver）；T46 标注为结构
 基线；T50 自然复杂错误审查数据生产中。
