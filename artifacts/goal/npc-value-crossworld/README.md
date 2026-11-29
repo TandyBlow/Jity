@@ -47,6 +47,21 @@ candidate with maximum char-bigram overlap with goal+context; chance 1/3.
 - The models pick surface overlap, not reasonableness; more same-world
   real-template data does not help unseen worlds.
 
+**Cross-world training ablation** (`probe_crossworld_train.py`),
+leave-one-world-out over the three T71 worlds:
+
+| held out | drill only | other two worlds | drill + other two | lexical |
+| --- | --- | --- | --- | --- |
+| polar | 0.50 | 0.50 | 0.55 | 0.70 |
+| inn | 0.50 | 0.40 | 0.45 | 0.40 |
+| ship | 0.35 | 0.50 | 0.50 | 0.60 |
+| mean | 0.45 | 0.467 | **0.50** | 0.567 |
+
+Adding two new worlds to training lifts the held-out mean from 0.45 to 0.50
+(+0.05), and inn beats its lexical baseline (0.45 vs 0.40), but polar/ship
+remain below lexical. Cross-world data helps, yet the representation is still
+surface-heavy; a stronger state/action representation is needed.
+
 ## Boundaries
 
 Assistant-authored test worlds and scores; single annotator; blind review only

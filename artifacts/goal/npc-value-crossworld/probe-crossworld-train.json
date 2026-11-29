@@ -1,0 +1,71 @@
+{
+ "polar": {
+  "drillOnly": [
+   0.5,
+   20
+  ],
+  "crossOthersOnly": [
+   0.5,
+   20
+  ],
+  "drillPlusCrossOthers": [
+   0.55,
+   20
+  ],
+  "lexical": [
+   0.7,
+   20
+  ],
+  "trainSizes": {
+   "drillOnly": 94,
+   "crossOthersOnly": 40,
+   "drillPlusCrossOthers": 134
+  }
+ },
+ "inn": {
+  "drillOnly": [
+   0.5,
+   20
+  ],
+  "crossOthersOnly": [
+   0.4,
+   20
+  ],
+  "drillPlusCrossOthers": [
+   0.45,
+   20
+  ],
+  "lexical": [
+   0.4,
+   20
+  ],
+  "trainSizes": {
+   "drillOnly": 94,
+   "crossOthersOnly": 40,
+   "drillPlusCrossOthers": 134
+  }
+ },
+ "ship": {
+  "drillOnly": [
+   0.35,
+   20
+  ],
+  "crossOthersOnly": [
+   0.5,
+   20
+  ],
+  "drillPlusCrossOthers": [
+   0.5,
+   20
+  ],
+  "lexical": [
+   0.6,
+   20
+  ],
+  "trainSizes": {
+   "drillOnly": 94,
+   "crossOthersOnly": 40,
+   "drillPlusCrossOthers": 134
+  }
+ }
+}
