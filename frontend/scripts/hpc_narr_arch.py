@@ -8,6 +8,7 @@ import argparse
 import difflib
 import json
 import math
+import re
 import statistics
 from pathlib import Path
 
@@ -139,6 +140,10 @@ def _encode(rows, field, vocab, device, with_target=True, with_keep=False):
         if with_keep:
             keep = lcs_keep(r['facts'][:MAX_SRC], r['new'])
             ks[i, :len(keep)] = torch.tensor(keep, dtype=torch.float32)
+    empty = ~xm.any(dim=1)
+    if bool(empty.any()):
+        xs[empty, 0] = 3
+        xm[empty, 0] = True
     return xs.to(device), xm.to(device), ys.to(device), ym.to(device), ks.to(device)
 
 
@@ -221,6 +226,8 @@ def select_text(net, row, vocab, inv, device):
 
 def decode(net, src, vocab, inv, device):
     ids = [vocab.get(c, 0) for c in src[:MAX_SRC]]
+    if not ids:
+        ids = [3]
     x = torch.zeros(1, MAX_SRC, dtype=torch.long, device=device)
     m = torch.zeros(1, MAX_SRC, dtype=torch.bool, device=device)
     x[0, :len(ids)] = torch.tensor(ids, device=device)
@@ -247,6 +254,88 @@ def decode(net, src, vocab, inv, device):
     return ''.join(inv.get(t, '') for t in out)
 
 
+
+def split_units(text):
+    spans = []
+    start = 0
+    for match in re.finditer(r'[。；!?]', text):
+        end = match.end()
+        if text[start:end].strip():
+            spans.append((start, end))
+        start = end
+    if start < len(text) and text[start:].strip():
+        spans.append((start, len(text)))
+    return spans
+
+
+def unit_keeps(text, spans, new):
+    new_bg = {(new[i], new[i + 1]) for i in range(len(new) - 1)}
+    keeps = []
+    for start, end in spans:
+        unit = text[start:end]
+        bg = {(unit[i], unit[i + 1]) for i in range(len(unit) - 1)}
+        ratio = len(bg & new_bg) / max(1, len(bg))
+        keeps.append(1.0 if ratio >= 0.3 else 0.0)
+    return keeps
+
+
+class UnitSel(nn.Module):
+    def __init__(self, vocab_size, cfg):
+        super().__init__()
+        d = cfg['d']
+        self.emb = nn.Embedding(vocab_size, d, padding_idx=0)
+        self.pos = nn.Parameter(torch.zeros(1, MAX_SRC, d))
+        layer = nn.TransformerEncoderLayer(d, 4, cfg['ff'], batch_first=True, dropout=0.1)
+        self.enc = nn.TransformerEncoder(layer, cfg['layers'])
+        self.head = nn.Linear(d, 1)
+
+    def encode(self, src, mask):
+        return self.enc(self.emb(src) + self.pos[:, :src.size(1)], src_key_padding_mask=~mask)
+
+
+def train_unitsel(train, vocab, size, cfg, device):
+    net = UnitSel(size, cfg).to(device)
+    opt = torch.optim.AdamW(net.parameters(), lr=cfg['lr'], weight_decay=0.01)
+    xs, xm, _, _, _ = _encode(train, 'facts', vocab, device, with_target=False)
+    spans = [split_units(r['facts'][:MAX_SRC]) for r in train]
+    labels = [unit_keeps(r['facts'][:MAX_SRC], sp, r['new']) for r, sp in zip(train, spans)]
+    for _ in range(cfg['epochs']):
+        memory = net.encode(xs, xm)
+        loss = torch.zeros((), device=device)
+        count = 0
+        for i, sp in enumerate(spans):
+            if not sp:
+                continue
+            vecs = torch.stack([memory[i, s:e].mean(0) for s, e in sp])
+            logits = net.head(vecs).squeeze(-1)
+            target = torch.tensor(labels[i], device=device)
+            loss = loss + F.binary_cross_entropy_with_logits(logits, target)
+            count += 1
+        loss = loss / max(1, count)
+        opt.zero_grad(); loss.backward(); opt.step()
+    net.eval()
+    return net
+
+
+def select_units(net, row, vocab, device):
+    text = row['facts'][:MAX_SRC]
+    ids = [vocab.get(c, 0) for c in text]
+    x = torch.zeros(1, MAX_SRC, dtype=torch.long, device=device)
+    m = torch.zeros(1, MAX_SRC, dtype=torch.bool, device=device)
+    if not ids:
+        ids = [3]
+    x[0, :len(ids)] = torch.tensor(ids, device=device)
+    m[0, :len(ids)] = True
+    sp = split_units(text)
+    with torch.no_grad():
+        memory = net.encode(x, m)
+        if not sp:
+            return ''
+        vecs = torch.stack([memory[0, s:e].mean(0) for s, e in sp])
+        keep = (net.head(vecs).squeeze(-1).sigmoid() > 0.5).tolist()
+    return '。'.join(text[s:e].strip('。；') for (s, e), k in zip(sp, keep) if k)
+
+
 def selection_prf(pred, new):
     from collections import Counter
     pc = Counter(pred)
@@ -255,25 +344,30 @@ def selection_prf(pred, new):
     return (hit / max(1, len(pred)), hit / max(1, len(new)))
 
 
-def run_arch(size, cfg, train, test, device):
+def run_arch(size, cfg, train, test, device, selection='char'):
     chars = sorted({c for r in train for c in r['facts'] + r['new'] + ''.join(r['targets'])})
     vocab = {c: i + 3 for i, c in enumerate(chars)}
     inv = {i: c for c, i in vocab.items()}
     nv = len(chars) + 3
     results = {}
     single = train_single(train, vocab, nv, cfg, device)
-    sel = train_select(train, vocab, nv, cfg, device)
+    sel = train_unitsel(train, vocab, nv, cfg, device) if selection == 'unit' else train_select(train, vocab, nv, cfg, device)
     gen = train_gen(train, vocab, nv, cfg, device)
     multi = train_multi(train, vocab, nv, cfg, device)
-    arms = {'single': single, 'pipeline': (sel, gen), 'multi': multi}
+    arms = {'single': single, 'pipeline': (sel, gen), 'multi': multi,
+            'pipeline-oracle': ('oracle', gen)}
     for arm, net in arms.items():
         preds, refs = [], []
         p_scores, r_scores = [], []
         for row in test:
             if arm == 'pipeline':
-                selected = select_text(sel, row, vocab, inv, device)
+                selected = (select_units(sel, row, vocab, device) if selection == 'unit'
+                            else select_text(sel, row, vocab, inv, device))
                 p, r = selection_prf(selected, row['new'])
                 p_scores.append(p); r_scores.append(r)
+                pred = decode(gen, selected, vocab, inv, device)
+            elif arm == 'pipeline-oracle':
+                selected = row['new']
                 pred = decode(gen, selected, vocab, inv, device)
             else:
                 pred = decode(net, row['facts'], vocab, inv, device)
@@ -283,8 +377,9 @@ def run_arch(size, cfg, train, test, device):
                         'preds': [{'point': row['point'], 'pred': pred,
                                    'sim': round(sim, 3)}
                                   for row, pred, sim in zip(test, preds, refs)],
-                        'params': sum(p.numel() for p in (net if isinstance(net, nn.Module) else net[0]).parameters())
-                        + (sum(p.numel() for p in net[1].parameters()) if isinstance(net, tuple) else 0),
+                        'params': sum(p.numel() for module in
+                                      ([net] if isinstance(net, nn.Module) else [m for m in net if isinstance(m, nn.Module)])
+                                      for p in module.parameters()),
                         'selP': round(statistics.mean(p_scores), 3) if p_scores else None,
                         'selR': round(statistics.mean(r_scores), 3) if r_scores else None,
                         'samples': [{'point': row['point'], 'pred': pred[:80]}
@@ -298,6 +393,7 @@ def main():
     ap.add_argument('--holdout', default='E,n2')
     ap.add_argument('--sizes', default='0.1M,1M')
     ap.add_argument('--data-dir', default=None)
+    ap.add_argument('--selection', choices=['char', 'unit'], default='char')
     args = ap.parse_args()
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     base = Path(args.data_dir).resolve() if args.data_dir else DATA
@@ -308,7 +404,7 @@ def main():
            'holdout': holdout, 'runs': {}}
     for name in args.sizes.split(','):
         torch.manual_seed(0)
-        out['runs'][name] = run_arch(name, CONFIGS[name], train, test, device)
+        out['runs'][name] = run_arch(name, CONFIGS[name], train, test, device, args.selection)
         print(json.dumps({name: {k: v for k, v in out['runs'][name].items() if k != 'samples'}},
                          ensure_ascii=False), flush=True)
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')
