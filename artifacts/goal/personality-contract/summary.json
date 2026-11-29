@@ -1,0 +1,13 @@
+{
+ "rows": 84,
+ "valid": 11,
+ "realInvalid": 18,
+ "mutations": 55,
+ "violations": {
+  "empty": 11,
+  "too_long": 19,
+  "prompt_echo": 17,
+  "knowledge_like": 15,
+  "name_in_text": 11
+ }
+}
