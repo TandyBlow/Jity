@@ -33,6 +33,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Decision condition-flip (T89) | `artifacts/goal/decision-flip/` | T49 scenario-held-out: input+condition 0.84 with **5/5** variable-scenario predictions varying; input-only 0.20 with 0/5. In-domain conditions are genuinely used; cross-world failure is transfer, not condition neglect. |
 | Cross-world decision flip (T90) | `artifacts/goal/decision-flip/` | T49→T68: full 0.542 with **24/24** scenarios varying predictions; input-only 0.200 with 0/24. Conditions are read cross-world but the mapping is wrong on ~46% of rows; next is condition-decision contrast, not another loss. |
 | Decision field ablation (T91) | `artifacts/goal/decision-flip/` | Single-field T49→T68: personality 0.417, sanity 0.342, knowledge 0.325, experience 0.267, tasks 0.242, all 0.542, input 0.200. Personality/sanity carry most, tasks weakest, fields complementary; keep full condition text. |
+| Field-dropout augmentation (T92) | `artifacts/goal/decision-flip/` | Negative: adding one-field-dropped copies lowers T68 accuracy 0.542 → 0.483 (predicted-variable 24/24 both). Destroying the strongest field (personality) during training hurts; design augmentation by field importance. |
 | Condition tags (T69) | `artifacts/goal/decision-tags/` | 215 condition tags over 5 fields (personality/sanity/task/knowledge/experience), tagged without seeing decisions. Leave-one-world tagsOnly mean 0.475 vs text 0.450 (siege +0.10, space −0.025, rig 0). Input representation, not labels. |
 
 ## For the narration lane
@@ -207,6 +208,9 @@ modified. Each item names the code, the evidence, and the acceptance check.
 - **Decision field ablation** (T91): same dir — personality 0.417, sanity 0.342,
   knowledge 0.325, experience 0.267, tasks 0.242, all fields 0.542, input 0.200.
   Personality/sanity carry most of the signal, tasks weakest, fields complementary.
+- **Field-dropout augmentation** (T92): same dir — negative: one-field-dropped copies
+  lower T68 0.542 → 0.483. Destroying the strongest field during training hurts;
+  design augmentation by field importance.
 - **Condition tags** (T69): `decision-tags/` — 215 condition tags (5 fields), tagged
   without decisions; leave-one-world tagsOnly mean 0.475 vs text 0.450, siege +0.10,
   space/rig 0. Coarse taxonomy is insufficient; a finer or learned condition encoder is

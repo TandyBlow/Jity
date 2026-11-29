@@ -1,0 +1,10 @@
+{
+ "baseline": {
+  "acc": 0.542,
+  "predictedVariable": "24/24"
+ },
+ "fieldDropout": {
+  "acc": 0.483,
+  "predictedVariable": "24/24"
+ }
+}

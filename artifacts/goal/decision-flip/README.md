@@ -46,7 +46,23 @@ Same probe trained on T49, tested on T68 (120 rows, 24 new-world scenarios).
 - The cross-world gap is a semantic-mapping problem, not condition blindness;
   next experiments should target mapping accuracy, not more condition text.
 
+## Field-dropout augmentation (T92)
+
+Train T49 with five extra copies per row, each dropping one condition field;
+test T68.
+
+| arm | T68 acc | predicted variable |
+| --- | --- | --- |
+| baseline | **0.542** | 24/24 |
+| field dropout | 0.483 | 24/24 |
+
+- Dropout lowers accuracy by 5.9 points. The damage comes from copies that drop
+  personality, the strongest single field (T91); training teaches the model to
+  ignore it.
+- Augmentation is not neutral: preserve the fields that carry the mapping.
+
 `artifacts/goal/decision-flip/{README.md, probe_flip.py, probe-flip.json,
-probe_flip_cross.py, probe-flip-cross.json}`. T89, T90.
+probe_flip_cross.py, probe-flip-cross.json, probe_fields.py, probe-fields.json,
+probe_dropout.py, probe-dropout.json}`. T89–T92.
 
 Label source: T49/T68 assistant-authored conditions/decisions.
