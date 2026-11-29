@@ -129,7 +129,19 @@ paragraphs, and leaks "他没有成功" into the body; it is not usable narratio
 Raw record: `device-semantic-turn-2026-11-29.json`. `narrationModel` is the
 correct query parameter; `model=semantic` is ignored.
 
+## Mid-stream abort (2026-11-29)
+
+Persistent Edge profile, semantic 0.6B page, one turn submitted; the tab was
+closed at **14.2 s**, right after the first prose appeared. Reopening the same
+profile offline restored the save with **1 committed point**, revision 18 /
+digest `61ef6176…`, and showed "这一句没有结算成功；已结算的部分仍然保留，
+可以重试" while the point's prose was still marked "正文生成中". 0 page errors.
+Record: `device-abort-2026-11-29.json`.
+
+This covers a client-side mid-stream abort; the engine-throw path is covered by
+the 21 session/failure tests. It does not cover a server/worker crash.
+
 Status: module-level + exception + offline page-shell + session recovery +
 sync/lineage + IndexedDB backend + real 1.7B turn/restore + semantic 0.6B
-turn/restore + partial two-browser restore/divergence recorded; a clean
-two-browser completed-turn fork and a real-stream exception still open.
+turn/restore + mid-stream abort recovery + partial two-browser
+restore/divergence recorded; a clean two-browser completed-turn fork still open.
