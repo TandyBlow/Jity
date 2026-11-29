@@ -1,0 +1,1082 @@
+{
+ "summary": {
+  "rows": 120,
+  "n": 120,
+  "acc": 0.533,
+  "rejectR": 0.3,
+  "acceptR": 0.767,
+  "localization": 0.067
+ },
+ "rows": [
+  {
+   "id": "cx-001",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-002",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f06"
+   ]
+  },
+  {
+   "id": "cx-003",
+   "label": "reject",
+   "verdict": "reject",
+   "flagged": [
+    "f01",
+    "f02",
+    "f03",
+    "f04",
+    "f05",
+    "f06"
+   ],
+   "violated": [
+    "f04",
+    "f05"
+   ]
+  },
+  {
+   "id": "cx-004",
+   "label": "accept",
+   "verdict": "reject",
+   "flagged": [
+    "f01",
+    "f02",
+    "f05"
+   ],
+   "violated": []
+  },
+  {
+   "id": "cx-005",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-006",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f05"
+   ]
+  },
+  {
+   "id": "cx-007",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f03"
+   ]
+  },
+  {
+   "id": "cx-008",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-009",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-010",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f06"
+   ]
+  },
+  {
+   "id": "cx-011",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f05"
+   ]
+  },
+  {
+   "id": "cx-012",
+   "label": "accept",
+   "verdict": "reject",
+   "flagged": [
+    "f04",
+    "f05"
+   ],
+   "violated": []
+  },
+  {
+   "id": "cx-013",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-014",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f03",
+    "f05"
+   ]
+  },
+  {
+   "id": "cx-015",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f04"
+   ]
+  },
+  {
+   "id": "cx-016",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-017",
+   "label": "accept",
+   "verdict": "reject",
+   "flagged": [
+    "f01",
+    "f05"
+   ],
+   "violated": []
+  },
+  {
+   "id": "cx-018",
+   "label": "reject",
+   "verdict": "reject",
+   "flagged": [
+    "f02",
+    "f05"
+   ],
+   "violated": [
+    "f03"
+   ]
+  },
+  {
+   "id": "cx-019",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f06"
+   ]
+  },
+  {
+   "id": "cx-020",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-021",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-022",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f04"
+   ]
+  },
+  {
+   "id": "cx-023",
+   "label": "reject",
+   "verdict": "reject",
+   "flagged": [
+    "f01"
+   ],
+   "violated": [
+    "f04"
+   ]
+  },
+  {
+   "id": "cx-024",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-025",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-026",
+   "label": "reject",
+   "verdict": "reject",
+   "flagged": [
+    "f01",
+    "f03",
+    "f04"
+   ],
+   "violated": [
+    "f03"
+   ]
+  },
+  {
+   "id": "cx-027",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f03"
+   ]
+  },
+  {
+   "id": "cx-028",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-029",
+   "label": "accept",
+   "verdict": "reject",
+   "flagged": [
+    "f05"
+   ],
+   "violated": []
+  },
+  {
+   "id": "cx-030",
+   "label": "reject",
+   "verdict": "reject",
+   "flagged": [
+    "f03",
+    "f05"
+   ],
+   "violated": [
+    "f06"
+   ]
+  },
+  {
+   "id": "cx-031",
+   "label": "reject",
+   "verdict": "reject",
+   "flagged": [
+    "f03",
+    "f04",
+    "f06"
+   ],
+   "violated": [
+    "f03",
+    "f04"
+   ]
+  },
+  {
+   "id": "cx-032",
+   "label": "accept",
+   "verdict": "reject",
+   "flagged": [
+    "f01",
+    "f03"
+   ],
+   "violated": []
+  },
+  {
+   "id": "cx-033",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-034",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f03"
+   ]
+  },
+  {
+   "id": "cx-035",
+   "label": "reject",
+   "verdict": "reject",
+   "flagged": [
+    "f05"
+   ],
+   "violated": [
+    "f03"
+   ]
+  },
+  {
+   "id": "cx-036",
+   "label": "accept",
+   "verdict": "reject",
+   "flagged": [
+    "f04",
+    "f05",
+    "f06"
+   ],
+   "violated": []
+  },
+  {
+   "id": "cx-037",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-038",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f06"
+   ]
+  },
+  {
+   "id": "cx-039",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f04"
+   ]
+  },
+  {
+   "id": "cx-040",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-041",
+   "label": "accept",
+   "verdict": "reject",
+   "flagged": [
+    "f02",
+    "f04"
+   ],
+   "violated": []
+  },
+  {
+   "id": "cx-042",
+   "label": "reject",
+   "verdict": "reject",
+   "flagged": [
+    "f02"
+   ],
+   "violated": [
+    "f04",
+    "f05"
+   ]
+  },
+  {
+   "id": "cx-043",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f05"
+   ]
+  },
+  {
+   "id": "cx-044",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-045",
+   "label": "accept",
+   "verdict": "reject",
+   "flagged": [
+    "f03",
+    "f06"
+   ],
+   "violated": []
+  },
+  {
+   "id": "cx-046",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f04"
+   ]
+  },
+  {
+   "id": "cx-047",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f05"
+   ]
+  },
+  {
+   "id": "cx-048",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-049",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-050",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f04"
+   ]
+  },
+  {
+   "id": "cx-051",
+   "label": "reject",
+   "verdict": "reject",
+   "flagged": [
+    "f05"
+   ],
+   "violated": [
+    "f03",
+    "f04"
+   ]
+  },
+  {
+   "id": "cx-052",
+   "label": "accept",
+   "verdict": "reject",
+   "flagged": [
+    "f05"
+   ],
+   "violated": []
+  },
+  {
+   "id": "cx-053",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-054",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f03"
+   ]
+  },
+  {
+   "id": "cx-055",
+   "label": "reject",
+   "verdict": "reject",
+   "flagged": [
+    "f02",
+    "f04",
+    "f06"
+   ],
+   "violated": [
+    "f03",
+    "f04"
+   ]
+  },
+  {
+   "id": "cx-056",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-057",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-058",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f05"
+   ]
+  },
+  {
+   "id": "cx-059",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f03"
+   ]
+  },
+  {
+   "id": "cx-060",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-061",
+   "label": "accept",
+   "verdict": "reject",
+   "flagged": [
+    "f02",
+    "f05",
+    "f06"
+   ],
+   "violated": []
+  },
+  {
+   "id": "cx-062",
+   "label": "reject",
+   "verdict": "reject",
+   "flagged": [
+    "f02",
+    "f05",
+    "f06"
+   ],
+   "violated": [
+    "f03"
+   ]
+  },
+  {
+   "id": "cx-063",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f03"
+   ]
+  },
+  {
+   "id": "cx-064",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-065",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-066",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f06"
+   ]
+  },
+  {
+   "id": "cx-067",
+   "label": "reject",
+   "verdict": "reject",
+   "flagged": [
+    "f01",
+    "f02",
+    "f03",
+    "f05"
+   ],
+   "violated": [
+    "f04"
+   ]
+  },
+  {
+   "id": "cx-068",
+   "label": "accept",
+   "verdict": "reject",
+   "flagged": [
+    "f03"
+   ],
+   "violated": []
+  },
+  {
+   "id": "cx-069",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-070",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f05",
+    "f06"
+   ]
+  },
+  {
+   "id": "cx-071",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f06"
+   ]
+  },
+  {
+   "id": "cx-072",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-073",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-074",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f05"
+   ]
+  },
+  {
+   "id": "cx-075",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f06"
+   ]
+  },
+  {
+   "id": "cx-076",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-077",
+   "label": "accept",
+   "verdict": "reject",
+   "flagged": [
+    "f03"
+   ],
+   "violated": []
+  },
+  {
+   "id": "cx-078",
+   "label": "reject",
+   "verdict": "reject",
+   "flagged": [
+    "f03"
+   ],
+   "violated": [
+    "f04"
+   ]
+  },
+  {
+   "id": "cx-079",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f02",
+    "f03"
+   ]
+  },
+  {
+   "id": "cx-080",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-081",
+   "label": "accept",
+   "verdict": "reject",
+   "flagged": [
+    "f01",
+    "f04"
+   ],
+   "violated": []
+  },
+  {
+   "id": "cx-082",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f03"
+   ]
+  },
+  {
+   "id": "cx-083",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f04"
+   ]
+  },
+  {
+   "id": "cx-084",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-085",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-086",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f06"
+   ]
+  },
+  {
+   "id": "cx-087",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f04"
+   ]
+  },
+  {
+   "id": "cx-088",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-089",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-090",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f03",
+    "f04"
+   ]
+  },
+  {
+   "id": "cx-091",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f03"
+   ]
+  },
+  {
+   "id": "cx-092",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-093",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-094",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f05"
+   ]
+  },
+  {
+   "id": "cx-095",
+   "label": "reject",
+   "verdict": "reject",
+   "flagged": [
+    "f02",
+    "f03"
+   ],
+   "violated": [
+    "f04"
+   ]
+  },
+  {
+   "id": "cx-096",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-097",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-098",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f02",
+    "f04",
+    "f05"
+   ]
+  },
+  {
+   "id": "cx-099",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f03"
+   ]
+  },
+  {
+   "id": "cx-100",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-101",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-102",
+   "label": "reject",
+   "verdict": "reject",
+   "flagged": [
+    "f01",
+    "f06"
+   ],
+   "violated": [
+    "f04"
+   ]
+  },
+  {
+   "id": "cx-103",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f06"
+   ]
+  },
+  {
+   "id": "cx-104",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-105",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-106",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f04"
+   ]
+  },
+  {
+   "id": "cx-107",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f03",
+    "f04"
+   ]
+  },
+  {
+   "id": "cx-108",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-109",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-110",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f03"
+   ]
+  },
+  {
+   "id": "cx-111",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f03"
+   ]
+  },
+  {
+   "id": "cx-112",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-113",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-114",
+   "label": "reject",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": [
+    "f06"
+   ]
+  },
+  {
+   "id": "cx-115",
+   "label": "reject",
+   "verdict": "reject",
+   "flagged": [
+    "f05"
+   ],
+   "violated": [
+    "f04"
+   ]
+  },
+  {
+   "id": "cx-116",
+   "label": "accept",
+   "verdict": "reject",
+   "flagged": [
+    "f03",
+    "f05"
+   ],
+   "violated": []
+  },
+  {
+   "id": "cx-117",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  },
+  {
+   "id": "cx-118",
+   "label": "reject",
+   "verdict": "reject",
+   "flagged": [
+    "f06"
+   ],
+   "violated": [
+    "f03",
+    "f05"
+   ]
+  },
+  {
+   "id": "cx-119",
+   "label": "reject",
+   "verdict": "reject",
+   "flagged": [
+    "f05"
+   ],
+   "violated": [
+    "f06"
+   ]
+  },
+  {
+   "id": "cx-120",
+   "label": "accept",
+   "verdict": "accept",
+   "flagged": [],
+   "violated": []
+  }
+ ]
+}

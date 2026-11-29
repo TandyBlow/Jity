@@ -1,0 +1,98 @@
+{
+ "sources": 98,
+ "rows": 294,
+ "runs": [
+  {
+   "mode": "matched",
+   "folds": [
+    {
+     "n": 60,
+     "ctlAccept": 0.6,
+     "orgAccept": 0.45,
+     "rejRejectCtl": 0.55,
+     "rejRejectOrg": 0.55
+    },
+    {
+     "n": 60,
+     "ctlAccept": 0.3,
+     "orgAccept": 0.35,
+     "rejRejectCtl": 0.85,
+     "rejRejectOrg": 0.85
+    },
+    {
+     "n": 60,
+     "ctlAccept": 0.55,
+     "orgAccept": 0.45,
+     "rejRejectCtl": 0.45,
+     "rejRejectOrg": 0.45
+    },
+    {
+     "n": 57,
+     "ctlAccept": 0.053,
+     "orgAccept": 0.105,
+     "rejRejectCtl": 0.789,
+     "rejRejectOrg": 0.789
+    },
+    {
+     "n": 57,
+     "ctlAccept": 0.0,
+     "orgAccept": 0.0,
+     "rejRejectCtl": 1.0,
+     "rejRejectOrg": 1.0
+    }
+   ],
+   "mean": {
+    "ctlAccept": 0.301,
+    "orgAccept": 0.271,
+    "rejRejectCtl": 0.728,
+    "rejRejectOrg": 0.728
+   }
+  },
+  {
+   "mode": "unmatched",
+   "folds": [
+    {
+     "n": 60,
+     "ctlAccept": 0.45,
+     "orgAccept": 0.4,
+     "rejRejectCtl": 0.7,
+     "rejRejectOrg": 0.7
+    },
+    {
+     "n": 60,
+     "ctlAccept": 0.3,
+     "orgAccept": 0.3,
+     "rejRejectCtl": 0.7,
+     "rejRejectOrg": 0.7
+    },
+    {
+     "n": 60,
+     "ctlAccept": 0.4,
+     "orgAccept": 0.4,
+     "rejRejectCtl": 0.6,
+     "rejRejectOrg": 0.6
+    },
+    {
+     "n": 57,
+     "ctlAccept": 0.0,
+     "orgAccept": 0.053,
+     "rejRejectCtl": 1.0,
+     "rejRejectOrg": 1.0
+    },
+    {
+     "n": 57,
+     "ctlAccept": 0.0,
+     "orgAccept": 0.0,
+     "rejRejectCtl": 1.0,
+     "rejRejectOrg": 1.0
+    }
+   ],
+   "mean": {
+    "ctlAccept": 0.23,
+    "orgAccept": 0.231,
+    "rejRejectCtl": 0.8,
+    "rejRejectOrg": 0.8
+   }
+  }
+ ]
+}
