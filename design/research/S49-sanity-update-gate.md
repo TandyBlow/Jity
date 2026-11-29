@@ -55,3 +55,18 @@
 - 需要运行时投影的理智更新标注（真实事实串、人格、当前理智），以及更多 death/relief 正例和幅度不确定度标签。
 
 **Artifacts.** `artifacts/goal/sanity-model/{train_psyche_minirbt.py,train_psyche_lr.py,export_update_onnx.py,psyche-minirbt.json,psyche-lr.json,export-report.json}`、`micro/{sanity-update.ts,sanity-update.test.ts}`、`semantics/settlement/{types.ts,updates.ts}`、`settlement.test.ts`、`app/world-local/page.tsx`。
+
+### T60 门控评估（2026-11-29）
+
+`eval_t60_runtime.py` 用 T56 update 头对 T60 的 33 行运行时投影打分（阈值 0.5）：
+
+| 指标 | 值 |
+| --- | --- |
+| 预测 yes | 24/33 |
+| TP / FP / TN / FN | 1 / 23 / 9 / 0 |
+| accuracy | 0.303 |
+| neutral pYes 均值 / 最大 | 0.722 / 0.998 |
+| 唯一正例 pYes | 0.99 |
+
+- 门在运行时投影上严重过报：32 个 neutral 中 23 个被判 yes；唯一正例虽然抓到（0.99），但 neutral 最大值 0.998 高于它，**没有阈值能分开**。
+- 因此页面 4/13 yes 不是校准证据；S49 门不能作默认或自动更新，当前只作实验臂并标注未校准。需要运行时正例与平衡负例（T60 训练视图 0 正例）后才能谈校准。
