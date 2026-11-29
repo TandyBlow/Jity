@@ -1162,12 +1162,13 @@ function groupFromDeltas(base: { groupId: Id | null; actorIds: Id[]; taskCoverag
 
 /** Coverage (2026-10-22 ruling, aligned with A's validate_unit): task
  * coverage always equals the world's full character roster; personality
- * coverage stays empty without achieved tasks and otherwise lists the same
- * roster — named groups and the time-scan unit share the rule. The roster
- * comes from the served working state, never round.order. Positions come
+ * coverage lists the same roster when the scan could have changed someone — a
+ * task achievement, or a personality change itself (S36 traits do not need an
+ * achieved task). Named groups and the time-scan unit share the rule. The
+ * roster comes from the served working state, never round.order. Positions come
  * only from positionSet deltas (T02 positions {}). */
-function hasTasksAchieved(deltas: Record<Id, EntityDelta>): boolean {
-  return Object.values(deltas).some((d) => d.tasksAchieved?.length);
+function needsPersonalityCoverage(deltas: Record<Id, EntityDelta>): boolean {
+  return Object.values(deltas).some((d) => (d.tasksAchieved?.length ?? 0) > 0 || (d.personalityChanges?.length ?? 0) > 0);
 }
 
 function worldRoster(memory: ControllerMemory): Id[] {
@@ -1177,9 +1178,9 @@ function worldRoster(memory: ControllerMemory): Id[] {
 }
 
 export function timeScanCandidates(deltas: Record<Id, EntityDelta>, roster: Id[]): SettlementGroup {
-  return groupFromDeltas({ groupId: null, actorIds: [], taskCoverageIds: roster, personalityCoverageIds: hasTasksAchieved(deltas) ? roster : [] }, deltas);
+  return groupFromDeltas({ groupId: null, actorIds: [], taskCoverageIds: roster, personalityCoverageIds: needsPersonalityCoverage(deltas) ? roster : [] }, deltas);
 }
 
 export function assembleCandidates(args: { groupId: Id; actorIds: Id[]; deltas: Record<Id, EntityDelta>; roster: Id[] }): SettlementGroup {
-  return groupFromDeltas({ groupId: args.groupId, actorIds: args.actorIds, taskCoverageIds: args.roster, personalityCoverageIds: hasTasksAchieved(args.deltas) ? args.roster : [] }, args.deltas);
+  return groupFromDeltas({ groupId: args.groupId, actorIds: args.actorIds, taskCoverageIds: args.roster, personalityCoverageIds: needsPersonalityCoverage(args.deltas) ? args.roster : [] }, args.deltas);
 }

@@ -20,9 +20,12 @@
 3. 指标：变化精确率（人工判定）、依据可追溯率、恢复正确率、与理智配对一致性、误变率。
 4. 验收：正例（3 次同类失败 → 谨慎）、负例（单次失败不写）、边界（阈值、冲突证据、恢复）、连续交互（跨回合）。
 
-## 当前状态
+## 当前状态（2026-11-29 实现）
 
-- 未实现；本轮只完成理智（S35）。不把未触发的人格记为通过。
-- 下一步：先实现 programPersonality 的重复计数与恢复，再用真实运行验证。
+- `micro/personality-ledger.ts`：照护/危险失败按**结算点**计数（同一点的多组共享一次计数）；3 个点写入特质（`愿意照护同伴` / `遇事先退半步`）；6 个点无强化则移除并清空计数，重新获得需再积累 3 点；restore 时从 active 记录 adopt，不刷新衰减窗口。
+- `updates.ts` 的 `programPersonality`：micro-only 路径在人格阶段运行，产出带 `supersedes` 的 add/remove Change；每次人格变化配对的理智重算由 `programSanity` 补当前值（clamp 边界也保持成对）。
+- 单测：阈值、单次失败不写、按点去重、衰减、强化刷新、restore adopt、配对（含理智 100 的边界）。
+- 真实页面：`smoke-personality2-extra6-20261129.json` 6/6 COMPLETED、0 failures、0 submit_refused；第 3 点 `point_round_43_2` 中 `chu`、`doctor` 各写入 `愿意照护同伴`，并各自携带配对理智（75/84），记录 `sourcePointId=point_round_43_2`、`sourceSequence=10`、`active=true`。首个 `smoke-personality-extra6-20261129.json` 暴露并定位了旧契约「人格变化必须有新达成任务」（时间扫描组拒绝）；已按 S36 放宽为「人格变化不要求达成任务，但覆盖率与理智配对仍校验」。
+- 模型路线：下一步用「事实序列 → 是否长期倾向」的独立标注训练微型分类器，与阈值规则对照。
 
-**Artifacts.** S35；`personalityChanges` 结构；本文件。
+**Artifacts.** S35；`personalityChanges` 结构；`personality-ledger.ts`；本文件。

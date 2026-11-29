@@ -124,18 +124,20 @@ function validateUnit(record: PersistedRecord, unit: SettlementGroup): void {
   if (new Set(unit.taskCoverageIds).size !== characters.size || ![...characters].every((id) => unit.taskCoverageIds.includes(id))) {
     refuse('request_malformed', 'task coverage must list the full character set');
   }
-  const expectedPersonality = Object.values(unit.tasksAchieved).some((list) => list.length > 0) ? [...characters].sort() : [];
+  // S36: a program trait is earned by repeated settled evidence, not by a task
+  // achievement, so a personality change needs no achieved task of its own.
+  const expectedPersonality = Object.values(unit.tasksAchieved).some((list) => list.length > 0)
+    || Object.keys(unit.personalities).length > 0
+    ? [...characters].sort()
+    : [];
   if (new Set(unit.personalityCoverageIds).size !== expectedPersonality.length
     || !expectedPersonality.every((id) => unit.personalityCoverageIds.includes(id))) {
-    refuse('request_malformed', 'personality coverage must be empty without achieved tasks, else the full cast');
+    refuse('request_malformed', 'personality coverage must be empty without a personality scan, else the full cast');
   }
   // A personality change still requires its paired sanity recalculation, but
   // sanity may now move alone for temporary emotion / outcome effects (S35).
   if (!Object.keys(unit.personalities).every((id) => id in unit.sanities)) {
     refuse('request_malformed', 'personality changes must carry their sanity recalculation');
-  }
-  if (Object.keys(unit.personalities).length && !Object.values(unit.tasksAchieved).some((list) => list.length > 0)) {
-    refuse('request_malformed', 'personality stage requires newly achieved tasks');
   }
   for (const id of Object.keys(unit.personalities)) {
     if (!unit.personalityCoverageIds.includes(id)) refuse('request_malformed', `personality change ${id} falls outside the declared coverage`);
