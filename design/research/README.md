@@ -142,6 +142,7 @@ Artifacts     evidence files, manifests, commits
 | N60 | Rules gate passes the user's 6 boundary cases; matched-turn prose-to-input bigram overlap 0.154 vs 0.365 before revision | done |
 | N61 | Minimal proposal loop: fabricated faction answer and psychology rejected, sensory line accepted; rule explanation needs the semantic validator | done |
 | N62 | Independent panel: Y (sensory) > X (restrained) > Z (staccato); fixture p05/p06 tide conflict; adopted W = Y with attribution and tide fixes | done |
+| N63 | Focus-conditioned 19-turn smoke test: sim 0.135 vs copy 0.314, cross-turn leakage; data scale is the blocker | done |
 | T02 | Cross-world transfer: grouping AUC 0.56-0.65, projection covers 4/37 clauses, two references disagree on 27% of merges | done |
 | T01 | Entity-renaming probe: env head name-robust (0.955/0.962, 1.9% flips); info flips 3.4-11.5%; renaming augmentation loses to a same-size duplication control | done |
 | T03 | Action goal-copy audit: 61/124 accepted NPC actions copy >=8 goal chars; the current guard passes 17 of them (5 unique) | done |
