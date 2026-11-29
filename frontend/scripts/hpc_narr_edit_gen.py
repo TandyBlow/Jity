@@ -29,8 +29,12 @@ CONFIGS = {
 }
 
 
-def load_pairs(path):
+def load_pairs(path, holdout=None):
     rows = [json.loads(l) for l in open(path, encoding='utf8') if l.strip()]
+    if holdout:
+        train = [r for r in rows if r.get('session') != holdout]
+        test = [r for r in rows if r.get('session') == holdout]
+        return rows, train, test
     points = sorted({r['point'] for r in rows})
     rng = random.Random(0)
     rng.shuffle(points)
@@ -283,6 +287,7 @@ def main():
     ap.add_argument('--sizes', default='0.1M,1M,5M,10M')
     ap.add_argument('--families', default='tagger,seq2seq')
     ap.add_argument('--e2e', default=None)
+    ap.add_argument('--holdout', default=None)
     args = ap.parse_args()
     ROOT_DATA = args.data
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -291,7 +296,7 @@ def main():
         out = run_e2e(args.e2e, CONFIGS['0.1M'], torch.device('cuda' if torch.cuda.is_available() else 'cpu'))
         Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')
         return
-    rows, train, test = load_pairs(args.data)
+    rows, train, test = load_pairs(args.data, args.holdout)
     results = {'device': str(device), 'train': len(train), 'test': len(test),
                'points': len({r['point'] for r in rows}), 'runs': []}
     for name in args.sizes.split(','):
