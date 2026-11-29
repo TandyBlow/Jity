@@ -303,3 +303,4 @@ G1 之后新增：
 - 物品位置端口（2026-11-29，S55）：`SettlementOptions.itemEffectModel` 输入结算事实/扫描物品/合法容器，输出物品位置；基础位置阶段后合并，`readPositionChanges` 拒绝未注册容器，abstain/异常不改状态；单测 `tool→b` 生效、`nowhere` 拒绝；默认无模型，页面物品移动仍未通过。S51 更新。
 - 物品位置种子（2026-11-29）：从真实页面证据导出 5 个物品回合（携带/放置/拿起放回）到 `artifacts/goal/item-positions/runtime-inputs.jsonl`；observedAfter 是当前系统输出不是标签；数据 Agent 按事实/初始状态补真实位置。数据请求已更新。
 - Space 候选排序（2026-11-29，S56）：`?action=space&behaviorRank=lr` 时 S50 ranker 排序结构化候选（含 delegated），此前委派候选在 ranker 前返回、无模型选择；单测 66 通过，页面未跑（内存）。委派答复/accept-refuse 决策模型/专用标签仍缺。S50 更新。
+- 知识视图访问器（2026-11-29，S57）：`LocalGameSession.knowledgeView(subjectId)` 从已提交点重放 S38 账本，按 headPointId+subject 缓存；只读，不参与 apply/merge/digest/叙事/持久化；单测初始房间/同室人物/物品/任务可见、hall 未知、快照不变。S38 的会话只读接入完成，闸门与 told 知识仍未接。

@@ -193,6 +193,17 @@ describe('local progress store', () => {
 });
 
 describe('LocalGameSession durability', () => {
+  it('exposes a read-only knowledge view over committed points (S57)', async () => {
+    const session = await LocalGameSession.create(template(), scriptedModel([]), { roll: () => 13 });
+    const view = session.knowledgeView('person_a');
+    expect(view.knowsLocation('corridor')).toBe(true);
+    expect(view.knowsCharacter('person_c')).toBe(true);
+    expect(view.knowsItem('box')).toBe(true);
+    expect(view.knows('task', 'task_watch')).toBe(true);
+    expect(view.knowsLocation('hall')).toBe(false);
+    expect(session.snapshot.commands).toEqual([]);
+  });
+
   it('keeps playing after a failed save and catches up on the next checkpoint', async () => {
     const backend = new MemoryProgressBackend();
     const store = createLocalProgressStore(backend);

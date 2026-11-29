@@ -28,6 +28,7 @@ export interface NarrationSourceNote { source: 'model' | 'mixed' | 'program' | '
 
 import type { TaskLedgerSnapshot } from './micro/task-proposer';
 import type { GoalTaskLedgerSnapshot } from './micro/goal-verifier';
+import { rebuildKnowledge, knowledgeView as buildKnowledgeView, type KnowledgeView } from './micro/knowledge';
 
 export interface LocalGameSnapshot {
   transport: ReturnType<LocalWorldTransport['snapshot']>;
@@ -175,6 +176,8 @@ export class LocalGameSession {
 
   /** Provenance loaded from the saved snapshot; merged with the live source ref. */
   private restoredSources: Record<string, NarrationSourceNote> = {};
+  /** S57: one-subject read-only knowledge view cache, keyed by the head point. */
+  private knowledgeCache: { headPointId: Id; subjectId: Id; view: KnowledgeView } | null = null;
 
   private constructor(transport: LocalWorldTransport, model: WorldModelPort, initial: InitialTemplate | null,
     commands: string[], options: ResolvedOptions, state?: ResumeServedState, memory?: ControllerMemory) {
@@ -366,6 +369,19 @@ export class LocalGameSession {
     if (goalLedger) snapshot.goalTaskLedger = goalLedger;
     if (this.commandPointIds.length === this.commands.length) snapshot.commandPointIds = [...this.commandPointIds];
     return snapshot;
+  }
+
+  /** S57: replay committed points into a read-only knowledge view. It never
+   * participates in apply/merge/commit/digest, narration or persistence; the
+   * caller may use it to project known entities or to validate choices. */
+  knowledgeView(subjectId: Id): KnowledgeView {
+    const record = this.transport.snapshot();
+    const cache = this.knowledgeCache;
+    if (cache && cache.headPointId === record.headPointId && cache.subjectId === subjectId) return cache.view;
+    const ledger = rebuildKnowledge(record.initial, Object.values(record.points ?? {}));
+    const view = buildKnowledgeView(ledger, subjectId);
+    this.knowledgeCache = { headPointId: record.headPointId, subjectId, view };
+    return view;
   }
 
   /** Delete and regenerate one committed point's narration. The claim wipes
