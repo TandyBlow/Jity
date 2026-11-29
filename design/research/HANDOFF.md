@@ -45,6 +45,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Runtime defect pairs (T62) | `artifacts/goal/prose-runtime-matched/` | 30 same-base pairs on real accepted runtime prose (6 per type); similarity mean 0.944 / min 0.862; blind side 30/30, type 28/30 (negation/unsettled boundary). Use for review training/eval; keep separate from natural rejected rows. |
 | New-scene narration (T66) | `artifacts/goal/new-scene-narration/` | 45 train-only points in 3 new worlds (sea/station/market), targets 86–94 chars in product `src` format; consumer checker 24/45 `result_unbound` (natural failure cues not in its list); blind 15/15 after 4 fixes. For `scale-pairs` training, not eval. |
 | Product model new-scene eval (T72) | `artifacts/goal/model-eval-newscene/` | 1.7B v3 on T66 new scenes: default 1/18 fact, 1/18 length; per-result-line rewrite + state assembly on all 45: **26/45 facts, 32/45 length, 20/45 joint (44%)**, permission 0. Pipeline evidence, not product code. |
+| Rainforest held-out (T73) | `artifacts/goal/rainforest-holdout/` | **Test-only**, world authored after the I45 pipeline: coarse single-segment variant gives 9/15 facts, 14/15 length in 85–100, **9/15 joint (60%)**; permission 2. Never train; strongest held-out pipeline evidence so far. |
 
 ## 2026-11-29 parallel batches (T46–T54)
 
@@ -106,6 +107,10 @@ modified. Each item names the code, the evidence, and the acceptance check.
   T66 prompts reaches **26/45 facts, 32/45 length, 20/45 joint (44%)**, permission 0;
   a final model polish (J) drops length to 6/45, so padding stays deterministic.
   Pipeline evidence; the padding copies state sentences.
+- **Rainforest held-out** (T73): `rainforest-holdout/` — 15 test-only srcs authored
+  after the I45 pipeline; coarse single-segment variant: 9/15 facts, 14/15 length
+  85–100, **9/15 joint (60%)** vs T66 I45 20/45 (44%); permission failures 2
+  (protagonist speech, NPC line reassigned). Pipeline evidence, not product code.
 - **Cross-world decisions** (T68): `decision-grid-crossworld/` — 120 test-only rows in 3
   new worlds (space/siege/rig); T49-train transfer input-only 0.200/0.067 vs
   text+condition 0.458/0.465 (per world 0.50/0.45/0.425). Free-text conditions transfer

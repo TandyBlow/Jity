@@ -1,0 +1,15 @@
+{"id": "rf-001", "verdict": "accept", "types": [], "reasons": []}
+{"id": "rf-002", "verdict": "reject", "types": ["result"], "reasons": ["漏北坡猎道"]}
+{"id": "rf-003", "verdict": "accept", "types": [], "reasons": []}
+{"id": "rf-004", "verdict": "accept", "types": [], "reasons": []}
+{"id": "rf-005", "verdict": "accept", "types": [], "reasons": []}
+{"id": "rf-006", "verdict": "accept", "types": [], "reasons": []}
+{"id": "rf-007", "verdict": "reject", "types": ["fact"], "reasons": ["疼痛结果失真"]}
+{"id": "rf-008", "verdict": "reject", "types": ["result"], "reasons": ["漏说服进展"]}
+{"id": "rf-009", "verdict": "reject", "types": ["fact", "result"], "reasons": ["编造猎道入口位置", "未呈现失败结果"]}
+{"id": "rf-010", "verdict": "accept", "types": [], "reasons": []}
+{"id": "rf-011", "verdict": "accept", "types": [], "reasons": []}
+{"id": "rf-012", "verdict": "reject", "types": ["permission"], "reasons": ["代林越发言"]}
+{"id": "rf-013", "verdict": "reject", "types": ["fact", "permission"], "reasons": ["把阿苗的话安给林越", "未说完写成说完"]}
+{"id": "rf-014", "verdict": "accept", "types": [], "reasons": []}
+{"id": "rf-015", "verdict": "accept", "types": [], "reasons": []}

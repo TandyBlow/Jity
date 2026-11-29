@@ -136,6 +136,8 @@ ENTRIES = [
      'test-only; never train', '60 sets/180 candidates; drill-world scale-only transfer 0.467 vs lexical 0.567'),
     ('new-scene-narration', 'artifacts/goal/new-scene-narration/rows.jsonl', 'narration', 'new-3worlds',
      'train-only; never eval', '45 points, 3 new worlds, 86-94 chars; checker 24/45 result_unbound; blind 15/15 after fixes'),
+    ('rainforest-holdout-rows', 'artifacts/goal/rainforest-holdout/rainforest.jsonl', 'narration', 'rainforest',
+     'test-only; never train', '15 srcs authored after the I45 pipeline; coarse variant 9/15 facts, 14/15 length, 9/15 joint'),
     ('decision-grid-crossworld-rows', 'artifacts/goal/decision-grid-crossworld/rows.jsonl', 'semantic', 'crossworld-3',
      'test-only; never train', '120 rows, 3 worlds x 8 scenarios x 5 conditions; T49-train transfer input-only 0.20 vs text+condition 0.458'),
     ('decision-condition-tags', 'artifacts/goal/decision-tags/tags.jsonl', 'semantic', 'general-zh',
@@ -359,6 +361,14 @@ def main():
                                              encoding='utf8') if l.strip()]
     ns_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/new-scene-narration/rows.jsonl',
                                            encoding='utf8') if l.strip()]
+    rf_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/rainforest-holdout/rainforest.jsonl',
+                                           encoding='utf8') if l.strip()]
+    rf_judge = [json.loads(l) for l in open(ROOT / 'artifacts/goal/rainforest-holdout/judge-rf-out.jsonl',
+                                            encoding='utf8') if l.strip()]
+    rf_asm = [json.loads(l) for l in open(ROOT / 'artifacts/goal/rainforest-holdout/v3-rf-assembled.jsonl',
+                                          encoding='utf8') if l.strip()]
+    rf_accept = {r['id'] for r in rf_judge if r['verdict'] == 'accept'}
+    rf_joint = sum(1 for r in rf_asm if r['id'] in rf_accept and 85 <= len(r['text']) <= 100)
     dgc_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/decision-grid-crossworld/rows.jsonl',
                                             encoding='utf8') if l.strip()]
     tag_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/decision-tags/tags.jsonl',
@@ -513,6 +523,8 @@ def main():
         {'check': 'T66 new-scene rows / worlds / total chars',
          'result': f'{len(ns_rows)}/{len({r["world"] for r in ns_rows})}/'
                    f'{sum(len(r["tgt"]) for r in ns_rows)}'},
+        {'check': 'T73 rainforest rows / accept / joint with length',
+         'result': f'{len(rf_rows)}/{len(rf_accept)}/{rf_joint}'},
         {'check': 'T68 crossworld decisions / worlds / scenarios / rows',
          'result': f'{len(dgc_rows)}/{len({r["world"] for r in dgc_rows})}/'
                    f'{len({r["scenario"] for r in dgc_rows})}/{len(dgc_rows)}'},

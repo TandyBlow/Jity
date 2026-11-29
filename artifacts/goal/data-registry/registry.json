@@ -683,6 +683,17 @@
    "note": "45 points, 3 new worlds, 86-94 chars; checker 24/45 result_unbound; blind 15/15 after fixes"
   },
   {
+   "name": "rainforest-holdout-rows",
+   "path": "artifacts/goal/rainforest-holdout/rainforest.jsonl",
+   "task": "narration",
+   "world": "rainforest",
+   "split": "test-only; never train",
+   "rows": 15,
+   "bytes": 9126,
+   "sha256": "9212cf3f634d07ab6b82ebdaff5e366629be21f9239eff8141d72aff473354c2",
+   "note": "15 srcs authored after the I45 pipeline; coarse variant 9/15 facts, 14/15 length, 9/15 joint"
+  },
+  {
    "name": "decision-grid-crossworld-rows",
    "path": "artifacts/goal/decision-grid-crossworld/rows.jsonl",
    "task": "semantic",
@@ -1155,6 +1166,10 @@
   {
    "check": "T66 new-scene rows / worlds / total chars",
    "result": "45/3/3993"
+  },
+  {
+   "check": "T73 rainforest rows / accept / joint with length",
+   "result": "15/9/9"
   },
   {
    "check": "T68 crossworld decisions / worlds / scenarios / rows",
