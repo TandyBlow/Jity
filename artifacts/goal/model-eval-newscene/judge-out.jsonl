@@ -1,0 +1,18 @@
+{"id": "ns-sea-008", "verdict": "reject", "types": ["fact", "permission"], "reasons": ["虚构收据签字", "擅改人物去向"]}
+{"id": "ns-sea-012", "verdict": "reject", "types": ["fact"], "reasons": ["旧痕误认新痕"]}
+{"id": "ns-sea-009", "verdict": "reject", "types": ["fact", "permission", "result"], "reasons": ["失败写成打紧", "虚构身世对话"]}
+{"id": "ns-sea-001", "verdict": "reject", "types": ["fact", "permission"], "reasons": ["虚构年龄姓名", "加写追问对话"]}
+{"id": "ns-sea-014", "verdict": "reject", "types": ["result"], "reasons": ["未写结算结果", "元叙述替代"]}
+{"id": "ns-sea-015", "verdict": "reject", "types": ["fact", "permission"], "reasons": ["虚构对话", "断缆移位潮退"]}
+{"id": "ns-station-005", "verdict": "reject", "types": ["fact"], "reasons": ["八分钟写成五分钟", "拧到底写成一半"]}
+{"id": "ns-station-009", "verdict": "reject", "types": ["fact", "permission", "result"], "reasons": ["未写结算结果", "虚构长椅对话"]}
+{"id": "ns-station-014", "verdict": "reject", "types": ["fact", "permission", "result"], "reasons": ["未写铲雪结果", "虚构整天游走"]}
+{"id": "ns-station-003", "verdict": "reject", "types": ["fact", "result"], "reasons": ["编造来历且未进储藏室"]}
+{"id": "ns-station-008", "verdict": "reject", "types": ["fact"], "reasons": ["代词性别前后矛盾"]}
+{"id": "ns-station-011", "verdict": "reject", "types": ["fact", "result"], "reasons": ["编造对话且漏失败"]}
+{"id": "ns-market-006", "verdict": "reject", "types": ["fact", "result"], "reasons": ["编造时间物件漏结果"]}
+{"id": "ns-market-004", "verdict": "reject", "types": ["fact", "result"], "reasons": ["编造账本对话漏结果"]}
+{"id": "ns-market-005", "verdict": "reject", "types": ["fact", "result"], "reasons": ["时间错且结果未明"]}
+{"id": "ns-market-015", "verdict": "reject", "types": ["fact", "result"], "reasons": ["漏阿碧失败并编造店员"]}
+{"id": "ns-market-014", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-market-007", "verdict": "reject", "types": ["fact", "result"], "reasons": ["编造灯亮对话漏结算"]}
