@@ -152,6 +152,7 @@ Artifacts     evidence files, manifests, commits
 | N70 | Action-span role feature fails to stop restatement (0.23-0.58) and lowers similarity to 0.371; move the filter into the input projection | done |
 | N71 | Facts-only source cuts restatement to 0.07-0.16 at copy parity (0.494 vs 0.495); remaining task is clause linking, not deletion | done |
 | N72 | Facts-only free generation still fails (0.150 vs editor 0.494); clause linking must stay inside the edit/plan framework | done |
+| N73 | Insertion threshold 0.3 vs 0.5 changes nothing (0.493 vs 0.494); connective capacity, not threshold, is the limit | done |
 | T02 | Cross-world transfer: grouping AUC 0.56-0.65, projection covers 4/37 clauses, two references disagree on 27% of merges | done |
 | T01 | Entity-renaming probe: env head name-robust (0.955/0.962, 1.9% flips); info flips 3.4-11.5%; renaming augmentation loses to a same-size duplication control | done |
 | T03 | Action goal-copy audit: 61/124 accepted NPC actions copy >=8 goal chars; the current guard passes 17 of them (5 unique) | done |
