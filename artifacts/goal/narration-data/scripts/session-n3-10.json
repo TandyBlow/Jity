@@ -1,0 +1,12 @@
+[
+  {"id": "n3-t01-west-door", "input": "我沿着服务巷往西走，到西墙边查看那扇关着的侧门。", "purpose": "独立测试/查看侧门"},
+  {"id": "n3-t02-west-door-push", "input": "我试着推侧门，看门后有没有插销。", "purpose": "独立测试/推门与插销"},
+  {"id": "n3-t03-register", "input": "我回到领用台，把借用的器材登记簿翻到最后一页。", "purpose": "独立测试/翻阅登记簿"},
+  {"id": "n3-t04-ask-nono-tang", "input": "我问诺诺，刚才在巷口有没有看到唐骁经过。", "purpose": "独立测试/对话与观察"},
+  {"id": "n3-t05-fountain", "input": "我沿着庭院南侧的墙根绕到喷泉后面，蹲下听东侧的声音。", "purpose": "独立测试/绕行与听觉"},
+  {"id": "n3-t06-fountain-wait", "input": "我在喷泉后等了一会儿，看有没有人从东侧过来。", "purpose": "独立测试/等待"},
+  {"id": "n3-t07-corridor-rest", "input": "我退回西回廊，在柱子边坐下歇脚。", "purpose": "独立测试/休息"},
+  {"id": "n3-t08-water", "input": "我把背包里的水壶拿出来喝了一口，看看还剩多少。", "purpose": "独立测试/物品检查"},
+  {"id": "n3-t09-window", "input": "我站起来，往钟楼底层的小窗那边张望。", "purpose": "独立测试/远望"},
+  {"id": "n3-t10-back-lane", "input": "我决定回到西侧服务巷，找芬格尔问照片的事。", "purpose": "独立测试/决定与移动"}
+]
