@@ -77,6 +77,17 @@ Ran `progress-sync` + `reconnect-chain` + `product-wiring` tests offline:
 lineage, branch/reconnect and sync queue behavior at the module level; the
 product-wiring suite was skipped and no two real browser pages were driven.
 
+## IndexedDB backend (2026-11-29)
+
+Ran `IndexedDbProgressBackend` against `fake-indexeddb` (dev-only, not saved to
+package files): write → read → list → delete; a transaction that puts then
+throws leaves no record; lease put/get round-trips. **1 test passed** in 1.46 s
+(`indexeddb-backend-2026-11-29.txt`, source `indexeddb-backend.test.ts`).
+
+This tests the real backend code and transaction semantics, not the browser's
+IndexedDB or the page's restore path. Running it again needs
+`npm install --no-save fake-indexeddb` in `frontend/`.
+
 Status: module-level + exception + offline page-shell + session recovery +
-sync/lineage evidence recorded; real-model stream, browser IndexedDB
-write/restore, and a true two-browser run still open.
+sync/lineage + IndexedDB-backend evidence recorded; real-model stream, browser
+IndexedDB restore, and a true two-browser run still open.
