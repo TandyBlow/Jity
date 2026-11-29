@@ -1,0 +1,129 @@
+{
+ "rows": [
+  {
+   "session": "A",
+   "id": "s01-act-move",
+   "inputRecall": 0.071,
+   "newCoverage": 0.715,
+   "oldInputRecall": 0.145
+  },
+  {
+   "session": "A",
+   "id": "s02-act-observe",
+   "inputRecall": 0.214,
+   "newCoverage": 0.818,
+   "oldInputRecall": 0.355
+  },
+  {
+   "session": "A",
+   "id": "s03-act-talk",
+   "inputRecall": 0.0,
+   "newCoverage": 0.333,
+   "oldInputRecall": 0.684
+  },
+  {
+   "session": "A",
+   "id": "s04-act-wait",
+   "inputRecall": 0.3,
+   "newCoverage": 0.0,
+   "oldInputRecall": 0.318
+  },
+  {
+   "session": "A",
+   "id": "s05-act-inventory",
+   "inputRecall": 0.222,
+   "newCoverage": 0.85,
+   "oldInputRecall": 0.667
+  },
+  {
+   "session": "A",
+   "id": "s06-legal-failure",
+   "inputRecall": 0.217,
+   "newCoverage": 0.647,
+   "oldInputRecall": 0.25
+  },
+  {
+   "session": "A",
+   "id": "s07-partial",
+   "inputRecall": 0.25,
+   "newCoverage": 0.25,
+   "oldInputRecall": 0.696
+  },
+  {
+   "session": "A",
+   "id": "s08-joint-move",
+   "inputRecall": 0.109,
+   "newCoverage": 0.341,
+   "oldInputRecall": 0.206
+  },
+  {
+   "session": "B",
+   "id": "g8-t1-look-lane",
+   "inputRecall": 0.0,
+   "newCoverage": 0.429,
+   "oldInputRecall": 0.131
+  },
+  {
+   "session": "B",
+   "id": "g8-t2-move-shed",
+   "inputRecall": 0.176,
+   "newCoverage": 0.256,
+   "oldInputRecall": 0.133
+  },
+  {
+   "session": "B",
+   "id": "g8-t3-talk-lin",
+   "inputRecall": 0.133,
+   "newCoverage": 0.75,
+   "oldInputRecall": 0.425
+  },
+  {
+   "session": "C",
+   "id": "w2-p01-arrive",
+   "inputRecall": 0.079,
+   "newCoverage": 0.705
+  },
+  {
+   "session": "C",
+   "id": "w2-p02-ask",
+   "inputRecall": 0.133,
+   "newCoverage": 0.75
+  },
+  {
+   "session": "C",
+   "id": "w2-p03-take",
+   "inputRecall": 0.032,
+   "newCoverage": 0.652
+  },
+  {
+   "session": "D",
+   "id": "w2-p04-coil",
+   "inputRecall": 0.069,
+   "newCoverage": 0.5
+  },
+  {
+   "session": "D",
+   "id": "w2-p05-rope",
+   "inputRecall": 0.0,
+   "newCoverage": 0.653
+  },
+  {
+   "session": "D",
+   "id": "w2-p06-net",
+   "inputRecall": 0.052,
+   "newCoverage": 0.52
+  },
+  {
+   "session": "D",
+   "id": "w2-p07-tide",
+   "inputRecall": 0.07,
+   "newCoverage": 0.699
+  },
+  {
+   "session": "D",
+   "id": "w2-p08-deliver",
+   "inputRecall": 0.043,
+   "newCoverage": 0.651
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+[
+ {
+  "session": "A",
+  "id": "s03-act-talk",
+  "text": "枪声断断续续、隔墙发闷（不增方向与事件）",
+  "verdict": "accept",
+  "reasons": []
+ },
+ {
+  "session": "A",
+  "id": "s04-act-wait",
+  "text": "枪声断断续续，听不出过去了多久",
+  "verdict": "accept",
+  "reasons": []
+ },
+ {
+  "session": "A",
+  "id": "s07-partial",
+  "text": "箱子在地上蹭出闷响",
+  "verdict": "accept",
+  "reasons": []
+ },
+ {
+  "session": "C",
+  "id": "w2-p01-arrive",
+  "text": "风里带着盐味",
+  "verdict": "accept",
+  "reasons": []
+ },
+ {
+  "session": "D",
+  "id": "w2-p04-coil",
+  "text": "塔顶的灯亮了一下又暗下去（部分试灯的呈现）",
+  "verdict": "accept",
+  "reasons": []
+ },
+ {
+  "session": "D",
+  "id": "w2-p06-net",
+  "text": "拽了几下（失败的呈现）",
+  "verdict": "accept",
+  "reasons": []
+ }
+]
