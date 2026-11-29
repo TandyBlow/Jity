@@ -651,7 +651,9 @@ async function handlePreview(record: PersistedRecord, request: RequestMap['previ
     trigger: record.round.trigger, linkedFromPointId: work.kind === 'normal' ? null : work.baseline.headPointId,
     timeAdvance: clone(work.timeAdvance), entityDeltas: {},
   });
-  const merged = pointEntityDeltas(request.settlementGroups.map(normalizeSettlementGroup), null);
+  const conflicts: import('./state').PositionConflict[] = [];
+  const merged = pointEntityDeltas(request.settlementGroups.map(normalizeSettlementGroup), null, conflicts);
+  if (conflicts.length) console.warn(`[world-local conflict] ${JSON.stringify(conflicts.map((row) => ({ entity: row.entityId, kept: row.kept, dropped: row.dropped })))}`);
   const projection = { ...point, entityDeltas: clone(merged) };
   const working = applyPoint(record.state, projection);
   return { pointId: request.pointId, pointProjection: projection, mergedEntityDeltas: clone(merged),
@@ -722,7 +724,9 @@ async function handleCommitPoint(record: PersistedRecord, request: RequestMap['c
     }
   }
   validateCommitGroups(record, groups);
-  const merged = pointEntityDeltas(groups, work.timeScan);
+  const commitConflicts: import('./state').PositionConflict[] = [];
+  const merged = pointEntityDeltas(groups, work.timeScan, commitConflicts);
+  if (commitConflicts.length) console.warn(`[world-local conflict] ${JSON.stringify(commitConflicts.map((row) => ({ entity: row.entityId, kept: row.kept, dropped: row.dropped })))}`);
   if (!same(point.entityDeltas, merged)) refuse('request_malformed', 'point deltas differ from the merged settlement');
   const newState = applyPoint(record.state, point);
   record.state = newState;

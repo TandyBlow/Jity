@@ -15,17 +15,20 @@ describe('structured action candidates (W1 prototype)', () => {
     const world = state();
     const rows = structuredActionCandidates(buildScene(world, 'hero'), world);
     const categories = new Set(rows.map((row) => row.category));
-    expect(categories).toEqual(new Set(['observe', 'use', 'communicate', 'wait']));
+    expect(categories).toEqual(new Set(['observe', 'use', 'communicate', 'assist', 'wait']));
     expect(rows.some((row) => row.objectId === 'torch')).toBe(true);
     expect(rows.some((row) => row.targetId === 'ally' && row.verb === '求助')).toBe(true);
+    expect(rows.some((row) => row.category === 'assist' && row.objectId === 'torch')).toBe(true);
     expect(rows.some((row) => row.text.includes('处理手上的事'))).toBe(false);
   });
 
-  it('never proposes moving an item: no 递给 or 放下 (S26)', () => {
+  it('moves only held items: no 递给 or 放下 for a visible but unheld item', () => {
     const world = state();
     const rows = structuredActionCandidates(buildScene(world, 'hero'), world);
-    expect(rows.some((row) => row.verb === '递给' || row.verb === '放下')).toBe(false);
-    expect(rows.some((row) => row.category === 'assist')).toBe(false);
+    const crate = rows.filter((row) => row.objectId === 'crate');
+    expect(crate.length).toBeGreaterThan(0);
+    expect(crate.some((row) => row.verb === '递给' || row.verb === '放下')).toBe(false);
+    expect(rows.some((row) => row.objectId === 'torch' && row.verb === '递给')).toBe(true);
   });
 
   it('stages a task: approach when away, confirm when on site', () => {

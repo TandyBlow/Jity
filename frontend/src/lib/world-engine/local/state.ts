@@ -959,7 +959,13 @@ export function replayWorld(start: WorldState, points: TimelinePoint[]): WorldSt
  * time-scan unit) exactly as the Python `point_entity_deltas`: collapse
  * added-and-achieved task ids, reject conflicting positions/sanity and emit
  * the normalized `EntityDelta` projection used by the point digest. */
-export function pointEntityDeltas(groups: SettlementGroup[], timeScan: SettlementGroup | null): Record<Id, EntityDelta> {
+export interface PositionConflict {
+  entityId: Id;
+  kept: Position;
+  dropped: Position;
+}
+
+export function pointEntityDeltas(groups: SettlementGroup[], timeScan: SettlementGroup | null, conflicts?: PositionConflict[]): Record<Id, EntityDelta> {
   const units = (timeScan ? [...groups, timeScan] : [...groups]).map(normalizeSettlementGroup);
   const entityIds: Id[] = [];
   for (const unit of units) {
@@ -979,7 +985,9 @@ export function pointEntityDeltas(groups: SettlementGroup[], timeScan: Settlemen
       const unitPosition = unit.positions[entityId];
       if (unitPosition) {
         if (position && !positionsEqual(position, unitPosition)) {
-          throw new KernelViolation('position_invalid', `${entityId} receives conflicting positions in one point`);
+          // 同点内同一实体只能有一个位置：先到者生效，后来者丢弃并记录冲突。
+          conflicts?.push({ entityId, kept: position, dropped: unitPosition });
+          continue;
         }
         position = unitPosition;
       }

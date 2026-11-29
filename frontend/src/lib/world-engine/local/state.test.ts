@@ -276,4 +276,25 @@ describe('point shape', () => {
     expect(normalized.positions.person_a).toEqual({ containerId: 'room_a', slotId: null, relativeTo: null });
     expect(normalized.taskCoverageIds).toEqual(['person_a', 'person_b']);
   });
+
+  it('keeps the first position and records later conflicts in one point', () => {
+    const group = (groupId: string, containerId: string) => ({
+      groupId,
+      actorIds: ['lu'] as string[],
+      positions: { ammo_box: { containerId } as Position },
+      appearances: {},
+      tasksAchieved: {},
+      subtasksAdded: {},
+      personalities: {},
+      sanities: {},
+      taskCoverageIds: [] as string[],
+      personalityCoverageIds: [] as string[],
+    });
+    const conflicts: Array<{ entityId: string; kept: Position; dropped: Position }> = [];
+    const merged = pointEntityDeltas([group('g1', 'lu'), group('g2', 'fingel')], null, conflicts);
+    expect(merged.ammo_box.positionSet).toEqual({ containerId: 'lu', slotId: null, relativeTo: null });
+    expect(conflicts).toHaveLength(1);
+    expect(conflicts[0]?.entityId).toBe('ammo_box');
+    expect(conflicts[0]?.dropped.containerId).toBe('fingel');
+  });
 });

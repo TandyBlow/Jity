@@ -23,3 +23,5 @@
 - **同组 Map 覆盖**：`readDestinations` 对同一实体多条去向取最后一条；应改为冲突即拒绝并记录。
 
 **Artifacts.** 验证 workflow 输出（5 agents）；`action-space.ts`、`results.ts`、`structure.ts` 与对应单测；S25。
+
+**后续（S34）**：点级冲突已在结算合并层改为「先到者生效 + 记录冲突」，space 臂恢复物品移动；残留「后一组事实仍写去向」的不一致待 results 层抑制。
