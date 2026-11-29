@@ -198,6 +198,7 @@ def run_family(family, cfg, train, test, device):
             'copySim': round(statistics.mean(copy), 3),
             'exact': sum(1 for p, r in zip(preds, test) if p == r['tgt']),
             'lenRatio': round(statistics.mean(ratios), 2),
+            'preds': preds,
             'samples': [{'src': r['src'][:40], 'tgt': r['tgt'], 'pred': p} for p, r in list(zip(preds, test))[:4]]}
 
 
@@ -219,6 +220,20 @@ def main():
             torch.manual_seed(0)
             res = run_family(family, cfg, train, test, device)
             res['size'] = name
+            # 段落指标：同一 point 的测试子句按顺序拼接，比较整段
+            by_point = {}
+            for r, pred in zip(test, res.pop('preds')):
+                by_point.setdefault(r['point'], {'pred': [], 'tgt': []})
+                by_point[r['point']]['pred'].append(pred)
+                by_point[r['point']]['tgt'].append(r['tgt'])
+            paras = []
+            for point, parts in by_point.items():
+                pred_para = '。'.join(parts['pred']) + '。'
+                tgt_para = '。'.join(parts['tgt']) + '。'
+                paras.append({'point': point, 'sim': round(difflib.SequenceMatcher(None, pred_para, tgt_para).ratio(), 3),
+                              'pred': pred_para, 'tgt': tgt_para})
+            res['paraSim'] = round(statistics.mean([p['sim'] for p in paras]), 3) if paras else None
+            res['paragraphs'] = paras
             results['runs'].append(res)
             print(json.dumps({k: v for k, v in res.items() if k != 'samples'}, ensure_ascii=False), flush=True)
     Path(args.out).write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding='utf8')
