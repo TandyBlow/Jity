@@ -1,0 +1,36 @@
+{
+ "rows": {
+  "t56": 170,
+  "t60": 33
+ },
+ "arms": [
+  {
+   "arm": "balanced",
+   "t56Acc": 0.35,
+   "t56MacroF1": 0.182,
+   "t60Acc": 0.0,
+   "t60Majority": 0.97,
+   "t60Pred": {
+    "death": 10,
+    "severe_threat": 19,
+    "other": 2,
+    "injury": 1,
+    "failure": 1
+   },
+   "t60PositiveHit": false
+  },
+  {
+   "arm": "plain",
+   "t56Acc": 0.3,
+   "t56MacroF1": 0.126,
+   "t60Acc": 0.0,
+   "t60Majority": 0.97,
+   "t60Pred": {
+    "death": 8,
+    "severe_threat": 23,
+    "other": 2
+   },
+   "t60PositiveHit": false
+  }
+ ]
+}

@@ -27,6 +27,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Sanity | `sanity-teacher/` + `sanity-recalc/` + `sanity-contract-v2/` + `sanity-policy/` + `sanity-real-s35/` + `sanity-runtime/` | S35 allows independent sanity. Real old recalcs 257 (T21); 24 real S35 transitions, +1/-2 only (T34); teacher 20/33 (T22); probe 6.17 vs 9.50 (T24); v2 contract 66/198 (T30); 48-row design-range policy seed (T31, not validated); T60 runtime projection 33 real recalc contexts, independent 1/33 update (-2, test-scenario), training view 0 positives — baseline/calibration only. T25 legacy. |
 | Sanity gate transfer (T86) | `artifacts/goal/sanity-runtime-transfer/` | T56-trained update gate on T60 runtime: **33/33 predicted yes**, accuracy 0.03 vs majority 0.97; T56 held-out 0.633. Runtime gate must be trained on runtime negatives or fire only on discrete eventType; do not wire the T56 gate into runtime. |
 | Cross-world psyche (T64) | `artifacts/goal/psyche-crossworld/` | 60 test-only rows in 3 new worlds (lighthouse/railway/desert); T56-train transfer: text-only 0.467/0.412 vs text+eventType 0.733/0.767; blind update 20/20, eventType 19/20, delta ±2 17/20. |
+| EventType inference (T87) | `artifacts/goal/sanity-runtime-transfer/` | Text classifier on T56 eventType: held-out 0.30–0.35 (majority 0.09); on T60 runtime 0.00 accuracy, predicts severe_threat/death for almost all, misses the single expected_danger. T64's gain assumes eventType is given; lexical inference fails — use a model or explicit event tags. |
 | Cross-world decisions (T68) | `artifacts/goal/decision-grid-crossworld/` | 120 test-only rows in 3 new worlds (space/siege/rig); T49-train transfer input-only 0.200/0.067 vs text+condition 0.458/0.465; per world 0.50/0.45/0.425. Free-text conditions transfer far worse than T64's discrete eventType. |
 | Condition tags (T69) | `artifacts/goal/decision-tags/` | 215 condition tags over 5 fields (personality/sanity/task/knowledge/experience), tagged without seeing decisions. Leave-one-world tagsOnly mean 0.475 vs text 0.450 (siege +0.10, space −0.025, rig 0). Input representation, not labels. |
 
@@ -124,6 +125,9 @@ modified. Each item names the code, the evidence, and the acceptance check.
   fires on all 33 T60 runtime contexts (1 true yes), accuracy 0.03 vs majority 0.97;
   T56 held-out 0.633. Runtime gate needs runtime negatives or discrete eventType
   triggering; the T56 gate must not be wired into runtime.
+- **EventType inference** (T87): same dir — T56 text classifier gets 0.30–0.35 in-domain
+  (majority 0.09) and 0.00 on T60, predicting severe_threat/death almost everywhere.
+  T64's eventType gain requires eventType as an input; lexical inference is not viable.
 - **New-scene narration** (T66): `new-scene-narration/` — 45 train-only points in 3 new
   worlds, targets 86–94 chars in product `src` format; consumer checker 24/45
   `result_unbound` (cue vocabulary, not fact defects); blind 15/15 after fixes.
