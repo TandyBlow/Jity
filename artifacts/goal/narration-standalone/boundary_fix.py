@@ -41,7 +41,7 @@ def fix(text):
 
 def main():
     data = json.load(open(HERE / 'focus-annotation.json', encoding='utf8'))
-    folds = {s: json.load(open(HERE / f'hpc-focus-facts-{s}.json', encoding='utf8')) for s in 'ABECD'}
+    folds = {s: json.load(open(HERE / f'hpc-focus-32-{s}.json', encoding='utf8')) for s in 'ABFECD'}
     rows = []
     for session in data['sessions']:
         if session['session'] not in folds:
