@@ -1,0 +1,54 @@
+{"id": "jS-001", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-002", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-003", "verdict": "reject", "types": ["result"], "reasons": ["漏老周失败结算"]}
+{"id": "jS-004", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-005", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-006", "verdict": "reject", "types": ["result"], "reasons": ["漏沈禾失败结算"]}
+{"id": "jS-007", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-008", "verdict": "reject", "types": ["permission", "fact", "result"], "reasons": ["加写沈禾决定", "凭空添情节", "漏阿碧搬筐结算"]}
+{"id": "jS-009", "verdict": "reject", "types": ["permission", "fact", "result"], "reasons": ["加写沈禾决定", "凭空添情节", "漏阿碧指认缺页"]}
+{"id": "jS-010", "verdict": "reject", "types": ["fact"], "reasons": ["墙头写成墙角"]}
+{"id": "jS-011", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-012", "verdict": "reject", "types": ["permission", "result"], "reasons": ["翻单归给沈禾", "漏沈禾未成功"]}
+{"id": "jS-013", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-014", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-015", "verdict": "reject", "types": ["result"], "reasons": ["阿碧拖箱未写", "锁扣失败未提"]}
+{"id": "jS-016", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-017", "verdict": "reject", "types": ["fact", "result"], "reasons": ["杜撰船员在甲板", "未问与源相反", "失败结果未达"]}
+{"id": "jS-018", "verdict": "reject", "types": ["fact"], "reasons": ["元叙述泄漏", "虚构他未催促", "阿岚改称她"]}
+{"id": "jS-019", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-020", "verdict": "reject", "types": ["fact", "result"], "reasons": ["杜撰在日志签名", "缺两页浸花结果"]}
+{"id": "jS-021", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-022", "verdict": "reject", "types": ["fact", "result"], "reasons": ["滑动变拉不动", "失败状态相反"]}
+{"id": "jS-023", "verdict": "reject", "types": ["fact", "result"], "reasons": ["老盛位置不符", "缺只划到一半", "杜撰帆与不急"]}
+{"id": "jS-024", "verdict": "reject", "types": ["fact"], "reasons": ["杜撰收回问话", "问话动作被改"]}
+{"id": "jS-025", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-026", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-027", "verdict": "reject", "types": ["fact"], "reasons": ["稻草袋系杜撰", "纸箱内容不符"]}
+{"id": "jS-028", "verdict": "reject", "types": ["permission", "fact"], "reasons": ["阿真动作转周叙", "代称他致混淆", "杜撰松了口气"]}
+{"id": "jS-029", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-030", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-031", "verdict": "reject", "types": ["result"], "reasons": ["漏老栾结果"]}
+{"id": "jS-032", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-033", "verdict": "reject", "types": ["result"], "reasons": ["漏阿真敲冰"]}
+{"id": "jS-034", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-035", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-036", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-037", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-038", "verdict": "reject", "types": ["permission", "fact"], "reasons": ["加主角心理", "加未写内容"]}
+{"id": "jS-039", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-040", "verdict": "reject", "types": ["result", "permission", "fact"], "reasons": ["漏老柴结果", "缺麻绳捆紧", "加主角心理", "加未写去向"]}
+{"id": "jS-041", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-042", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-043", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-044", "verdict": "reject", "types": ["fact", "result"], "reasons": ["船头船尾互换", "阿菱结果缺失", "回看记号系添加"]}
+{"id": "jS-045", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-046", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-047", "verdict": "reject", "types": ["fact"], "reasons": ["上百圈变几百圈"]}
+{"id": "jS-048", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-049", "verdict": "reject", "types": ["fact", "result"], "reasons": ["添老柴持钥等待", "班次停航未写", "没船可坐未写"]}
+{"id": "jS-050", "verdict": "reject", "types": ["result"], "reasons": ["老柴开门结果缺失"]}
+{"id": "jS-051", "verdict": "reject", "types": ["fact", "result", "permission"], "reasons": ["编造许渡台词", "拖到对岸与源悖", "不能出港未写"]}
+{"id": "jS-052", "verdict": "reject", "types": ["fact", "result"], "reasons": ["堤面截断未写", "灯油耗尽未写", "老柴走完与原悖", "折返放弃未写"]}
+{"id": "jS-053", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jS-054", "verdict": "accept", "types": [], "reasons": []}

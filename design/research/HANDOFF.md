@@ -47,6 +47,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Product model new-scene eval (T72) | `artifacts/goal/model-eval-newscene/` | 1.7B v3 on T66 new scenes: default 1/18 fact, 1/18 length; single-sentence rewrite + state assembly on all 45: **26/45 facts, 32/45 length, 20/45 joint (44%)**, permission 0; blinded re-judge 23/45 and 17/45; same-prompt rerun 22/45 and 16/45 (T74). The gain is from splitting rewrite from length padding, not from splitting result lines (T66 has one per row). Pipeline evidence, not product code. |
 | Rainforest held-out (T73) | `artifacts/goal/rainforest-holdout/` | **Test-only**, world authored after the I45 pipeline; same single-sentence template: 9/15 facts, 14/15 length in 85–100, **9/15 joint (60%)**; permission 2. One-world high sample, not a stable level. Never train. |
 | Ferry second held-out (T75) | `artifacts/goal/holdout2-ferry/` | **Test-only**, authored by an agent blind to the pipeline: 6/15 facts, 9/15 length, **3/15 joint (20%)**; two judges agree 15/15. Rejects: permission 5 (all 「许渡说，他…」 protagonist speech), result 4 (second NPC clause dropped), fact 2. World variance 20–60%; next test is input representation (drop the 「角色：」 colon), not a word-list patch. |
+| Structured settlement input (T76) | `artifacts/goal/structured-input/` | JSON `{角色,结果,状态}` records replace the inline 「角色：结果」 form, instruction unchanged. Ferry: accept 6→8, joint 3→6, permission 5→2, 「许渡说」 0/15. T66 subset (39): 21→21 accept, 15→16 joint. Two judges 54/54. Dev result; third-world confirmation pending (T77); the second NPC clause is still dropped. |
 
 ## 2026-11-29 parallel batches (T46–T54)
 
@@ -116,6 +117,11 @@ modified. Each item names the code, the evidence, and the acceptance check.
   blind to the pipeline: 6/15 facts, 9/15 length, **3/15 joint (20%)**; permission 5
   (all 「许渡说，他…」), result 4 (second NPC clause dropped), fact 2. World variance
   20–60%; the 「角色：」 colon is the next input-representation test.
+- **Structured settlement input** (T76): `structured-input/` — JSON records
+  `{角色,结果,状态}` with the same instruction; ferry accept 6→8, joint 3→6,
+  permission 5→2, 「许渡说」 0/15; T66 subset 21→21 accept, 15→16 joint; two judges
+  54/54. Dev result; the third world confirms it (T77). The second NPC clause is
+  still dropped, so multi-actor splitting remains the next task-decomposition test.
 - **I45 reproducibility** (T74): `design/research/T74-i45-reproducibility.md` — same
   prompts rerun on the chat endpoint give 22/45 facts, 33/45 length, 16/45 joint;
   per-row verdict agreement 38/45. Raw `/completion` is off-distribution (echo/loops)

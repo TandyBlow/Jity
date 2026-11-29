@@ -1,0 +1,326 @@
+[
+ {
+  "jid": "jS-001",
+  "dataset": "t66",
+  "row": "ns-market-001",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-002",
+  "dataset": "t66",
+  "row": "ns-market-002",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-003",
+  "dataset": "t66",
+  "row": "ns-market-003",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-004",
+  "dataset": "t66",
+  "row": "ns-market-004",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-005",
+  "dataset": "t66",
+  "row": "ns-market-005",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-006",
+  "dataset": "t66",
+  "row": "ns-market-006",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-007",
+  "dataset": "t66",
+  "row": "ns-market-007",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-008",
+  "dataset": "t66",
+  "row": "ns-market-008",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-009",
+  "dataset": "t66",
+  "row": "ns-market-009",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-010",
+  "dataset": "t66",
+  "row": "ns-market-010",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-011",
+  "dataset": "t66",
+  "row": "ns-market-011",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-012",
+  "dataset": "t66",
+  "row": "ns-market-012",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-013",
+  "dataset": "t66",
+  "row": "ns-market-013",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-014",
+  "dataset": "t66",
+  "row": "ns-market-014",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-015",
+  "dataset": "t66",
+  "row": "ns-market-015",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-016",
+  "dataset": "t66",
+  "row": "ns-sea-001",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-017",
+  "dataset": "t66",
+  "row": "ns-sea-002",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-018",
+  "dataset": "t66",
+  "row": "ns-sea-003",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-019",
+  "dataset": "t66",
+  "row": "ns-sea-004",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-020",
+  "dataset": "t66",
+  "row": "ns-sea-005",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-021",
+  "dataset": "t66",
+  "row": "ns-sea-007",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-022",
+  "dataset": "t66",
+  "row": "ns-sea-009",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-023",
+  "dataset": "t66",
+  "row": "ns-sea-010",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-024",
+  "dataset": "t66",
+  "row": "ns-sea-015",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-025",
+  "dataset": "t66",
+  "row": "ns-station-001",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-026",
+  "dataset": "t66",
+  "row": "ns-station-002",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-027",
+  "dataset": "t66",
+  "row": "ns-station-003",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-028",
+  "dataset": "t66",
+  "row": "ns-station-004",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-029",
+  "dataset": "t66",
+  "row": "ns-station-005",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-030",
+  "dataset": "t66",
+  "row": "ns-station-006",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-031",
+  "dataset": "t66",
+  "row": "ns-station-007",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-032",
+  "dataset": "t66",
+  "row": "ns-station-008",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-033",
+  "dataset": "t66",
+  "row": "ns-station-009",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-034",
+  "dataset": "t66",
+  "row": "ns-station-010",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-035",
+  "dataset": "t66",
+  "row": "ns-station-011",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-036",
+  "dataset": "t66",
+  "row": "ns-station-012",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-037",
+  "dataset": "t66",
+  "row": "ns-station-013",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-038",
+  "dataset": "t66",
+  "row": "ns-station-014",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-039",
+  "dataset": "t66",
+  "row": "ns-station-015",
+  "arm": "t66"
+ },
+ {
+  "jid": "jS-040",
+  "dataset": "ferry",
+  "row": "hd2-001",
+  "arm": "ferry"
+ },
+ {
+  "jid": "jS-041",
+  "dataset": "ferry",
+  "row": "hd2-002",
+  "arm": "ferry"
+ },
+ {
+  "jid": "jS-042",
+  "dataset": "ferry",
+  "row": "hd2-003",
+  "arm": "ferry"
+ },
+ {
+  "jid": "jS-043",
+  "dataset": "ferry",
+  "row": "hd2-004",
+  "arm": "ferry"
+ },
+ {
+  "jid": "jS-044",
+  "dataset": "ferry",
+  "row": "hd2-005",
+  "arm": "ferry"
+ },
+ {
+  "jid": "jS-045",
+  "dataset": "ferry",
+  "row": "hd2-006",
+  "arm": "ferry"
+ },
+ {
+  "jid": "jS-046",
+  "dataset": "ferry",
+  "row": "hd2-007",
+  "arm": "ferry"
+ },
+ {
+  "jid": "jS-047",
+  "dataset": "ferry",
+  "row": "hd2-008",
+  "arm": "ferry"
+ },
+ {
+  "jid": "jS-048",
+  "dataset": "ferry",
+  "row": "hd2-009",
+  "arm": "ferry"
+ },
+ {
+  "jid": "jS-049",
+  "dataset": "ferry",
+  "row": "hd2-010",
+  "arm": "ferry"
+ },
+ {
+  "jid": "jS-050",
+  "dataset": "ferry",
+  "row": "hd2-011",
+  "arm": "ferry"
+ },
+ {
+  "jid": "jS-051",
+  "dataset": "ferry",
+  "row": "hd2-012",
+  "arm": "ferry"
+ },
+ {
+  "jid": "jS-052",
+  "dataset": "ferry",
+  "row": "hd2-013",
+  "arm": "ferry"
+ },
+ {
+  "jid": "jS-053",
+  "dataset": "ferry",
+  "row": "hd2-014",
+  "arm": "ferry"
+ },
+ {
+  "jid": "jS-054",
+  "dataset": "ferry",
+  "row": "hd2-015",
+  "arm": "ferry"
+ }
+]
