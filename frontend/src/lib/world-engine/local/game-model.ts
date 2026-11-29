@@ -76,6 +76,7 @@ export interface GameModelOptions {
   /** Experimental structured-action arm: the action lane emits category,
    * target/item ids, destination and conditions for results to consume. */
   structuredActions?: boolean;
+  actionParser?: import('./micro/action-parse').ActionParser;
   /** Default on: a task-goal action answer accepts a checked template instead
    * of the repair calls. False keeps the repair prompt for experiments. */
   templateFallback?: boolean;
@@ -325,6 +326,7 @@ export class LocalGameModel implements WorldModelPort {
       targetsNoLlm: this.options.targetsNoLlm,
       microOnly: this.options.microOnly,
       structuredActions: this.options.structuredActions,
+      actionParser: this.options.actionParser,
       actionSpace: this.options.actionSpace,
       protagonistAutonomy: this.options.protagonistAutonomy,
       protagonistPersonalityOverride: this.options.protagonistPersonalityOverride,

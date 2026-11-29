@@ -160,6 +160,9 @@ export interface ActionHandlerOptions {
    * destination/conditions to an accepted act. Default off keeps the value
    * shape `{kind,text}` every caller and test already relies on. */
   structuredActions?: boolean;
+  /** S43 open-parse port: model-produced ActionStructure. Validated against
+   * world ids; the program structure stays the control arm. */
+  actionParser?: import('../../micro/action-parse').ActionParser;
   /** Experimental protagonist autonomy: the player's input is an intent the
    * character may accept, adjust, hesitate or refuse. Default off keeps the
    * frozen-command control behavior. */

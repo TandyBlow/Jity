@@ -13,6 +13,7 @@ import { decodeTaskOutput } from '../../../runtime/structured-output';
 import type { Json, WorldState } from '../../../types';
 import { createActionHandlers, createActionModelPort, buildScene, actionPrompt as actionPromptForTest, targetsPrompt as targetsPromptForTest, type HandlerResult } from './index';
 import { buildTestWorld, withPosition } from './fixtures';
+import type { ActionParser } from '../../micro/action-parse';
 
 type Reply = string | Error | ((prompt: string, call: number) => string);
 
@@ -701,6 +702,32 @@ describe('structured protagonist command', () => {
     const value = result.value as { structured?: { subActions?: Array<{ destination?: { containerId: string } | null }> } };
     expect(value.structured?.subActions?.[0]?.destination?.containerId).toBe('study');
     expect(engine.prompts).toEqual([]);
+  });
+  it('uses the model parser structure and keeps its dependencies', async () => {
+    const state = buildTestWorld();
+    const engine = new ScriptedEngine([]);
+    const parser = () => ({
+      category: 'use' as const, actorId: 'hero', targetIds: [], itemIds: ['torch'], destination: null, conditions: [],
+      subActions: [
+        { id: 'p1', text: '戴上护目镜', category: 'use' as const, targetIds: [], itemIds: ['torch'], destination: null, order: 1, dependsOn: [] },
+        { id: 'p2', text: '推开门走进书房', category: 'move' as const, targetIds: [], itemIds: [], destination: { entityId: 'hero', containerId: 'study', slotId: null }, order: 2, dependsOn: ['p1'] },
+      ],
+    });
+    const result = await createActionHandlers({ engine, options: { structuredActions: true, actionParser: parser } })
+      .action('hero', actInput(state, 'hero', '我先戴上护目镜，再推开门走进书房。'));
+    const value = result.value as { structured?: { subActions?: Array<{ id: string; dependsOn: string[] }> } };
+    expect(value.structured?.subActions?.map((sub) => sub.id)).toEqual(['p1', 'p2']);
+    expect(value.structured?.subActions?.[1]?.dependsOn).toEqual(['p1']);
+    expect(engine.prompts).toEqual([]);
+  });
+  it('falls back to the program structure when the model shape is invalid', async () => {
+    const state = buildTestWorld();
+    const engine = new ScriptedEngine([]);
+    const parser: ActionParser = () => ({ subActions: [] }) as never;
+    const result = await createActionHandlers({ engine, options: { structuredActions: true, actionParser: parser } })
+      .action('hero', actInput(state, 'hero', '我走进书房。'));
+    const value = result.value as { structured?: { subActions?: Array<{ destination?: { containerId: string } | null }> } };
+    expect(value.structured?.subActions?.[0]?.destination?.containerId).toBe('study');
   });
 });
 

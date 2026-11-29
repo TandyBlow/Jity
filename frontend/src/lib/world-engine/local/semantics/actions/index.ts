@@ -38,6 +38,7 @@ import { resolveRuleTargets } from '../../micro/targets';
 import { structuredActionCandidates } from '../../micro/action-space';
 import { rankStructuredActions } from '../../micro/action-policy';
 import { decideProtagonistAction } from '../../micro/protagonist';
+import { readActionStructure } from '../../micro/action-parse';
 import { checkActionText, checkReactionText, checkTargets, type CheckOptions } from './checks';
 import { longestSharedSpan } from './text';
 import { readActionCall, readReactionCall, readTargetsCall } from './inputs';
@@ -237,6 +238,27 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
       aliases: options.aliases,
     });
 
+    // S43: the open parser is a model port; the program structure is the
+    // control arm. A model answer is validated against world ids before use.
+    const structureFor = async (text: string): Promise<ActionStructure> => {
+      const parser = options.actionParser;
+      if (parser) {
+        try {
+          const parsed = await parser({ text, state: call.state, actorId: scene.actorId });
+          const checked = parsed ? readActionStructure(parsed, call.state, scene.actorId) : null;
+          if (checked) {
+            console.info(`[world-local parse] source=model subActions=${checked.subActions.length}`);
+            return checked;
+          }
+          console.info('[world-local parse] source=model invalid');
+        } catch {
+          console.info('[world-local parse] source=model error');
+        }
+        console.info('[world-local parse] source=program fallback');
+      }
+      return buildActionStructure(text, scene, call.state, checkOptions.maxTargets);
+    };
+
     // The player's own pending command is the frozen action: no model may
     // rewrite it, and no name/interaction keyword decides whether it counts.
     if (scene.isProtagonist && call.intentStatus === 'pending') {
@@ -268,7 +290,7 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
           return evidence('action', key, {
             kind: 'act', text: verdict.text,
             ...(options.structuredActions
-              ? { structured: asJson(buildActionStructure(verdict.text, scene, call.state, checkOptions.maxTargets)) }
+              ? { structured: asJson(await structureFor(verdict.text)) }
               : {}),
           }, 'program', started, issues, [], '');
         }
@@ -280,7 +302,7 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
       return evidence('action', key, {
         kind: 'act', text: call.inputText,
         ...(options.structuredActions
-          ? { structured: asJson(buildActionStructure(call.inputText, scene, call.state, checkOptions.maxTargets)) }
+          ? { structured: asJson(await structureFor(call.inputText)) }
           : {}),
       }, 'program', started, issues, [], '');
     }
@@ -359,7 +381,7 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
         return evidence('action', key, {
           kind: 'act', text: checked.value,
           ...(options.structuredActions
-            ? { structured: asJson(buildActionStructure(checked.value, scene, call.state, checkOptions.maxTargets)) }
+            ? { structured: asJson(await structureFor(checked.value)) }
             : {}),
         }, 'program', started, issues, [], '');
       }
@@ -399,7 +421,7 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
               judgedFallback = {
                 kind: 'act', text: fallback.checked.value,
                 ...(options.structuredActions
-                  ? { structured: buildActionStructure(fallback.checked.value, scene, call.state, checkOptions.maxTargets) }
+                  ? { structured: await structureFor(fallback.checked.value) }
                   : {}),
               };
             }
@@ -412,7 +434,7 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
               return evidence('action', key, {
                 kind: 'act', text: checked.value,
                 ...(options.structuredActions
-                  ? { structured: asJson(buildActionStructure(checked.value, scene, call.state, checkOptions.maxTargets)) }
+                  ? { structured: asJson(await structureFor(checked.value)) }
                   : {}),
               }, 'micro', started, issues, [], '');
             }
@@ -437,7 +459,7 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
             return evidence('action', key, {
               kind: 'act', text: checked.value,
               ...(options.structuredActions
-                ? { structured: asJson(buildActionStructure(checked.value, scene, call.state, checkOptions.maxTargets)) }
+                ? { structured: asJson(await structureFor(checked.value)) }
                 : {}),
             }, 'micro', started, issues, [], '');
           }
