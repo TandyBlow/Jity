@@ -274,6 +274,11 @@ def run_family(family, cfg, train, test, device, length_control=False, ins_thres
                 preds.append(''.join(inv.get(t, '') for t in out))
 
     sims = [difflib.SequenceMatcher(None, p, r['tgt']).ratio() for p, r in zip(preds, test)]
+    by_point = {}
+    for p, r in zip(preds, test):
+        by_point.setdefault(r['point'], []).append((p, r['tgt']))
+    sims_multi = [max(difflib.SequenceMatcher(None, p, t).ratio() for p, t in pairs)
+                  for pairs in by_point.values()]
     copy = [difflib.SequenceMatcher(None, r['src'], r['tgt']).ratio() for r in test]
     ratios = [len(p) / max(1, len(r['tgt'])) for p, r in zip(preds, test)]
     recalls = []
@@ -288,6 +293,8 @@ def run_family(family, cfg, train, test, device, length_control=False, ins_thres
         recalls.append(len(pb & ab) / len(pb) if pb else 0.0)
     return {'family': family, 'params': params_of(net),
             'sim': round(statistics.mean(sims), 3),
+            'simMulti': round(statistics.mean(sims_multi), 3),
+            'testPoints': len(by_point),
             'copySim': round(statistics.mean(copy), 3),
             'inputRecall': round(statistics.mean(recalls), 3) if recalls else None,
             'exact': sum(1 for p, r in zip(preds, test) if p == r['tgt']),

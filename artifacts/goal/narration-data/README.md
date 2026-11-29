@@ -1,25 +1,28 @@
 # 叙事训练数据 v1（工作流生成 + 事实核验）
 
-**来源.** `narration-variant-scaleup` 工作流：16 个回合，每回合生成 3 种风格（克制/感官/
-对话-反应），再由独立核验 Agent 按事实、归属、元数据、输入复述四项裁决。事实集来自
-`focus-annotation.json`。
+**来源.** `narration-variant-scaleup` 工作流：每回合生成 3 种风格（克制/感官/对话-反应），
+再由独立核验 Agent 按事实、归属、元数据、输入复述四项裁决。事实集来自
+`focus-annotation.json`。四份工作流日志（batch1 `wf_96210ac4-290`、s11 补跑
+`wf_c5995d8c-a3e`、batch2 `wf_5e90d946-9ad`、batch3 `wf_f077aae9-9a6`）由
+`collect_variants.py` 合并。
 
-**当前数量（2026-11-29）.** 72 条候选：66 接受、6 拒绝；24 个回合（两批 + s11 补跑）。
-格式见 `design/research/data-request-narration-v1.md`。
+**当前数量（2026-11-29）.** 32 回合 × 3 变体 = 96 条候选：86 接受、10 拒绝。
+训练对 `scale-pairs.jsonl` = 32 gold + 86 variant = 118 行。
 
-**拒绝记录.**
-- `s06-legal-failure-sensory`：开头复述玩家递交动作；量词“一只电台”与悬空位置。
-- `s09-confront-sensory`：新增石板响声与次数“一声”，事实中没有。
+**拒绝记录（10 条）.** 事实新增或遗漏为主：w2-p01 感官（风扑脸、灯晃）、w2-p05 感官
+（刮响、水声密）、w2-p06 感官（只有水声、漏网眼撕开）、s06/s09/s11 等复述或新增。
 
 **文件.**
 - `accepted.jsonl`：接受样本（id/turn/action/known/new/literary_allowed/prose/style/source/verification）。
 - `rejected.jsonl`：拒绝样本，保留作负例。
-- `scale-pairs.jsonl`：训练对（32 gold + 66 variant = 98 行），`build_scale_pairs.py` 生成。
-- `hpc-scale-{0.1M,1M,5M,10M,30M}.json`：规模扫描结果（75 对版本）。
-- `hpc-scale-98-*.json`：98 对 + 早停/重复惩罚的扫描（运行中）。
+- `scale-pairs.jsonl`：118 行训练对；`build_scale_pairs.py` 生成。
+- `raw-pairs.jsonl`：从 101 份运行证据里抽出的 75 条唯一（playerInput, 结算结果）对，
+  POV 过滤后按 `nearby` 裁剪；`extract_raw_pairs.py` 生成，供扩数据用。
+- `scripts/session-n{1,2}-10.json`：两条新 10 回合输入脚本，待跑真实会话。
+- `hpc-scale-118-*.json`、`hpc-pointer-{98,118}-*.json`：118 对扫描与指针复制（N84）。
+- `hpc-holdE-*.json`、`hpc-ptrholdE-*.json`、`hpc-wl-*.json`、`hpc-lc-*.json`：
+  会话留出 + 多参考、白名单、长度控制（N85）。
 
-**核验.** 接受样本的 `verification.verdict=accept`；拒绝样本保留理由。工作流原始日志在
-session 的 `subagents/workflows/wf_96210ac4-290/journal.jsonl`，收集器
-`collect_variants.py` 可重放。
+**核验.** 接受样本的 `verification.verdict=accept`；拒绝样本保留理由。
 
 **注意.** 本数据是开发期候选，不替代人工签字；规模化前继续按同一格式扩世界与回合。

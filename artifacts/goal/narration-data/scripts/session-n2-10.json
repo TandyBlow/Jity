@@ -1,0 +1,12 @@
+[
+  {"id": "n2-t01-fingel-ask", "input": "我回到器材棚，找到正在摆弄相机的芬格尔，问他刚才拍到了什么。", "purpose": "对话/不同人物"},
+  {"id": "n2-t02-fingel-photo", "input": "我请芬格尔把刚才拍的照片给我看一眼。", "purpose": "请求/物品"},
+  {"id": "n2-t03-lane-rest", "input": "我离开器材棚，回到服务巷，靠在墙上歇一会儿。", "purpose": "等待"},
+  {"id": "n2-t04-listen-guns", "input": "我数着远处枪声的间隔，判断交火是不是在往这边靠近。", "purpose": "听觉/判断"},
+  {"id": "n2-t05-mag-check2", "input": "我摸了摸胸袋，确认演习弹匣还在里面。", "purpose": "检查/自身"},
+  {"id": "n2-t06-qin-route", "input": "我问巷口的诺诺演习什么时候结束，撤离路线往哪边走。", "purpose": "对话/信息"},
+  {"id": "n2-t07-white-line", "input": "我沿白线撤离路的方向走到巷口，看路上有没有人拦着。", "purpose": "移动/侦察"},
+  {"id": "n2-t08-hear-shout", "input": "我听见庭院那边有人喊话，停下来听喊的是什么。", "purpose": "听觉/信息"},
+  {"id": "n2-t09-shed-watch", "input": "我回到器材棚门口，远远看着庭院里的动静。", "purpose": "观察/远景"},
+  {"id": "n2-t10-retreat", "input": "我不再往交火区走，退回服务巷深处，等这一轮结束。", "purpose": "决定/等待"}
+]
