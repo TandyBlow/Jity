@@ -162,6 +162,7 @@ Artifacts     evidence files, manifests, commits
 | N80 | Program baseline beats the model 3.25 vs 1.75 naturalness (10 wins, 1 loss, 5 ties); product baseline should be program-first | done |
 | N81 | Blind three-arm: gold > product rules > 1.7B on all eight items; the in-service 1.7B is below the program baseline | done |
 | N82 | Scale sweep 0.1M-30M on 75 pairs: no positive scaling; 30M tagger collapses to identity copy; data and training method are the blockers | done |
+| N83 | 98 pairs + early stopping/trigram: tagger 1M 0.648 beats copy; seq2seq peaks at 10M 0.282; 30M still collapses | done |
 | T02 | Cross-world transfer: grouping AUC 0.56-0.65, projection covers 4/37 clauses, two references disagree on 27% of merges | done |
 | T01 | Entity-renaming probe: env head name-robust (0.955/0.962, 1.9% flips); info flips 3.4-11.5%; renaming augmentation loses to a same-size duplication control | done |
 | T03 | Action goal-copy audit: 61/124 accepted NPC actions copy >=8 goal chars; the current guard passes 17 of them (5 unique) | done |
