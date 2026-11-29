@@ -49,6 +49,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Ferry second held-out (T75) | `artifacts/goal/holdout2-ferry/` | **Test-only**, authored by an agent blind to the pipeline: 6/15 facts, 9/15 length, **3/15 joint (20%)**; two judges agree 15/15. Rejects: permission 5 (all 「许渡说，他…」 protagonist speech), result 4 (second NPC clause dropped), fact 2. World variance 20–60%; next test is input representation (drop the 「角色：」 colon), not a word-list patch. |
 | Structured settlement input (T76) | `artifacts/goal/structured-input/` | JSON `{角色,结果,状态}` records replace the inline 「角色：结果」 form, instruction unchanged. Ferry: accept 6→8, joint 3→6, permission 5→2, 「许渡说」 0/15. T66 subset (39): 21→21 accept, 15→16 joint. Two judges 54/54. Third world confirms (T77); the second NPC clause is still dropped. |
 | Mine third world (T77) | `artifacts/goal/holdout3-mine/` | **Test-only**, author blind to both formats; two arms from the same src: inline 2/15 accept, 2/15 joint, permission 4; structured **5/15 accept, 4/15 joint, permission 0**. Two judges 30/30. With ferry: 13/30 vs 8/30 accept. The format gain replicates; next is per-actor splitting. |
+| Per-clause splitting (T78) | `artifacts/goal/per-clause-split/` | Negative: ferry consensus 7 vs single-record 8, mine 5 vs 5; judges agree only 26/30 (NPC-state boundary rows); split rewrites drop the subject, so NPC actions read as the protagonist's. Not adopted; single-record JSON stays; next variant must anchor the clause subject on a new world. |
 
 ## 2026-11-29 parallel batches (T46–T54)
 
@@ -128,6 +129,11 @@ modified. Each item names the code, the evidence, and the acceptance check.
   **5/15 accept, 4/15 joint, permission 0**; two judges 30/30. With ferry the
   format runs 13/30 vs 8/30 accept. Replicated format gain; remaining errors are
   dropped/distorced clauses, pointing at per-actor splitting.
+- **Per-clause splitting** (T78): `per-clause-split/` — negative: ferry consensus
+  7 vs 8, mine 5 vs 5; agreement 26/30 (NPC-state rubric boundary). Split
+  rewrites drop the actor name, so joined NPC actions read as the protagonist's.
+  Not adopted; single-record JSON remains the format, and the next variant must
+  anchor each clause's subject and be tested on a fresh world.
 - **I45 reproducibility** (T74): `design/research/T74-i45-reproducibility.md` — same
   prompts rerun on the chat endpoint give 22/45 facts, 33/45 length, 16/45 joint;
   per-row verdict agreement 38/45. Raw `/completion` is off-distribution (echo/loops)

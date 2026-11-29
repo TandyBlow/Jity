@@ -1,0 +1,30 @@
+{"id": "jP-001", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-002", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-003", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-004", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-005", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-006", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-007", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-008", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-009", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-010", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-011", "verdict": "reject", "types": ["fact", "result"], "reasons": ["袖口沾水无据", "失败结果缺失"]}
+{"id": "jP-012", "verdict": "reject", "types": ["fact", "result", "permission"], "reasons": ["主角添加台词", "出港失败缺失", "拖到对岸无据"]}
+{"id": "jP-013", "verdict": "reject", "types": ["fact", "result", "permission"], "reasons": ["主角添加决定", "折返结果缺失", "灯油耗尽缺失"]}
+{"id": "jP-014", "verdict": "reject", "types": ["fact"], "reasons": ["发货单动作失真"]}
+{"id": "jP-015", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-016", "verdict": "reject", "types": ["fact"], "reasons": ["碎石地点改坑底"]}
+{"id": "jP-017", "verdict": "reject", "types": ["fact"], "reasons": ["坑木误作箱子"]}
+{"id": "jP-018", "verdict": "reject", "types": ["fact"], "reasons": ["矿石误作矿渣"]}
+{"id": "jP-019", "verdict": "reject", "types": ["fact"], "reasons": ["钥匙交接杜撰"]}
+{"id": "jP-020", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-021", "verdict": "reject", "types": ["permission"], "reasons": ["小丁记账移给石川"]}
+{"id": "jP-022", "verdict": "reject", "types": ["result"], "reasons": ["破袋洒落未述", "部分完成不明"]}
+{"id": "jP-023", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-024", "verdict": "reject", "types": ["fact"], "reasons": ["接连误作连日"]}
+{"id": "jP-025", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-026", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-027", "verdict": "reject", "types": ["fact"], "reasons": ["多加查看动作", "老贺位置失真"]}
+{"id": "jP-028", "verdict": "reject", "types": ["result", "fact"], "reasons": ["未能拉上未述", "绳段内容杜撰"]}
+{"id": "jP-029", "verdict": "reject", "types": ["fact"], "reasons": ["未追管理员杜撰"]}
+{"id": "jP-030", "verdict": "accept", "types": [], "reasons": []}

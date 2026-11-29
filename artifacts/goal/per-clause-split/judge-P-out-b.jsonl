@@ -1,0 +1,30 @@
+{"id": "jP-001", "verdict": "reject", "types": ["result"], "reasons": ["漏老柴船上状态"]}
+{"id": "jP-002", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-003", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-004", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-005", "verdict": "reject", "types": ["result"], "reasons": ["漏阿菱船上状态"]}
+{"id": "jP-006", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-007", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-008", "verdict": "reject", "types": ["result"], "reasons": ["漏老柴河堤状态"]}
+{"id": "jP-009", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-010", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-011", "verdict": "reject", "types": ["fact", "result"], "reasons": ["新增袖口沾水", "漏未摸到水尺", "漏老柴炉边状态"]}
+{"id": "jP-012", "verdict": "reject", "types": ["permission", "fact", "result"], "reasons": ["自创许渡台词", "改为拖到对岸", "漏不能出港"]}
+{"id": "jP-013", "verdict": "reject", "types": ["permission", "fact", "result"], "reasons": ["自创许渡决定", "新增老柴动作", "漏折返结果", "漏时间地点状态"]}
+{"id": "jP-014", "verdict": "reject", "types": ["fact", "result"], "reasons": ["对单写成记下", "漏孙会计状态"]}
+{"id": "jP-015", "verdict": "reject", "types": ["result"], "reasons": ["漏收起工具", "漏阿菱在场状态"]}
+{"id": "jP-016", "verdict": "reject", "types": ["fact"], "reasons": ["矿口误作坑底"]}
+{"id": "jP-017", "verdict": "reject", "types": ["fact"], "reasons": ["坑木误作箱子"]}
+{"id": "jP-018", "verdict": "reject", "types": ["fact"], "reasons": ["矿石误作矿渣"]}
+{"id": "jP-019", "verdict": "reject", "types": ["fact"], "reasons": ["钥匙归属失真"]}
+{"id": "jP-020", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-021", "verdict": "reject", "types": ["permission"], "reasons": ["小丁动作归石川"]}
+{"id": "jP-022", "verdict": "reject", "types": ["result"], "reasons": ["划破洒漏未述"]}
+{"id": "jP-023", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-024", "verdict": "reject", "types": ["fact"], "reasons": ["接连误作连日"]}
+{"id": "jP-025", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-026", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jP-027", "verdict": "reject", "types": ["fact"], "reasons": ["首句表述错乱", "老贺位置失真"]}
+{"id": "jP-028", "verdict": "reject", "types": ["result", "fact"], "reasons": ["绳索差一截未述", "绳句表述失真"]}
+{"id": "jP-029", "verdict": "reject", "types": ["fact", "result"], "reasons": ["添加追赶管理员", "无机会缘由缺失"]}
+{"id": "jP-030", "verdict": "accept", "types": [], "reasons": []}

@@ -16,6 +16,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--rows', required=True)
     ap.add_argument('--out', required=True)
+    ap.add_argument('--per-clause', action='store_true', help='one prompt per clause')
     args = ap.parse_args()
     rows = [json.loads(l) for l in open(args.rows, encoding='utf8') if l.strip()]
     out, bad = [], []
@@ -31,7 +32,12 @@ def main():
             bad.append((r['id'], f'parse rest={rest[:20]!r}'))
             continue
         record = '\n'.join(json.dumps(c, ensure_ascii=False) for c in clauses)
-        out.append({'id': f"{r['id']}#0", 'prompt': PREFIX + record})
+        if args.per_clause:
+            for j, c in enumerate(clauses):
+                out.append({'id': f"{r['id']}#{j}",
+                            'prompt': PREFIX + json.dumps(c, ensure_ascii=False)})
+        else:
+            out.append({'id': f"{r['id']}#0", 'prompt': PREFIX + record})
     Path(args.out).write_text(''.join(json.dumps(x, ensure_ascii=False) + '\n' for x in out),
                               encoding='utf8')
     print(len(out), 'bad', bad)
