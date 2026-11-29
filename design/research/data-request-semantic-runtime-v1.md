@@ -39,4 +39,4 @@
 
 ## 主角决策种子输入（2026-11-29）
 
-`artifacts/goal/protagonist-model/runtime-label-request.jsonl` 已有 7 行运行时投影（同一输入「我直接冲进庭院。」× 护具/伤员/交火/证明自己等七臂），字段是真实人格文本、理智数值、pending 任务目标、经历（空）；无 decision/reason/模型分数。请按输入+条件独立标注 accept/adjust/hesitate/refuse/delay 与理由；不要打开源证据（里面含程序决定）。先用这 7 行校准 S48 的 top-1 与 margin，再扩到 ≥40 行并修正投影（recentEvents 未在证据中捕获，暂假设为空）。
+`artifacts/goal/protagonist-model/runtime-request.jsonl` 已有 5 行运行时投影（同一输入「我直接冲进庭院。」× no_gear/injured/danger_known/prove/ready 五个条件），字段是真实人格文本、理智 43、5 个 pending 任务目标、由条件旗标生成的 visibleFacts、history 空；无 decision/reason/模型分数，README 记录盲标规则与来源哈希。请按输入+五字段独立标注 accept/adjust/hesitate/refuse/delay 与理由；不要打开源证据（里面含程序决定）。先用这 5 行校准 S48 的 top-1 与 margin，再扩到 ≥40 行并捕获 recentEvents/history。

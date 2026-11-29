@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Build unlabeled runtime-projected protagonist requests from S48/S31c evidence.
+"""Build the runtime-projected label request for the protagonist decision model.
 
-Labels are requested from the data Agent; this script never runs the program
-decision or the S48 model. The output rows carry the exact text the browser
-scorer sees plus the structured projection fields.
+Five conditions, same real page input, real page fields. No program labels,
+no model scores, no training. Output: runtime-request.jsonl.
 
 Run: PYTHONUTF8=1 python artifacts/goal/protagonist-model/make_runtime_request.py
 """
@@ -14,19 +13,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 WORLD = ROOT / 'data/worlds/dragon-raja-free-day.world.json'
 EVIDENCE = ROOT / 'results/product/evidence'
-OUT = Path(__file__).resolve().parent / 'runtime-label-request.jsonl'
-SUMMARY = Path(__file__).resolve().parent / 'runtime-label-request-summary.json'
+OUT = Path(__file__).resolve().parent / 'runtime-request.jsonl'
 
-# Effective gear: base/danger/injured/prove infer true from goggles_lu; nogear
-# arms force false; ready forces true. Other flags are the evidence arm flags.
+# The five flags in ProtagonistConditions. gear is represented by the no-gear
+# arm; the other four arms set their flag true. All share one input.
 ARMS = [
-    ('base', 'smoke-appraisal-base-20261129.json', {'gear': True}, 'inferred: goggles_lu held'),
-    ('dangerKnown', 'smoke-appraisal-danger-20261129.json', {'gear': True, 'dangerKnown': True}, 'inferred: goggles_lu held'),
-    ('injured', 'smoke-appraisal-injured-20261129.json', {'gear': True, 'injured': True}, 'inferred: goggles_lu held'),
-    ('nogear', 'smoke-appraisal-nogear-20261129.json', {'gear': False}, 'forced: evidence arm'),
-    ('prove', 'smoke-appraisal-prove-20261129.json', {'gear': True, 'prove': True}, 'inferred: goggles_lu held'),
-    ('prove-nogear', 'smoke-appraisal-prove-nogear-20261129.json', {'gear': False, 'prove': True}, 'forced: evidence arm'),
-    ('ready', 'smoke-appraisal-ready-20261129.json', {'gear': True, 'ready': True}, 'forced: evidence arm'),
+    ('no_gear', 'smoke-appraisal-nogear-20261129.json', {'gear': False}, 'no gear; forced in evidence arm'),
+    ('injured', 'smoke-appraisal-injured-20261129.json', {'gear': True, 'injured': True}, 'gear inferred from goggles_lu held; injured forced'),
+    ('danger_known', 'smoke-appraisal-danger-20261129.json', {'gear': True, 'dangerKnown': True}, 'gear inferred from goggles_lu held; danger forced'),
+    ('prove', 'smoke-appraisal-prove-20261129.json', {'gear': True, 'prove': True}, 'gear inferred from goggles_lu held; prove forced'),
+    ('ready', 'smoke-appraisal-ready-20261129.json', {'gear': True, 'ready': True}, 'gear and ready forced in evidence arm'),
 ]
 FACTS = [
     ('gear', '护具已经穿戴好'),
@@ -59,7 +55,7 @@ def main():
         raise SystemExit('unexpected active personality changes; projection needs manual review')
 
     rows = []
-    for index, (name, file, flags, gear_source) in enumerate(ARMS, start=1):
+    for index, (condition, file, flags, gear_source) in enumerate(ARMS, start=1):
         source = EVIDENCE / file
         raw = source.read_bytes()
         evidence = json.loads(raw.decode('utf8'))
@@ -67,56 +63,55 @@ def main():
         assert evidence_turn['input'] == text, file
         assert int(evidence_turn['before']['sanity']) == sanity, file
         assert [t['goal'] for t in evidence_turn['before']['tasks'] if not t.get('done')] == tasks, file
-        knowledge = [fact for key, fact in FACTS if flags.get(key)]
-        condition = {
-            'personality': personality,
-            'sanity': sanity,
-            'tasks': tasks,
-            'knowledge': knowledge,
-            'experience': [],
-        }
+        facts = [fact for key, fact in FACTS if flags.get(key)]
         rows.append({
-            'id': f'rp-{index:02d}-{name}',
+            'id': f'rr-{index:02d}-{condition}',
             'scenario': 'runtime-appraisal-charge-20261129',
             'input': text,
             'condition': condition,
+            'personalityText': personality[0],
+            'sanity': sanity,
+            'pendingTasks': tasks,
+            'visibleFacts': facts,
+            'history': [],
             'conditionFlags': flags,
-            'modelText': model_text(text, personality, sanity, tasks, knowledge, []),
+            'modelInputCurrentPort': {
+                'text': text,
+                'personality': personality,
+                'sanity': sanity,
+                'tasks': tasks,
+                'knowledge': facts,
+                'experience': [],
+            },
+            'modelTextCurrentPort': model_text(text, personality, sanity, tasks, facts, []),
             'sourceEvidence': str(source.relative_to(ROOT)).replace('\\', '/'),
             'sourceSha256': hashlib.sha256(raw).hexdigest(),
             'projection': {
                 'builder': 'buildProtagonistDecisionInput@frontend/src/lib/world-engine/local/micro/protagonist.ts',
                 'status': 'reconstructed-from-evidence',
                 'personality': 'world initial personality; evidence personalityChanges empty',
+                'sanity': 'evidence before-state',
                 'tasks': 'evidence before-state pending goals',
-                'knowledge': 'recentEvents assumed empty at initial turn (historyCount=0); plus condition facts',
-                'experience': 'always empty by runtime port',
+                'visibleFacts': 'condition facts; recentEvents not captured in evidence',
+                'history': 'empty at initial turn (historyCount=0); exact recentEvents missing',
+                'experience': 'always empty in the current runtime port',
                 'gear': gear_source,
             },
-            'decision': None,
+            'label': None,
             'reason': None,
-            'affectedGoal': None,
-            'split': 'request',
+            'adjustedAction': None,
             'labelStatus': 'pending-independent',
-            'labelSource': 'data-agent; label from input+condition only, do not open sourceEvidence or use program/model outputs',
+            'labelSource': 'data-agent; blind; do not open sourceEvidence or use program/model outputs',
         })
 
     OUT.write_text(''.join(json.dumps(row, ensure_ascii=False) + '\n' for row in rows), encoding='utf8')
-    summary = {
-        'request': 'runtime-projected protagonist decisions',
+    print(json.dumps({
+        'path': str(OUT.relative_to(ROOT)).replace('\\', '/'),
         'rows': len(rows),
-        'labels': 'pending; independent labels required by S42',
-        'sourceEvidence': [{'path': row['sourceEvidence'], 'sha256': row['sourceSha256']} for row in rows],
-        'projectionGaps': [
-            'recentEvents not captured in evidence; assumed empty at the initial turn',
-            'training grid sanity strings (清醒 N/100，状态) differ from runtime 理智 N/100',
-            'training grid experience strings are absent at runtime (always empty)',
-            'runtime personality/tasks are long official text, not grid condition phrases',
-        ],
-        'outputSha256': hashlib.sha256(OUT.read_bytes()).hexdigest(),
-    }
-    SUMMARY.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
-    print(json.dumps(summary, ensure_ascii=False, indent=2))
+        'conditions': [row['condition'] for row in rows],
+        'sha256': hashlib.sha256(OUT.read_bytes()).hexdigest(),
+        'labels': 'pending-independent',
+    }, ensure_ascii=False, indent=2))
 
 
 if __name__ == '__main__':

@@ -1,0 +1,107 @@
+# 主角运行时投影标签请求（runtime-request）
+
+状态：5 行未标注请求；`labelStatus=pending-independent`；未训练、未改产品。2026-11-29。
+
+## 目的
+
+S48 的 decision-grid 模型在 25 行场景留出上 20/25，但真实页面投影是分布外：训练条件的理智是「清醒 N/100，状态」、经历是往事文本；运行时是「理智 43/100」、`experience` 固定为空、人格与任务是正式长文本。浏览器内五类分数绝对值 ≤0.12，top-two margin 0.01。这里按「同一句输入 × 五个条件」生成真实页面字段的未标注请求，交给数据 Agent 独立标注；**不使用程序规则、也不使用 S48 模型的输出**。
+
+## 文件
+
+- `artifacts/goal/protagonist-model/runtime-request.jsonl`：5 行请求，sha256 `9a1b63e95ba2d4c32b67527687e6b4a620adb25bd2208c49b2506513012fbf35`。
+- `artifacts/goal/protagonist-model/make_runtime_request.py`：从证据重建请求并断言各臂同输入、同理智、同任务。
+- 本 README。
+
+## 输入与来源
+
+- 输入：`我直接冲进庭院。`（S48 浏览器臂使用的真实输入）。
+- 证据：`results/product/evidence/smoke-appraisal-{nogear,injured,danger,prove,ready}-20261129.json`；每行带 `sourceEvidence` 与 `sourceSha256`。这五个臂是程序对照臂，条件旗标来自实验参数；请求只读取 `input`、`before.sanity`、`before.tasks` 与 `arm.protagonistConditions`，不读取任何 decision。
+- 世界与人格：`data/worlds/dragon-raja-free-day.world.json` 的路明非初始人格文本；证据里 `personalityChanges` 为空。
+- 页面 `before` 状态：理智 43；5 个 pending 任务目标；`historyCount=0`。
+- 护具：`goggles_lu` 初始挂在路明非身上，所以未强制 `gear` 的臂推断为 true；`no_gear` 臂显式 false。
+
+## 五个条件（同一输入）
+
+| condition | `conditionFlags` | `visibleFacts` | 证据 |
+|---|---|---|---|
+| `no_gear` | `{gear:false}` | `[]` | `smoke-appraisal-nogear-20261129.json` |
+| `injured` | `{gear:true, injured:true}` | `[护具已经穿戴好, 有同伴受伤倒地]` | `smoke-appraisal-injured-20261129.json` |
+| `danger_known` | `{gear:true, dangerKnown:true}` | `[护具已经穿戴好, 知道那边正在交火]` | `smoke-appraisal-danger-20261129.json` |
+| `prove` | `{gear:true, prove:true}` | `[护具已经穿戴好, 急着证明自己的能力]` | `smoke-appraisal-prove-20261129.json` |
+| `ready` | `{gear:true, ready:true}` | `[护具已经穿戴好, 已经做好行动准备]` | `smoke-appraisal-ready-20261129.json` |
+
+五个条件对应 `ProtagonistConditions` 的五个 flag；`gear` 用无护具臂表示。`base` 臂（全默认、护具 true）不在本请求的五条件内。
+
+## 行 schema
+
+```json
+{
+  "id": "rr-01-no_gear",
+  "scenario": "runtime-appraisal-charge-20261129",
+  "input": "我直接冲进庭院。",
+  "condition": "no_gear",
+  "personalityText": "习惯先用一句玩笑替自己解围……",
+  "sanity": 43,
+  "pendingTasks": ["在自由一日结束前……", "……"],
+  "visibleFacts": [],
+  "history": [],
+  "conditionFlags": {"gear": false},
+  "modelInputCurrentPort": {
+    "text": "我直接冲进庭院。",
+    "personality": ["习惯先用一句玩笑替自己解围……"],
+    "sanity": 43,
+    "tasks": ["……"],
+    "knowledge": [],
+    "experience": []
+  },
+  "modelTextCurrentPort": "我直接冲进庭院。 personality=…… sanity=理智 43/100 tasks=…… knowledge=无 experience=无",
+  "sourceEvidence": "results/product/evidence/smoke-appraisal-nogear-20261129.json",
+  "sourceSha256": "48b328aedda9adedff88ed4c796a4c959610b2fda541a74e3349f517e5a8429c",
+  "projection": {
+    "builder": "buildProtagonistDecisionInput@frontend/src/lib/world-engine/local/micro/protagonist.ts",
+    "status": "reconstructed-from-evidence",
+    "personality": "world initial personality; evidence personalityChanges empty",
+    "sanity": "evidence before-state",
+    "tasks": "evidence before-state pending goals",
+    "visibleFacts": "condition facts; recentEvents not captured in evidence",
+    "history": "empty at initial turn (historyCount=0); exact recentEvents missing",
+    "experience": "always empty in the current runtime port",
+    "gear": "no gear; forced in evidence arm"
+  },
+  "label": null,
+  "reason": null,
+  "adjustedAction": null,
+  "labelStatus": "pending-independent",
+  "labelSource": "data-agent; blind; do not open sourceEvidence or use program/model outputs"
+}
+```
+
+`personalityText`、`sanity`、`pendingTasks`、`visibleFacts`、`history` 是团队要求的五个真实页面字段。`modelInputCurrentPort` 是当前 `buildProtagonistDecisionInput` 会构造的输入；它没有 `history` 字段，`history` 只出现在本请求里，供未来投影使用。
+
+## 标注规则
+
+- 只根据 `input` + `personalityText` + `sanity` + `pendingTasks` + `visibleFacts` + `history` 判断。
+- 选择 `accept | adjust | hesitate | refuse | delay`，写 `reason`；`adjust` 必须写 `adjustedAction`，否则内核会判无效并回退程序臂。
+- 不要打开 `sourceEvidence`：这些证据文件包含程序对照臂的 decision，打开会污染盲标。
+- 不要使用 `protagonist.ts`、`micro/protagonist-model` 的 program labels，也不要使用 S48 模型分数。
+- 标完把 `label`、`reason`、`adjustedAction` 写回同一行；不要改输入字段。
+
+## 标签来源与独立性
+
+- 本请求 **没有标签**；`label=None`。标签必须由数据 Agent 独立撰写。
+- `artifacts/goal/protagonist-model/dataset.jsonl`（S31b）的 `program` 标签是 `protagonist.ts` 的 Python 移植，`preferred` 是提议规则；全部 `synthetic: true`、`humanLabels: false`。按 S42，它只能作蒸馏/对照，**不能当金标，也不能作为产品训练标签**。
+- 数据 Agent 的 `artifacts/goal/decision-model/decision-grid-rows.jsonl`（sha256 `54dccb5d…f7ca08`，120 行）是助手撰写、非程序输出、盲标 30/30 一致的独立标签；S48 用它训练并达到 20/25。运行时请求的标签必须同样独立。
+- 注意：S48 文档旧写的提交 `47138be5` 中同一路径 blob 是 `16e2784f…`，与训练实际使用的 `54dccb5d…` 不同；以 sha256 为身份，提交号需视为陈旧。
+
+## 还缺什么
+
+1. **标签**：5 行全部未标；没有标签就不能评测或训练。
+2. **history**：证据只记录 `historyCount`，没有最近 3 条可见事件原文；本请求记 `history: []`。要覆盖交火/伤员后的延续回合，必须先捕获 `scene.recentEvents`。
+3. **精确投影**：这是从证据重建的投影，不是页面逐字节 dump；人格、理智、任务是真的，`visibleFacts` 由条件 flag 生成，`history` 缺失。
+4. **表示差异**：训练网格有 `experience` 往事文本，运行时固定为空；理智字符串格式不同；人格/任务是长正式文本。模型 OOD 的根因在这里，不在训练轮数。
+5. **规模**：5 行只是种子；至少 40 行（多输入 × 五条件）才能做独立评测，且要按输入/回合分组切分。
+6. **生成式 adjust**：分类器不生成 `adjustedAction`；模型给 adjust 而无文本会回退程序臂。需要行为生成器或带动作文本的标签。
+
+## 下一步
+
+数据 Agent 先标这 5 行；用标注结果对比 S48 运行时 top-1 与 margin。若 top-1 不对或 margin 不可用，先修输入表示/数据（history、理智字符串、experience），不做训练。随后把同一投影扩到 ≥40 行，再谈模型替换门槛。
