@@ -1,0 +1,17 @@
+{
+ "points": 8,
+ "A": {
+  "charF1Mean": 0.531,
+  "wordRatioMean": 0.352,
+  "coverageMean": 0.765,
+  "inventedMean": 9.0
+ },
+ "B": {
+  "charF1Mean": 0.819,
+  "wordRatioMean": 0.552,
+  "coverageMean": 0.933,
+  "inventedMean": 4.8
+ },
+ "perPointWins": 8,
+ "perPointLosses": 0
+}

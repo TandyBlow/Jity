@@ -28,6 +28,12 @@ Controlled training-gain test for the T23 teacher data.
 Decision: B wins the harbor eval (+0.474 charF1, 13/16 vs 0/16 constraint pass)
 with no drill regression (+0.005 charF1, coverage -0.011).
 
+## Cross-world check (T28)
+
+Same adapters on the 8 mistport points (different world, test-only):
+charF1 0.531 → 0.819, coverage 0.765 → 0.933, invented 9.0 → 4.8, 8/8 points
+improve. Details in `T28-AB-mistport.md`.
+
 ## Reading
 
 - The base model cannot handle the unseen harbor scene: 16/16 outputs fail the

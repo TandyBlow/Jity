@@ -190,6 +190,7 @@ Artifacts     evidence files, manifests, commits
 | T25 | Sanity contract rows: 33 valid + 231 program mutations, independent validator 0 mismatches; guard/error-update data | done |
 | T27 | Subtask contract rows: 65 valid + 6 real invalid + 388 mutations, validator 0 mismatches; owner/parent/copy/echo guard data | done |
 | T26 | Narration A/B on HPC: base 0.798 vs +teacher 0.803 on drill holdout; harbor 0.417 vs 0.891; check pass 0/16 vs 13/16 | done (positive) |
+| T28 | Cross-world A/B on mistport: charF1 0.531→0.819, coverage 0.765→0.933, invented 9.0→4.8, 8/8 points improve | done (positive) |
 | synthesis 2026-11-29 third lane | T07 positive support contrastive; cross-world T02/T08; T03/T04 data quality; T06 registry; handoffs | done |
 | handoff 2026-11-29 | Apply-ready handoff index: support pair patch, 8-char guard, projection fixtures, data list | ready |
 | status 2026-11-29 | Goal completion checklist with evidence and open items | done |
