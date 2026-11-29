@@ -13,7 +13,7 @@
 | T39 人格持续/替换/移除/恢复（24 序列） | S36 人格账本 | 已接入 | `personality-persistence.test.ts` 把 24 条序列逐步作为 point delta 跑 `applyPoint`：24/24 通过（persist/replace/remove/recovery）；唯一适配是移除步骤的合成 change id 不计入最终集合。 |
 | T30 理智契约 v2（66/198） | `transport.ts` 提交校验 | 采用为契约回归 | 66 条合法含 sanity-alone，与 S35/S37 一致；198 条违规覆盖越界/缺项/重复/多属主。 |
 | T31 理智策略种子（48 行） | S37 事件严重度 | 不训练 | 报告自述未验证，数值是设计区间；先拿真实结果验证或由数据 Agent 重标。 |
-| 跨回合任务支撑（114） | goal-verifier 跨回合 | 下一步接入 | 排除 16 条 test-scenario；用真实回合支撑测多回合累计。 |
+| 跨回合任务支撑（114） | goal-verifier 跨回合 | 已评测，未采用为自动门 | 78 条有标签的 train-run 行（68 yes/10 no+partial，其余缺 goal/basis）；产品 ONNX 在 `goal ␟ 依据` 上 acc 0.769、P 0.981、R 0.75（阈值 0.5），yes 均分 0.562、no 0.337——校准偏低，漏 17 条正例；程序「条件全满足」预测全 yes，0.872 正是多数类基线。标签是旧 verifier 输出，不是金标。建议条件规则先行，模型只做低阈值否决/弃权带。 |
 | targets（94）/NPC 行动（496）/子任务契约（459） | targets/action-space/task-proposer | 机制回归 | 496 条 NPC 行动含 286 条主角行需排除；459 条契约（65 有效）可测 owner/parent/copy/echo 守卫。这些是程序/模型标签，不当金标。 |
 
 ## 未采用的具体原因（摘要）
@@ -36,4 +36,4 @@
 2. ~~T39 24 序列跑 S36 账本状态机~~（已完成，24/24）。
 3. 跨回合任务支撑 114 条跑 goal-verifier 的跨回合路径。
 
-**Artifacts.** `train_support_head.py`（pair 项）、`micro/protagonist.ts`（preservesIntent）、`micro/personality-persistence.test.ts`、`artifacts/goal/open-semantics-adapt/{train_cross.py,report.json}`、本文件；T07/T35/T38/T29/T30/T31/T39。
+**Artifacts.** `train_support_head.py`（pair 项）、`micro/protagonist.ts`（preservesIntent）、`micro/personality-persistence.test.ts`、`artifacts/goal/open-semantics-adapt/{train_cross.py,report.json}`、`artifacts/goal/task-cross-turn-adapt/{eval_cross_turn.py,report.json}`、本文件；T07/T13/T35/T38/T29/T30/T31/T39。

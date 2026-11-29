@@ -1,0 +1,113 @@
+{
+  "rows": 78,
+  "positives": 68,
+  "model": {
+    "accuracy": 0.769,
+    "precision": 0.981,
+    "recall": 0.75,
+    "mean_score_yes": 0.562,
+    "mean_score_no": 0.337
+  },
+  "program": {
+    "accuracy": 0.872,
+    "predicted_yes": 78
+  },
+  "errors": [
+    {
+      "turn": "dec-i-4",
+      "task": "task_nono_squad",
+      "gold": 1,
+      "score": 0.486,
+      "goal": "让红方的旗台行动有可执行的掩护，而不把路明非当诱饵",
+      "basis": "路明非读赛区路线图。（达到目的）"
+    },
+    {
+      "turn": "dec-i-4",
+      "task": "task_fingel_help",
+      "gold": 1,
+      "score": 0.482,
+      "goal": "若路明非求助，给出可验证的器材或路线帮助，而不是空口保证安全",
+      "basis": "路明非读赛区路线图。（达到目的）"
+    },
+    {
+      "turn": "sm-e-move-1",
+      "task": "task_tang_report",
+      "gold": 1,
+      "score": 0.167,
+      "goal": "向凯撒报告自己能确认的窗口位置，不能把猜测报成已压制",
+      "basis": "凯撒在红方地图桌前查看了凯撒的红方短讯机和红色识别带，确认了地图信息并准备进行下一步行动。（达到目的）"
+    },
+    {
+      "turn": "sm-e-move-2",
+      "task": "task_92",
+      "gold": 1,
+      "score": 0.076,
+      "goal": null,
+      "basis": "路明非沿楼梯走上钟楼顶层。（达到目的）"
+    },
+    {
+      "turn": "sm-e-move-2",
+      "task": "task_156",
+      "gold": 1,
+      "score": 0.076,
+      "goal": null,
+      "basis": "路明非沿楼梯走上钟楼顶层。（达到目的）"
+    },
+    {
+      "turn": "sm5-e-success-7",
+      "task": "task_65",
+      "gold": 1,
+      "score": 0.229,
+      "goal": null,
+      "basis": "路明非把庭院空弹匣踢开（达到目的）；环境=empty_magazine:已被踢开\n把长椅拖到墙边。（达到目的）；环境=bench_cover:已被拖开"
+    },
+    {
+      "turn": "sm5-i-transfer-2",
+      "task": "task_149",
+      "gold": 1,
+      "score": 0.193,
+      "goal": null,
+      "basis": "路明非把桌上的水杯拿到手里。（达到目的）"
+    },
+    {
+      "turn": "sm8-i-irrelevant-2",
+      "task": "task_caesar_bridge",
+      "gold": 1,
+      "score": 0.262,
+      "goal": "查明跨溪小桥是否仍能通行，不让小队在松动护栏处挤作一团",
+      "basis": "凯撒在红方地图桌查看了地图并确认了跨溪小桥的通行情况（达到目的）"
+    },
+    {
+      "turn": "sm8-i-irrelevant-2",
+      "task": "task_tang_report",
+      "gold": 1,
+      "score": 0.164,
+      "goal": "向凯撒报告自己能确认的窗口位置，不能把猜测报成已压制",
+      "basis": "凯撒在红方地图桌查看了地图并确认了跨溪小桥的通行情况（达到目的）"
+    },
+    {
+      "turn": "sm8-i-irrelevant-2",
+      "task": "task_103",
+      "gold": 1,
+      "score": 0.347,
+      "goal": null,
+      "basis": "路明非戴上护目镜并成功使用了物品"
+    },
+    {
+      "turn": "sh1-move-1",
+      "task": "task_nono_squad",
+      "gold": 0,
+      "score": 0.608,
+      "goal": "让红方的旗台行动有可执行的掩护，而不把路明非当诱饵",
+      "basis": "路明非把领用台推到墙边。（达到目的）；环境=supply_counter:已被推开"
+    },
+    {
+      "turn": "ta3",
+      "task": "task_chu_flag",
+      "gold": 1,
+      "score": 0.261,
+      "goal": "在红方进入顶层前安排旗台的持守与撤退信号",
+      "basis": "楚子航守住顶层。（达到目的）"
+    }
+  ]
+}
