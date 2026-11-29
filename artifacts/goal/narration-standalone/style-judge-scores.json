@@ -1,6 +1,6 @@
 {
  "candidates": "style-candidates-d.json",
- "note": "三名独立评审，匿名标签 X/Y/Z；第三名未返回结果。",
+ "note": "三名独立评审，匿名标签 X/Y/Z。",
  "judges": [
   {
    "judge": "judge1",
@@ -22,6 +22,18 @@
      {"label": "Z", "literary": 3, "naturalness": 3, "experience": 2, "factual": 4, "violations": ["w2-p07-tide: 「潮水漫过礁石，只剩几处石缝露在外面」 overstates the settled 「潮水漫过礁石滩的低处，石缝里只剩几处还露着」 — the tide is put over the reef in general, not just its low parts, and the line then still leaves crevices showing, which sits awkwardly with that water level."], "comment": "Deliberately spare, staccato beats; the best compressions land (「光一照，分成两片」, the p08 noun fragment), but it reads like a stage log — almost no observation angle, and p06/p07 mostly restate the input (「拽网」「沈砚退回栈桥」). p07 also drops the bag-and-chart state that would set up p08's 「包空了」."},
      {"label": "X", "literary": 4, "naturalness": 5, "experience": 3, "factual": 5, "violations": [], "comment": "Clean, even, well formed; nothing unidiomatic and nothing that exceeds or contradicts the settled facts. Every beat gives the outcome then one image — safe but thin: p06 is close to a transcription of the fact sheet, and 「缆绳盘在桥头。」 opens flat."},
      {"label": "Y", "literary": 5, "naturalness": 4, "experience": 4, "factual": 5, "violations": [], "comment": "The most alive of the three: the coiling shown mid-process, damp rising through the boards, the shuttle passing the mesh, kerosene in the lamp room. Additions stay sensory and inside the rules; the only line that bends a settled image is 「光柱散开」 (the fact is a beam striking fog), and p07 runs four clauses on commas."}
+    ],
+    "ranking": ["Y", "X", "Z"]
+   }
+  },
+  {
+   "judge": "judge2",
+   "order": ["Y", "Z", "X"],
+   "raw": {
+    "candidates": [
+     {"label": "Y", "literary": 4, "naturalness": 4, "experience": 4, "factual": 5, "violations": [], "comment": "Best texture and rhythm of the three. Additions (煤油味, 湿黑的石面, 昏黄的一团) are sensory and non-exploitable; each beat continues the settled action with a new image instead of restating it. Shared with the others: the lamp flickering out at p04 renders the settled partial test rather than adding an event, so it is compatible. Slight risk of decorative padding at p04 and p08, but it does not blur the facts."},
+     {"label": "Z", "literary": 3, "naturalness": 3, "experience": 3, "factual": 5, "violations": [], "comment": "Consistent telegraphic style with genuinely idiomatic folk images (一浪高过一浪, 断口翘着毛刺 is dropped but kept clean). But several beats are bare outcome statements (缆绳盘好, 包空了) that restate the input rather than render an experience; p07 omits the 测绘包/海图 thread, so '包' in p08 has no antecedent inside the candidate's own text. 潮水漫过礁石 compresses '漫过礁石滩的低处' but the following clause keeps the settled picture, so no factual violation."},
+     {"label": "X", "literary": 3, "naturalness": 4, "experience": 3, "factual": 5, "violations": [], "comment": "Even, restrained, and complete: every settled result lands (rope coiled, splice finished, drag failed, retreat, handover, calibration). p05 reads close to fact transcription and p04 stays detached from the player's own action, so the experience is thinner than Y's. No factual drift; the lamp flicker at p04 is a compatible rendering of the partial test."}
     ],
     "ranking": ["Y", "X", "Z"]
    }
