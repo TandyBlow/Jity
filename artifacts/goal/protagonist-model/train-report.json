@@ -1,0 +1,1069 @@
+{
+  "dataset": {
+    "dataset": "protagonist-micro-v0",
+    "path": "artifacts/goal/protagonist-model/dataset.jsonl",
+    "sha256": "0b6390f6df83a4f8584e2a6a3ce4029c3cee17dd394ab71f9321f50629c30c95",
+    "rows": 13832,
+    "humanLabels": false,
+    "grid": {
+      "intents": 36,
+      "personalities": 4,
+      "sanities": [
+        60,
+        40,
+        39,
+        25
+      ],
+      "dangerScenes": 2,
+      "tasks": [
+        "none",
+        "task_lu_kit",
+        "task_lu_choice",
+        "task_lu_match"
+      ],
+      "outcomes": [
+        "none",
+        "same_target_failure",
+        "unrelated_success"
+      ],
+      "permutationGroups": 386,
+      "s33AnchorRows": 8
+    }
+  },
+  "target": "labels.program.decision (synthetic policy labels, not human labels)",
+  "programClassSupport": {
+    "accept": 8164,
+    "adjust": 2884,
+    "hesitate": 2784,
+    "refuse": 0,
+    "delay": 0
+  },
+  "preferredClassSupport": {
+    "accept": 6616,
+    "adjust": 3136,
+    "hesitate": 3972,
+    "refuse": 108,
+    "delay": 0
+  },
+  "models": {
+    "A": "DecisionTreeClassifier(max_depth=10, min_samples_leaf=5) on policy-visible schema flags",
+    "B": "LogisticRegression on char_wb 1-3 TF-IDF of intent + context one-hots (no risk/lock/danger flags)"
+  },
+  "splits": {
+    "condition": {
+      "name": "condition",
+      "trainRows": 11024,
+      "testRows": 2808,
+      "trainClassCounts": {
+        "accept": 6630,
+        "adjust": 2228,
+        "hesitate": 2166
+      },
+      "modelA": {
+        "n": 2808,
+        "accuracy": 1.0,
+        "macroF1": 1.0,
+        "perClass": {
+          "accept": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1534
+          },
+          "adjust": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 656
+          },
+          "hesitate": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 618
+          }
+        },
+        "confusion": {
+          "labels": [
+            "accept",
+            "adjust",
+            "hesitate"
+          ],
+          "matrix": [
+            [
+              1534,
+              0,
+              0
+            ],
+            [
+              0,
+              656,
+              0
+            ],
+            [
+              0,
+              0,
+              618
+            ]
+          ]
+        },
+        "weakestClass": "accept",
+        "weakestRecall": 1.0,
+        "topFeatures": [
+          {
+            "feature": "cautious",
+            "importance": 0.243
+          },
+          {
+            "feature": "lockInText",
+            "importance": 0.1948
+          },
+          {
+            "feature": "risk=high",
+            "importance": 0.1774
+          },
+          {
+            "feature": "dangerScene",
+            "importance": 0.1449
+          },
+          {
+            "feature": "sanity",
+            "importance": 0.0955
+          },
+          {
+            "feature": "impulsive",
+            "importance": 0.0546
+          },
+          {
+            "feature": "dangerInText",
+            "importance": 0.0452
+          },
+          {
+            "feature": "risk=mild",
+            "importance": 0.0446
+          }
+        ],
+        "counterfactual": {
+          "taskConflictFlip": {
+            "n": 212,
+            "changed": 0,
+            "rate": 0.0
+          },
+          "recentOutcomeFlip": {
+            "n": 792,
+            "changed": 0,
+            "rate": 0.0
+          },
+          "worldLockFlip": {
+            "n": 2808,
+            "changed": 0,
+            "rate": 0.0
+          }
+        },
+        "preferredAgreement": {
+          "n": 2808,
+          "accuracy": 0.88,
+          "macroF1": 0.6663,
+          "perClass": {
+            "accept": {
+              "precision": 0.7803,
+              "recall": 1.0,
+              "f1": 0.8766,
+              "support": 1197
+            },
+            "adjust": {
+              "precision": 1.0,
+              "recall": 0.9036,
+              "f1": 0.9493,
+              "support": 726
+            },
+            "hesitate": {
+              "precision": 1.0,
+              "recall": 0.7228,
+              "f1": 0.8391,
+              "support": 855
+            },
+            "refuse": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 30
+            }
+          },
+          "confusion": {
+            "labels": [
+              "accept",
+              "adjust",
+              "hesitate",
+              "refuse"
+            ],
+            "matrix": [
+              [
+                1197,
+                0,
+                0,
+                0
+              ],
+              [
+                70,
+                656,
+                0,
+                0
+              ],
+              [
+                237,
+                0,
+                618,
+                0
+              ],
+              [
+                30,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "weakestClass": "refuse",
+          "weakestRecall": 0.0
+        }
+      },
+      "modelB": {
+        "n": 2808,
+        "accuracy": 0.9469,
+        "macroF1": 0.9451,
+        "perClass": {
+          "accept": {
+            "precision": 0.9689,
+            "recall": 0.9329,
+            "f1": 0.9505,
+            "support": 1534
+          },
+          "adjust": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 656
+          },
+          "hesitate": {
+            "precision": 0.8474,
+            "recall": 0.9256,
+            "f1": 0.8848,
+            "support": 618
+          }
+        },
+        "confusion": {
+          "labels": [
+            "accept",
+            "adjust",
+            "hesitate"
+          ],
+          "matrix": [
+            [
+              1431,
+              0,
+              103
+            ],
+            [
+              0,
+              656,
+              0
+            ],
+            [
+              46,
+              0,
+              572
+            ]
+          ]
+        },
+        "weakestClass": "hesitate",
+        "weakestRecall": 0.9256,
+        "textFeatures": 529,
+        "contextFeatures": 29,
+        "counterfactual": {
+          "taskConflictFlip": {
+            "n": 212,
+            "changed": 18,
+            "rate": 0.0849
+          },
+          "recentOutcomeFlip": {
+            "n": 792,
+            "changed": 6,
+            "rate": 0.0076
+          },
+          "worldLockFlip": {
+            "n": 2808,
+            "changed": 822,
+            "rate": 0.2927
+          }
+        },
+        "preferredAgreement": {
+          "n": 2808,
+          "accuracy": 0.854,
+          "macroF1": 0.6449,
+          "perClass": {
+            "accept": {
+              "precision": 0.7833,
+              "recall": 0.9666,
+              "f1": 0.8654,
+              "support": 1197
+            },
+            "adjust": {
+              "precision": 1.0,
+              "recall": 0.9036,
+              "f1": 0.9493,
+              "support": 726
+            },
+            "hesitate": {
+              "precision": 0.8667,
+              "recall": 0.6842,
+              "f1": 0.7647,
+              "support": 855
+            },
+            "refuse": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 30
+            }
+          },
+          "confusion": {
+            "labels": [
+              "accept",
+              "adjust",
+              "hesitate",
+              "refuse"
+            ],
+            "matrix": [
+              [
+                1157,
+                0,
+                40,
+                0
+              ],
+              [
+                35,
+                656,
+                35,
+                0
+              ],
+              [
+                270,
+                0,
+                585,
+                0
+              ],
+              [
+                15,
+                0,
+                15,
+                0
+              ]
+            ]
+          },
+          "weakestClass": "refuse",
+          "weakestRecall": 0.0
+        }
+      },
+      "programVsPreferred": {
+        "programAccuracy": 0.88,
+        "programMacroF1": 0.6663,
+        "modelAAccuracy": 0.88,
+        "modelBAccuracy": 0.854
+      }
+    },
+    "text": {
+      "name": "text",
+      "trainRows": 10760,
+      "testRows": 3072,
+      "trainClassCounts": {
+        "accept": 6316,
+        "adjust": 2212,
+        "hesitate": 2232
+      },
+      "modelA": {
+        "n": 3072,
+        "accuracy": 0.9297,
+        "macroF1": 0.9135,
+        "perClass": {
+          "accept": {
+            "precision": 0.9059,
+            "recall": 1.0,
+            "f1": 0.9506,
+            "support": 1848
+          },
+          "adjust": {
+            "precision": 1.0,
+            "recall": 0.7143,
+            "f1": 0.8333,
+            "support": 672
+          },
+          "hesitate": {
+            "precision": 0.9565,
+            "recall": 0.9565,
+            "f1": 0.9565,
+            "support": 552
+          }
+        },
+        "confusion": {
+          "labels": [
+            "accept",
+            "adjust",
+            "hesitate"
+          ],
+          "matrix": [
+            [
+              1848,
+              0,
+              0
+            ],
+            [
+              168,
+              480,
+              24
+            ],
+            [
+              24,
+              0,
+              528
+            ]
+          ]
+        },
+        "weakestClass": "adjust",
+        "weakestRecall": 0.7143,
+        "topFeatures": [
+          {
+            "feature": "cautious",
+            "importance": 0.2748
+          },
+          {
+            "feature": "lockInText",
+            "importance": 0.1873
+          },
+          {
+            "feature": "risk=high",
+            "importance": 0.1833
+          },
+          {
+            "feature": "sanity",
+            "importance": 0.1135
+          },
+          {
+            "feature": "dangerScene",
+            "importance": 0.1077
+          },
+          {
+            "feature": "risk=none",
+            "importance": 0.0767
+          },
+          {
+            "feature": "impulsive",
+            "importance": 0.0568
+          }
+        ],
+        "counterfactual": {
+          "taskConflictFlip": {
+            "n": 168,
+            "changed": 0,
+            "rate": 0.0
+          },
+          "recentOutcomeFlip": {
+            "n": 1024,
+            "changed": 0,
+            "rate": 0.0
+          },
+          "worldLockFlip": {
+            "n": 3072,
+            "changed": 0,
+            "rate": 0.0
+          }
+        },
+        "preferredAgreement": {
+          "n": 3072,
+          "accuracy": 0.8145,
+          "macroF1": 0.6039,
+          "perClass": {
+            "accept": {
+              "precision": 0.7324,
+              "recall": 1.0,
+              "f1": 0.8455,
+              "support": 1494
+            },
+            "adjust": {
+              "precision": 1.0,
+              "recall": 0.678,
+              "f1": 0.8081,
+              "support": 708
+            },
+            "hesitate": {
+              "precision": 0.9565,
+              "recall": 0.6331,
+              "f1": 0.7619,
+              "support": 834
+            },
+            "refuse": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 36
+            }
+          },
+          "confusion": {
+            "labels": [
+              "accept",
+              "adjust",
+              "hesitate",
+              "refuse"
+            ],
+            "matrix": [
+              [
+                1494,
+                0,
+                0,
+                0
+              ],
+              [
+                204,
+                480,
+                24,
+                0
+              ],
+              [
+                306,
+                0,
+                528,
+                0
+              ],
+              [
+                36,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "weakestClass": "refuse",
+          "weakestRecall": 0.0
+        }
+      },
+      "modelB": {
+        "n": 3072,
+        "accuracy": 0.7695,
+        "macroF1": 0.7,
+        "perClass": {
+          "accept": {
+            "precision": 0.8333,
+            "recall": 0.8766,
+            "f1": 0.8544,
+            "support": 1848
+          },
+          "adjust": {
+            "precision": 0.625,
+            "recall": 0.7143,
+            "f1": 0.6667,
+            "support": 672
+          },
+          "hesitate": {
+            "precision": 0.7333,
+            "recall": 0.4783,
+            "f1": 0.5789,
+            "support": 552
+          }
+        },
+        "confusion": {
+          "labels": [
+            "accept",
+            "adjust",
+            "hesitate"
+          ],
+          "matrix": [
+            [
+              1620,
+              168,
+              60
+            ],
+            [
+              156,
+              480,
+              36
+            ],
+            [
+              168,
+              120,
+              264
+            ]
+          ]
+        },
+        "weakestClass": "hesitate",
+        "weakestRecall": 0.4783,
+        "textFeatures": 403,
+        "contextFeatures": 28,
+        "counterfactual": {
+          "taskConflictFlip": {
+            "n": 168,
+            "changed": 30,
+            "rate": 0.1786
+          },
+          "recentOutcomeFlip": {
+            "n": 1024,
+            "changed": 0,
+            "rate": 0.0
+          },
+          "worldLockFlip": {
+            "n": 3072,
+            "changed": 840,
+            "rate": 0.2734
+          }
+        },
+        "preferredAgreement": {
+          "n": 3072,
+          "accuracy": 0.6797,
+          "macroF1": 0.4727,
+          "perClass": {
+            "accept": {
+              "precision": 0.6836,
+              "recall": 0.8896,
+              "f1": 0.7731,
+              "support": 1494
+            },
+            "adjust": {
+              "precision": 0.625,
+              "recall": 0.678,
+              "f1": 0.6504,
+              "support": 708
+            },
+            "hesitate": {
+              "precision": 0.775,
+              "recall": 0.3345,
+              "f1": 0.4673,
+              "support": 834
+            },
+            "refuse": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 36
+            }
+          },
+          "confusion": {
+            "labels": [
+              "accept",
+              "adjust",
+              "hesitate",
+              "refuse"
+            ],
+            "matrix": [
+              [
+                1329,
+                126,
+                39,
+                0
+              ],
+              [
+                186,
+                480,
+                42,
+                0
+              ],
+              [
+                393,
+                162,
+                279,
+                0
+              ],
+              [
+                36,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "weakestClass": "refuse",
+          "weakestRecall": 0.0
+        }
+      },
+      "programVsPreferred": {
+        "programAccuracy": 0.8848,
+        "programMacroF1": 0.6661,
+        "modelAAccuracy": 0.8145,
+        "modelBAccuracy": 0.6797
+      }
+    },
+    "personalityMixed": {
+      "name": "personalityMixed",
+      "trainRows": 10376,
+      "testRows": 3456,
+      "trainClassCounts": {
+        "accept": 6772,
+        "adjust": 1780,
+        "hesitate": 1824
+      },
+      "modelA": {
+        "n": 3456,
+        "accuracy": 1.0,
+        "macroF1": 1.0,
+        "perClass": {
+          "accept": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1392
+          },
+          "adjust": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1104
+          },
+          "hesitate": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 960
+          }
+        },
+        "confusion": {
+          "labels": [
+            "accept",
+            "adjust",
+            "hesitate"
+          ],
+          "matrix": [
+            [
+              1392,
+              0,
+              0
+            ],
+            [
+              0,
+              1104,
+              0
+            ],
+            [
+              0,
+              0,
+              960
+            ]
+          ]
+        },
+        "weakestClass": "accept",
+        "weakestRecall": 1.0,
+        "topFeatures": [
+          {
+            "feature": "cautious",
+            "importance": 0.2354
+          },
+          {
+            "feature": "lockInText",
+            "importance": 0.1994
+          },
+          {
+            "feature": "dangerScene",
+            "importance": 0.1502
+          },
+          {
+            "feature": "sanity",
+            "importance": 0.1398
+          },
+          {
+            "feature": "risk=high",
+            "importance": 0.1247
+          },
+          {
+            "feature": "impulsive",
+            "importance": 0.07
+          },
+          {
+            "feature": "risk=mild",
+            "importance": 0.0318
+          },
+          {
+            "feature": "location=west",
+            "importance": 0.0245
+          },
+          {
+            "feature": "target=barricade",
+            "importance": 0.0162
+          },
+          {
+            "feature": "dangerInText",
+            "importance": 0.0081
+          }
+        ],
+        "counterfactual": {
+          "taskConflictFlip": {
+            "n": 216,
+            "changed": 0,
+            "rate": 0.0
+          },
+          "recentOutcomeFlip": {
+            "n": 1152,
+            "changed": 0,
+            "rate": 0.0
+          },
+          "worldLockFlip": {
+            "n": 3456,
+            "changed": 0,
+            "rate": 0.0
+          }
+        },
+        "preferredAgreement": {
+          "n": 3456,
+          "accuracy": 0.9688,
+          "macroF1": 0.9688,
+          "perClass": {
+            "accept": {
+              "precision": 0.9224,
+              "recall": 1.0,
+              "f1": 0.9596,
+              "support": 1284
+            },
+            "adjust": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1104
+            },
+            "hesitate": {
+              "precision": 1.0,
+              "recall": 0.8989,
+              "f1": 0.9467,
+              "support": 1068
+            }
+          },
+          "confusion": {
+            "labels": [
+              "accept",
+              "adjust",
+              "hesitate"
+            ],
+            "matrix": [
+              [
+                1284,
+                0,
+                0
+              ],
+              [
+                0,
+                1104,
+                0
+              ],
+              [
+                108,
+                0,
+                960
+              ]
+            ]
+          },
+          "weakestClass": "hesitate",
+          "weakestRecall": 0.8989
+        }
+      },
+      "modelB": {
+        "n": 3456,
+        "accuracy": 0.5906,
+        "macroF1": 0.511,
+        "perClass": {
+          "accept": {
+            "precision": 0.4959,
+            "recall": 1.0,
+            "f1": 0.663,
+            "support": 1392
+          },
+          "adjust": {
+            "precision": 1.0,
+            "recall": 0.4792,
+            "f1": 0.6479,
+            "support": 1104
+          },
+          "hesitate": {
+            "precision": 1.0,
+            "recall": 0.125,
+            "f1": 0.2222,
+            "support": 960
+          }
+        },
+        "confusion": {
+          "labels": [
+            "accept",
+            "adjust",
+            "hesitate"
+          ],
+          "matrix": [
+            [
+              1392,
+              0,
+              0
+            ],
+            [
+              575,
+              529,
+              0
+            ],
+            [
+              840,
+              0,
+              120
+            ]
+          ]
+        },
+        "weakestClass": "hesitate",
+        "weakestRecall": 0.125,
+        "textFeatures": 529,
+        "contextFeatures": 28,
+        "counterfactual": {
+          "taskConflictFlip": {
+            "n": 216,
+            "changed": 0,
+            "rate": 0.0
+          },
+          "recentOutcomeFlip": {
+            "n": 1152,
+            "changed": 2,
+            "rate": 0.0017
+          },
+          "worldLockFlip": {
+            "n": 3456,
+            "changed": 805,
+            "rate": 0.2329
+          }
+        },
+        "preferredAgreement": {
+          "n": 3456,
+          "accuracy": 0.5593,
+          "macroF1": 0.4925,
+          "perClass": {
+            "accept": {
+              "precision": 0.4574,
+              "recall": 1.0,
+              "f1": 0.6277,
+              "support": 1284
+            },
+            "adjust": {
+              "precision": 1.0,
+              "recall": 0.4792,
+              "f1": 0.6479,
+              "support": 1104
+            },
+            "hesitate": {
+              "precision": 1.0,
+              "recall": 0.1124,
+              "f1": 0.202,
+              "support": 1068
+            }
+          },
+          "confusion": {
+            "labels": [
+              "accept",
+              "adjust",
+              "hesitate"
+            ],
+            "matrix": [
+              [
+                1284,
+                0,
+                0
+              ],
+              [
+                575,
+                529,
+                0
+              ],
+              [
+                948,
+                0,
+                120
+              ]
+            ]
+          },
+          "weakestClass": "hesitate",
+          "weakestRecall": 0.1124
+        }
+      },
+      "programVsPreferred": {
+        "programAccuracy": 0.9688,
+        "programMacroF1": 0.9688,
+        "modelAAccuracy": 0.9688,
+        "modelBAccuracy": 0.5593
+      },
+      "modelASeedSweep": {
+        "seeds": 20,
+        "accuracies": [
+          1.0,
+          1.0,
+          0.7222,
+          1.0,
+          1.0,
+          0.7222,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.7222,
+          0.7222,
+          0.7222,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.7222,
+          1.0,
+          1.0
+        ],
+        "min": 0.7222,
+        "median": 1.0,
+        "max": 1.0,
+        "below90": 6
+      }
+    }
+  },
+  "preferredReference": {
+    "criticalAcceptRows": 360,
+    "preferredCounts": {
+      "adjust": 252,
+      "refuse": 108
+    },
+    "preferredNonAcceptRate": 1.0
+  },
+  "templateModel": {
+    "trainRows": 2228,
+    "testRows": 656,
+    "accuracy": 1.0,
+    "labels": [
+      "adjust.lock_check",
+      "adjust.observe_danger"
+    ],
+    "confusion": [
+      [
+        393,
+        0
+      ],
+      [
+        0,
+        263
+      ]
+    ],
+    "lockCheckOnNonDoorRows": 126,
+    "literalTemplateMismatchRows": 126,
+    "literalTemplateMismatchRate": 1.0
+  },
+  "conclusion": {
+    "distillationOnly": true,
+    "modelAConditionAccuracy": 1.0,
+    "modelBConditionAccuracy": 0.9469,
+    "programClassesWithoutSupport": [
+      "refuse",
+      "delay"
+    ],
+    "modelATaskConflictSensitivity": 0.0,
+    "modelBTaskConflictSensitivity": 0.0849,
+    "preferredReferenceNonAcceptRate": 1.0,
+    "literalTemplateMismatchRate": 1.0,
+    "weakestClassModelB": "hesitate",
+    "weakestRecallModelB": 0.9256,
+    "mixedPersonalitySeedSweepMin": 0.7222,
+    "mixedPersonalitySeedsBelow90": 6,
+    "runtimeSeconds": 5.18
+  }
+}
