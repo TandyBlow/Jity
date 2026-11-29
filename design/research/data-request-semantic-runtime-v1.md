@@ -51,3 +51,9 @@
 - `artifacts/goal/action-value-v1/blind-outcome-sheet.jsonl`：120 行任务动作（40 achieved/40 partial/40 failed+blocked 抽样），字段只有 actor/actionText/taskGoal/scene，无结算标签、无 outcome；请数据 Agent 独立标注任务进展 advanced/partial/none，并做 30 行盲双标，报告与结算标签的 kappa/每类 P/R。
 - `artifacts/goal/parse-v1/data-request-natural.jsonl`：180 行自然输入，四个切片 condition/intent_change/negation/reference 各 45，含 worldId、context（地点/在场/可见物品/相邻地点/事实）与 requiredFields，无标签；请按 S43 ActionStructure 字段独立标注（复合/条件/否定/指代/隐含目标/意图变化），测试集按世界/场景另建。
 - 对应协议分别见 `S59-delegation-label-request-and-answer-protocol.md`（委派）与 S48/S43 的字段说明。
+
+## 委派决策种子（2026-11-29）
+
+- `artifacts/goal/delegation-decision/inputs.jsonl`：46 行未标注（4 个真实委派请求 × 11–12 个单条件变体），含 actor 场景/任务、request/from 字段、place/path、时间，以及 `source`（file/turn/point/sha）。无 decision/reason/counter/answer 标签。
+- **标注时必须去掉 `source`（尤其 `source.variant`）**；42 行是受控条件变体，不是真实送达记录，baseline 才对应真实 delivery。`fromRole=null`、`perceivedEvents` 仅 danger 变体有真实子句、`request.depth` 假定 0（证据无 counter 链）。
+- g1/g3 的 `09-acceptance.json` 当前未入库但哈希记录在 `source`；标签视图不依赖原文件。
