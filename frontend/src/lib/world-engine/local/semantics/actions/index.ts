@@ -257,10 +257,12 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
           }
           : scene;
         const verdict = decideProtagonistAction({ text: call.inputText, scene: decisionScene, state: call.state, conditions: options.protagonistConditions });
-        console.info(`[world-local protagonist] decision=${verdict.decision} reason=${verdict.reason}`);
+        console.info(`[world-local protagonist] decision=${verdict.decision} reason=${verdict.reason}`
+          + `${verdict.preservesIntent === undefined ? '' : ` preservesIntent=${verdict.preservesIntent}`}`);
         issues.push({
           code: 'protagonist_autonomy', severity: 'info',
-          message: `主角自主决定：${verdict.decision}（${verdict.reason}）`,
+          message: `主角自主决定：${verdict.decision}（${verdict.reason}）`
+            + `${verdict.preservesIntent === false ? '；意图被转向' : ''}`,
         });
         if (verdict.decision === 'adjust' && verdict.text) {
           return evidence('action', key, {

@@ -11,6 +11,9 @@ export interface ProtagonistVerdict {
   decision: ProtagonistDecision;
   reason: string;
   text?: string;
+  /** T35: an adjustment must still contain the player's stated action phrase.
+   * A condition-driven redirect (rescue/detour) explicitly reports false. */
+  preservesIntent?: boolean;
 }
 
 /** Experimental arms may force one condition on the page so the same input can
@@ -64,13 +67,15 @@ export function decideProtagonistAction(input: { text: string; scene: ActionScen
   const lowSanity = sanity < 40;
   if (locked) {
     if (cautious || danger) {
+      const intent = text.replace(/^(?:我|我想|我要|直接)+/u, '').replace(/[。！？!?]$/u, '');
       return {
         decision: 'adjust',
         reason: '谨慎或担心暴露，先找钥匙/先观察而不是硬来',
-        text: `${scene.actorName}停手，先检查门锁和周围有没有钥匙。`,
+        text: `${scene.actorName}停手，先检查门锁和周围有没有钥匙，再按你说的做：${intent}。`,
+        preservesIntent: true,
       };
     }
-    if (lowSanity || impulsive) return { decision: 'accept', reason: '急躁或理智偏低，仍按玩家意图直接动手' };
+    if (lowSanity || impulsive) return { decision: 'accept', reason: '急躁或理智偏低，仍按玩家意图直接动手', preservesIntent: true };
     return { decision: 'hesitate', reason: '有风险但不确定，先犹豫一下' };
   }
   const situation = appraise(text, scene, state, conditions);
@@ -82,6 +87,7 @@ export function decideProtagonistAction(input: { text: string; scene: ActionScen
       decision: 'adjust',
       reason: '同伴受伤，先过去查看伤情',
       text: `${scene.actorName}看见倒地的同伴，先冲过去查看伤情。`,
+      preservesIntent: false,
     };
   }
   if (situation.dangerKnown && !impulsive) {
@@ -89,6 +95,7 @@ export function decideProtagonistAction(input: { text: string; scene: ActionScen
       decision: 'adjust',
       reason: '知道那边正在交火，先绕到侧面',
       text: `${scene.actorName}知道那边正在交火，绕到侧面观察。`,
+      preservesIntent: false,
     };
   }
   if (!situation.gear && !impulsive && !situation.prove) {

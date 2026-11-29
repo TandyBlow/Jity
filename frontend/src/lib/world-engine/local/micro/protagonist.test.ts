@@ -11,11 +11,14 @@ function sceneWith(personality: string, sanity: number, events: string[] = []) {
 }
 
 describe('protagonist autonomy (experimental)', () => {
-  it('adjusts a risky locked-door kick for a cautious character', () => {
+  it('adjusts a risky locked-door kick for a cautious character and keeps the intent', () => {
     const { world, scene } = sceneWith('遇事先退半步，谨慎', 60);
     const verdict = decideProtagonistAction({ text: '我踹开锁着的木门', scene, state: world });
     expect(verdict.decision).toBe('adjust');
     expect(verdict.text).toContain('先检查门锁');
+    // T35: a style adjustment must still contain the declared action.
+    expect(verdict.preservesIntent).toBe(true);
+    expect(verdict.text).toContain('踹开锁着的木门');
   });
 
   it('lets an impulsive character follow the same input', () => {
@@ -61,6 +64,7 @@ describe('protagonist autonomy (experimental)', () => {
     });
     expect(hurt.decision).toBe('adjust');
     expect(hurt.text).toContain('伤情');
+    expect(hurt.preservesIntent).toBe(false);
 
     const warned = sceneWith('普通', 60);
     const detour = decideProtagonistAction({
