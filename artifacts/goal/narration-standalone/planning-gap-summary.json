@@ -1,0 +1,19 @@
+{
+ "points": 20,
+ "programSentences": 284,
+ "goldClauses": 152,
+ "sentencesPerPoint": 14.2,
+ "clausesPerPoint": 7.6,
+ "mergeHistogram": {
+  "1": 59,
+  "2": 64,
+  "3": 28,
+  "4": 1
+ },
+ "mergedClauses": 93,
+ "mergeRate": 0.612,
+ "citedFragments": 275,
+ "omittedFragments": 9,
+ "orderInvertedClauses": 0,
+ "surfaceEditMedian": 0.167
+}
