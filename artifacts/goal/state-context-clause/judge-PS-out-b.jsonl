@@ -1,0 +1,20 @@
+{"id": "jPS-001", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jPS-002", "verdict": "reject", "types": ["fact"], "reasons": ["删去想字", "动作变既成"]}
+{"id": "jPS-003", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jPS-004", "verdict": "reject", "types": ["fact", "result", "permission"], "reasons": ["探头动作虚构", "何砚结果缺失", "小季动作失主语"]}
+{"id": "jPS-005", "verdict": "reject", "types": ["fact"], "reasons": ["冰碴主体错", "多出再试"]}
+{"id": "jPS-006", "verdict": "reject", "types": ["fact", "result"], "reasons": ["补池细节虚构", "最上道被补上", "胶无依据"]}
+{"id": "jPS-007", "verdict": "reject", "types": ["fact"], "reasons": ["外排视线矛盾", "雾气描述失真"]}
+{"id": "jPS-008", "verdict": "reject", "types": ["fact", "result"], "reasons": ["舱房位置无据", "旁观互动虚构", "点清目标改小"]}
+{"id": "jPS-009", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jPS-010", "verdict": "reject", "types": ["permission"], "reasons": ["小季动作失主语"]}
+{"id": "jPS-011", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jPS-012", "verdict": "reject", "types": ["fact"], "reasons": ["墙角席子虚构", "席子位置矛盾", "长杆动作虚构"]}
+{"id": "jPS-013", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jPS-014", "verdict": "reject", "types": ["fact", "result"], "reasons": ["钥匙交付虚构", "与门锁矛盾", "何砚结果缺失"]}
+{"id": "jPS-015", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jPS-016", "verdict": "reject", "types": ["fact"], "reasons": ["老麦台词虚构", "何砚无催虚构", "烧水主体缺失"]}
+{"id": "jPS-017", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jPS-018", "verdict": "reject", "types": ["fact", "result"], "reasons": ["车辕交接虚构", "撬出结果缺失", "老麦台词虚构", "垫石位置失真"]}
+{"id": "jPS-019", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jPS-020", "verdict": "reject", "types": ["fact", "permission"], "reasons": ["曹姐台词虚构", "核对主语缺失"]}

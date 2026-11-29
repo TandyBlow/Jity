@@ -18,6 +18,7 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--per-clause', action='store_true', help='one prompt per clause')
     ap.add_argument('--anchor-subject', action='store_true', help='require the clause character as subject')
+    ap.add_argument('--with-state', action='store_true', help='append the source scene-state block')
     args = ap.parse_args()
     rows = [json.loads(l) for l in open(args.rows, encoding='utf8') if l.strip()]
     out, bad = [], []
@@ -33,14 +34,17 @@ def main():
             bad.append((r['id'], f'parse rest={rest[:20]!r}'))
             continue
         record = '\n'.join(json.dumps(c, ensure_ascii=False) for c in clauses)
+        state = ''
+        if args.with_state and '。时间到了' in r['src']:
+            state = '\n当前场景：时间到了' + r['src'].split('。时间到了', 1)[1].strip()
         if args.per_clause:
             for j, c in enumerate(clauses):
                 anchor = (f"改写后的句子必须以「{c['角色']}」为主语，不得用代词代替。\n"
                           if args.anchor_subject else '')
                 out.append({'id': f"{r['id']}#{j}",
-                            'prompt': PREFIX + anchor + json.dumps(c, ensure_ascii=False)})
+                            'prompt': PREFIX + anchor + json.dumps(c, ensure_ascii=False) + state})
         else:
-            out.append({'id': f"{r['id']}#0", 'prompt': PREFIX + record})
+            out.append({'id': f"{r['id']}#0", 'prompt': PREFIX + record + state})
     Path(args.out).write_text(''.join(json.dumps(x, ensure_ascii=False) + '\n' for x in out),
                               encoding='utf8')
     print(len(out), 'bad', bad)

@@ -54,6 +54,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Per-clause splitting (T78) | `artifacts/goal/per-clause-split/` | Negative: ferry consensus 7 vs single-record 8, mine 5 vs 5; judges agree only 26/30 (NPC-state boundary rows); split rewrites drop the subject, so NPC actions read as the protagonist's. Not adopted; single-record JSON stays. |
 | Anchored per-clause (T79) | `artifacts/goal/anchored-per-clause/` | Each clause rewritten with its 角色 as subject: on the 10 multi-actor rows, accept **2/10 → 5/10**, result rejects 8 → 2, fact 4 → 5; length 6/10 both, joint 2/10 both. Two judges 18/20 with a clarified rubric (state block not required). Confirmed on the fourth world (T80). |
 | Salt fourth world (T80) | `artifacts/goal/holdout4-salt/` | **Test-only**, author blind to both arms, 10/15 rows multi-actor: S single record 10/15 accept, 9/15 length, 5/15 joint; PA anchored split **13/15 accept, 11/15 length, 9/15 joint**, only fact 2; two judges 28/30. Recommended: single record for single-actor rows, anchored split for multi-actor rows. |
+| State-context clause (T82) | `artifacts/goal/state-context-clause/` | Negative: append the scene-state block to each clause prompt. PA 8–10/10, PAS **0/10** (fact 9, result 5, permission 2); the model narrates the scene instead of the settlement. Keep state blocks for padding only. |
 
 ## 2026-11-29 parallel batches (T46–T54)
 
@@ -150,6 +151,10 @@ modified. Each item names the code, the evidence, and the acceptance check.
   split: **13/15 accept, 9/15 joint**, only fact 2; judges agree 28/30.
   Recommended pipeline: single record for single-actor rows, anchored split for
   multi-actor rows. Next: real-page wllama check and more worlds.
+- **State-context clause** (T82): `state-context-clause/` — append the scene
+  state block to each clause prompt: PA 8–10/10, PAS **0/10** (fact 9, result 5,
+  permission 2). The model narrates the scene instead of the settlement; keep
+  state blocks for padding only.
 - **I45 reproducibility** (T74): `design/research/T74-i45-reproducibility.md` — same
   prompts rerun on the chat endpoint give 22/45 facts, 33/45 length, 16/45 joint;
   per-row verdict agreement 38/45. Raw `/completion` is off-distribution (echo/loops)

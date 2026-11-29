@@ -1,0 +1,102 @@
+[
+ {
+  "jid": "jPS-001",
+  "arm": "PA",
+  "row": "hd4-001"
+ },
+ {
+  "jid": "jPS-002",
+  "arm": "PAS",
+  "row": "hd4-001"
+ },
+ {
+  "jid": "jPS-003",
+  "arm": "PA",
+  "row": "hd4-002"
+ },
+ {
+  "jid": "jPS-004",
+  "arm": "PAS",
+  "row": "hd4-002"
+ },
+ {
+  "jid": "jPS-005",
+  "arm": "PA",
+  "row": "hd4-003"
+ },
+ {
+  "jid": "jPS-006",
+  "arm": "PAS",
+  "row": "hd4-003"
+ },
+ {
+  "jid": "jPS-007",
+  "arm": "PA",
+  "row": "hd4-004"
+ },
+ {
+  "jid": "jPS-008",
+  "arm": "PAS",
+  "row": "hd4-004"
+ },
+ {
+  "jid": "jPS-009",
+  "arm": "PA",
+  "row": "hd4-005"
+ },
+ {
+  "jid": "jPS-010",
+  "arm": "PAS",
+  "row": "hd4-005"
+ },
+ {
+  "jid": "jPS-011",
+  "arm": "PA",
+  "row": "hd4-006"
+ },
+ {
+  "jid": "jPS-012",
+  "arm": "PAS",
+  "row": "hd4-006"
+ },
+ {
+  "jid": "jPS-013",
+  "arm": "PA",
+  "row": "hd4-007"
+ },
+ {
+  "jid": "jPS-014",
+  "arm": "PAS",
+  "row": "hd4-007"
+ },
+ {
+  "jid": "jPS-015",
+  "arm": "PA",
+  "row": "hd4-008"
+ },
+ {
+  "jid": "jPS-016",
+  "arm": "PAS",
+  "row": "hd4-008"
+ },
+ {
+  "jid": "jPS-017",
+  "arm": "PA",
+  "row": "hd4-009"
+ },
+ {
+  "jid": "jPS-018",
+  "arm": "PAS",
+  "row": "hd4-009"
+ },
+ {
+  "jid": "jPS-019",
+  "arm": "PA",
+  "row": "hd4-010"
+ },
+ {
+  "jid": "jPS-020",
+  "arm": "PAS",
+  "row": "hd4-010"
+ }
+]
