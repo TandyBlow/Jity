@@ -63,7 +63,10 @@ def select(facts, ttype, introduced, protagonist='路明非'):
         keys = [k for k in ('护目镜', '识别带', '弹匣', '背心', '胸袋') if k in action]
         for c in clauses(facts):
             if any(k in c for k in keys) and '路线图' not in c:
-                out.append(c)
+                if any(n in c for n in NAMES if n != protagonist) and '也在' in c:
+                    out.append(c if c not in introduced else c.split('，')[0] + '。')
+                else:
+                    out.append(c)
     elif ttype == 'move':
         out.append(action)
         out.extend(c for c in clauses(facts) if c.startswith('这一回合的结算结果'))
@@ -79,7 +82,12 @@ def select(facts, ttype, introduced, protagonist='路明非'):
         out.extend(c for c in clauses(facts) if c.startswith('这一回合的结算结果'))
     if not out:
         out = clauses(facts)[:2]
-    return out, len(clauses(facts)) - len(out)
+    seen, uniq = set(), []
+    for c in out:
+        if c and c not in seen:
+            seen.add(c)
+            uniq.append(c)
+    return uniq, len(clauses(facts)) - len(uniq)
 
 
 def main():
