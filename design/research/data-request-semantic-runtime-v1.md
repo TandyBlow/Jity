@@ -40,3 +40,8 @@
 ## 主角决策种子输入（2026-11-29）
 
 `artifacts/goal/protagonist-model/runtime-request.jsonl` 已有 5 行运行时投影（同一输入「我直接冲进庭院。」× no_gear/injured/danger_known/prove/ready 五个条件），字段是真实人格文本、理智 43、5 个 pending 任务目标、由条件旗标生成的 visibleFacts、history 空；无 decision/reason/模型分数，README 记录盲标规则与来源哈希。请按输入+五字段独立标注 accept/adjust/hesitate/refuse/delay 与理由；不要打开源证据（里面含程序决定）。先用这 5 行校准 S48 的 top-1 与 margin，再扩到 ≥40 行并捕获 recentEvents/history。
+
+## 委派与 told 知识请求
+
+- 委派决策：见 `S59-delegation-label-request-and-answer-protocol.md`。100–200 行未标注输入（场景组 × 条件变体），标签 accept/refuse/counter/delay + 理由 + counter 目标；80/20 场景分组、30 行盲双标；不得复述 S39 规则表。
+- told/read/heard/delegation 知识的产出协议见 `S58-told-knowledge-protocol.md`：results/task 模型输出结构化 `knowledge[]`，程序只做 id/角色范围校验；该字段的模型输出能力仍需评测与数据。

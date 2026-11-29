@@ -4,6 +4,13 @@
 
 **证据（最后 6 回合，`smoke-micro-only-final-turns20-20261129.json` / `smoke-space-turns20-20261129.json`）.** 每个整轮点 7 条事实里 5–6 条是别处角色；6 回合共 14 个叙事 prompt、56 条分句，32 条带名且 POV 看不到。正文实际用了别处事实 2/6 回合：turn 15「芬格尔也查了相机备用电池」、turn 20「芬格尔也看了一遍」。`instructNarrationInput` 还把事实串截断在 120 字（`prompt.ts:229`），turn 15/20 的「秦越」被截成「秦」。
 
+## 0. 架构约束对齐（2026-11-29 重读）
+
+- 机械部分保留：点重放（位置/同室/直接容器/task）、POV 房间投影、已知 id 的结构校验——都是确定性机制。
+- told/read/delegation/声音事件必须由模型产出结构化字段（results 增加 `knowledge: [{subjectId, kind, objectId, channel, viaId?}]`；confidence 由通道决定），程序只校验 id 存在与角色范围；`信息=`/`去向=` 是既有 wire marker，只做格式解析，不从散文猜语义。
+- `behaviorCandidates`/`action-space` 是实验枚举臂，不是目标产品；目标路径是「把 known set 投影进 action/targets prompt + 决策后结构校验」，不枚举行为。
+- 闸门 (a) 的第一次试跑（把任务文本里的目的地按「没去过=不知道」过滤）导致 170 条找路/打听、0 次任务地点移动，已回退；这正是「用程序假设替代语义、削减游戏能力」，不能靠加规则修复。
+
 ## 1. 知识事实 schema（新文件 `local/micro/knowledge.ts`）
 
 ```ts
@@ -38,8 +45,8 @@ export interface KnowledgeView {
 - **身份**：`(kind, subjectId, objectId)` 唯一；重建时按人展开 witness，查询走 `Map`，O(1)。同 id 取高 confidence，平手取更早 `sequence`；`whereabouts` 例外，每次信念单独一条（id 含 sequence）。
 - **可见性**：`role` + `viaId` 表达 actor / witness / told-by；`detail.channel` 区分看见、听见、只看到效果。`whereabouts` 存「相信某实体在某地」（`detail.locationId`），v1 的三道闸门都不读它，只用于假信念测试。
 - **重建** `rebuildKnowledge(initial, points, notes?)`：按 `sequence` 升序 `applyPoint`（`state.ts:906/952`），每点用 before/after 的 `roomOf`（`prompt.ts:19`）产出：自己的房间、同室角色、同室**直接容器**物品（容器里的物品只记容器）、移动者起点/终点、物品移动的旧/新房间目击者、角色外貌变化的本/同室目击者、`tasksAchieved` 的本人。纯函数，无随机。
-- **跨刷新**：`LocalGameSnapshot` 加可选 `knowledgeNotes?: KnowledgeFact[]`，与 `goalTaskLedger` 同模式（`session.ts:32-47` 字段、`:303` 恢复、`:365` 保存）。notes 只存点重放推不出的 told/read/whereabouts；恢复时 `pointId` 不在点表或 `sequence > head.sequence` 即丢弃并计数。没有 notes（旧存档/别设备）时只重建确定性核心，told/read 视为未知，闸门降级。
-- **无协议变更**：不碰 `WorldState`、`TimelinePoint`、`stateDigest`；notes 随 opaque `LocalGameSnapshot` 走同步（`progress-sync/product.ts:19`）。账本不参与 apply/merge/commit，只服务候选、委派送达、叙事投影。session 按 `headPointId` 记忆化，命中后不重放。
+- **跨刷新**：`LocalGameSnapshot` 加可选 `knowledgeNotes?: KnowledgeNote[]`（产出、校验、持久化见 `S58-told-knowledge-protocol.md`），与 `goalTaskLedger` 同模式（`session.ts:32-47` 字段、`:303` 恢复、`:365` 保存）。notes 只存点重放推不出的 told/read/heard/delegation/briefed；恢复时 `pointId` 不在点表或 `sequence > head.sequence` 即丢弃并计数。没有 notes（旧存档/别设备）时只重建确定性核心，told/read 视为未知，闸门降级。
+- **无协议变更**：不碰 `WorldState`、`TimelinePoint`、`stateDigest`；notes 随 opaque `LocalGameSnapshot` 走同步（`progress-sync/product.ts:19`）。账本不参与 apply/merge/commit，只服务行动输入投影/结构校验与委派送达；**叙事只读已提交状态与 POV 投影，不读账本**。session 按 `headPointId` 记忆化，命中后不重放。
 
 ## 2. 从结算事实推导知识
 
@@ -47,13 +54,13 @@ export interface KnowledgeView {
 |---|---|---|---|
 | 看见地点/人物 | 点前后 `roomOf` + `positionSet` | 同室角色互相认识；移动者知道起点/终点 | turn 20 `去向=lu:west_arcade`；prompt「路明非从西侧服务巷走到了西回廊」 |
 | 看见物品 | 直接容器是房间或同室角色 | 记物品；容器里的物品只记容器 | turn 18/19 prompt「屋里有开盖演习弹药箱，箱内…」 |
-| 被告诉 | `让(.+?)去(.+?)(?:查看|侦察|确认)`，outcome ∈ {达到目的,只完成一部分}（`delegation.ts:9-20`） | 被委派者知道地点（0.8, via 委派者）；委派者必须已认识被委派者与地点，否则不登记（闸门 b） | space14/16「曼施坦因让顾岚去西回廊查看情况」 |
+| 被告诉 | 现在：`delegation.ts:9-20` 正则；决定：fact 可选 `delegation:{targetId, locationId}`（S58） | 被委派者知道地点（0.8, via 委派者）；委派者必须已认识被委派者与地点，否则不登记（闸门 b） | space14/16「曼施坦因让顾岚去西回廊查看情况」 |
 | 读 | `信息=entity:clause`（`fact-informations.ts:12-21`） | 执行者获得该实体的 read 事实（1.0），旁人不获得 | personality-extra6「信息=goggles_lu:镜片无裂纹」 |
-| 听见枪声 | 无结构化声音通道；`DANGER` 只读事件（`action-policy.ts:34`） | v1：事实文本含 `/枪声|枪响|爆炸|惨叫|喊声|警报/` 且执行者在房间 R → R 内角色 event(witness, 0.4)；不跨房间 | 本 run 无此类结算事实；turn 4 的枪声只在玩家输入里 |
+| 听见枪声 | 无结构化声音通道；`DANGER` 只读事件（`action-policy.ts:34`） | 决定：results 模型在 `knowledge[]` 声明谁听见（channel=heard，object=房间 id，0.4）；程序不做关键词判断（S58） | 本 run 无此类结算事实；turn 4 的枪声只在玩家输入里 |
 | 委派送达 | `delegationEvents`（`game-model.ts:226/267/335`） | 送达时给目标 told 地点事实；未送达不算 | space14 顾岚收到委派后走西回廊 |
 | 效果目击 | `entityDeltas.positionSet/appearanceChanges`，无执行者 | 物品旧/新房间内角色 witness(0.6)；新容器是角色 X 则 X actor(1.0) | 点只有合并 delta，不知道谁搬的：这是下界 |
 
-自由文本「告诉/通知」目前没有解析；需要时加增量事实标记 `告知=speaker:listener:topic`（结算事实格式，不动世界 schema），不要从散文猜。
+自由文本「告诉/通知」不由程序解析；told 走 results 的结构化 `knowledge[]`（见 S58），不要从散文猜。初始静态 task 的 destination 不算知识，v1 只作行动上下文。
 
 ## 3. 三道闸门
 
@@ -75,7 +82,7 @@ export interface KnowledgeView {
 
 - `local/game-model.ts:653-700` `narration()`：`:670` 拿到 `settledFacts` 后过滤 `povFacts = settledFacts.filter(f => factVisibleToPov(f, after, after.protagonistId))`；把 `povFacts` 渲染成 `povResultsText`（每条 `名字：fact.text`，text 已以该名字开头则不重复加，join('；')），传给 `:681` 的 `instructNarrationInput`；把 `povFacts` 传给 `:675` 的 `adoptNarrationCandidate`；把 `delta` 过滤成 `povDelta`（本人 + after 同室实体）后同样传入。`legacyNarrationInput` 同源。原 `resultsText` 只留作证据。
 - `local/prompt.ts:193-260` 不改签名：`:217-229` 只看到 POV 事实，`:254-260` 只看到 POV 可见的 delta；`visibleCharacters`/`sameRoomItems` 本来就是 POV 房间。顺带把 `:229` 的 120 字整串截断改成按分句截断（当前会把「秦越」截成「秦」）。
-- `factVisibleToPov` 的规则：`actorId === pov`、`targetId === pov`、或 actor 的 after 房间 === pov 的 after 房间；told 事实由 note 账本补充（缺失则不含）。只看 after，避免「出发房间的旧事」被当成亲历。
+- `factVisibleToPov` 的规则：`actorId === pov`、`targetId === pov`、或 actor 的 after 房间 === pov 的 after 房间。v1 不读 note 账本（叙事只读已提交状态与 POV 投影）；只看 after，避免「出发房间的旧事」被当成亲历。
 - **fallback**：`povFacts` 为空也照常生成，brief 仍有 POV 位置/同室人物/自身移动；不阻断、不补写。证据里记 `hiddenFacts` 数量。
 
 ## 4. 测试矩阵
@@ -104,7 +111,7 @@ export interface KnowledgeView {
 - 账本已落地：`micro/knowledge.ts` + 7 条测试（seed、移动双向见证、物品移动、任务归属、顺序无关、notes 边界、重放不改 start）。
 - 闸门 (a) 曾接线并试跑 space 臂 `smoke-knowledge-space-extra6-20261129.json`：6/6、0 失败，但 NPC 大量选择「找路/打听」（170 条 space 行），本点没有一次任务地点移动。原因是「没去过 = 不知道」把任务文本里已经告知的目的地也过滤了，属于用假设替代语义、并且削减了游戏能力。**已回退移动过滤**，保留账本与测试。
 - 闸门 (b) 委派目标尚未接线；(c) POV 叙事已接线：`factVisibleToPov`（本人/目标/同室 actor）过滤快照事实，`resultsText` 只由 POV 事实重建；`hiddenFacts` 计数进 console。真页 `smoke-pov-extra6-20261129.json`：6/6 COMPLETED、0 failures、无空正文，6 回合共 12 条 hiddenFacts 记录；正文 117–194 字（此前 136–194），未做人工读评。
-- 下一步：把 told/read 作为显式结构化事实（委派送达、阅读、告知），供 (b) 委派目标与 POV 的 told 分支使用；不再从外貌文本猜知识。
+- 下一步：把 told/read 作为显式结构化事实（委派送达、阅读、告知），供 (b) 委派目标与 POV 的 told 分支使用；不再从外貌文本猜知识。协议决定见 `S58-told-knowledge-protocol.md`。
 
 **Artifacts.** `micro/knowledge.ts`、`micro/knowledge.test.ts`、`factVisibleToPov`、`smoke-knowledge-space-extra6-20261129.json`、`smoke-pov-extra6-20261129.json`、本文件。
 
