@@ -1,0 +1,30 @@
+﻿{
+ "status": 200,
+ "domMs": 8901,
+ "metrics": {
+  "readyState": "complete",
+  "title": "Jity",
+  "text": "龙族 · 自由一日\n全部在浏览器本地运行 · 服务器只负责存档\n重新生成当前正文\n暂停\n重新开始\n— · —\n正在读取本地存档… · 已等待 1s取消加载\n正在加载本地模型，第一次会久一些（已等待 1s，上限 600s）。\nCtrl/⌘ + Enter 提交 · 模型只读取已结算状态\n行动\n路明非\n精神值：—\n地点：—\n在附近\n没有别人\n当前任务\n历史时间点\n0 个\n\n只列出已经提交的时间点。正文缺失或失败时，可以请求重新生成。\n\n本局还没有已提交的时间点。\n\n本地存档\n每次完整结算后写入浏览器 IndexedDB；刷新页面会恢复。中途刷新会回到上一次完整结算。\n已行动：0 次\n本地进度\n尚未",
+  "nav": {
+   "domContentLoaded": 8891.139999866486,
+   "load": 10323.179999828339,
+   "transfer": 6540
+  }
+ },
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+ "errors": [],
+ "requests": [
+  "http://127.0.0.1:3010/world-local",
+  "http://127.0.0.1:3010/_next/static/css/app/layout.css?v=1795950919099",
+  "http://127.0.0.1:3010/_next/static/css/app/world-local/page.css?v=1795950919099",
+  "http://127.0.0.1:3010/_next/static/chunks/webpack.js?v=1795950919099",
+  "http://127.0.0.1:3010/_next/static/chunks/main-app.js?v=1795950919099",
+  "http://127.0.0.1:3010/_next/static/chunks/app-pages-internals.js",
+  "http://127.0.0.1:3010/_next/static/chunks/app/world-local/page.js",
+  "http://127.0.0.1:3010/worlds/dragon-raja-free-day.world.json",
+  "http://127.0.0.1:3010/_next/static/chunks/_app-pages-browser_node_modules_next_dist_client_dev_noop-turbopack-hmr_js.js",
+  "http://127.0.0.1:8000/local-progress/worlds/world_dragon_raja_free_day/head",
+  "http://127.0.0.1:3010/wllama/index.min.js",
+  "http://127.0.0.1:3010/models/qwen3-1.7b-narr-lora-Q4_K_M.gguf"
+ ]
+}

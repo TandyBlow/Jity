@@ -73,7 +73,7 @@
 | 伤情跨世界 | 60 条 | self 59/60（0.983）；other_injured 0.233 是约定差异，不用于评价 |
 | 环境变化 | 32 行 | partial/full/wrong 24/24；none/wrong 8 行是约定边界；update 按定义 32/32 |
 | 子任务有效性 | 32 行 | label 32/32、update 32/32 |
-| 权限隔离/离线 | 2026-11-29 | 2 purity tests（对抗文本 + 投影/渲染异常代理）通过；world-engine 离线 1396 passed / 17 skipped；页面/IndexedDB 与真实流式异常仍未测 |
+| 权限隔离/离线 | 2026-11-29 | 2 purity tests（对抗文本 + 投影/渲染异常代理）通过；world-engine 离线 1396 passed / 17 skipped；Edge 158 headless 离线页面壳 HTTP 200、DOM 8.9 s/load 10.3 s、0 page errors（存档服务被阻断）；模型/IndexedDB/两设备仍未测 |
 
 全局违规清单与替换计划：`design/research/rule-boundary-audit.md`（2026-11-29）。数据侧
 整改：选择 217 回合全部改为独立标注（`rows.jsonl` 0 coverage-silver）；T46 标注为结构

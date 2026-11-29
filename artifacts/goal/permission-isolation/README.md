@@ -46,5 +46,18 @@ including an exception inside projection/render. It still does not cover the
 page/IndexedDB write path or a real streaming-model exception; those need the
 product test suite.
 
-Status: module-level + exception evidence recorded; page/IndexedDB acceptance
-still open.
+## Device offline page load (2026-11-29)
+
+Edge 158 headless on this Windows 11 machine, Next dev on `127.0.0.1:3010`,
+Playwright routed every non-3010 request to `abort` (so the save server at
+`127.0.0.1:8000` was blocked). Result: HTTP 200, DOMContentLoaded 8.9 s, load
+10.3 s, 0 page errors; the page shell rendered ("正在加载本地模型…上限 600s",
+"重新开始", task panel, IndexedDB note). Raw record:
+`device-offline-load-2026-11-29.json`.
+
+Not tested: model inference ( `frontend/public/models/` is empty), a real
+streaming exception, IndexedDB writes/restores, and the two-device path. The
+dev server was stopped by its port PID after the run.
+
+Status: module-level + exception + offline page-shell evidence recorded;
+model/IndexedDB/two-device acceptance still open.
