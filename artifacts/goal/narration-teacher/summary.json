@@ -1,31 +1,32 @@
 {
- "points": 60,
- "samples": 58,
- "passed": 58,
- "passRate": 1.0,
- "train": 43,
- "eval": 15,
+ "pointsPrepared": 300,
+ "attempted": 71,
+ "samples": 69,
+ "passed": 69,
+ "passRate": 0.972,
+ "train": 53,
+ "eval": 16,
  "evalActions": [
   "堆沙袋",
   "查看闸门",
   "换电池"
  ],
  "length": {
-  "mean": 104.2,
+  "mean": 102.7,
   "min": 68,
   "max": 169
  },
- "uniqueTexts": 58,
+ "uniqueTexts": 69,
  "outcomes": {
-  "达到目的": 26,
-  "只完成一部分": 14,
-  "没有成功": 18
+  "达到目的": 29,
+  "只完成一部分": 17,
+  "没有成功": 23
  },
  "actors": {
-  "周砚": 12,
-  "阿澈": 12,
-  "老鲁": 20,
-  "林鸥": 14
+  "周砚": 14,
+  "阿澈": 15,
+  "老鲁": 22,
+  "林鸥": 18
  },
  "maxCrossSplitSimilarity": 0.703
 }

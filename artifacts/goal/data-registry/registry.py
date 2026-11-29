@@ -180,6 +180,11 @@ def main():
                                           encoding='utf8') if l.strip()]
     n_checked = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/teacher-checked.jsonl',
                                              encoding='utf8') if l.strip()]
+    n_attempted = set()
+    for name in ('teacher-samples.jsonl', 'teacher-retry.jsonl', 'teacher-samples-batch2.jsonl'):
+        path = ROOT / 'artifacts/goal/narration-teacher' / name
+        if path.exists():
+            n_attempted.update(json.loads(l)['pointId'] for l in open(path, encoding='utf8') if l.strip())
     n_cross = max((difflib.SequenceMatcher(None, a['text'], b['text']).ratio()
                    for a in n_train for b in n_eval), default=0.0)
     n_train_actions = {n_points[s['pointId']]['action'] for s in n_train}
@@ -211,8 +216,8 @@ def main():
          'result': f'{sum(1 for r in st_seed if r["teacherChanged"])}/{len(st_seed)}'},
         {'check': 'T22 teacher train rows with test-scenario',
          'result': f'{sum(1 for r in st_train if r["split"] == "test-scenario")}/{len(st_train)}'},
-        {'check': 'T23 teacher narration kept / points',
-         'result': f'{len(n_checked)}/{len(n_points)}'},
+        {'check': 'T23 teacher narration kept / attempted points',
+         'result': f'{len(n_checked)}/{len(n_attempted)}'},
         {'check': 'T23 train/eval action overlap and max text similarity',
          'result': f'{len(n_train_actions & n_eval_actions)}; {round(n_cross, 3)}'},
     ]

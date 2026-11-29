@@ -20,19 +20,27 @@ free-text check before it is kept.
 4. Failed points are regenerated with the stricter prompt; `summarize.py` splits
    by action (堆沙袋 / 查看闸门 / 换电池 are eval-only) and reports cross-split
    similarity.
+5. `build_sft.py` converts the kept samples to product-style SFT rows
+   (`sft-teacher.jsonl`, prompt template mirrors `.local/narr-train/sft-v13.jsonl`).
 
 ## Results
 
 | metric | value |
 | --- | --- |
-| points | 60 |
-| kept samples | **58** (2 rejected for low grounding) |
-| train / eval | 43 / 15 (split by action, no action on both sides) |
-| length | mean 104.2, min 68, max 169 |
-| outcomes | 26 success / 18 failure / 14 partial |
-| unique texts | 58 |
+| points prepared | 300 (71 attempted) |
+| kept samples | **69 / 71 attempted** (2 rejected for low grounding) |
+| train / eval | 53 / 16 (split by action, no action on both sides) |
+| length | mean 102.7, min 68, max 169 |
+| outcomes | 29 success / 23 failure / 17 partial |
+| unique texts | 69 |
 | max cross-split similarity | 0.703 |
 | real clean points available | 15 (112/153 result rows truncated) |
+
+**Memory stop.** The 240-point batch (t061-t300) was stopped by the system memory
+guard after 11 samples; those 11 passed and are merged. 229 prepared points have
+no teacher text. Do not restart the server/batch without the user asking.
+A product-model baseline run (`eval_product.py` on 16 held-out prompts) was also
+killed by the memory guard before writing output; no baseline numbers exist yet.
 
 The first pass with a laxer prompt kept 60/60 but included outcome
 contradictions and invented scenery; the stricter prompt plus sentence
@@ -49,9 +57,12 @@ grounding removed them.
 | `run_narration_teacher.py` | Teacher runner (llama-server HTTP or llama-cli), `--only` for retries. |
 | `check_freetext.py` | The free-text check. |
 | `teacher-samples.jsonl` / `teacher-retry.jsonl` | First pass and retry raw samples. |
-| `teacher-checked.jsonl` | 58 kept samples with `problems: []`. |
+| `teacher-checked.jsonl` | 69 kept samples with `problems: []`. |
+| `teacher-samples-batch2.jsonl` | 11 extra samples before the memory stop. |
 | `rejected.jsonl` | 2 rejected samples and reasons. |
 | `summarize.py` / `summary.json` | Split and stats. |
+| `build_sft.py` / `sft-teacher.jsonl` / `eval-prompts.jsonl` | Product-style SFT rows and held-out prompts. |
+| `eval_product.py` | Baseline runner for the product GGUF (not yet completed). |
 
 ## Boundaries
 

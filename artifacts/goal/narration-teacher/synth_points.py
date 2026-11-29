@@ -3,6 +3,7 @@
 Each point fixes a structured event (actor, action, outcome, place, items) and
 renders resultLines + factsText from it, so the requested answer is verifiable.
 Dedupe by the rendered fragment text; no two points repeat a tuple."""
+import argparse
 import json
 import random
 from pathlib import Path
@@ -70,9 +71,24 @@ def render(actor, action, outcome, loc, other, item, rng):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--count', type=int, default=60)
+    ap.add_argument('--seed', type=int, default=20261129)
+    ap.add_argument('--append', action='store_true')
+    args = ap.parse_args()
+    global RNG
+    RNG = random.Random(args.seed)
+    existing = []
+    if args.append and (HERE / 'synth-points.jsonl').exists():
+        existing = [json.loads(line) for line in open(HERE / 'synth-points.jsonl', encoding='utf8')
+                    if line.strip()]
     points, seen_tuples, seen_text = [], set(), set()
+    for p in existing:
+        seen_tuples.add((p['actor'], p['action'], p['outcome'], p['location'], p['other'], p['item']))
+        seen_text.add(p['resultLines'][0] + p['factsText'])
+    start_id = len(existing)
     tries = 0
-    while len(points) < 60 and tries < 500:
+    while len(points) < args.count and tries < 5000:
         tries += 1
         actor = RNG.choice(CHARS)
         action, outcomes, action_locs, item = RNG.choice(ACTIONS)
@@ -94,13 +110,13 @@ def main():
             continue
         seen_text.add(text)
         points.append({
-            'id': 'synth-harbor-t%03d' % (len(points) + 1),
+            'id': 'synth-harbor-t%03d' % (start_id + len(points) + 1),
             'synthetic': True, 'actor': actor, 'action': action, 'outcome': outcome,
             'location': loc, 'other': other, 'item': item,
             'playerLine': player, 'resultLines': [result], 'factsText': facts_text,
         })
     (HERE / 'synth-points.jsonl').write_text(
-        ''.join(json.dumps(p, ensure_ascii=False) + '\n' for p in points), encoding='utf8')
+        ''.join(json.dumps(p, ensure_ascii=False) + '\n' for p in existing + points), encoding='utf8')
     print(json.dumps({'points': len(points), 'tries': tries,
                       'outcomes': {o: sum(1 for p in points if p['outcome'] == o)
                                    for o in ('达到目的', '没有成功', '只完成一部分')},

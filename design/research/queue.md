@@ -28,6 +28,6 @@ Date: 2026-11-29.
 | Sanity channel | teacher seed ready; validation open | T21 real: 257 recalcs, 33 unique, all identity. T22 teacher: 33 prompts, 20 changed, train 27/eval 6. Next: train the stage/probe and run the 10 stress turns. |
 | Narration training-data expansion | batch 1-4 done | T18: 13 new points + 3 second refs, 88 clauses, all checker 0; 6 duplicate clause texts to dedupe; truncated-result points flagged; next batch needs new scenes. |
 | Synthetic-scene narration training set | seed ready | T19: 4 program-constructed points/19 clauses in a new scene, 0 N16 problems; train-only; next: train with vs without, evaluate on mistport (test-only). |
-| Teacher narration at scale | batch 1 done (58) | T23: 60 synthetic points, 58 kept (43 train / 15 eval by action), strict free-text checks; scale the generator and run training-gain/transfer tests next. |
+| Teacher narration at scale | batch 1+2 partial (69) | T23: 71 attempted, 69 kept (53 train / 16 eval by action), strict checks; batch 2 stopped by memory at 11/240; do not restart without ask; training-gain/transfer tests next. |
 | NPC action text realization (semantic S19, issue 1) | pilot + real corpus | T04 hand seed (39 texts); T12 real corpus (251 clean, 166 structured) but only 258 unique from 8,946 rows. Candidate space must change; pair real distribution with hand tail. |
 | Action-scorer value ratings (semantic S19, next step) | blocked (human) | Human 1-5 ratings on real 0.6B NPC actions; needs the user/independent rater. |

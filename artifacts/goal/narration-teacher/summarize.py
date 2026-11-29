@@ -17,6 +17,11 @@ def main():
                                                                     encoding='utf8') if line.strip())}
     checked = [json.loads(line) for line in open(HERE / 'teacher-checked.jsonl', encoding='utf8')
                if line.strip()]
+    attempted = set()
+    for name in ('teacher-samples.jsonl', 'teacher-retry.jsonl', 'teacher-samples-batch2.jsonl'):
+        path = HERE / name
+        if path.exists():
+            attempted.update(json.loads(line)['pointId'] for line in open(path, encoding='utf8') if line.strip())
     passed = [s for s in checked if not s['problems'] and s['text']]
     for s in passed:
         s['split'] = 'eval' if points[s['pointId']]['action'] in EVAL_ACTIONS else 'train'
@@ -28,8 +33,9 @@ def main():
             cross = max(cross, difflib.SequenceMatcher(None, a['text'], b['text']).ratio())
     lens = [len(s['text']) for s in passed]
     summary = {
-        'points': len(points), 'samples': len(checked), 'passed': len(passed),
-        'passRate': round(len(passed) / max(1, len(checked)), 3),
+        'pointsPrepared': len(points), 'attempted': len(attempted),
+        'samples': len(checked), 'passed': len(passed),
+        'passRate': round(len(passed) / max(1, len(attempted)), 3),
         'train': len(train), 'eval': len(evl),
         'evalActions': EVAL_ACTIONS,
         'length': {'mean': round(statistics.mean(lens), 1) if lens else 0,

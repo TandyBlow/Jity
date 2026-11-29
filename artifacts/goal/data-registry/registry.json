@@ -303,9 +303,9 @@
    "task": "narration",
    "world": "harbor-synth",
    "split": "train (synthetic+teacher)",
-   "rows": 43,
-   "bytes": 16174,
-   "sha256": "056814adbc958694acf742a293c0958478caf2bc7f83b9224211f8e196c50d07",
+   "rows": 53,
+   "bytes": 19606,
+   "sha256": "88f0841619e2327cc54390e4798d8b51f524204110295ca2128e546c60c8e1ee",
    "note": "43 teacher paragraphs; strict free-text checks pass"
   },
   {
@@ -314,9 +314,9 @@
    "task": "narration",
    "world": "harbor-synth",
    "split": "eval-only (synthetic+teacher)",
-   "rows": 15,
-   "bytes": 5406,
-   "sha256": "900d934c39abc9f4a220a31742e095ebca419a618e318e7ac3a1ef51123fde35",
+   "rows": 16,
+   "bytes": 5750,
+   "sha256": "1b24c7ed4bf67ed562ed13e4d780dbd096eca128cb2e7d0f7b250a21547ecc10",
    "note": "15 paragraphs; 堆沙袋/查看闸门/换电池 held out"
   },
   {
@@ -476,8 +476,8 @@
    "result": "0/27"
   },
   {
-   "check": "T23 teacher narration kept / points",
-   "result": "58/60"
+   "check": "T23 teacher narration kept / attempted points",
+   "result": "69/71"
   },
   {
    "check": "T23 train/eval action overlap and max text similarity",
