@@ -31,6 +31,15 @@
 - 浏览器：`?sanityUpdate=minirbt` 加载 `/micro/sanity-update-int8.onnx`（11 MB，MiniRBT 编码器 + update 头）；输入投影与训练一致（`人格：… 理智：… 关系： 事件：…`）。
 - 页面臂与理智端口分离：只有显式参数才启用；默认产品仍是 S37 程序对照。
 
+## T60 运行时投影（2026-11-29，数据 Agent）
+
+数据 Agent 的 `artifacts/goal/sanity-runtime/` 把 S49 要求的「真实运行时投影」落成 33 行：真实事实/人格/当前理智的 33 个 recalc 上下文（27 train-run / 6 test-scenario），助手独立标注。结果：**update yes 1/33**（唯一的 −2 是 test-scenario 的 expected_danger），train-run 27/27 是 no-change；程序 identity 先验 33/33 no-change，独立标注 32/33 一致。
+
+- 这给出理智变化的运行时基率：在观察到的运行上下文里几乎不变；T56 的 98/170 yes 是设计场景的分布，不是运行时分布。
+- 因此 S49 页面臂上模型对 4/13 名角色说 yes 的结果**没有得到运行时标签支持**，不能当校准证据；当时程序策略没有事件才没有改状态，属于侥幸保护，不是门控正确。
+- 该集只有 1 个正例且在 test-scenario，训练视图 0 正例；只能作基率/校准/负例，不能训练幅度头。正例仍要来自 T56 或压力回合。
+- 下一步：在运行时基率上校准 update 门（低阈值否决/弃权带），并补运行时正例；不要用 T56 的 yes 率直接外推。
+
 ## 浏览器证据（2026-11-29）
 
 - 真实页面臂：`?semanticArm=micro-only&sanityUpdate=minirbt`，`turns-extra-2.json` 两回合，`--header-shim --fresh`。
