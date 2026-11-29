@@ -24,6 +24,7 @@ rule out a prompt mismatch.
 | result-only rewrite (D) | 9 / 50 / 91 | 2/18 | **5/18** | fact 13, result 9, permission 4 |
 | result-only + length (E) | 24 / 50 / 69 | 0/18 | **6/18** | fact 12, result 4, permission 3 |
 | result-only + state assembly (G) | 85 / 92 / 112 | **14/18** | **5/18** | fact 13, result 3, permission 0 |
+| merge-rewrite core + state (H) | 17 / 57 / 97 | 2/18 | not judged | length gate failed |
 
 - Feeding only the settlement results (D/E) is the fact lever: acceptance rises
   from 1/18 to **5–6/18**, and permission failures drop. The cost is length:
@@ -36,6 +37,10 @@ rule out a prompt mismatch.
   stays **5/18** while **14/18** now land in 85–100 and permission failures drop
   to 0. The appended sentences are copied from src (list-like style), so the next
   step is a model-driven second stage or new-scene training.
+- A model-driven merge of core + state (H) does not hold the length target
+  (median 57, 2/18 in range), so the deterministic assembly remains the working
+  method at prompt level; H was not judged for facts because it failed the
+  length gate.
 - No invented 2+ digit numbers in either run.
 - Example (legacy, `ns-market-001`): 「绕过夜市街口…两盏红绿灯…把名字贴到门上」 —
   unrelated to the market scene and invents events; the settlement result is not
@@ -63,5 +68,6 @@ only as a smoke test and is not counted here.
 | `prompts-D.jsonl` / `v3-D-outputs.jsonl` / `judge-D-out.jsonl` | result-only rewrite arm |
 | `prompts-E.jsonl` / `v3-E-outputs.jsonl` / `judge-E-out.jsonl` | result-only + length arm |
 | `assemble_length.py` / `v3-G-outputs.jsonl` / `judge-G-out.jsonl` | two-stage pipeline arm |
+| `prompts-H.jsonl` / `v3-H-outputs.jsonl` | model-driven merge arm (length gate failed) |
 
 Source data: `artifacts/goal/new-scene-narration/` (T66).
