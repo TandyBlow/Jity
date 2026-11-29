@@ -226,10 +226,13 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
     const events = judgeOffscreen
       ? []
       : (options.recentEvents?.() ?? []).filter((event) => !isNpc || !call.inputText || longestSharedSpan(event, call.inputText).length < 8);
+    // Delegations are addressed to a specific actor; deliver them even when the
+    // actor is off-screen for the player's scene.
+    const targeted = options.eventsFor?.(call.actor) ?? [];
     const scene = buildScene(call.state, call.actor, {
       playerInput: judgeOffscreen ? null : call.inputText,
       intentStatus: call.intentStatus,
-      events,
+      events: [...events, ...targeted],
       aliases: options.aliases,
     });
 
@@ -291,6 +294,11 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
         const checked = checkActionText(entry.row.text, scene, call.state, checkOptions);
         if (checked.issues.some((issue) => issue.severity === 'error')) continue;
         history?.push(scene.actorId, entry.row);
+        options.onActionChosen?.({
+          actorId: scene.actorId, text: checked.value, verb: entry.row.verb,
+          ...(entry.row.targetId ? { targetId: entry.row.targetId } : {}),
+          ...(entry.row.locationId ? { locationId: entry.row.locationId } : {}),
+        });
         console.info(`[world-local space] ${scene.actorId} task=${entry.row.taskId ?? '-'}`
           + ` verb=${entry.row.verb}${entry.row.objectId ? ` object=${entry.row.objectId}` : ''}`
           + `${entry.row.targetId ? ` target=${entry.row.targetId}` : ''}`

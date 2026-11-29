@@ -163,6 +163,11 @@ export interface ActionHandlerOptions {
    * task relevance and recent-action novelty, instead of fixed templates. */
   actionSpace?: boolean;
   actionHistory?: ActionSpaceHistory;
+  /** Called with the chosen space action so the model can route delegations. */
+  onActionChosen?: (entry: { actorId: Id; text: string; verb: string; targetId?: Id; locationId?: Id }) => void;
+  /** Target-addressed events (delegations) that must reach the actor even when
+   * the actor is off-screen for the player's scene. */
+  eventsFor?: (actorId: Id) => string[];
   /** Experimental NPC behavior arm: the head picks a routine category and the
    * template writes the text; null/other falls back to the LLM. */
   behavior?: (request: { input: string }) => Promise<string | null> | string | null;

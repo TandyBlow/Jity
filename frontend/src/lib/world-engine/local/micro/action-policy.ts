@@ -66,7 +66,7 @@ export function rankStructuredActions(
     // Plan stage: approach before confirm, hold when on site, delegate for leaders.
     if (row.planStage) { score += STAGE_WEIGHT[row.planStage] ?? 0; reasons.push(`stage_${row.planStage}`); }
     if (row.benefit) { score += row.benefit; reasons.push('benefit'); }
-    if (row.delegated) { score += 3; reasons.push('delegated'); }
+    if (row.delegated) { score += 6; reasons.push('delegated'); }
     if (row.taskId && row.planStage && recent.some((entry) => entry.taskId === row.taskId
       && entry.planStage === row.planStage
       && ['achieved', 'completed', '达到目的'].includes(entry.outcome ?? ''))) {

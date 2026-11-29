@@ -217,6 +217,7 @@ export class LocalGameModel implements WorldModelPort {
   /** Planned actors per point; the action line follows this, not the delta. */
   private readonly plannedActors = new Map<Id, Id[]>();
   private recentEvents: string[] = [];
+  private delegationEvents: Array<{ text: string; targetId: string }> = [];
   private readonly narrationRunner: NarrationRunner | null;
   /** Last accepted prose (model or candidate). Only real prose is fed back as
    * continuation context; program/ledger paragraphs never are. */
@@ -295,6 +296,15 @@ export class LocalGameModel implements WorldModelPort {
       structuredActions: this.options.structuredActions,
       actionSpace: this.options.actionSpace,
       actionHistory: this.options.actionHistory,
+      onActionChosen: (entry) => {
+        // Delegations must reach the target's next action as a recent event,
+        // even when that target is off-screen for the player's scene.
+        if (entry.verb === '委派' && entry.targetId) {
+          this.delegationEvents.push({ text: entry.text, targetId: entry.targetId });
+          this.delegationEvents = this.delegationEvents.slice(-5);
+        }
+      },
+      eventsFor: (actorId) => this.delegationEvents.filter((row) => row.targetId === actorId).map((row) => row.text),
       templateFallback: this.options.templateFallback,
       behavior: this.options.behavior,
       judge: this.options.judge,

@@ -24,7 +24,7 @@
 - 6/6 COMPLETED、0 failures、无 KernelViolation、0 新增任务；玩家 x05 后到 `shed`。
 - 81 条动作，75 条挂任务（92.6%）；`benefit` 63、`personality` 58（71.6%）、`stage_coordinate` 33、`stage_approach` 19、`stage_confirm` 18、`stage_delegate` 2、`stage_hold` 1、`stage_support` 2。
 - 委派：曼施坦因→顾岚（西回廊）、顾岚→曼施坦因（医护休息区）。
-- **`delegated` 触发 0 次**：被委派者的 scene.recentEvents 没有拿到委派文本（委派是行动事实，未进入目标角色的事件流）。闭环尚未验证，不能算完成。
+- **`delegated` 触发 0 次**：被委派者的 scene.recentEvents 没有拿到委派文本（委派是行动事实，未进入目标角色的事件流）。闭环尚未验证，不能算完成。**后续（S29）**：改为 `eventsFor` 目标专属事件通道并提高优先级后，顾岚接到曼施坦因的委派并走到了西回廊，闭环首次成立。
 
 ## 判断
 

@@ -801,4 +801,32 @@ describe('structured action-space arm (W1)', () => {
     expect((second.value as { text: string }).text).not.toBe((first.value as { text: string }).text);
     expect(engine.prompts).toEqual([]);
   });
+
+  it('reports the chosen structured action to the model', async () => {
+    const state = buildTestWorld();
+    const engine = new ScriptedEngine([]);
+    const chosen: Array<{ verb: string; text: string }> = [];
+    const handlers = createActionHandlers({
+      engine,
+      options: { actionSpace: true, onActionChosen: (entry) => chosen.push({ verb: entry.verb, text: entry.text }) },
+    });
+    await handlers.action('ally', actInput(state, 'ally', null));
+    expect(chosen).toHaveLength(1);
+    expect(chosen[0]?.verb).toBeTruthy();
+    expect(chosen[0]?.text).toBeTruthy();
+  });
+
+  it('acts on a delegation delivered through eventsFor', async () => {
+    const state = buildTestWorld();
+    state.characters.ally.tasks = {};
+    const engine = new ScriptedEngine([]);
+    const handlers = createActionHandlers({
+      engine,
+      options: { actionSpace: true, eventsFor: (actorId) => (actorId === 'ally' ? ['楚子航让阿宁去书房查看情况'] : []) },
+    });
+    const result = await handlers.action('ally', actInput(state, 'ally', null));
+    expect(result.source).toBe('program');
+    expect((result.value as { text: string }).text).toContain('被委派');
+    expect(engine.prompts).toEqual([]);
+  });
 });
