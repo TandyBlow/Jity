@@ -820,7 +820,73 @@ function sameCurrentPosition(state: WorldState, entityId: Id, next: { containerI
     && relative(current.relativeTo, next.relativeTo);
 }
 
+/** S55: item positions come from a model port. The base position stage keeps
+ * characters and explicit hints; the model only adds item positions that are
+ * not already set. Unregistered containers are rejected by the same reader as
+ * every other position answer; abstention leaves the base outcome untouched. */
 async function stagePosition(ctx: StageContext): Promise<StageOutcome> {
+  const outcome = await stagePositionBase(ctx);
+  const model = ctx.options.itemEffectModel;
+  if (!model || !ctx.results) return outcome;
+  const scanned = Array.isArray(outcome.detail.scannedEntityIds)
+    ? (outcome.detail.scannedEntityIds as Id[]) : [];
+  const items = scanned.filter((id) => ctx.state.items[id]);
+  if (!items.length) return outcome;
+  let answer: Awaited<ReturnType<NonNullable<typeof model>>> = null;
+  try {
+    answer = await model({
+      facts: resultFacts(ctx.results).map((fact) => fact.text),
+      items: items.map((id) => {
+        const position = ctx.state.items[id]?.position;
+        return {
+          id, name: ctx.state.initial.items[id]?.name ?? id,
+          position: position ? { containerId: position.containerId, slotId: position.slotId ?? null } : null,
+        };
+      }),
+      containers: [
+        ...Object.entries(ctx.state.initial.locations).map(([id, location]) => ({
+          id, name: location.name ?? id, kind: 'location' as const,
+          slots: (location.slots ?? []).map((slot) => ({ id: slot.id, label: slot.label })),
+        })),
+        ...Object.entries(ctx.state.initial.items)
+          .filter(([, item]) => (item.slots?.length ?? 0) > 0)
+          .map(([id, item]) => ({
+            id, name: item.name ?? id, kind: 'item' as const,
+            slots: (item.slots ?? []).map((slot) => ({ id: slot.id, label: slot.label })),
+          })),
+        ...Object.entries(ctx.state.initial.characters).map(([id, character]) => ({
+          id, name: character.name ?? id, kind: 'character' as const,
+          slots: (character.slots ?? []).map((slot) => ({ id: slot.id, label: slot.label })),
+        })),
+      ],
+    });
+  } catch {
+    answer = null;
+  }
+  if (!answer) return outcome;
+  const read = readPositionChanges({ changes: answer.positions }, ctx.state, new Set(scanned));
+  const merged = { ...outcome.changes };
+  const accepted: Record<Id, Partial<EntityDelta>> = {};
+  for (const [id, change] of Object.entries(read.changes)) {
+    if (merged[id]?.positionSet) continue;
+    merged[id] = change;
+    accepted[id] = change;
+  }
+  if (Object.keys(accepted).length) projectStage(ctx.state, 'position', accepted);
+  return {
+    ...outcome,
+    changes: merged,
+    detail: {
+      ...outcome.detail,
+      itemEffects: {
+        moved: Object.keys(accepted).sort(),
+        rejected: read.rejected.map((row) => row.entityId).sort(),
+      },
+    },
+  };
+}
+
+async function stagePositionBase(ctx: StageContext): Promise<StageOutcome> {
   const projection = projectPoint(ctx.state, ctx.baselineState, ctx.results, ctx.priorChanges, ctx.mode);
   const scanned = projection.affectedMovable;
   // The appearance list is read before the call so both questions travel in one

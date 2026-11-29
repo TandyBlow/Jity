@@ -1818,6 +1818,44 @@ describe('six-stage updates', () => {
     expect(engine.prompts).toHaveLength(0);
   });
 
+  it('applies item positions from the model port and rejects bad containers (S55)', async () => {
+    const engine = new ScriptedEngine([]);
+    const captured: { input?: import('./types').ItemEffectInput } = {};
+    const handlers = createSettlementHandlers({
+      engine,
+      options: {
+        microUpdates: () => ({ positions: [] }),
+        itemEffectModel: (input) => {
+          captured.input = input;
+          return { positions: [{ entityId: 'tool', containerId: 'b' }] };
+        },
+      },
+    });
+    const outcome = await handlers.updates('g_item_model#position', {
+      groupId: 'g_item_model', stage: 'position',
+      results: { a: '甲把工具拿到手（达到目的）。' }, workingState: world(),
+    } as unknown as Json);
+    expect((outcome.value as UpdatesCall).changes.tool?.positionSet?.containerId).toBe('b');
+    expect(captured.input?.items.map((row) => row.id)).toContain('tool');
+    expect(captured.input?.containers.some((row) => row.id === 'b' && row.kind === 'character')).toBe(true);
+    expect(engine.prompts).toHaveLength(0);
+
+    const invalid = createSettlementHandlers({
+      engine: new ScriptedEngine([]),
+      options: {
+        microUpdates: () => ({ positions: [] }),
+        itemEffectModel: () => ({ positions: [{ entityId: 'tool', containerId: 'nowhere' }] }),
+      },
+    });
+    const rejected = await invalid.updates('g_item_bad#position', {
+      groupId: 'g_item_bad', stage: 'position',
+      results: { a: '甲把工具拿到手（达到目的）。' }, workingState: world(),
+    } as unknown as Json);
+    expect((rejected.value as UpdatesCall).changes.tool).toBeUndefined();
+    const detail = rejected.evidence.detail as { stageDetail?: { itemEffects?: { rejected?: string[] } } };
+    expect(detail.stageDetail?.itemEffects?.rejected).toEqual(['tool']);
+  });
+
   it('rejects a subtask that restates its parent goal', async () => {
     const engine = new ScriptedEngine([JSON.stringify({ subtasks: [{ parentTaskId: 'a1', goal: '拿到工具' }] })]);
     const handlers = createSettlementHandlers({ engine });

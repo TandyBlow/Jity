@@ -41,3 +41,10 @@
 - 下一步：向数据 Agent 提物品移动标注需求；先做结果/位置模型端口与离线评价，再上页面臂。
 
 **Artifacts.** `frontend/scripts/product-acceptance/turns-item-2.json`、`results/product/evidence/smoke-item-move-20261129.json`、本文件。
+
+## S55 物品位置端口（2026-11-29）
+
+- `SettlementOptions.itemEffectModel?: (input: {facts, items:[{id,name,position}], containers:[{id,name,kind,slots}]}) => {positions:[{entityId,containerId,slotId?}]} | null`。
+- 在基础位置阶段之后调用；输出过 `readPositionChanges`（未注册容器/槽位拒绝）；与基础 changes 合并时已有位置优先；模型 abstain/异常不改状态并记录 `itemEffects`。
+- 单测：模型返回 `tool→b` 时位置生效；返回 `nowhere` 时拒绝且状态不变；端口不改变默认行为。
+- 默认页面没有模型，物品移动仍记为未通过；数据请求第 1 项的标签可直接训练此端口。冲突仍由 `pointEntityDeltas` first-wins 处理。

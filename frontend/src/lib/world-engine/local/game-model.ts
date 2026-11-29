@@ -115,6 +115,8 @@ export interface GameModelOptions {
   sanityModel?: import('./semantics/settlement/types').SanityModel;
   personalityModel?: import('./semantics/settlement/types').PersonalityModel;
   environmentModel?: import('./semantics/settlement/types').EnvironmentModel;
+  /** S55 experiment port: model item positions from settled facts. */
+  itemEffectModel?: import('./semantics/settlement/types').ItemEffectModel;
   /** Experimental micro workflow: a rules+scorer targets port. When it returns
    * null or a rejected proposal, the existing LLM path runs and the reason is
    * recorded on the task evidence. Default off (undefined = LLM only). */
@@ -296,6 +298,7 @@ export class LocalGameModel implements WorldModelPort {
     this.settlement = createSettlementModelPort(semanticEngine, {
       microOnly: this.options.microOnly,
       sanityModel: this.options.sanityModel,
+      itemEffectModel: this.options.itemEffectModel,
       personalityModel: this.options.personalityModel,
       environmentModel: this.options.environmentModel,
       microResults: settledResults,

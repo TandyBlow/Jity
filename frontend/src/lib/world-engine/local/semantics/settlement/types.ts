@@ -80,6 +80,32 @@ export type EnvironmentModel = (input: EnvironmentModelInput) =>
   Promise<{ changes: Array<{ entityId: Id; text: string; reason?: string }> } | null>
   | { changes: Array<{ entityId: Id; text: string; reason?: string }> } | null;
 
+/** S55: item positions are a model port. The program enumerates scanned items
+ * and legal containers; the model says where a settled fact left each item.
+ * Only registered containers/slots are accepted; null abstains. */
+export interface ItemEffectItem {
+  id: Id;
+  name: string;
+  position: { containerId: Id; slotId: Id | null } | null;
+}
+
+export interface ItemEffectContainer {
+  id: Id;
+  name: string;
+  kind: 'location' | 'item' | 'character';
+  slots: Array<{ id: Id; label: string }>;
+}
+
+export interface ItemEffectInput {
+  facts: string[];
+  items: ItemEffectItem[];
+  containers: ItemEffectContainer[];
+}
+
+export type ItemEffectModel = (input: ItemEffectInput) =>
+  Promise<{ positions: Array<{ entityId: Id; containerId: Id; slotId?: Id | null }> } | null>
+  | { positions: Array<{ entityId: Id; containerId: Id; slotId?: Id | null }> } | null;
+
 export interface SettlementOptions {
   /** Strict micro-only arm (S06): no semantic LLM may be called; stages that
    * would fall back to the model return a recorded conservative result. */
@@ -91,6 +117,8 @@ export interface SettlementOptions {
   personalityModel?: PersonalityModel;
   /** S46 experiment port: decide environment/appearance text changes. */
   environmentModel?: EnvironmentModel;
+  /** S55 experiment port: decide item positions from settled facts. */
+  itemEffectModel?: ItemEffectModel;
   continuation?: ContinuationPolicyOptions;
   maxTokens?: Partial<Record<SettlementTask, number>>;
   temperature?: number;
