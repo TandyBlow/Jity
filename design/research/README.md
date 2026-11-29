@@ -134,6 +134,7 @@ Artifacts     evidence files, manifests, commits
 | N52 | HPC comparison: 192K free-generation seq2seq reaches 0.930 (25/32 exact), tagger 0.875, copy 0.786; 5M/10M collapse | done |
 | N53 | Paragraph demo with oracle grouping: 0.915-0.930 paragraph similarity; long-clause decode loops remain | done |
 | N54 | End-to-end with predicted grouping: 0.730 mean paragraph similarity; three style candidates await the user anchor | done |
+| N55 | Focus-first rule pipeline: turn type + retrieval + introduced-set cuts facts to 2-4 per turn and stops repeats | done |
 | T02 | Cross-world transfer: grouping AUC 0.56-0.65, projection covers 4/37 clauses, two references disagree on 27% of merges | done |
 | T01 | Entity-renaming probe: env head name-robust (0.955/0.962, 1.9% flips); info flips 3.4-11.5%; renaming augmentation loses to a same-size duplication control | done |
 | T03 | Action goal-copy audit: 61/124 accepted NPC actions copy >=8 goal chars; the current guard passes 17 of them (5 unique) | done |
