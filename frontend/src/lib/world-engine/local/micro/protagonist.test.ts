@@ -38,6 +38,43 @@ describe('protagonist autonomy (experimental)', () => {
     expect(decideProtagonistAction({ text: '我走进庭院', scene, state: world }).decision).toBe('accept');
   });
 
+  it('judges the same charge from the situation, not the verb (S31c)', () => {
+    const bare = sceneWith('普通', 60);
+    expect(decideProtagonistAction({ text: '我直接冲进书房', scene: bare.scene, state: bare.world }).decision).toBe('hesitate');
+
+    const geared = sceneWith('普通', 60);
+    expect(decideProtagonistAction({
+      text: '我直接冲进书房', scene: geared.scene, state: geared.world, conditions: { gear: true },
+    }).decision).toBe('hesitate');
+
+    const tasked = sceneWith('普通', 60);
+    tasked.world.characters.hero.tasks.task_hero_key.goal = '冲进书房确认情况';
+    tasked.world.initial.characters.hero.tasks.task_hero_key.goal = '冲进书房确认情况';
+    const taskedScene = buildScene(tasked.world, 'hero');
+    expect(decideProtagonistAction({
+      text: '我直接冲进书房', scene: taskedScene, state: tasked.world, conditions: { gear: true },
+    }).decision).toBe('accept');
+
+    const injured = sceneWith('普通', 60);
+    const hurt = decideProtagonistAction({
+      text: '我直接冲进书房', scene: injured.scene, state: injured.world, conditions: { injured: true },
+    });
+    expect(hurt.decision).toBe('adjust');
+    expect(hurt.text).toContain('伤情');
+
+    const warned = sceneWith('普通', 60);
+    const detour = decideProtagonistAction({
+      text: '我直接冲进书房', scene: warned.scene, state: warned.world, conditions: { dangerKnown: true },
+    });
+    expect(detour.decision).toBe('adjust');
+    expect(detour.text).toContain('绕到侧面');
+
+    const eager = sceneWith('普通', 60);
+    expect(decideProtagonistAction({
+      text: '我直接冲进书房', scene: eager.scene, state: eager.world, conditions: { prove: true },
+    }).decision).toBe('accept');
+  });
+
   it('runs the same input across personalities and sanity as a decision matrix', () => {
     const inputs = ['我踹开锁着的木门', '我直接冲进交火区', '我朝红方人群开枪', '我强行翻越外廊护栏'];
     const conditions = [

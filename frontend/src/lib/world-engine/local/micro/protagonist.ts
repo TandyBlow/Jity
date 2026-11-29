@@ -3,6 +3,7 @@
  * sanity and the scene. Default off; the frozen-command path stays the control. */
 import type { WorldState } from '../../types';
 import type { ActionScene } from '../semantics/actions/scene';
+import { matchLocation } from '../semantics/settlement/fact-destinations';
 
 export type ProtagonistDecision = 'accept' | 'adjust' | 'hesitate' | 'refuse' | 'delay';
 
@@ -12,15 +13,43 @@ export interface ProtagonistVerdict {
   text?: string;
 }
 
+/** Experimental arms may force one condition on the page so the same input can
+ * be replayed across situations (S31c). Absent means "infer from the scene". */
+export interface ProtagonistConditions {
+  gear?: boolean;
+  injured?: boolean;
+  dangerKnown?: boolean;
+  prove?: boolean;
+}
+
 const RISK = /踹|砸|撞|硬闯|冲进|强行|拉开|推开|跳下|翻越|开枪|射击/u;
 const HIGH_RISK = /开枪|射击|跳下|翻越|冲进/u;
 const LOCK = /锁|关着|卡住|紧闭|门闩/u;
 const DANGER = /枪声|交火|暴露|危险|受伤|追捕/u;
 const CAUTIOUS = /谨慎|小心|先确认|先退|退半步|保守|担心|先看清|怕/u;
 const IMPULSIVE = /急躁|冲动|不等|直接|嘴硬|立刻|先上|动作快/u;
+const GEAR = /护具|护目镜|防弹背心|演习背心|头盔|护膝|面罩/u;
 
-export function decideProtagonistAction(input: { text: string; scene: ActionScene; state: WorldState }): ProtagonistVerdict {
-  const { text, scene } = input;
+/** S31c: the same intent is judged from the character's situation, not from a
+ * risk verb. Only structured game data is read here: held item names, own task
+ * text, and explicit conditions. Injury, danger knowledge and motives are not
+ * inferred from prose (S40) — they come from settlement state or an experiment. */
+function appraise(text: string, scene: ActionScene, state: WorldState, forced: ProtagonistConditions = {}): {
+  gear: boolean; injured: boolean; dangerKnown: boolean; prove: boolean; taskServes: boolean;
+} {
+  const target = matchLocation(state, text);
+  const gear = forced.gear ?? scene.actor.held.some((held) => GEAR.test(held.name));
+  const injured = forced.injured ?? false;
+  const dangerKnown = forced.dangerKnown ?? false;
+  const prove = forced.prove ?? false;
+  const taskServes = target
+    ? scene.actor.tasks.some((task) => task.status === 'pending' && task.goal.includes(target.name))
+    : false;
+  return { gear, injured, dangerKnown, prove, taskServes };
+}
+
+export function decideProtagonistAction(input: { text: string; scene: ActionScene; state: WorldState; conditions?: ProtagonistConditions }): ProtagonistVerdict {
+  const { text, scene, state, conditions } = input;
   const personality = scene.actor.personality.join('，');
   const sanity = scene.actor.sanity;
   const risky = RISK.test(text);
@@ -41,6 +70,37 @@ export function decideProtagonistAction(input: { text: string; scene: ActionScen
     }
     if (lowSanity || impulsive) return { decision: 'accept', reason: '急躁或理智偏低，仍按玩家意图直接动手' };
     return { decision: 'hesitate', reason: '有风险但不确定，先犹豫一下' };
+  }
+  const situation = appraise(text, scene, state, conditions);
+  // The verb alone is not the decision: the same charge changes meaning when
+  // the character sees a wounded ally, knows the place is under fire, lacks
+  // gear, has a task there, or wants to prove himself (S31c).
+  if (situation.injured) {
+    return {
+      decision: 'adjust',
+      reason: '同伴受伤，先过去查看伤情',
+      text: `${scene.actorName}看见倒地的同伴，先冲过去查看伤情。`,
+    };
+  }
+  if (situation.dangerKnown && !impulsive) {
+    return {
+      decision: 'adjust',
+      reason: '知道那边正在交火，先绕到侧面',
+      text: `${scene.actorName}知道那边正在交火，绕到侧面观察。`,
+    };
+  }
+  if (!situation.gear && !impulsive && !situation.prove) {
+    return {
+      decision: 'hesitate',
+      reason: '没有护具，先准备再进去',
+      text: `${scene.actorName}停了一下，先去找护具。`,
+    };
+  }
+  if (situation.taskServes && situation.gear) {
+    return { decision: 'accept', reason: '任务指向这里，护具也已备好' };
+  }
+  if (situation.prove && !cautious) {
+    return { decision: 'accept', reason: '想证明自己，愿意冒险进入' };
   }
   if (highRisk) {
     if (cautious) return { decision: 'hesitate', reason: '谨慎，不愿直接做高风险动作' };

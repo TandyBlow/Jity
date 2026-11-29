@@ -657,6 +657,16 @@ export default function WorldLocalPage() {
     const value = raw ? Number(raw) : Number.NaN;
     return Number.isFinite(value) ? value : undefined;
   });
+  const [protagonistConditions] = useState(() => {
+    if (typeof window === 'undefined') return undefined;
+    const query = new URLSearchParams(window.location.search);
+    const conditions: import('@/lib/world-engine/local/micro/protagonist').ProtagonistConditions = {};
+    if (query.get('protagonistGear') === '1') conditions.gear = true;
+    if (query.get('protagonistInjured') === '1') conditions.injured = true;
+    if (query.get('protagonistDanger') === '1') conditions.dangerKnown = true;
+    if (query.get('protagonistProve') === '1') conditions.prove = true;
+    return Object.keys(conditions).length ? conditions : undefined;
+  });
   const [actionHistory] = useState(() => {
     const rows = new Map<string, Array<{ text: string; verb: string; objectId?: string; targetId?: string; locationId?: string; taskId?: string | null; planStage?: string; outcome?: string }>>();
     return {
@@ -1165,6 +1175,7 @@ export default function WorldLocalPage() {
             armInfo.protagonist = protagonistAutonomy ? 'autonomy' : 'direct';
             armInfo.protagonistPersonality = protagonistPersonalityOverride ?? null;
             armInfo.protagonistSanity = protagonistSanityOverride ?? null;
+            armInfo.protagonistConditions = protagonistConditions ?? null;
             armInfo.targets = targetsRuleOnly || microOnly ? 'rule' : 'llm';
             armInfo.microOnly = microOnly;
             armInfo.semanticEngine = microOnly ? 'absent' : 'present';
@@ -1211,6 +1222,7 @@ export default function WorldLocalPage() {
             protagonistAutonomy: true,
             ...(protagonistPersonalityOverride ? { protagonistPersonalityOverride } : {}),
             ...(protagonistSanityOverride !== undefined ? { protagonistSanityOverride } : {}),
+            ...(protagonistConditions ? { protagonistConditions } : {}),
           } : {}),
           ...(actionTemplateOnly || microOnly ? { templateOnly: true } : {}),
           ...(targetsRuleOnly || microOnly ? { targetsNoLlm: true } : {}),

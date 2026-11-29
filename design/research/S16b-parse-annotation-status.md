@@ -109,4 +109,10 @@ v0 缺失字段的准确口径：
 
 理由：在没有正例的字段上继续标注 394 条，成本全花在 8 个可预填字段上；而解析器真正缺的是条件、意图变化和 cause 的监督信号。补齐这 20–30 条后，再决定是否值得把 361 条非冻结输入全部标注。
 
-**Artifacts.** `artifacts/goal/parse-v1/parse-annotations.v1.jsonl`；`artifacts/goal/parse-v1/annotate_v1.py`；`artifacts/goal/parse-v1/baseline.py`；`artifacts/goal/parse-v1/baseline-report.json`；S16；S17。
+## 7. v2 定向补充集（2026-11-29）
+
+- 已造 24 条：`condition` 8、`intent_change` 8、`implicit_goal` 8，写入 `artifacts/goal/parse-v1/parse-annotations.v2-conditional.jsonl`；字段与 v1 相同，全部 `labeled`，`label` 前已用 JSON 校验（24/24 可解析）。
+- 这些是自造正例，不是 394 条语料的分布样本：只能训练/测试 condition、intentChange、cause 三个头，不能估计出现率。
+- 下一步：用 v1（50）+ v2（24）训练字段头；condition/intentChange 的指标只在 v2 上报告并注明来源；implicit_goal 用于评估「intent 是否只是 action 改写」。
+
+**Artifacts.** `artifacts/goal/parse-v1/parse-annotations.v1.jsonl`；`artifacts/goal/parse-v1/parse-annotations.v2-conditional.jsonl`；`artifacts/goal/parse-v1/annotate_v1.py`；`artifacts/goal/parse-v1/baseline.py`；`artifacts/goal/parse-v1/baseline-report.json`；S16；S17。
