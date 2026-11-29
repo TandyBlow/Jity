@@ -19,6 +19,9 @@ def main():
             if not line.strip():
                 continue
             row = json.loads(line)
+            if row['id'] in {'n1-t07-help-lin-dialogue-sel', 'n1-t10-stairs-up-dialogue-sel',
+                             'n2-t01-fingel-ask-dialogue-sel'}:
+                continue
             rows.append({'id': row['id'], 'source': 'selective', 'split': 'train',
                          'prompt': template.format(facts=row['facts']), 'target': row['prose']})
             added += 1
