@@ -152,3 +152,24 @@ verify-turns20-pi.json,verify-all-evidence.json,verify-holdout-v1d.json,perf-rep
 
 **Note.** 四个只读审计 Agent 没有交付报告（已停止）；P01/P02 的数据与工具结论均由平台
 工具扫描加人工复核直接得出，证据都在上列 artifact 里。
+
+**2026-11-29 更新（覆盖本节之前的旧计数）.**
+
+- **新工具**：`timing_gates.py`（首段/单点/控制权/预期回合/未完成回合，FAIL 退出 1）、
+  `task_gold_eval.py --field completionVerdict`（支持/完成两轴分开打分）、
+  `build_task_multifact.py`（原始 `taskLedger.seenFacts` + 状态快照 → 584 条结构化多事实
+  案例）、`build_narration_org_set.py` + `narration_org_eval.py`（按 run 切分的叙事选择/
+  组织集与三类负例校准）。
+- **新评价集**：叙事选择/组织 32 dev（9 runs）/130 test，事件必选、静态可选、
+  avoidRepeat、23/148/24 条负例；多事实任务 584 条、73 任务、平均 21.4 事件、`axis=completion`，
+  标签留空；任务金标 120 行盲评回映射已交付语义分支（6 skip/114 judged/78 unique）。
+- **N27 独立复核**：规则臂 20/20 但程序正文、控制权 19/20；1.7B 20/20、控制权 15/20、
+  s06 1 problem，rubric 复算结果绑定 0.018 vs 规则 0.993，14 个编造数字；
+  移动 0/3 过 60 s；堆漂移 1.7B +129.8 MB。见 P06/P07 与
+  `artifacts/goal/platform/n27-audit/`。
+- **S12 语义 micro-only**：20/20、0 语义 LLM、只请求 1.7B、语义阶段 2.78 s/回合、
+  控制权 20/20 ≤60 s；叙事仍是 1.7B。见 `n27-audit/s12.json`。
+- **数据校验**：`data-validation.json` 仍 6 处 malformed（两份旧 report + 4 份 HF config）、
+  84 个 >5 MB 跟踪文件、222 组重复内容；本轮新增文件无 malformed/大文件命中。
+- **未闭合**：多事实标签、S13 六条输入的机器可读断言与结果、真机、移动 60 s、
+  自建冻结 3180 首回合挂起、叙事/语义全系统无 LLM 的联合验收。
