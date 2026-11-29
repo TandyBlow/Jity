@@ -1,0 +1,44 @@
+{
+ "t56Only": {
+  "train": 110,
+  "t56Test": {
+   "n": 60,
+   "trueYes": 24,
+   "predYes": 46,
+   "acc": 0.633
+  },
+  "t60Test": {
+   "n": 6,
+   "trueYes": 1,
+   "predYes": 6,
+   "acc": 0.167
+  },
+  "t64": {
+   "n": 60,
+   "trueYes": 52,
+   "predYes": 60,
+   "acc": 0.867
+  }
+ },
+ "t56PlusRuntimeNeg": {
+  "train": 137,
+  "t56Test": {
+   "n": 60,
+   "trueYes": 24,
+   "predYes": 45,
+   "acc": 0.65
+  },
+  "t60Test": {
+   "n": 6,
+   "trueYes": 1,
+   "predYes": 0,
+   "acc": 0.833
+  },
+  "t64": {
+   "n": 60,
+   "trueYes": 52,
+   "predYes": 60,
+   "acc": 0.867
+  }
+ }
+}

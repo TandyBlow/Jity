@@ -49,8 +49,29 @@ Can eventType be inferred from text with a lexical classifier?
   separate unsolved component. Do not use a lexical eventType classifier at
   runtime; use a model or explicit event tags.
 
+## Mixed gate with runtime negatives (T88)
+
+Can 27 runtime negatives (T60 `train-run`, all no-update) make the gate runtime-safe
+without losing event detection?
+
+| arm | train | T56 test acc | T60 test-scenario (6; 1 yes) | T64 (60; 52 yes) |
+| --- | --- | --- | --- | --- |
+| T56 only | 110 | 0.633 | predYes 6/6, acc 0.167 | predYes 60/60, acc 0.867 |
+| T56 + 27 runtime negatives | 137 | 0.650 | **predYes 0/6, acc 0.833** | predYes 60/60, acc 0.867 |
+
+- Adding runtime negatives silences the gate on held-out runtime rows (6/6 → 0/6 yes;
+  accuracy 0.167 → 0.833) and does not hurt T56 or T64 accuracy.
+- It also silences the single runtime positive (0/6), so nothing is detected: the
+  gate learned a domain cue ("short action line → no"), not event discrimination.
+- On T64 it still predicts yes for all 60 events, so the gate is not a real event
+  detector; the T64 accuracy comes from the 52/60 positive base rate.
+
+Recommendation: include runtime negatives in any runtime gate; runtime positives
+remain missing, so the gate can only be trusted to stay silent, not to fire.
+
 ## Artifacts
 
 `artifacts/goal/sanity-runtime-transfer/{probe_transfer.py, probe-transfer.json,
-probe_eventtype.py, probe-eventtype.json}`. T86, T87.
+probe_eventtype.py, probe-eventtype.json, probe_mixed.py, probe-mixed.json}`.
+T86, T87, T88.
 
