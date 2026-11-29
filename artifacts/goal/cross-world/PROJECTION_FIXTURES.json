@@ -1,0 +1,34 @@
+[
+  {
+    "id": "container-drop",
+    "input": "木柜里有海图，卷在一只布袋里",
+    "current": "海图，卷在一只布袋里",
+    "bug": "木柜 is dropped; the container is semantic content, not scene context",
+    "expected": "keep the container or make the head attribute carry it",
+    "source": "T02 projectionSubset"
+  },
+  {
+    "id": "multi-entity-subject",
+    "input": "灯室里有灯架和油壶，油壶只剩半壶油",
+    "current": "灯架和油壶只剩半壶油",
+    "bug": "one entity's attribute is applied to the combined subject",
+    "expected": "灯架和油壶都在灯室里，油壶只剩半壶油",
+    "source": "T02 projectionSubset"
+  },
+  {
+    "id": "container-head-attribute",
+    "input": "木柜里有海图，卷在一只布袋里；海图的图角磨毛了",
+    "current": "海图，卷在一只布袋里；海图的图角磨毛了",
+    "bug": "same container drop; the remaining attributes do not restore it",
+    "expected": "keep 木柜 in the clause or add a container test",
+    "source": "T02 projectionSubset"
+  },
+  {
+    "id": "scene-existential-ok",
+    "input": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+    "current": "路明非的护目镜挂在胸前，而不是戴在眼前，镜片没有裂纹，镜带松着",
+    "bug": null,
+    "expected": "current behavior is the target for scene-level existentials",
+    "source": "N27"
+  }
+]
