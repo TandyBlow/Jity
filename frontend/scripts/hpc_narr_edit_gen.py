@@ -26,6 +26,7 @@ CONFIGS = {
     '1M': {'d': 160, 'layers': 2, 'ff': 384, 'epochs': 200},
     '5M': {'d': 320, 'layers': 3, 'ff': 768, 'epochs': 120},
     '10M': {'d': 448, 'layers': 4, 'ff': 1024, 'epochs': 80},
+    '30M': {'d': 768, 'layers': 6, 'ff': 2048, 'epochs': 40},
 }
 
 
