@@ -66,3 +66,18 @@
 - 五行全部 hesitate：模型在真实投影上**对条件不敏感**，不只是 margin 小。用户的「同一输入 × 不同条件」实验在运行时没有通过；分布内 20/25 不能外推。
 - 这五行仍由数据 Agent 独立标注；预注册结果先固定，标签回来后只比较，不据此调模型。
 - 修复顺序是输入表示/数据（理智与经历措辞、从证据逐字捕获 recentEvents/history），不是继续训练；页面 `protagonistModel=lr` 只作链路臂，不作条件证据。
+
+## 投影变体与任务错配（2026-11-29）
+
+同一组权重、同一五条件，只改投影字段（`projection_variants.py`）：
+
+| 变体 | 不同决定数 | 五行决定 | 最大 margin |
+| --- | --- | --- | --- |
+| current（页面当前投影） | 1 | 全部 hesitate | 0.044 |
+| short（人格首句/首任务/事实，≤40/60 字） | 3 | refuse/hesitate/accept/refuse/hesitate | 0.033 |
+| grid_like（short + `清醒 N/100`） | 2 | adjust/accept/accept/adjust/accept | 0.043 |
+| knowledge_only（去任务） | 1 | 全部 hesitate | 0.108 |
+
+- 变体能诱导条件敏感性，但方向不合理（交火→accept、无护具→refuse/adjust），不能采纳为修复。
+- 根因不只是措辞：decision-grid 的条件空间是人格/理智/任务/知识/经历；页面的五条件是护具/准备/伤员/交火/证明自己，属于另一组条件。把旗标塞进 `knowledge` 不等于模型见过该条件任务；S48 的 0.80 不能覆盖用户的五条件实验。
+- 需要以页面五条件为条件空间的新标注（`runtime-request.jsonl` 扩到 ≥40 行，多输入 × 五条件），而不是在 grid 上继续调投影或训练。变体结果先固定，标签回来再评价。

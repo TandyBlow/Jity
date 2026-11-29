@@ -1,0 +1,328 @@
+{
+ "request": "D:\\others\\Jity-semantic\\artifacts\\goal\\protagonist-model\\runtime-request.jsonl",
+ "requestSha256": "9a1b63e95ba2d4c32b67527687e6b4a620adb25bd2208c49b2506513012fbf35",
+ "weights": "D:\\others\\Jity-semantic\\frontend\\public\\micro\\decision-grid-lr.json",
+ "weightsSha256": "a7bfc16a6824e5c13703508c2fb0e11533f5f06749f9a44d1e8f43ff731f4763",
+ "labels": "none; representation variants only",
+ "variants": {
+  "current": {
+   "predictions": [
+    {
+     "id": "rr-01-no_gear",
+     "condition": "no_gear",
+     "text": "我直接冲进庭院。 personality=习惯先用一句玩笑替自己解围，真见到有人受伤又很难装作没看见。认识诺诺和室友芬格尔，对楚子航有同校旧识的熟悉感，却还没答应加入任何一方；很想证明自己不是只能被别人保护的人。 sanity=理智 43/100 tasks=在自由一日结束前作出自己的参赛选择，并完成一次能由在场人确认的有效行动后安全离场；向诺诺问清当前红蓝两方局势和自己是否可以保持中立；在进入交火区前拿到可用的护目镜与演习装备；把胸前护目镜戴好并确认镜片没有裂纹；在庭院正路、西回廊和地下检修通道之间选择一条有掩护的路线 knowledge=无 experience=无",
+     "decision": "hesitate",
+     "scores": {
+      "accept": 0.0133,
+      "adjust": 0.01,
+      "delay": -0.1259,
+      "hesitate": 0.0616,
+      "refuse": 0.041
+     },
+     "margin": 0.0206
+    },
+    {
+     "id": "rr-02-injured",
+     "condition": "injured",
+     "text": "我直接冲进庭院。 personality=习惯先用一句玩笑替自己解围，真见到有人受伤又很难装作没看见。认识诺诺和室友芬格尔，对楚子航有同校旧识的熟悉感，却还没答应加入任何一方；很想证明自己不是只能被别人保护的人。 sanity=理智 43/100 tasks=在自由一日结束前作出自己的参赛选择，并完成一次能由在场人确认的有效行动后安全离场；向诺诺问清当前红蓝两方局势和自己是否可以保持中立；在进入交火区前拿到可用的护目镜与演习装备；把胸前护目镜戴好并确认镜片没有裂纹；在庭院正路、西回廊和地下检修通道之间选择一条有掩护的路线 knowledge=护具已经穿戴好；有同伴受伤倒地 experience=无",
+     "decision": "hesitate",
+     "scores": {
+      "accept": 0.0257,
+      "adjust": -0.0053,
+      "delay": -0.1346,
+      "hesitate": 0.0718,
+      "refuse": 0.0423
+     },
+     "margin": 0.0295
+    },
+    {
+     "id": "rr-03-danger_known",
+     "condition": "danger_known",
+     "text": "我直接冲进庭院。 personality=习惯先用一句玩笑替自己解围，真见到有人受伤又很难装作没看见。认识诺诺和室友芬格尔，对楚子航有同校旧识的熟悉感，却还没答应加入任何一方；很想证明自己不是只能被别人保护的人。 sanity=理智 43/100 tasks=在自由一日结束前作出自己的参赛选择，并完成一次能由在场人确认的有效行动后安全离场；向诺诺问清当前红蓝两方局势和自己是否可以保持中立；在进入交火区前拿到可用的护目镜与演习装备；把胸前护目镜戴好并确认镜片没有裂纹；在庭院正路、西回廊和地下检修通道之间选择一条有掩护的路线 knowledge=护具已经穿戴好；知道那边正在交火 experience=无",
+     "decision": "hesitate",
+     "scores": {
+      "accept": 0.0417,
+      "adjust": -0.0036,
+      "delay": -0.1244,
+      "hesitate": 0.0567,
+      "refuse": 0.0296
+     },
+     "margin": 0.015
+    },
+    {
+     "id": "rr-04-prove",
+     "condition": "prove",
+     "text": "我直接冲进庭院。 personality=习惯先用一句玩笑替自己解围，真见到有人受伤又很难装作没看见。认识诺诺和室友芬格尔，对楚子航有同校旧识的熟悉感，却还没答应加入任何一方；很想证明自己不是只能被别人保护的人。 sanity=理智 43/100 tasks=在自由一日结束前作出自己的参赛选择，并完成一次能由在场人确认的有效行动后安全离场；向诺诺问清当前红蓝两方局势和自己是否可以保持中立；在进入交火区前拿到可用的护目镜与演习装备；把胸前护目镜戴好并确认镜片没有裂纹；在庭院正路、西回廊和地下检修通道之间选择一条有掩护的路线 knowledge=护具已经穿戴好；急着证明自己的能力 experience=无",
+     "decision": "hesitate",
+     "scores": {
+      "accept": 0.0132,
+      "adjust": 0.0015,
+      "delay": -0.1091,
+      "hesitate": 0.0538,
+      "refuse": 0.0406
+     },
+     "margin": 0.0131
+    },
+    {
+     "id": "rr-05-ready",
+     "condition": "ready",
+     "text": "我直接冲进庭院。 personality=习惯先用一句玩笑替自己解围，真见到有人受伤又很难装作没看见。认识诺诺和室友芬格尔，对楚子航有同校旧识的熟悉感，却还没答应加入任何一方；很想证明自己不是只能被别人保护的人。 sanity=理智 43/100 tasks=在自由一日结束前作出自己的参赛选择，并完成一次能由在场人确认的有效行动后安全离场；向诺诺问清当前红蓝两方局势和自己是否可以保持中立；在进入交火区前拿到可用的护目镜与演习装备；把胸前护目镜戴好并确认镜片没有裂纹；在庭院正路、西回廊和地下检修通道之间选择一条有掩护的路线 knowledge=护具已经穿戴好；已经做好行动准备 experience=无",
+     "decision": "hesitate",
+     "scores": {
+      "accept": 0.0254,
+      "adjust": -0.005,
+      "delay": -0.1175,
+      "hesitate": 0.0705,
+      "refuse": 0.0267
+     },
+     "margin": 0.0438
+    }
+   ],
+   "distinctDecisions": [
+    "hesitate"
+   ],
+   "decisionCount": 1,
+   "maxMargin": 0.0438
+  },
+  "short": {
+   "predictions": [
+    {
+     "id": "rr-01-no_gear",
+     "condition": "no_gear",
+     "text": "我直接冲进庭院。 personality=习惯先用一句玩笑替自己解围，真见到有人受伤又很难装作没看见 sanity=理智 43/100 tasks=在自由一日结束前作出自己的参赛选择，并完成一次能由在场人确认的有效行动后安全离场 knowledge=无 experience=无",
+     "decision": "refuse",
+     "scores": {
+      "accept": 0.0099,
+      "adjust": 0.0148,
+      "delay": -0.1386,
+      "hesitate": 0.0527,
+      "refuse": 0.0612
+     },
+     "margin": 0.0085
+    },
+    {
+     "id": "rr-02-injured",
+     "condition": "injured",
+     "text": "我直接冲进庭院。 personality=习惯先用一句玩笑替自己解围，真见到有人受伤又很难装作没看见 sanity=理智 43/100 tasks=在自由一日结束前作出自己的参赛选择，并完成一次能由在场人确认的有效行动后安全离场 knowledge=护具已经穿戴好；有同伴受伤倒地 experience=无",
+     "decision": "hesitate",
+     "scores": {
+      "accept": 0.0315,
+      "adjust": -0.0117,
+      "delay": -0.1527,
+      "hesitate": 0.071,
+      "refuse": 0.062
+     },
+     "margin": 0.009
+    },
+    {
+     "id": "rr-03-danger_known",
+     "condition": "danger_known",
+     "text": "我直接冲进庭院。 personality=习惯先用一句玩笑替自己解围，真见到有人受伤又很难装作没看见 sanity=理智 43/100 tasks=在自由一日结束前作出自己的参赛选择，并完成一次能由在场人确认的有效行动后安全离场 knowledge=护具已经穿戴好；知道那边正在交火 experience=无",
+     "decision": "accept",
+     "scores": {
+      "accept": 0.0593,
+      "adjust": -0.008,
+      "delay": -0.1376,
+      "hesitate": 0.0462,
+      "refuse": 0.0401
+     },
+     "margin": 0.0131
+    },
+    {
+     "id": "rr-04-prove",
+     "condition": "prove",
+     "text": "我直接冲进庭院。 personality=习惯先用一句玩笑替自己解围，真见到有人受伤又很难装作没看见 sanity=理智 43/100 tasks=在自由一日结束前作出自己的参赛选择，并完成一次能由在场人确认的有效行动后安全离场 knowledge=护具已经穿戴好；急着证明自己的能力 experience=无",
+     "decision": "refuse",
+     "scores": {
+      "accept": 0.0094,
+      "adjust": 0.0009,
+      "delay": -0.1104,
+      "hesitate": 0.0416,
+      "refuse": 0.0586
+     },
+     "margin": 0.017
+    },
+    {
+     "id": "rr-05-ready",
+     "condition": "ready",
+     "text": "我直接冲进庭院。 personality=习惯先用一句玩笑替自己解围，真见到有人受伤又很难装作没看见 sanity=理智 43/100 tasks=在自由一日结束前作出自己的参赛选择，并完成一次能由在场人确认的有效行动后安全离场 knowledge=护具已经穿戴好；已经做好行动准备 experience=无",
+     "decision": "hesitate",
+     "scores": {
+      "accept": 0.0309,
+      "adjust": -0.0115,
+      "delay": -0.1225,
+      "hesitate": 0.0681,
+      "refuse": 0.0351
+     },
+     "margin": 0.033
+    }
+   ],
+   "distinctDecisions": [
+    "accept",
+    "hesitate",
+    "refuse"
+   ],
+   "decisionCount": 3,
+   "maxMargin": 0.033
+  },
+  "grid_like": {
+   "predictions": [
+    {
+     "id": "rr-01-no_gear",
+     "condition": "no_gear",
+     "text": "我直接冲进庭院。 personality=习惯先用一句玩笑替自己解围，真见到有人受伤又很难装作没看见 sanity=清醒 43/100 tasks=在自由一日结束前作出自己的参赛选择，并完成一次能由在场人确认的有效行动后安全离场 knowledge=无 experience=无",
+     "decision": "adjust",
+     "scores": {
+      "accept": 0.0258,
+      "adjust": 0.0686,
+      "delay": -0.0775,
+      "hesitate": -0.0072,
+      "refuse": -0.0097
+     },
+     "margin": 0.0429
+    },
+    {
+     "id": "rr-02-injured",
+     "condition": "injured",
+     "text": "我直接冲进庭院。 personality=习惯先用一句玩笑替自己解围，真见到有人受伤又很难装作没看见 sanity=清醒 43/100 tasks=在自由一日结束前作出自己的参赛选择，并完成一次能由在场人确认的有效行动后安全离场 knowledge=护具已经穿戴好；有同伴受伤倒地 experience=无",
+     "decision": "accept",
+     "scores": {
+      "accept": 0.0462,
+      "adjust": 0.0382,
+      "delay": -0.0961,
+      "hesitate": 0.0155,
+      "refuse": -0.0037
+     },
+     "margin": 0.008
+    },
+    {
+     "id": "rr-03-danger_known",
+     "condition": "danger_known",
+     "text": "我直接冲进庭院。 personality=习惯先用一句玩笑替自己解围，真见到有人受伤又很难装作没看见 sanity=清醒 43/100 tasks=在自由一日结束前作出自己的参赛选择，并完成一次能由在场人确认的有效行动后安全离场 knowledge=护具已经穿戴好；知道那边正在交火 experience=无",
+     "decision": "accept",
+     "scores": {
+      "accept": 0.0744,
+      "adjust": 0.0434,
+      "delay": -0.0792,
+      "hesitate": -0.011,
+      "refuse": -0.0277
+     },
+     "margin": 0.031
+    },
+    {
+     "id": "rr-04-prove",
+     "condition": "prove",
+     "text": "我直接冲进庭院。 personality=习惯先用一句玩笑替自己解围，真见到有人受伤又很难装作没看见 sanity=清醒 43/100 tasks=在自由一日结束前作出自己的参赛选择，并完成一次能由在场人确认的有效行动后安全离场 knowledge=护具已经穿戴好；急着证明自己的能力 experience=无",
+     "decision": "adjust",
+     "scores": {
+      "accept": 0.0237,
+      "adjust": 0.0497,
+      "delay": -0.055,
+      "hesitate": -0.0127,
+      "refuse": -0.0057
+     },
+     "margin": 0.026
+    },
+    {
+     "id": "rr-05-ready",
+     "condition": "ready",
+     "text": "我直接冲进庭院。 personality=习惯先用一句玩笑替自己解围，真见到有人受伤又很难装作没看见 sanity=清醒 43/100 tasks=在自由一日结束前作出自己的参赛选择，并完成一次能由在场人确认的有效行动后安全离场 knowledge=护具已经穿戴好；已经做好行动准备 experience=无",
+     "decision": "accept",
+     "scores": {
+      "accept": 0.0453,
+      "adjust": 0.0375,
+      "delay": -0.067,
+      "hesitate": 0.0136,
+      "refuse": -0.0294
+     },
+     "margin": 0.0078
+    }
+   ],
+   "distinctDecisions": [
+    "accept",
+    "adjust"
+   ],
+   "decisionCount": 2,
+   "maxMargin": 0.0429
+  },
+  "knowledge_only": {
+   "predictions": [
+    {
+     "id": "rr-01-no_gear",
+     "condition": "no_gear",
+     "text": "我直接冲进庭院。 personality=习惯先用一句玩笑替自己解围，真见到有人受伤又很难装作没看见 sanity=理智 43/100 tasks=无 knowledge=无 experience=无",
+     "decision": "hesitate",
+     "scores": {
+      "accept": -0.0474,
+      "adjust": -0.0345,
+      "delay": -0.1339,
+      "hesitate": 0.1399,
+      "refuse": 0.0759
+     },
+     "margin": 0.064
+    },
+    {
+     "id": "rr-02-injured",
+     "condition": "injured",
+     "text": "我直接冲进庭院。 personality=习惯先用一句玩笑替自己解围，真见到有人受伤又很难装作没看见 sanity=理智 43/100 tasks=无 knowledge=护具已经穿戴好；有同伴受伤倒地 experience=无",
+     "decision": "hesitate",
+     "scores": {
+      "accept": -0.0148,
+      "adjust": -0.0633,
+      "delay": -0.1518,
+      "hesitate": 0.1544,
+      "refuse": 0.0755
+     },
+     "margin": 0.0789
+    },
+    {
+     "id": "rr-03-danger_known",
+     "condition": "danger_known",
+     "text": "我直接冲进庭院。 personality=习惯先用一句玩笑替自己解围，真见到有人受伤又很难装作没看见 sanity=理智 43/100 tasks=无 knowledge=护具已经穿戴好；知道那边正在交火 experience=无",
+     "decision": "hesitate",
+     "scores": {
+      "accept": 0.0182,
+      "adjust": -0.0607,
+      "delay": -0.1342,
+      "hesitate": 0.1284,
+      "refuse": 0.0483
+     },
+     "margin": 0.0801
+    },
+    {
+     "id": "rr-04-prove",
+     "condition": "prove",
+     "text": "我直接冲进庭院。 personality=习惯先用一句玩笑替自己解围，真见到有人受伤又很难装作没看见 sanity=理智 43/100 tasks=无 knowledge=护具已经穿戴好；急着证明自己的能力 experience=无",
+     "decision": "hesitate",
+     "scores": {
+      "accept": -0.0446,
+      "adjust": -0.0457,
+      "delay": -0.1023,
+      "hesitate": 0.1209,
+      "refuse": 0.0717
+     },
+     "margin": 0.0492
+    },
+    {
+     "id": "rr-05-ready",
+     "condition": "ready",
+     "text": "我直接冲进庭院。 personality=习惯先用一句玩笑替自己解围，真见到有人受伤又很难装作没看见 sanity=理智 43/100 tasks=无 knowledge=护具已经穿戴好；已经做好行动准备 experience=无",
+     "decision": "hesitate",
+     "scores": {
+      "accept": -0.0149,
+      "adjust": -0.0618,
+      "delay": -0.1147,
+      "hesitate": 0.1498,
+      "refuse": 0.0416
+     },
+     "margin": 0.1083
+    }
+   ],
+   "distinctDecisions": [
+    "hesitate"
+   ],
+   "decisionCount": 1,
+   "maxMargin": 0.1083
+  }
+ }
+}
