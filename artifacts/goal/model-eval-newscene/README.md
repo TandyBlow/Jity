@@ -19,10 +19,14 @@ rule out a prompt mismatch.
 | --- | --- | --- | --- | --- |
 | legacy | 44 / 146 / 267 | 3/18 | 1/18 | fact 16, result 11, permission 6 |
 | instruct | 80 / 143 / 260 | 1/18 | 1/18 | fact 17, result 10, permission 9 |
+| instruct + “85–100 字，分 2 段” (B) | 36 / 92 / 124 | **6/18** | 1/18 | fact 17, result 12 |
+| instruct + length + checklist (C) | 58 / 115 / 268 | 1/18 | 1/18 | fact 17, result 12 |
 
-- Neither format brings the median back to 85–100; the instruct template still
-  gets 17/18 rejects, 17 with fact issues. The new-world failure is not a prompt
-  mismatch.
+- The explicit length instruction works for length only: median 92 and 6/18 in
+  range (vs 1/18), but fact failures stay 17/18. Adding the “check each fact”
+  checklist (C) hurts length (median 115) without improving facts.
+- No prompt wording tested here lifts fact acceptance; the model needs training
+  on new scenes or a structural fact constraint, not more prompt clauses.
 - No invented 2+ digit numbers in either run.
 - Example (legacy, `ns-market-001`): 「绕过夜市街口…两盏红绿灯…把名字贴到门上」 —
   unrelated to the market scene and invents events; the settlement result is not
@@ -45,5 +49,7 @@ only as a smoke test and is not counted here.
 | `prompts-instruct.jsonl` | 18 instruct-template prompts |
 | `v3-instruct-outputs.jsonl` | 18 instruct v3 outputs |
 | `judge-instruct-out.jsonl` | instruct verdicts |
+| `prompts-B.jsonl` / `v3-B-outputs.jsonl` / `judge-B-out.jsonl` | length-constrained arm |
+| `prompts-C.jsonl` / `v3-C-outputs.jsonl` / `judge-C-out.jsonl` | length + checklist arm |
 
 Source data: `artifacts/goal/new-scene-narration/` (T66).

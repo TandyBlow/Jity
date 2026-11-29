@@ -1,0 +1,18 @@
+{"id": "ns-sea-008", "verdict": "reject", "types": ["fact", "result"], "reasons": ["编造对话与场景", "购买结果未交代"]}
+{"id": "ns-sea-012", "verdict": "reject", "types": ["fact"], "reasons": ["编造纽扣环与船坞"]}
+{"id": "ns-sea-009", "verdict": "reject", "types": ["fact", "result"], "reasons": ["编造日期与时间", "失败结果未写"]}
+{"id": "ns-sea-001", "verdict": "reject", "types": ["fact", "result"], "reasons": ["编造对话与身世", "问询结果未写"]}
+{"id": "ns-sea-014", "verdict": "reject", "types": ["fact", "result"], "reasons": ["编造听筒与时长", "违背已达成观察"]}
+{"id": "ns-sea-015", "verdict": "reject", "types": ["fact"], "reasons": ["断缆来历为编造"]}
+{"id": "ns-station-005", "verdict": "reject", "types": ["fact"], "reasons": ["编造父亲角色", "时长与原文不符"]}
+{"id": "ns-station-009", "verdict": "reject", "types": ["fact", "result"], "reasons": ["遗漏阿真结果", "编造动作与心理"]}
+{"id": "ns-station-014", "verdict": "reject", "types": ["fact", "result"], "reasons": ["编造人名与报表", "铲雪结果未写"]}
+{"id": "ns-station-003", "verdict": "reject", "types": ["fact", "result"], "reasons": ["加备用电池", "门内声响编造", "漏报稻草空箱", "五分钟不符"]}
+{"id": "ns-station-008", "verdict": "reject", "types": ["fact"], "reasons": ["编造人声换电池", "编造铁笼关门", "时间改六点零五"]}
+{"id": "ns-station-011", "verdict": "reject", "types": ["fact"], "reasons": ["整段对话编造", "加窗内无回应"]}
+{"id": "ns-market-006", "verdict": "reject", "types": ["fact", "result"], "reasons": ["时间数字错乱", "漏报撬棍失效", "加挪工具袋"]}
+{"id": "ns-market-004", "verdict": "reject", "types": ["fact", "result"], "reasons": ["漏报阿顺回忆", "编造叠布动作", "编造要去问"]}
+{"id": "ns-market-005", "verdict": "reject", "types": ["fact", "result"], "reasons": ["编造搬箱到街口", "时间二十一分钟", "漏报封条断开"]}
+{"id": "ns-market-015", "verdict": "reject", "types": ["fact", "result"], "reasons": ["漏报锁扣损坏", "漏报箱盖半掩", "动作归属错"]}
+{"id": "ns-market-014", "verdict": "reject", "types": ["fact", "result"], "reasons": ["编造厢房人物", "漏报箱底白印", "误报共同达成"]}
+{"id": "ns-market-007", "verdict": "accept", "types": [], "reasons": ["结算事实完整"]}

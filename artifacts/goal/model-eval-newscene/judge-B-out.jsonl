@@ -1,0 +1,18 @@
+{"id": "ns-sea-008", "verdict": "reject", "types": ["fact", "result"], "reasons": ["秤与底价虚构", "漏麻绳交付"]}
+{"id": "ns-sea-012", "verdict": "reject", "types": ["fact", "result"], "reasons": ["杜撰码头钟声", "失败写成分得出"]}
+{"id": "ns-sea-009", "verdict": "reject", "types": ["fact", "result"], "reasons": ["虚构重系与风", "失败被淡化"]}
+{"id": "ns-sea-001", "verdict": "reject", "types": ["fact", "result"], "reasons": ["杜撰老盛台词", "擅加找船长"]}
+{"id": "ns-sea-014", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-sea-015", "verdict": "reject", "types": ["fact"], "reasons": ["二十分钟写成两分", "浸色发白不符"]}
+{"id": "ns-station-005", "verdict": "reject", "types": ["fact"], "reasons": ["八分钟写成五分", "车门开着虚构"]}
+{"id": "ns-station-009", "verdict": "reject", "types": ["fact", "result"], "reasons": ["台词虚构", "阿真结果缺失", "门卫岗虚构"]}
+{"id": "ns-station-014", "verdict": "reject", "types": ["fact", "result"], "reasons": ["铲雪成功反成仍堵", "铁锹收起虚构"]}
+{"id": "ns-station-003", "verdict": "reject", "types": ["fact", "result"], "reasons": ["时长与结算不符", "新增纸片情节", "未传达未完成"]}
+{"id": "ns-station-008", "verdict": "reject", "types": ["fact", "result"], "reasons": ["时间六点十错", "编造顶层亮灯", "未写滑落失败"]}
+{"id": "ns-station-011", "verdict": "reject", "types": ["fact"], "reasons": ["编造床头柜钥匙", "编造记棋细节"]}
+{"id": "ns-market-006", "verdict": "reject", "types": ["fact", "result"], "reasons": ["与结算完全相反", "漏写失败与部分"]}
+{"id": "ns-market-004", "verdict": "reject", "types": ["fact"], "reasons": ["台灯状态相反", "编造日历与电池"]}
+{"id": "ns-market-005", "verdict": "reject", "types": ["fact"], "reasons": ["编造揭封条动作", "编造粉笔灰", "无车轮痕矛盾"]}
+{"id": "ns-market-015", "verdict": "reject", "types": ["fact", "result"], "reasons": ["阿碧未动手不符", "编造初次帮忙", "漏写锁扣失败"]}
+{"id": "ns-market-014", "verdict": "reject", "types": ["fact", "result"], "reasons": ["时间二十一点五十错", "编造账单情节", "漏写磕白印"]}
+{"id": "ns-market-007", "verdict": "reject", "types": ["fact", "result"], "reasons": ["未摸箱与结算反", "编造红光照明", "漏写部分结果"]}
