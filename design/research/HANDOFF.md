@@ -31,7 +31,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Synthetic-scene set | `artifacts/goal/synthetic-narration/` | **Train-only**; 4 points/19 clauses in a new scene, 0 N16 problems; use only to test transfer on mistport, never as eval. |
 | Teacher narration batch 1+2 | `artifacts/goal/narration-teacher/` | 69 teacher (53/16) + 212 self (183/29). Same-round A2: harbor 0.410, drill 0.818; +26 → 0.866/0.820; +53 s0/s1 → 0.891/0.900 (check 13/15), drill 0.803/0.811 (T26). Mistport 0.560→0.819/0.864, 8/8 both seeds (T28). 0.86M probe fails (T32). C arm 0.904/16-16 harbor (T36). 0.5M tagger two seeds: harbor 0.599→0.781 / 0.545→0.792, drill E up (T37). `scale-pairs-harbor.jsonl` in narration-data format. |
 | Scenario tags | `artifacts/goal/data-registry/scenario-tags.json` | Keep sc01-08 semantic test-only; proposed policy included. |
-| Permission isolation | `artifacts/goal/permission-isolation/README.md` | Spec + cases for generation/regeneration/review/exception; invariant = stateDigest and state unchanged; belongs to the narration component's test suite. |
+| Permission isolation | `artifacts/goal/permission-isolation/` | Module-level purity test executed: 5 adversarial texts leave committed reads and packet byte-identical (1 test passed). Page/IndexedDB and exception paths still need the product suite. |
 
 ## Shared
 

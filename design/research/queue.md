@@ -33,4 +33,5 @@ Date: 2026-11-29.
 | Teacher narration at scale | 69 teacher + 212 self; 1.7B and 0.5M tagger both positive | T26 harbor 0.410→0.891/0.900; T28 mistport 0.560→0.819/0.864; T36 C 0.904/16-16; T37 tagger 0.599→0.781 (copy 0.683), drill E 0.449 no regression; T32 from-scratch char model fails. Next: second seed, human rating. |
 | NPC action text realization (semantic S19, issue 1) | pilot + real corpus | T04 hand seed (39 texts); T12 real corpus (251 clean, 166 structured) but only 258 unique from 8,946 rows. Candidate space must change; pair real distribution with hand tail. |
 | Action-scorer value ratings (semantic S19, next step) | blocked (human) | Human 1-5 ratings on real 0.6B NPC actions; needs the user/independent rater. |
+| Narration permission isolation | module-level pass | T41: 5 adversarial texts leave committed reads/packet unchanged (vitest, temp file removed); page/IndexedDB still open. |
 | Protagonist intent preservation | guard set ready | T35: 80 program rows (8 intents × 5 personas × kept/replaced), validator 0 mismatches; encodes the S33 failure; next: real S33 outputs as a test split. |
