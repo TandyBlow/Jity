@@ -1,0 +1,66 @@
+=== 1 n1-t01-gear-ask-dialogue
+insert: [] -> [有] || insert: [] -> [四] || delete: [围] -> []
+=== 2 n1-t01-gear-ask-restrained
+replace: [。她] -> [，] || replace: [还是] -> [仍然]
+=== 3 n1-t01-gear-ask-sensory
+insert: [] -> [四] || delete: [围] -> [] || replace: [还是] -> [仍然]
+=== 4 n1-t03-lane-look-dialogue
+insert: [] -> [墙] || replace: [是墙] -> [在]
+=== 5 n1-t03-lane-look-restrained
+insert: [] -> [探] || replace: [停] -> [落] || delete: [穿] -> [] || delete: [没有] -> [] || insert: [] -> [不]
+=== 6 n1-t06-goggle-give-restrained
+replace: [到] -> [送进] || insert: [] -> [把镜带] || delete: [镜带] -> [] || replace: [套] -> [扣] || replace: [住] -> [紧] || replace: [留] -> [戴] || insert: [] -> [手里] || delete: [手] -> []
+=== 7 n1-t06-goggle-give-sensory
+insert: [] -> [交] || delete: [了] -> [] || replace: [一下] -> [晃] || insert: [] -> [把镜带] || delete: [镜带] -> [] || replace: [到] -> [上] || insert: [] -> [的] || delete: [上] -> [] || replace: [住] -> [紧]
+=== 8 n1-t07-help-lin-dialogue
+replace: [往] -> [向] || replace: [着] -> [下来] || delete: [的] -> []
+=== 9 n1-t07-help-lin-restrained
+replace: [还] -> [仍] || replace: [往] -> [朝]
+=== 10 n1-t07-help-lin-sensory
+replace: [还] -> [仍] || insert: [] -> [地]
+=== 11 n1-t09-foyer-wait-dialogue
+replace: [有] -> [传来] || insert: [] -> [有] || replace: [还是] -> [仍然]
+=== 12 n1-t09-foyer-wait-restrained
+replace: [那边有] -> [传来] || delete: [着] -> []
+=== 13 n1-t09-foyer-wait-sensory
+replace: [有] -> [传来] || delete: [着] -> [] || insert: [] -> [仍]
+=== 14 n1-t10-stairs-up-dialogue
+insert: [] -> [有] || insert: [] -> [有]
+=== 15 n1-t10-stairs-up-restrained
+insert: [] -> [人]
+=== 16 n1-t10-stairs-up-sensory
+delete: [地] -> [] || replace: [向] -> [着]
+=== 17 n2-t01-fingel-ask-dialogue
+insert: [] -> [了]
+=== 18 n2-t01-fingel-ask-restrained
+delete: [是] -> [] || delete: [的] -> [] || replace: [仍旧] -> [还在] || delete: [着] -> []
+=== 19 n2-t03-lane-rest-dialogue
+delete: [。] -> [] || insert: [] -> [动]
+=== 20 n2-t03-lane-rest-restrained
+delete: [有] -> [] || delete: [着] -> []
+=== 21 n2-t03-lane-rest-sensory
+replace: [一直] -> [始终] || replace: [显] -> [扎]
+=== 22 n2-t04-listen-guns-dialogue
+delete: [着] -> [] || replace: [这] -> [老] || insert: [] -> [子]
+=== 23 n2-t04-listen-guns-restrained
+insert: [] -> [从棚外] || delete: [从棚外] -> [] || replace: [变] -> [缩] || replace: [停] -> [留] || replace: [面] -> [头]
+=== 24 n2-t04-listen-guns-sensory
+delete: [还] -> [] || replace: [坠] -> [垂]
+=== 25 n2-t05-mag-check2-dialogue
+insert: [] -> [住] || replace: [收] -> [聚] || insert: [] -> [有]
+=== 26 n2-t05-mag-check2-restrained
+delete: [了] -> [] || replace: [收] -> [聚] || replace: [分] -> [摸] || replace: [实在] -> [真切] || insert: [] -> [再] || delete: [再] -> []
+=== 27 n2-t06-qin-route-sensory
+insert: [] -> [四] || delete: [围] -> [] || replace: [略显] -> [有些]
+=== 28 n2-t07-white-line-dialogue
+replace: [一直] -> [始终]
+=== 29 n2-t07-white-line-restrained
+delete: [就] -> []
+=== 30 n2-t07-white-line-sensory
+delete: [的笔帽] -> [] || replace: [去] -> [笔帽] || delete: [还] -> []
+=== 31 n2-t08-hear-shout-dialogue
+replace: [着] -> [下去]
+=== 32 n2-t08-hear-shout-restrained
+replace: [的] -> [传来] || delete: [传过来] -> [] || delete: [着] -> []
+=== 33 n2-t08-hear-shout-sensory
+replace: [是什么] -> [内容] || insert: [] -> [盖]
