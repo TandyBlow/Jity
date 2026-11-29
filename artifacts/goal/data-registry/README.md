@@ -9,7 +9,7 @@ cd D:/others/Jity
 PYTHONUTF8=1 python -X utf8 artifacts/goal/data-registry/registry.py
 ```
 
-## Datasets (22)
+## Datasets (23)
 
 | name | rows | role | world |
 | --- | --- | --- | --- |
@@ -35,6 +35,7 @@ PYTHONUTF8=1 python -X utf8 artifacts/goal/data-registry/registry.py
 | task-cross-turn | 130 | training/eval view; 122 cross_turn, verifier labels joined | dragon |
 | targets-corpus | 113 | training/eval view; model/program labels, 19 test-scenario | dragon |
 | subtask-corpus | 71 | failure/hard-negative; 50 action-like goals, 4 test-scenario | dragon |
+| personality-corpus | 29 | eval/seed; 18 clean, 6 prompt echoes, 5 knowledge-like | dragon |
 
 `registry.json` carries the sha256 and byte size for each file.
 `scenario-tags.json` maps each semantic test scenario to the narration points
@@ -57,6 +58,7 @@ and input rows that reuse it.
 | T13 test-scenario supports (exclude from training) | 16/130 |
 | T14 test-scenario target rows (exclude from training) | 19/113 |
 | T15 test-scenario subtask rows (exclude from training) | 4/71 |
+| T16 test-scenario personality rows / clean unique | 6/29; clean 18 |
 | semantic test scenarios also used by narration W1 gold points | **6/8** (sc02, sc03, sc05, sc06, sc07, sc08) |
 | semantic test scenarios appearing in narration input rows | **8/8** (6-16 rows each) |
 

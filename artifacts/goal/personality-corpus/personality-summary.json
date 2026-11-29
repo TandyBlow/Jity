@@ -1,0 +1,80 @@
+{
+ "rows": 257,
+ "unique": 29,
+ "duplicateRatio": 0.8872,
+ "characters": {
+  "lu": 7,
+  "fingel": 6,
+  "qin": 1,
+  "manstein": 1,
+  "nono": 3,
+  "caesar": 2,
+  "doctor": 2,
+  "lin": 1,
+  "shen": 3,
+  "chu": 1,
+  "tang": 1,
+  "tomiyama": 1
+ },
+ "supersedesNonEmpty": 0,
+ "split": {
+  "test-scenario": 6,
+  "train-run": 23
+ },
+ "promptLike": 6,
+ "knowledgeLike": 5,
+ "cleanUnique": 18,
+ "sanityDeltasInPoints": 0,
+ "examples": [
+  "自信且喜欢让计划听起来毫不费力，但不接受用真实伤势换胜利",
+  "愿为同伴护航",
+  "愿意把每一条小道说成独家情报",
+  "愿意把每一条小道说成独家情报",
+  "中立器材值班员",
+  "不向任何队伍泄露对方位置",
+  "知道西回廊有蓝方伤员，尚不知道伤势是否真实",
+  "一句性格倾向，12字以内"
+ ],
+ "topRepeated": [
+  {
+   "text": "自信且喜欢让计划听起来毫不费力，但不接受用真实伤势换胜利",
+   "count": 39,
+   "character": "lu"
+  },
+  {
+   "text": "一句性格倾向，12字以内",
+   "count": 30,
+   "character": "lu"
+  },
+  {
+   "text": "一句性格倾向，12字以内",
+   "count": 26,
+   "character": "nono"
+  },
+  {
+   "text": "愿为同伴指引方向",
+   "count": 25,
+   "character": "fingel"
+  },
+  {
+   "text": "不向任何队伍泄露对方位置",
+   "count": 16,
+   "character": "manstein"
+  },
+  {
+   "text": "本场值班校医",
+   "count": 13,
+   "character": "doctor"
+  },
+  {
+   "text": "知道西回廊有蓝方伤员，尚不知道伤势是否真实",
+   "count": 11,
+   "character": "nono"
+  },
+  {
+   "text": "红方已退出队员，对提前离场不甘心但认同医护中立",
+   "count": 10,
+   "character": "shen"
+  }
+ ]
+}

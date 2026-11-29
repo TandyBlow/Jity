@@ -241,6 +241,17 @@
    "bytes": 25989,
    "sha256": "aa92036c236548c6294b7e61ef2a69b2fed2e4ad1ca3289cbd842dd0de97be96",
    "note": "71 unique added subtasks; 50 action-like goals; 4 test-scenario"
+  },
+  {
+   "name": "personality-corpus",
+   "path": "artifacts/goal/personality-corpus/personality-corpus.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "eval/seed; 18 clean",
+   "rows": 29,
+   "bytes": 8926,
+   "sha256": "1ede076bc71b8258230fe579bf5342cd005c07e34298131fe561d1044c3c807a",
+   "note": "29 unique personality changes; 6 prompt echoes, 5 knowledge-like; sanity absent"
   }
  ],
  "checks": [
@@ -299,6 +310,10 @@
   {
    "check": "T15 test-scenario subtask rows (must be excluded from training)",
    "result": "4/71"
+  },
+  {
+   "check": "T16 test-scenario personality rows / clean unique",
+   "result": "6/29; clean 18"
   }
  ]
 }
