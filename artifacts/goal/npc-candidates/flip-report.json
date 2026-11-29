@@ -1,0 +1,207 @@
+{
+  "train_rows": 1153,
+  "decisions": 79,
+  "flipRate": 0.759,
+  "flips": 60,
+  "exactTies": 19,
+  "flipByRuleVerb": [
+    [
+      "询问",
+      13
+    ],
+    [
+      "走向",
+      9
+    ],
+    [
+      "检查",
+      9
+    ],
+    [
+      "提醒",
+      8
+    ],
+    [
+      "确认",
+      7
+    ],
+    [
+      "等待",
+      3
+    ],
+    [
+      "报告",
+      3
+    ],
+    [
+      "求助",
+      3
+    ],
+    [
+      "委派",
+      2
+    ],
+    [
+      "查看",
+      2
+    ],
+    [
+      "守住",
+      1
+    ]
+  ],
+  "examples": [
+    {
+      "actor": "caesar",
+      "rule": {
+        "verb": "走向",
+        "task": "task_caesar_bridge",
+        "location": "bridge",
+        "object": "-",
+        "target": "-"
+      },
+      "model": {
+        "verb": "走向",
+        "task": "task_caesar_contact",
+        "location": "lane",
+        "object": "-",
+        "target": "-"
+      },
+      "rule_pred": 1.0,
+      "model_pred": 1.99
+    },
+    {
+      "actor": "manstein",
+      "rule": {
+        "verb": "走向",
+        "task": "task_manstein_injury",
+        "location": "west_arcade",
+        "object": "-",
+        "target": "-"
+      },
+      "model": {
+        "verb": "查看",
+        "task": "-",
+        "location": "-",
+        "object": "broadcast",
+        "target": "-"
+      },
+      "rule_pred": 1.04,
+      "model_pred": 1.35
+    },
+    {
+      "actor": "qin",
+      "rule": {
+        "verb": "询问",
+        "task": "task_qin_gear",
+        "location": "-",
+        "object": "-",
+        "target": "fingel"
+      },
+      "model": {
+        "verb": "报告",
+        "task": "task_qin_gear",
+        "location": "-",
+        "object": "-",
+        "target": "fingel"
+      },
+      "rule_pred": 1.05,
+      "model_pred": 1.1
+    },
+    {
+      "actor": "shen",
+      "rule": {
+        "verb": "走向",
+        "task": "task_shen_account",
+        "location": "yard",
+        "object": "-",
+        "target": "-"
+      },
+      "model": {
+        "verb": "报告",
+        "task": "task_shen_account",
+        "location": "-",
+        "object": "-",
+        "target": "tomiyama"
+      },
+      "rule_pred": 1.01,
+      "model_pred": 1.05
+    },
+    {
+      "actor": "su",
+      "rule": {
+        "verb": "走向",
+        "task": "task_su_lin",
+        "location": "west_arcade",
+        "object": "-",
+        "target": "-"
+      },
+      "model": {
+        "verb": "查看",
+        "task": "task_su_exit",
+        "location": "-",
+        "object": "rifle_su",
+        "target": "-"
+      },
+      "rule_pred": 1.0,
+      "model_pred": 1.41
+    },
+    {
+      "actor": "tang",
+      "rule": {
+        "verb": "检查",
+        "task": "task_tang_ammo",
+        "location": "-",
+        "object": "empty_magazine",
+        "target": "-"
+      },
+      "model": {
+        "verb": "查看",
+        "task": "-",
+        "location": "-",
+        "object": "tang_magazine",
+        "target": "-"
+      },
+      "rule_pred": 0.97,
+      "model_pred": 1.18
+    },
+    {
+      "actor": "tomiyama",
+      "rule": {
+        "verb": "询问",
+        "task": "task_tomiyama_refer",
+        "location": "-",
+        "object": "-",
+        "target": "shen"
+      },
+      "model": {
+        "verb": "报告",
+        "task": "task_tomiyama_refer",
+        "location": "-",
+        "object": "-",
+        "target": "shen"
+      },
+      "rule_pred": 1.02,
+      "model_pred": 1.07
+    },
+    {
+      "actor": "zhou",
+      "rule": {
+        "verb": "走向",
+        "task": "task_zhou_retreat",
+        "location": "top",
+        "object": "-",
+        "target": "-"
+      },
+      "model": {
+        "verb": "查看",
+        "task": "-",
+        "location": "-",
+        "object": "flag_base",
+        "target": "-"
+      },
+      "rule_pred": 1.84,
+      "model_pred": 1.86
+    }
+  ]
+}

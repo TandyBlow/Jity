@@ -71,6 +71,13 @@ if (risk >= 0.52) { score -= 4; reasons.push('value_veto'); }
 - 重复 top 签名：qin 4 次、fingel 3 次；13 名角色中 5 名有重复。
 - 下一步：在这 395 条候选上算 v1 价值头的 argmax 翻转率；翻转显著再开 ε 探索臂，用未选候选的真实结算补齐反事实。
 
+## 翻转筛查（2026-11-29）
+
+- 用同一候选日志的 7 个可重叠特征（verb/task/object/target/location/stage/delegated）在 1153 条精确配对上训练 Ridge（progress = achieved 2 / partial 1 / failed 0），再给 79 次决策的 top-5 打分。
+- **60/79 次（75.9%）模型 argmax 与规则 top-1 不同**，19 次两模型分数完全相同；按规则 top 动词分布：询问 13、走向 9、检查 9、提醒 8。
+- 这不是「模型更好」：特征含身份、标签是结算分类器意见（S30b 三项数据缺陷不变）。它说明规则 top-1 在价值近似下高度不稳定，值得开 ε=0.1 探索臂收集未选候选的真实结算，而不是直接上线排序器。
+- Artifacts：`artifacts/goal/npc-candidates/{rank_flip.py,flip-report.json}`。
+
 ## Artifacts
 
 `artifacts/goal/action-value-v1/build.py`、`train.py`、`action-value-v1.jsonl`、`audit.json`、`metrics.json`；证据仍来自 `results/product/evidence/smoke-space*-extra6-*.json`。训练全程约 1 分 28 秒，CPU，无浏览器。
