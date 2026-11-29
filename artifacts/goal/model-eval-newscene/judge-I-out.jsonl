@@ -1,0 +1,45 @@
+{"id": "ns-market-001", "verdict": "accept", "types": [], "reasons": ["结果均有据"]}
+{"id": "ns-market-002", "verdict": "accept", "types": [], "reasons": ["结果均有据"]}
+{"id": "ns-market-003", "verdict": "reject", "types": ["result"], "reasons": ["缺老周失败结果"]}
+{"id": "ns-market-004", "verdict": "accept", "types": [], "reasons": ["结果均有据"]}
+{"id": "ns-market-005", "verdict": "accept", "types": [], "reasons": ["结果均有据"]}
+{"id": "ns-market-006", "verdict": "reject", "types": ["fact", "result"], "reasons": ["编造对白动作", "漏两项结果"]}
+{"id": "ns-market-007", "verdict": "accept", "types": [], "reasons": ["结果均有据"]}
+{"id": "ns-market-008", "verdict": "accept", "types": [], "reasons": ["结果均有据"]}
+{"id": "ns-market-009", "verdict": "reject", "types": ["result"], "reasons": ["缺阿碧辨认结果"]}
+{"id": "ns-market-010", "verdict": "reject", "types": ["fact"], "reasons": ["人称他应为她"]}
+{"id": "ns-market-011", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-market-012", "verdict": "reject", "types": ["fact", "result"], "reasons": ["油浸写成水泡", "沈禾结果缺失"]}
+{"id": "ns-market-013", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-market-014", "verdict": "reject", "types": ["fact", "result"], "reasons": ["虚构沈禾台词", "结算结果缺失"]}
+{"id": "ns-market-015", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-sea-001", "verdict": "reject", "types": ["fact"], "reasons": ["虚构时辰台词"]}
+{"id": "ns-sea-002", "verdict": "reject", "types": ["fact"], "reasons": ["虚构船员发言"]}
+{"id": "ns-sea-003", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-sea-004", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-sea-005", "verdict": "reject", "types": ["fact", "result"], "reasons": ["虚构封面薄雾", "漏浸花结果"]}
+{"id": "ns-sea-006", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-sea-007", "verdict": "reject", "types": ["fact"], "reasons": ["打听方向颠倒"]}
+{"id": "ns-sea-008", "verdict": "reject", "types": ["fact", "result"], "reasons": ["漏购买结果", "虚构小满收好"]}
+{"id": "ns-sea-009", "verdict": "reject", "types": ["fact"], "reasons": ["两道改成一道"]}
+{"id": "ns-sea-010", "verdict": "reject", "types": ["fact", "result"], "reasons": ["虚构没催他", "漏划到一半"]}
+{"id": "ns-sea-011", "verdict": "reject", "types": ["result"], "reasons": ["漏老盛失败"]}
+{"id": "ns-sea-012", "verdict": "reject", "types": ["result"], "reasons": ["漏失败结果"]}
+{"id": "ns-sea-013", "verdict": "reject", "types": ["result"], "reasons": ["没提阿棠帮点灯"]}
+{"id": "ns-sea-014", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-sea-015", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-station-001", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-station-002", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-station-003", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-station-004", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-station-005", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-station-006", "verdict": "reject", "types": ["fact", "result"], "reasons": ["无线电写成电话", "漏报呼号三遍"]}
+{"id": "ns-station-007", "verdict": "reject", "types": ["fact", "result"], "reasons": ["缺倒水，编坐不稳"]}
+{"id": "ns-station-008", "verdict": "accept", "types": [], "reasons": ["无虚构且结果完整"]}
+{"id": "ns-station-009", "verdict": "accept", "types": [], "reasons": ["无虚构且结果完整"]}
+{"id": "ns-station-010", "verdict": "accept", "types": [], "reasons": ["无虚构且结果完整"]}
+{"id": "ns-station-011", "verdict": "accept", "types": [], "reasons": ["无虚构且结果完整"]}
+{"id": "ns-station-012", "verdict": "accept", "types": [], "reasons": ["无虚构且结果完整"]}
+{"id": "ns-station-013", "verdict": "reject", "types": ["fact"], "reasons": ["编造团链动作"]}
+{"id": "ns-station-014", "verdict": "accept", "types": [], "reasons": ["无虚构且结果完整"]}
+{"id": "ns-station-015", "verdict": "accept", "types": [], "reasons": ["无虚构且结果完整"]}

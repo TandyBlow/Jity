@@ -53,6 +53,20 @@ The same result-only core + state assembly was run on all 45 T66 prompts:
 - The product default (full input, instruct prompt) was 1/18 accept and 1/18 in
   range; the pipeline is a real gain on unseen scenes, but absolute success is
   still low and world-dependent.
+
+## Per-result-line rewriting (I45)
+
+Rewrite each settlement result **one line at a time** with a strict “rewrite this
+sentence only” prompt, then join the rewritten lines and pad with state
+sentences (`assemble_lines.py`):
+
+- Length: **32/45 in 85–100**.
+- Blind judge: **26/45 accept** (market 9/15, sea 5/15, station 12/15); reject
+  types fact 14, result 13, permission 0.
+- Joint (accepted and in 85–100): **20/45 (44%)**.
+- This is the strongest pipeline: vs G45 (14/45 facts, 10/45 joint) and the
+  product default (1/18 facts, ~0 joint). Finer decomposition raises fact
+  acceptance while the deterministic padding fixes length.
 - No invented 2+ digit numbers in either run.
 - Example (legacy, `ns-market-001`): 「绕过夜市街口…两盏红绿灯…把名字贴到门上」 —
   unrelated to the market scene and invents events; the settlement result is not
@@ -82,5 +96,6 @@ only as a smoke test and is not counted here.
 | `assemble_length.py` / `v3-G-outputs.jsonl` / `judge-G-out.jsonl` | two-stage pipeline arm |
 | `prompts-H.jsonl` / `v3-H-outputs.jsonl` | model-driven merge arm (length gate failed) |
 | `prompts-D45.jsonl` / `v3-D45-outputs.jsonl` / `v3-G45-outputs.jsonl` / `judge-G45-out.jsonl` | full 45-prompt pipeline run |
+| `prompts-I.jsonl` / `v3-I-outputs.jsonl` / `assemble_lines.py` / `v3-I-assembled.jsonl` / `judge-I-out.jsonl` | per-result-line rewriting pipeline |
 
 Source data: `artifacts/goal/new-scene-narration/` (T66).
