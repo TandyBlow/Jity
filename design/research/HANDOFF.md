@@ -70,7 +70,8 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Salt fourth world (T80) | `artifacts/goal/holdout4-salt/` | **Test-only**, author blind to both arms, 10/15 rows multi-actor: S single record 10/15 accept, 9/15 length, 5/15 joint; PA anchored split **13/15 accept, 11/15 length, 9/15 joint**, only fact 2; two judges 28/30. Recommended: single record for single-actor rows, anchored split for multi-actor rows. |
 | State-context clause (T82) | `artifacts/goal/state-context-clause/` | Negative: append the scene-state block to each clause prompt. PA 8–10/10, PAS **0/10** (fact 9, result 5, permission 2); the model narrates the scene instead of the settlement. Keep state blocks for padding only. |
 | Clause self-check (T83) | `artifacts/goal/clause-verify/` | Negative: same 1.7B verifier judges 25/25 clause rewrites OK, zero regenerations; it passes the two rows the T80 judges reject (hd4-004, hd4-013). Same-model self-check is not a usable gate; scaffold `clause_verify.py` is ready for an independent/stronger verifier. |
-| Assistant audit + regen (T84) | `artifacts/goal/assist-verify-regen/` | Negative: assistant audits flag 5 of 25 clauses (including T80's two errors); one-shot feedback rewrite leaves row-level accept at **2/5 → 2/5** (hd4-013 still 书房, hd4-004 still contradictory). Audit finds errors; single-pass feedback does not fix them. |
+| Assistant audit + regen (T84) | `artifacts/goal/assist-verify-regen/` | Negative: assistant audits flag 5 of 25 clauses (including T80's two errors); one-shot feedback rewrite leaves row-level accept at **2/5 → 2/5** (hd4-013 still 书房, hd4-004 still contradictory). Audit finds errors; single-pass feedback does not fix them. Copy-then-edit also fails 0/5 (T99). |
+| Copy-then-edit repair (T99) | `artifacts/goal/copy-edit-clause/` | Negative: copy the record then minimally edit per the audited problem — **0/5 fixed**. Known errors persist (书房, outermost-row contradiction, ice-block misassignment, unsupported 没有机会, "没去看"). Prompt-level repair exhausted; use constrained editing/training/human edits. |
 
 ## 2026-11-29 parallel batches (T46–T54)
 
@@ -212,8 +213,10 @@ modified. Each item names the code, the evidence, and the acceptance check.
 - **Assistant audit + regen** (T84): `assist-verify-regen/` — assistant audits
   flag 5 of 25 clauses (including T80's two errors); one-shot feedback rewrite
   leaves row accept 2/5 → 2/5. Audit finds errors, single-pass feedback does not
-  fix them; repair needs constrained editing, a stronger teacher, training, or
-  human edit.
+  fix them.
+- **Copy-then-edit repair** (T99): `copy-edit-clause/` — copy the record, then
+  minimally edit per the problem: **0/5 fixed**. Prompt-level repair exhausted;
+  constrained editing, training, or human edits are the next mechanisms.
 - **I45 reproducibility** (T74): `design/research/T74-i45-reproducibility.md` — same
   prompts rerun on the chat endpoint give 22/45 facts, 33/45 length, 16/45 joint;
   per-row verdict agreement 38/45. Raw `/completion` is off-distribution (echo/loops)
