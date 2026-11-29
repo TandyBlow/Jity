@@ -1,0 +1,29 @@
+{
+ "trainSets": 63,
+ "rows": 60,
+ "pointwise": {
+  "ship": 0.4,
+  "polar": 0.5,
+  "inn": 0.5,
+  "all": 0.467
+ },
+ "pairwise": {
+  "ship": 0.4,
+  "polar": 0.5,
+  "inn": 0.55,
+  "all": 0.483
+ },
+ "pairwiseHard": {
+  "ship": 0.45,
+  "polar": 0.5,
+  "inn": 0.5,
+  "all": 0.483
+ },
+ "lexical": {
+  "ship": 0.6,
+  "polar": 0.7,
+  "inn": 0.4,
+  "all": 0.567
+ },
+ "chance": 0.333
+}

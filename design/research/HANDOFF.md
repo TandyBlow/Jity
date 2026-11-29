@@ -21,7 +21,8 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Conditions/reference actions (T81) | `artifacts/goal/open-action-condref/` | 40 inputs / 70 actions in two new worlds: conditions 25, reference 19, negated 11, hypothetical 16, compound 29; structural gate passes; full-coverage audit 29/40 first, 40/40 after three fix rounds. Assistant parses, independent audits; train/dev, not rule gold. |
 | Real NPC candidates (T65) | `artifacts/goal/npc-value-real/` | 40 sets/120 candidates anchored on real engine NPC actions; real action judged best in only 18/40; blind best 16/20, worst 20/20; 31/9 split. Use as distribution anchor, not choice gold. |
 | Scaled NPC candidates (T70) | `artifacts/goal/npc-value-scale/` | 80 sets/240 candidates (excluding T65 keys); real action judged best in only 10/80; scale-only held-out 0.882 (17 sets), base+scale 0.765, base-only 0.412; blind best 11/12, worst 12/12. Train for the target distribution. |
-| Cross-world NPC candidates (T71) | `artifacts/goal/npc-value-crossworld/` | 60 test-only sets in 3 new worlds; T70 scale-only transfer 0.467, base 0.533, lexical baseline 0.567, chance 0.333; blind best 9/12, worst 11/12. Same-distribution 0.882 does not generalize. |
+| Cross-world NPC candidates (T71) | `artifacts/goal/npc-value-crossworld/` | 60 test-only sets in 3 new worlds; T70 scale-only transfer 0.467, base 0.533, lexical baseline 0.567, chance 0.333; blind best 9/12, worst 11/12. Same-distribution 0.882 does not generalize. Pairwise 0.483 and hard pairs 0.483 (T85) still below lexical. |
+| NPC pairwise objective (T85) | `artifacts/goal/npc-pairwise/` | Pointwise 0.467, pairwise **0.483**, hard-negative pairwise 0.483, lexical 0.567 (T70 train 63, T71 test 60). Inn favors learned arms (0.55 vs 0.40) but polar/ship favor lexical. The loss is not the bottleneck; change the representation next. |
 | Personality | `personality-corpus/` + `personality-contract/` + `personality-persistence/` | T29 84 guard rows (11 valid); T39 24 persistence/replace/remove/recovery sequences with a state-machine validator. |
 | Sanity | `sanity-teacher/` + `sanity-recalc/` + `sanity-contract-v2/` + `sanity-policy/` + `sanity-real-s35/` + `sanity-runtime/` | S35 allows independent sanity. Real old recalcs 257 (T21); 24 real S35 transitions, +1/-2 only (T34); teacher 20/33 (T22); probe 6.17 vs 9.50 (T24); v2 contract 66/198 (T30); 48-row design-range policy seed (T31, not validated); T60 runtime projection 33 real recalc contexts, independent 1/33 update (-2, test-scenario), training view 0 positives — baseline/calibration only. T25 legacy. |
 | Cross-world psyche (T64) | `artifacts/goal/psyche-crossworld/` | 60 test-only rows in 3 new worlds (lighthouse/railway/desert); T56-train transfer: text-only 0.467/0.412 vs text+eventType 0.733/0.767; blind update 20/20, eventType 19/20, delta ±2 17/20. |
@@ -114,6 +115,10 @@ modified. Each item names the code, the evidence, and the acceptance check.
 - **Cross-world NPC candidates** (T71): `npc-value-crossworld/` — 60 test-only sets in 3
   new worlds; T70 scale-only transfer 0.467, base 0.533, lexical baseline 0.567, chance
   0.333; blind best 9/12, worst 11/12. Same-distribution 0.882 is not generalization.
+- **NPC pairwise objective** (T85): `npc-pairwise/` — pointwise 0.467, pairwise 0.483,
+  hard-negative pairwise 0.483, lexical 0.567 (T70 train 63, T71 test 60). Inn favors
+  learned arms (0.55 vs 0.40), polar/ship favor lexical. Loss is not the bottleneck;
+  the representation is.
 - **New-scene narration** (T66): `new-scene-narration/` — 45 train-only points in 3 new
   worlds, targets 86–94 chars in product `src` format; consumer checker 24/45
   `result_unbound` (cue vocabulary, not fact defects); blind 15/15 after fixes.
