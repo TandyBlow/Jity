@@ -138,4 +138,5 @@ Artifacts     evidence files, manifests, commits
 | T01 | Entity-renaming probe: env head name-robust (0.955/0.962, 1.9% flips); info flips 3.4-11.5%; renaming augmentation loses to a same-size duplication control | done |
 | T03 | Action goal-copy audit: 61/124 accepted NPC actions copy >=8 goal chars; the current guard passes 17 of them (5 unique) | done |
 | T04 | Structured-action realization seed: 13 structures, 39 hand realizations and 31 template texts, all guard-clean; the recorded baseline fails the 8-char guard in 12/13 | pilot |
+| T05 | World-1 second reference: 19/31 merge labels agree (0.613), verbatim score moves 0.014; combined with T02 38/57 | done |
 | status 2026-11-29 | Goal completion checklist with evidence and open items | done |

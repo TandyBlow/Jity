@@ -1,0 +1,46 @@
+{
+ "points": 3,
+ "bCheckProblems": [],
+ "commonPairs": 31,
+ "labelAgreement": 0.613,
+ "meanAbsVerbatimDelta": 0.014,
+ "maxAbsVerbatimDelta": 0.02,
+ "detail": [
+  {
+   "id": "09-turns20-pi:s08-joint-move:point_round_auto_mx08r0yv_6_1",
+   "clausesA": 7,
+   "clausesB": 8,
+   "joinsA": 3,
+   "joinsB": 3,
+   "commonPairs": 10,
+   "labelAgree": "8/10",
+   "verbatimA": 0.789,
+   "verbatimB": 0.801,
+   "fullTextRatio": 0.867
+  },
+  {
+   "id": "10-scenarios-pi-2026-11-28T1041-fbe4:sc02-conflict-yard-cover:point_round_auto_mx0a95pd_4_1",
+   "clausesA": 8,
+   "clausesB": 10,
+   "joinsA": 4,
+   "joinsB": 2,
+   "commonPairs": 11,
+   "labelAgree": "5/11",
+   "verbatimA": 0.864,
+   "verbatimB": 0.874,
+   "fullTextRatio": 0.962
+  },
+  {
+   "id": "09-turns20-pi:g8-t4-joint-move:0",
+   "clausesA": 6,
+   "clausesB": 9,
+   "joinsA": 5,
+   "joinsB": 3,
+   "commonPairs": 10,
+   "labelAgree": "6/10",
+   "verbatimA": 0.84,
+   "verbatimB": 0.86,
+   "fullTextRatio": 0.841
+  }
+ ]
+}
