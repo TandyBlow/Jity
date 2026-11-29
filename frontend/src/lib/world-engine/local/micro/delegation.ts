@@ -5,7 +5,8 @@ export interface DelegationFact {
   targetId: string;
 }
 
-const SETTLED = new Set(['达到目的', '只完成一部分', 'achieved', 'partial']);
+/** Micro results emit English outcomes: completed/partial/failed/blocked. */
+const SETTLED = new Set(['达到目的', '只完成一部分', 'achieved', 'completed', 'partial']);
 
 export function readDelegationFact(
   text: string,
