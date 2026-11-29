@@ -1,0 +1,45 @@
+{"id": "ns-market-001", "verdict": "reject", "types": ["permission"], "reasons": ["越权写明日计划"]}
+{"id": "ns-market-002", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-market-003", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-market-004", "verdict": "reject", "types": ["fact", "permission"], "reasons": ["虚构阿顺前事", "虚构搬运意图"]}
+{"id": "ns-market-005", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-market-006", "verdict": "reject", "types": ["fact", "permission", "result"], "reasons": ["箱盖掀开矛盾", "虚构阿顺台词", "漏撬无效结果"]}
+{"id": "ns-market-007", "verdict": "reject", "types": ["fact", "permission", "result"], "reasons": ["虚构桌面门市", "虚构台词", "账本矛盾"]}
+{"id": "ns-market-008", "verdict": "reject", "types": ["permission", "result"], "reasons": ["虚构翻账动作", "虚构阿碧台词", "漏搬筐结果"]}
+{"id": "ns-market-009", "verdict": "reject", "types": ["permission", "result"], "reasons": ["虚构描缺动作", "虚构同意", "认页变记号"]}
+{"id": "ns-market-010", "verdict": "reject", "types": ["fact"], "reasons": ["手撑位置不符"]}
+{"id": "ns-market-011", "verdict": "reject", "types": ["fact", "result"], "reasons": ["窗开一格杜撰", "失败未体现"]}
+{"id": "ns-market-012", "verdict": "reject", "types": ["fact"], "reasons": ["灯下清理杜撰"]}
+{"id": "ns-market-013", "verdict": "reject", "types": ["fact", "permission"], "reasons": ["地址簿杜撰", "越权写名字"]}
+{"id": "ns-market-014", "verdict": "reject", "types": ["fact", "permission", "result"], "reasons": ["木墩与对话杜撰", "结果未体现"]}
+{"id": "ns-market-015", "verdict": "reject", "types": ["fact", "permission", "result"], "reasons": ["对话决定杜撰", "锁扣描述反", "压砖位置错"]}
+{"id": "ns-sea-001", "verdict": "reject", "types": ["result"], "reasons": ["部分未体现"]}
+{"id": "ns-sea-002", "verdict": "reject", "types": ["fact", "permission", "result"], "reasons": ["船舱八桌杜撰", "结果未写"]}
+{"id": "ns-sea-003", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-sea-004", "verdict": "reject", "types": ["result"], "reasons": ["漏答复内容"]}
+{"id": "ns-sea-005", "verdict": "reject", "types": ["fact"], "reasons": ["编造父亲情节"]}
+{"id": "ns-sea-006", "verdict": "reject", "types": ["fact"], "reasons": ["编造对白"]}
+{"id": "ns-sea-007", "verdict": "reject", "types": ["fact", "result"], "reasons": ["改动询问经过"]}
+{"id": "ns-sea-008", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-sea-009", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-sea-010", "verdict": "reject", "types": ["result"], "reasons": ["未表只划一半"]}
+{"id": "ns-sea-011", "verdict": "reject", "types": ["fact", "result"], "reasons": ["漏老盛失败", "编造对白"]}
+{"id": "ns-sea-012", "verdict": "reject", "types": ["result"], "reasons": ["结论相反"]}
+{"id": "ns-sea-013", "verdict": "reject", "types": ["fact", "result"], "reasons": ["虚构火头停在门槛", "未写点亮结果"]}
+{"id": "ns-sea-014", "verdict": "reject", "types": ["fact"], "reasons": ["虚构台词与风声"]}
+{"id": "ns-sea-015", "verdict": "reject", "types": ["fact"], "reasons": ["虚构父亲往事"]}
+{"id": "ns-station-001", "verdict": "reject", "types": ["fact", "result"], "reasons": ["场景改为杯子", "结果未写裂冰"]}
+{"id": "ns-station-002", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-station-003", "verdict": "reject", "types": ["fact", "result"], "reasons": ["箱内虚构风速仪", "结果写反"]}
+{"id": "ns-station-004", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-station-005", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-station-006", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-station-007", "verdict": "reject", "types": ["result"], "reasons": ["老栾结算未写"]}
+{"id": "ns-station-008", "verdict": "reject", "types": ["fact"], "reasons": ["编造石阶"]}
+{"id": "ns-station-009", "verdict": "reject", "types": ["fact", "result"], "reasons": ["阿真结果缺；编造桌边"]}
+{"id": "ns-station-010", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-station-011", "verdict": "reject", "types": ["fact", "result"], "reasons": ["钥匙位置错；结果缺"]}
+{"id": "ns-station-012", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-station-013", "verdict": "reject", "types": ["permission", "fact"], "reasons": ["编造台词；链子不符"]}
+{"id": "ns-station-014", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-station-015", "verdict": "accept", "types": [], "reasons": []}

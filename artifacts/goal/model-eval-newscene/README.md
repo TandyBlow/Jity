@@ -41,6 +41,18 @@ rule out a prompt mismatch.
   (median 57, 2/18 in range), so the deterministic assembly remains the working
   method at prompt level; H was not judged for facts because it failed the
   length gate.
+
+## Full 45-prompt run (G45)
+
+The same result-only core + state assembly was run on all 45 T66 prompts:
+
+- Length: **30/45 in 85–100** (market 10/15, sea 11/15, station 9/15).
+- Blind judge: **14/45 accept** (market 3/15, sea 3/15, station 8/15); reject
+  types fact 23, result 20, permission 11.
+- Joint (accepted and in 85–100): **10/45 (22%)**.
+- The product default (full input, instruct prompt) was 1/18 accept and 1/18 in
+  range; the pipeline is a real gain on unseen scenes, but absolute success is
+  still low and world-dependent.
 - No invented 2+ digit numbers in either run.
 - Example (legacy, `ns-market-001`): 「绕过夜市街口…两盏红绿灯…把名字贴到门上」 —
   unrelated to the market scene and invents events; the settlement result is not
@@ -69,5 +81,6 @@ only as a smoke test and is not counted here.
 | `prompts-E.jsonl` / `v3-E-outputs.jsonl` / `judge-E-out.jsonl` | result-only + length arm |
 | `assemble_length.py` / `v3-G-outputs.jsonl` / `judge-G-out.jsonl` | two-stage pipeline arm |
 | `prompts-H.jsonl` / `v3-H-outputs.jsonl` | model-driven merge arm (length gate failed) |
+| `prompts-D45.jsonl` / `v3-D45-outputs.jsonl` / `v3-G45-outputs.jsonl` / `judge-G45-out.jsonl` | full 45-prompt pipeline run |
 
 Source data: `artifacts/goal/new-scene-narration/` (T66).
