@@ -71,18 +71,6 @@ describe('structured action candidates (W1 prototype)', () => {
     expect(delegated?.text).toContain('被委派');
   });
 
-  it('does not walk to a location the actor does not know (S38)', () => {
-    const world = state();
-    world.characters.hero.tasks.task_hero_key.goal = '去书房确认撤离路线';
-    world.initial.characters.hero.tasks.task_hero_key.goal = '去书房确认撤离路线';
-    const scene = buildScene(world, 'hero');
-    const blind = structuredActionCandidates(scene, world, [], new Set(['hall']));
-    expect(blind.some((row) => row.category === 'move' && row.locationId === 'study')).toBe(false);
-    expect(blind.some((row) => row.verb === '打听' || row.verb === '找路')).toBe(true);
-    const aware = structuredActionCandidates(scene, world, [], new Set(['hall', 'study']));
-    expect(aware.some((row) => row.category === 'move' && row.locationId === 'study')).toBe(true);
-  });
-
   it('attaches a condition-based benefit to task candidates', () => {
     const world = state();
     world.characters.hero.tasks.task_hero_key.goal = '打开手电并确认电量';

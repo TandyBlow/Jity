@@ -168,6 +168,9 @@ export interface ActionHandlerOptions {
    * this personality text / sanity, without changing the world state. */
   protagonistPersonalityOverride?: string;
   protagonistSanityOverride?: number;
+  /** S31c: force one situation flag so the same input can be replayed across
+   * gear / injured ally / known danger / motive conditions. */
+  protagonistConditions?: import('../../micro/protagonist').ProtagonistConditions;
   /** W1 experiment arm: NPC actions come from structured candidates ranked by
    * task relevance and recent-action novelty, instead of fixed templates. */
   actionSpace?: boolean;
@@ -251,8 +254,6 @@ export interface ActionCallInput {
   actor?: Id;
   advance?: { inputText?: string | null; intentStatus?: string } | null;
   workingState?: unknown;
-  /** S38 gate: locations this actor knows; absent means "no gate". */
-  knowledge?: { locations?: Id[] } | null;
 }
 
 export interface TargetsCallInput {

@@ -27,9 +27,6 @@ export interface WorldModelPort {
    * Narration's own input is already point-scoped; this hook only keeps the
    * model port's mutable result cache from leaking later facts into an older
    * point's prose. Implementations without a cache may omit it. */
-  /** Optional product hook: a committed point is the only source of character
-   * knowledge, so the port may keep a rebuilt ledger (S38). */
-  setKnowledge?(ledger: import('./local/micro/knowledge').KnowledgeLedger | null): void;
   onPointCommitted?(pointId: Id): void;
 }
 export interface ControllerIo {

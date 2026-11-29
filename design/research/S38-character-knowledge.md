@@ -101,11 +101,10 @@ export interface KnowledgeView {
 
 ## 7. 当前状态（2026-11-29）
 
-- 第一步已落地：`micro/knowledge.ts`（seed + 逐点重放 + 视图）与 `knowledge.test.ts` 7 条通过；WorldState/stateDigest 不变。
-- 闸门 (a) 已接线：`GameModel.setKnowledge` 接收账本；`session.ts` 在每次 commit 与 restore 时 `rebuildKnowledge`；`action` 输入携带 `knowledge.locations`；`structuredActionCandidates` 与 `behaviorCandidates` 过滤未知地点的移动，改为「打听/找路」候选。未知时不硬拦截整回合。
-- 闸门 (b) 委派目标、(c) POV 叙事尚未接线。
-- 测试覆盖：起点种子、移动双向见证、物品移动、任务/子任务归属、重放顺序无关、notes 越界丢弃、重放不改 start；未知地点不生成 move、已知地点生成。
-- 下一步：跑 space 臂六回合看被过滤的移动与打听候选；再接收委派与 POV 过滤。
+- 账本已落地：`micro/knowledge.ts` + 7 条测试（seed、移动双向见证、物品移动、任务归属、顺序无关、notes 边界、重放不改 start）。
+- 闸门 (a) 曾接线并试跑 space 臂 `smoke-knowledge-space-extra6-20261129.json`：6/6、0 失败，但 NPC 大量选择「找路/打听」（170 条 space 行），本点没有一次任务地点移动。原因是「没去过 = 不知道」把任务文本里已经告知的目的地也过滤了，属于用假设替代语义、并且削减了游戏能力。**已回退移动过滤**，保留账本与测试。
+- 闸门 (b) 委派目标、(c) POV 叙事尚未接线。教训：知识来源必须区分亲自经历、被告知、任务指派；把「未访问」当「不知道」不成立。
+- 下一步：实现 (c) POV 叙事过滤（有真实证据：6 回合 32 条别处事实进入 brief，2/6 正文用了别处事实），以及把 told/read 作为显式结构化事实，而不是从外貌文本猜。
 
-**Artifacts.** `micro/knowledge.ts`、`micro/knowledge.test.ts`、`action-space.ts`、`candidates.ts`、`inputs.ts`、`game-model.ts`、`session.ts`、本文件。
+**Artifacts.** `micro/knowledge.ts`、`micro/knowledge.test.ts`、`smoke-knowledge-space-extra6-20261129.json`、本文件。
 

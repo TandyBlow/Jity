@@ -25,7 +25,7 @@ function core(name: string): string {
   return value.length >= 2 ? value : name;
 }
 
-export function behaviorCandidates(scene: ActionScene, state: WorldState, knownLocations?: ReadonlySet<Id>): BehaviorCandidate[] {
+export function behaviorCandidates(scene: ActionScene, state: WorldState): BehaviorCandidate[] {
   const visibleItems = new Set(scene.items.map((item) => item.id));
   const items = Object.entries(state.initial.items)
     .filter(([id]) => visibleItems.has(id) || scene.actor.held.some((held) => held.id === id))
@@ -47,13 +47,7 @@ export function behaviorCandidates(scene: ActionScene, state: WorldState, knownL
   for (const task of pending.slice(0, 3)) {
     const goal = task.goal;
     const location = matchLocation(state, goal);
-    if (location && knownLocations && !knownLocations.has(location.id)) {
-      // S38: a place the actor has never seen is not a destination; ask someone
-      // or look for a route instead of walking to an unknown id.
-      const asker = scene.visible[0];
-      if (asker) push('observe', `${scene.actorName}向${asker.name}打听${location.name}怎么走。`, { targetIds: [asker.id] }, task);
-      else push('observe', `${scene.actorName}在${scene.roomName}里找路线或地图。`, {}, task);
-    } else if (location) {
+    if (location) {
       const moves = ['前往', '走向', '走进', '进入', '赶到', '回到', '退到', '离开', '去', '到'].some((verb) => goal.includes(verb));
       if (moves && scene.roomName !== location.name) {
         push('move', `${scene.actorName}走向${location.name}。`, { destination: { entityId: scene.actorId, containerId: location.id, slotId: null } }, task);
