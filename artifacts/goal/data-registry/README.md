@@ -48,6 +48,9 @@ and input rows that reuse it.
 | T04 realizations equal recorded baseline texts | 0 |
 | probe playerLine exact in existence texts | 0/13 |
 | world-2 point ids in world-1 ids | 0 |
+| T11 seed texts in existence training text | 0 |
+| T12 real clean texts equal T04 hand realizations | 0 |
+| T07 pair claims equal mistport test claims | 0 |
 | semantic test scenarios also used by narration W1 gold points | **6/8** (sc02, sc03, sc05, sc06, sc07, sc08) |
 | semantic test scenarios appearing in narration input rows | **8/8** (6-16 rows each) |
 

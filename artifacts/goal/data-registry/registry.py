@@ -98,6 +98,17 @@ def main():
                                              encoding='utf8') if l.strip()]
     w2_ids = {r['id'] for r in w2_points}
     scenario_overlap = sorted(t for t in test_ids if any(t in w1id for w1id in w1_ids))
+    seed_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/partial-state/seed.jsonl',
+                                             encoding='utf8') if l.strip()]
+    seed_leak = sum(1 for r in seed_rows if r['text'] in ex_text)
+    real_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/action-realization/real-actions-clean.jsonl',
+                                             encoding='utf8') if l.strip()]
+    real_overlap = len({r['text'] for r in real_rows} & t4t)
+    pair_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/support-hardneg/support-pairs.jsonl',
+                                             encoding='utf8') if l.strip()]
+    mistport_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/support-hardneg/mistport-support.jsonl',
+                                                 encoding='utf8') if l.strip()]
+    pair_mistport = len({r['claim'] for r in pair_rows} & {r['claim'] for r in mistport_rows})
     checks = [
         {'check': 'real-semantic test ids in existence training data', 'result': f'{len(test_ids & ex_ids)}/{len(test_ids)}'},
         {'check': 'real-semantic train ids in existence data', 'result': f'{len(train_ids & ex_ids)}/{len(train_ids)}'},
@@ -107,6 +118,9 @@ def main():
         {'check': 'platform probe playerLine in existence texts', 'result': f'{sum(1 for p in probes if p.get("input", {}).get("playerLine") and p["input"]["playerLine"] in ex_text)}/{len(probes)}'},
         {'check': 'semantic test scenarios also used by narration W1 points', 'result': ', '.join(scenario_overlap) or 'none'},
         {'check': 'world-2 point ids in world-1 ids', 'result': f'{len(w2_ids & w1_ids)}'},
+        {'check': 'T11 seed texts in existence training text', 'result': f'{seed_leak}'},
+        {'check': 'T12 real clean texts equal T04 hand realizations', 'result': f'{real_overlap}'},
+        {'check': 'T07 pair claims equal mistport test claims', 'result': f'{pair_mistport}'},
     ]
     out = {'datasets': entries, 'checks': checks}
     (HERE / 'registry.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')

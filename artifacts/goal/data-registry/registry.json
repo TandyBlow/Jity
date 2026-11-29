@@ -242,6 +242,18 @@
   {
    "check": "world-2 point ids in world-1 ids",
    "result": "0"
+  },
+  {
+   "check": "T11 seed texts in existence training text",
+   "result": "0"
+  },
+  {
+   "check": "T12 real clean texts equal T04 hand realizations",
+   "result": "0"
+  },
+  {
+   "check": "T07 pair claims equal mistport test claims",
+   "result": "0"
   }
  ]
 }
