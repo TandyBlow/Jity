@@ -297,4 +297,27 @@ describe('point shape', () => {
     expect(conflicts[0]?.entityId).toBe('ammo_box');
     expect(conflicts[0]?.dropped.containerId).toBe('fingel');
   });
+
+  it('does not commit a task achievement after its structured deadline (S60)', () => {
+    const world = fixtureWorld('fixture');
+    world.characters.person_a.tasks.task_a.deadline = {
+      calendar: 'gregorian', dateTime: '2026-01-01T00:05:00', instantOrdinal: 300,
+    };
+    const delta = { person_a: { entityId: 'person_a', tasksAchieved: ['task_a'] } } as Record<string, EntityDelta>;
+    const late = applyPoint(world, point(world, delta, { amount: 600 }));
+    expect(late.characters.person_a.tasks.task_a.status).toBe('pending');
+    const onTime = applyPoint(world, point(world, delta, { amount: 60 }));
+    expect(onTime.characters.person_a.tasks.task_a.status).toBe('achieved');
+  });
+
+  it('accepts a structured deadline on an added subtask (S60)', () => {
+    const delta = normalizeEntityDelta({
+      entityId: 'person_a',
+      subtasksAdded: [{
+        id: 't2', ownerId: 'person_a', parentTaskId: 'task_a', goal: '送药', status: 'pending',
+        deadline: { calendar: 'gregorian', dateTime: '2026-01-01T00:10:00', instantOrdinal: 0 },
+      }],
+    });
+    expect(delta.subtasksAdded?.[0]?.deadline?.dateTime).toBe('2026-01-01T00:10:00');
+  });
 });

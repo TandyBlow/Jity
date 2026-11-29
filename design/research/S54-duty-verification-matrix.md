@@ -7,7 +7,7 @@
 | 理智变化 | S44 模型 delta −3；S49 update 门 no/yes；S37 危险 −1/解除 +3 | 普通失败 0；常规照护不回升；越界 delta 回退 | 0/100 clamp；人格配对；time-scan +1 | S49 每回合 13 次门调用；S37 extra6 14 人不变 | `smoke-sanity4-extra6`、`smoke-sanity-gate` | **部分**：更新阈值有模型；T60 上作为使能器不可用（yes 24/33，无阈值可分），但作为否决门 9/9 正确、recall 9/32（无误否决），可作 opt-in 否决臂；幅度仍程序（S53 危险头不可用）；跨回合累积未验证 |
 | 人格变化 | S36 按点计数 3 点写入；T39 持久/替换/移除/恢复 24/24 | 低于阈值不写；非法模型文本拒绝 | 6 点无强化衰减；restore adopt | 页面 6/6，0 拒绝 | `smoke-personality2` | **部分**：机制通过；S45 端口无训练模型；人格/知识/临时情绪未分离 |
 | 子任务生成 | S52 T59 MiniRBT 0.976；页面拒绝「确认西回廊是否仍能通行」 | restatement/wrong_owner/parent_conflict 各 30 | 无提议不调用；重复抑制 | 两回合不重复 | `smoke-subtask-judge(2)` | **部分**：有效性判定有模型；**生成仍是程序** |
-| 任务达成 | goal-verifier 单条件/严格模式；跨回合累积测试；页面任务达成 | 低分不达成；target-only 条件程序拒绝 | 条件全覆盖才达成；部分覆盖 | 跨回合测试通过；T13 跨回合 0.769 未作自动门 | `smoke-offline-micro`、S41 | **部分**：跨事件/跨回合机制有测试；时间约束未实现 |
+| 任务达成 | goal-verifier 单条件/严格模式；跨回合累积测试；页面任务达成 | 低分不达成；target-only 条件程序拒绝 | 条件全覆盖才达成；部分覆盖 | 跨回合测试通过；T13 跨回合 0.769 未作自动门 | `smoke-offline-micro`、S41 | **部分**：跨事件/跨回合机制有测试；结构化 deadline 已由 `applyPoint` 执行（S60，晚到不写入），从目标文本抽取 deadline 仍属模型/数据，静态世界未带 |
 | 角色行动（NPC） | S50 排序器页面 12 NPC/回合；S47 生成端口 | 非法/未知 id 丢弃；abstain 回退模板 | 无合法候选→不行动 | 多回合 NPC 行动 | `smoke-npc-ranker` | **部分**：选择有模型；生成仍是模板；委派/反馈未页面验证 |
 | 开放解析 | ActionStructure 结构器；S43 校验 | 未知 id/非法结构拒绝 | 复合/条件/否定/指代 | 页面只走程序结构 | S41（T38 不迁移） | **失败**：解析仍是程序；无训练模型；T63 真实 50 行/81 谓词 vs 程序 47 动作、compound 0/22、move 无 destination 9、target 无 target 28、无解析 3、other-only 11；检查 0 问题 |
 | 行动结算 | 角色移动/外貌；S46 env 端口 | 物品位置 **失败**：`map` 始终在 lane | 物品冲突仅 transport 单测 | 两回合携带/放置事实达到目的但状态不动 | `smoke-item-move`、S51 | **失败**：facts/结果模型不表达物品位置 |
