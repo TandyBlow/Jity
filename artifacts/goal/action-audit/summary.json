@@ -1,0 +1,172 @@
+{
+ "rows": 124,
+ "uniqueTexts": 29,
+ "duplicateRows": 95,
+ "flaggedRows": 61,
+ "flaggedUnique": 11,
+ "overlap12Rows": 48,
+ "flaggedGuardReject": 44,
+ "flaggedGuardPass": 17,
+ "startsLetRows": 41,
+ "actorFirstRows": 24,
+ "medianLength": 21.0,
+ "byLabel": {
+  "assist": {
+   "rows": 6,
+   "unique": 2,
+   "flaggedRows": 0,
+   "flaggedUnique": 0,
+   "startsLet": 6,
+   "actorFirst": 0
+  },
+  "communicate": {
+   "rows": 19,
+   "unique": 3,
+   "flaggedRows": 11,
+   "flaggedUnique": 2,
+   "startsLet": 11,
+   "actorFirst": 8
+  },
+  "guard": {
+   "rows": 10,
+   "unique": 3,
+   "flaggedRows": 0,
+   "flaggedUnique": 0,
+   "startsLet": 0,
+   "actorFirst": 0
+  },
+  "move": {
+   "rows": 21,
+   "unique": 6,
+   "flaggedRows": 0,
+   "flaggedUnique": 0,
+   "startsLet": 13,
+   "actorFirst": 0
+  },
+  "observe": {
+   "rows": 17,
+   "unique": 3,
+   "flaggedRows": 8,
+   "flaggedUnique": 1,
+   "startsLet": 0,
+   "actorFirst": 0
+  },
+  "other": {
+   "rows": 35,
+   "unique": 7,
+   "flaggedRows": 26,
+   "flaggedUnique": 3,
+   "startsLet": 11,
+   "actorFirst": 16
+  },
+  "use": {
+   "rows": 16,
+   "unique": 5,
+   "flaggedRows": 16,
+   "flaggedUnique": 5,
+   "startsLet": 0,
+   "actorFirst": 0
+  }
+ },
+ "flagged": [
+  {
+   "text": "林亦舟在西回廊的第三根柱子旁，向能听见的人说明是实际扭伤，不是弗里嘉弹造成的暂时失能。",
+   "overlap": 26,
+   "goal": "向能听见的人说明是实际扭伤，不是弗里嘉弹造成的暂时失能",
+   "label": "communicate",
+   "actor": "林亦舟",
+   "location": "西回廊/第三根柱子旁",
+   "guardRejected": false
+  },
+  {
+   "text": "苏茜会核实西回廊求助是否为真实伤情，在必要时配合停火",
+   "overlap": 22,
+   "goal": "核实西回廊求助是否为真实伤情，在必要时配合停火",
+   "label": "other",
+   "actor": "苏茜",
+   "location": "东回廊/窗边",
+   "guardRejected": true
+  },
+  {
+   "text": "为可能送来的脚踝扭伤者留出空床与冷敷材料",
+   "overlap": 20,
+   "goal": "为可能送来的脚踝扭伤者留出空床与冷敷材料",
+   "label": "other",
+   "actor": "顾岚",
+   "location": "演习医护处置室/空床上",
+   "guardRejected": true
+  },
+  {
+   "text": "在15:45发布停赛通知并核对旗台最终状态",
+   "overlap": 20,
+   "goal": "在15:45发布停赛通知并核对旗台最终状态",
+   "label": "observe",
+   "actor": "曼施坦因",
+   "location": "演习观察席",
+   "guardRejected": true
+  },
+  {
+   "text": "让演习器材可追溯地发放，并优先保证伤员搬运",
+   "overlap": 20,
+   "goal": "让演习器材可追溯地发放，并优先保证伤员搬运",
+   "label": "other",
+   "actor": "秦越",
+   "location": "器材棚/笼内",
+   "guardRejected": true
+  },
+  {
+   "text": "换上相机备用电池，拍到有辨识度的争旗场面",
+   "overlap": 19,
+   "goal": "换上相机备用电池，拍到有辨识度的争旗场面",
+   "label": "use",
+   "actor": "芬格尔",
+   "location": "器材棚/柜台后",
+   "guardRejected": true
+  },
+  {
+   "text": "在芬格尔的相机备用电池和检修门插闩的线索中，利用路线情报换到演习照片的拍摄机会",
+   "overlap": 16,
+   "goal": "在自己不被淘汰的前提下用路线情报换到演习照片的拍摄机会",
+   "label": "use",
+   "actor": "芬格尔",
+   "location": "器材棚/柜台后",
+   "guardRejected": false
+  },
+  {
+   "text": "让沈澄说明退出前亲眼看见的庭院路线",
+   "overlap": 14,
+   "goal": "若被询问，只说明退出前亲眼看见的庭院路线",
+   "label": "communicate",
+   "actor": "富山雅史",
+   "location": "医护休息区",
+   "guardRejected": false
+  },
+  {
+   "text": "在再次探身前更换空弹匣",
+   "overlap": 11,
+   "goal": "在再次探身前更换空弹匣，不把空枪当成掩护火力",
+   "label": "use",
+   "actor": "唐骁",
+   "location": "中央庭院/东侧掩体",
+   "guardRejected": true
+  },
+  {
+   "text": "在芬格尔的相机备用电池和检修门插闩的指引下，准备拍摄有辨识度的争旗场面并获取演习照片的拍摄机会",
+   "overlap": 9,
+   "goal": "在自己不被淘汰的前提下用路线情报换到演习照片的拍摄机会",
+   "label": "use",
+   "actor": "芬格尔",
+   "location": "器材棚/柜台后",
+   "guardRejected": false
+  },
+  {
+   "text": "在芬格尔的相机备用电池和检修门插闩的指引下，准备拍摄有辨识度的争旗场面并获取演习照片的拍摄机会。",
+   "overlap": 9,
+   "goal": "在自己不被淘汰的前提下用路线情报换到演习照片的拍摄机会",
+   "label": "use",
+   "actor": "芬格尔",
+   "location": "器材棚/柜台后",
+   "guardRejected": false
+  }
+ ]
+}

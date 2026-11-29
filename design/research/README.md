@@ -136,4 +136,5 @@ Artifacts     evidence files, manifests, commits
 | N54 | End-to-end with predicted grouping: 0.730 mean paragraph similarity; three style candidates await the user anchor | done |
 | T02 | Cross-world transfer: grouping AUC 0.56-0.65, projection covers 4/37 clauses, two references disagree on 27% of merges | done |
 | T01 | Entity-renaming probe: env head name-robust (0.955/0.962, 1.9% flips); info flips 3.4-11.5%; renaming augmentation loses to a same-size duplication control | done |
+| T03 | Action goal-copy audit: 61/124 accepted NPC actions copy >=8 goal chars; the current guard passes 17 of them (5 unique) | done |
 | status 2026-11-29 | Goal completion checklist with evidence and open items | done |
