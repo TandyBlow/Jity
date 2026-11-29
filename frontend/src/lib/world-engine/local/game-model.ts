@@ -89,6 +89,8 @@ export interface GameModelOptions {
   judge?: import('./semantics/actions').ActionHandlerOptions['judge'];
   /** W1 experiment arm: structured NPC action candidates + program ranking. */
   actionSpace?: boolean;
+  exploreEpsilon?: number;
+  exploreRandom?: () => number;
   actionHistory?: import('./semantics/actions').ActionHandlerOptions['actionHistory'];
   /** Experimental: the player's input is an intent the protagonist may adjust,
    * hesitate on or refuse. Default off keeps the frozen-command control arm. */
@@ -328,6 +330,8 @@ export class LocalGameModel implements WorldModelPort {
       structuredActions: this.options.structuredActions,
       actionParser: this.options.actionParser,
       actionSpace: this.options.actionSpace,
+      exploreEpsilon: this.options.exploreEpsilon,
+      exploreRandom: this.options.exploreRandom,
       protagonistAutonomy: this.options.protagonistAutonomy,
       protagonistPersonalityOverride: this.options.protagonistPersonalityOverride,
       protagonistSanityOverride: this.options.protagonistSanityOverride,

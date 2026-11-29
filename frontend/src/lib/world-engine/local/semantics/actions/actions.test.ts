@@ -843,6 +843,21 @@ describe('structured action-space arm (W1)', () => {
     expect(chosen[0]?.text).toBeTruthy();
   });
 
+  it('explores a non-top candidate when the epsilon arm is on', async () => {
+    const state = buildTestWorld();
+    const engine = new ScriptedEngine([]);
+    const baseChosen: string[] = [];
+    await createActionHandlers({
+      engine, options: { actionSpace: true, onActionChosen: (entry) => baseChosen.push(entry.text) },
+    }).action('ally', actInput(state, 'ally', null));
+    const exploreChosen: string[] = [];
+    await createActionHandlers({
+      engine,
+      options: { actionSpace: true, exploreEpsilon: 0.1, exploreRandom: () => 0, onActionChosen: (entry) => exploreChosen.push(entry.text) },
+    }).action('ally', actInput(state, 'ally', null));
+    expect(exploreChosen[0]).not.toBe(baseChosen[0]);
+  });
+
   it('acts on a delegation delivered through eventsFor', async () => {
     const state = buildTestWorld();
     state.characters.ally.tasks = {};

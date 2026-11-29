@@ -177,6 +177,10 @@ export interface ActionHandlerOptions {
   /** W1 experiment arm: NPC actions come from structured candidates ranked by
    * task relevance and recent-action novelty, instead of fixed templates. */
   actionSpace?: boolean;
+  /** S30b exploration: probability of picking a non-top legal candidate so
+   * unselected actions collect real outcomes. Experiment arm only. */
+  exploreEpsilon?: number;
+  exploreRandom?: () => number;
   actionHistory?: ActionSpaceHistory;
   /** Called with the chosen space action so the model can route delegations. */
   onActionChosen?: (entry: { actorId: Id; text: string; verb: string; targetId?: Id; locationId?: Id; delegated?: boolean }) => void;

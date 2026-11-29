@@ -78,6 +78,15 @@ if (risk >= 0.52) { score -= 4; reasons.push('value_veto'); }
 - 这不是「模型更好」：特征含身份、标签是结算分类器意见（S30b 三项数据缺陷不变）。它说明规则 top-1 在价值近似下高度不稳定，值得开 ε=0.1 探索臂收集未选候选的真实结算，而不是直接上线排序器。
 - Artifacts：`artifacts/goal/npc-candidates/{rank_flip.py,flip-report.json}`。
 
+## 探索臂首跑（2026-11-29，`smoke-explore-space-extra6`）
+
+- `?action=space&explore=0.1`：6/6 COMPLETED、0 failures；78 次决策，7 次探索（ε=0.1），72 次可配对结果。
+- 探索选中的动作：查看 2、检查 3、放下 1、求助 1；结果 completed 3 / partial 2 / blocked 1。
+- 规则 top：completed 18 / partial 44 / failed 3 / blocked 1；top 动词以走向 19、提醒 10、询问 9 为主。
+- 样本太小，不能据此说非 top 更好；机制已工作——未选候选开始获得真实结算标签。下一步：ε 扫描与更长回合，把探索标签并入价值训练，并给探索动作单独记录候选排名/分数。
+
+Artifacts：`artifacts/goal/npc-candidates/analyze_explore.py`、`smoke-explore-space-extra6-20261129-explore.json`。
+
 ## Artifacts
 
 `artifacts/goal/action-value-v1/build.py`、`train.py`、`action-value-v1.jsonl`、`audit.json`、`metrics.json`；证据仍来自 `results/product/evidence/smoke-space*-extra6-*.json`。训练全程约 1 分 28 秒，CPU，无浏览器。

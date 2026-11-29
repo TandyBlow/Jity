@@ -355,7 +355,21 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
         ].join('/')).join('|');
         console.info(`[world-local space-candidates] ${scene.actorId} n=${Math.min(5, ranked.length)} ${summary}`);
       }
-      for (const entry of ranked) {
+      // S30b exploration arm: with probability epsilon pick a non-top legal
+      // candidate so unselected actions get real settlement outcomes.
+      const epsilon = options.exploreEpsilon ?? 0;
+      let ordered = ranked;
+      let exploredEntry: (typeof ranked)[number] | null = null;
+      if (epsilon > 0 && ranked.length > 1) {
+        const roll = (options.exploreRandom ?? Math.random)();
+        if (roll < epsilon) {
+          const pick = 1 + Math.floor((options.exploreRandom ?? Math.random)() * (ranked.length - 1));
+          exploredEntry = ranked[Math.min(pick, ranked.length - 1)];
+          ordered = [exploredEntry, ...ranked.filter((entry) => entry !== exploredEntry)];
+          console.info(`[world-local space-explore] ${scene.actorId} epsilon=${epsilon} pick=${pick} verb=${exploredEntry.row.verb}`);
+        }
+      }
+      for (const entry of ordered) {
         const checked = checkActionText(entry.row.text, scene, call.state, checkOptions);
         if (checked.issues.some((issue) => issue.severity === 'error')) continue;
         history?.push(scene.actorId, entry.row);
@@ -369,6 +383,7 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
           + ` verb=${entry.row.verb}${entry.row.objectId ? ` object=${entry.row.objectId}` : ''}`
           + `${entry.row.targetId ? ` target=${entry.row.targetId}` : ''}`
           + `${entry.row.locationId ? ` location=${entry.row.locationId}` : ''}`
+          + ` explored=${entry === exploredEntry ? '1' : '0'}`
           + ` reasons=${entry.reasons.join('+') || 'base'}`);
         issues.push({
           code: 'space_action', severity: 'info',

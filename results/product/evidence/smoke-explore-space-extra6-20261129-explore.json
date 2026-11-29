@@ -1,0 +1,40 @@
+{
+  "decisions": 78,
+  "exploreEvents": 7,
+  "exploredPicks": 7,
+  "pairedOutcomes": 72,
+  "outcomes": {
+    "explored": {
+      "partial": 2,
+      "completed": 3,
+      "blocked": 1
+    },
+    "top": {
+      "partial": 44,
+      "completed": 18,
+      "failed": 3,
+      "blocked": 1
+    }
+  },
+  "verbs": {
+    "explored": {
+      "放下": 1,
+      "查看": 2,
+      "检查": 3,
+      "求助": 1
+    },
+    "top": {
+      "走向": 19,
+      "查看": 7,
+      "询问": 9,
+      "检查": 6,
+      "提醒": 10,
+      "确认": 5,
+      "等待": 3,
+      "报告": 6,
+      "委派": 2,
+      "守住": 1,
+      "求助": 3
+    }
+  }
+}

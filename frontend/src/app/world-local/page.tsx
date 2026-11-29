@@ -647,6 +647,13 @@ export default function WorldLocalPage() {
   // W1 experiment arm: structured NPC action candidates + program ranking.
   const [actionSpace] = useState(() => typeof window !== 'undefined'
     && new URLSearchParams(window.location.search).get('action') === 'space');
+  // S30b exploration arm: epsilon chance of a non-top candidate for value data.
+  const [exploreEpsilon] = useState(() => {
+    if (typeof window === 'undefined') return undefined;
+    const raw = new URLSearchParams(window.location.search).get('explore');
+    const value = raw ? Number(raw) : Number.NaN;
+    return Number.isFinite(value) && value > 0 ? Math.min(0.5, value) : undefined;
+  });
   // World title follows the selected static world; the default render matches
   // SSR and the mistport title is applied after mount to avoid hydration drift.
   const [worldTitle, setWorldTitle] = useState('龙族 · 自由一日');
@@ -1190,6 +1197,7 @@ export default function WorldLocalPage() {
             armInfo.taskJudge = taskJudgeProgram || microOnly ? 'program' : 'model';
             armInfo.subtasks = subtasksProgram || microOnly ? 'program' : 'llm';
             armInfo.action = actionSpace ? 'space' : (actionTemplateOnly || microOnly ? 'template' : 'llm');
+            armInfo.exploreEpsilon = exploreEpsilon ?? null;
             armInfo.protagonist = protagonistAutonomy ? 'autonomy' : 'direct';
             armInfo.protagonistPersonality = protagonistPersonalityOverride ?? null;
             armInfo.protagonistSanity = protagonistSanityOverride ?? null;
@@ -1236,6 +1244,7 @@ export default function WorldLocalPage() {
         const model = new LocalGameModel(recordEngine(blockSemantic(semantic)), {
           ...(microTargets ? { microTargets } : {}),
           ...(actionSpace ? { actionSpace: true, actionHistory } : {}),
+          ...(exploreEpsilon !== undefined ? { exploreEpsilon } : {}),
           ...(protagonistAutonomy ? {
             protagonistAutonomy: true,
             ...(protagonistPersonalityOverride ? { protagonistPersonalityOverride } : {}),
