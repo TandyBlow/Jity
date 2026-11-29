@@ -92,6 +92,9 @@ class Seq2Seq(nn.Module):
         return self.out(h)
 
 
+
+
+
 def params_of(net):
     return sum(p.numel() for p in net.parameters())
 
@@ -244,12 +247,22 @@ def run_e2e(path, cfg, device):
                 memory = net.encode(x, m)
                 hist = torch.tensor([[1]], device=device)
                 out = []
+                seen_trigrams = {}
                 for _ in range(MAX_TGT):
                     h = net.dec(net.emb_t(hist) + net.pos_t[:, :hist.size(1)], memory,
                                 memory_key_padding_mask=~m)
-                    tok = int(net.out(h[:, -1]).argmax(-1)[0])
+                    logits = net.out(h[:, -1])
+                    ids = hist[0].tolist()
+                    if len(ids) >= 2:
+                        banned = seen_trigrams.get(tuple(ids[-2:]), ())
+                        for tok in banned:
+                            logits[0, tok] = -1e9
+                    tok = int(logits.argmax(-1)[0])
                     if tok == 2:
                         break
+                    if len(ids) >= 2:
+                        key = (ids[-2], ids[-1], tok)
+                        seen_trigrams.setdefault((key[0], key[1]), []).append(tok)
                     out.append(tok)
                     hist = torch.cat([hist, torch.tensor([[tok]], device=device)], dim=1)
                 parts.append(''.join(inv.get(t, '') for t in out))
