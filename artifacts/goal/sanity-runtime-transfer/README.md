@@ -69,9 +69,26 @@ without losing event detection?
 Recommendation: include runtime negatives in any runtime gate; runtime positives
 remain missing, so the gate can only be trusted to stay silent, not to fire.
 
+## Runtime positives (T94)
+
+Add 20 assistant-authored runtime-format stress inputs (4 each severe_threat /
+death / injury / loss / other; audit 20/20 OK) to the T88 mixed gate.
+
+| arm | T56 test | T60 test-scenario (6; 1 yes) | T64 |
+| --- | --- | --- | --- |
+| T88 mixed | 0.650 | 0/6 yes, acc 0.833 | 0.867 |
+| + 20 runtime positives | 0.633 | **1/6 yes, acc 1.0** | 0.867 |
+
+- The gate now hits exactly sanity-003, the only true runtime positive, and keeps
+  the 5 negatives silent; T64 unchanged.
+- Caveat: 6 held-out runtime rows, 1 positive; authored positives, assistant
+  audit. One hit is directional, not strong evidence.
+- Repackaged in `sanity-gate-runtime/gate.joblib` (157 training rows).
+
 ## Artifacts
 
 `artifacts/goal/sanity-runtime-transfer/{probe_transfer.py, probe-transfer.json,
-probe_eventtype.py, probe-eventtype.json, probe_mixed.py, probe-mixed.json}`.
-T86, T87, T88.
+probe_eventtype.py, probe-eventtype.json, probe_mixed.py, probe-mixed.json,
+probe_runtime_pos.py, probe-runtime-pos.json, runtime-pos.jsonl,
+runtime-pos-verify.jsonl}`. T86–T88, T94.
 

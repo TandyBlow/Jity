@@ -27,7 +27,8 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Sanity | `sanity-teacher/` + `sanity-recalc/` + `sanity-contract-v2/` + `sanity-policy/` + `sanity-real-s35/` + `sanity-runtime/` | S35 allows independent sanity. Real old recalcs 257 (T21); 24 real S35 transitions, +1/-2 only (T34); teacher 20/33 (T22); probe 6.17 vs 9.50 (T24); v2 contract 66/198 (T30); 48-row design-range policy seed (T31, not validated); T60 runtime projection 33 real recalc contexts, independent 1/33 update (-2, test-scenario), training view 0 positives — baseline/calibration only. T25 legacy. |
 | Sanity gate transfer (T86) | `artifacts/goal/sanity-runtime-transfer/` | T56-trained update gate on T60 runtime: **33/33 predicted yes**, accuracy 0.03 vs majority 0.97; T56 held-out 0.633. Runtime gate must be trained on runtime negatives or fire only on discrete eventType; do not wire the T56 gate into runtime. |
 | Runtime-negative mixed gate (T88) | `artifacts/goal/sanity-runtime-transfer/` | T56 + 27 T60 train-run negatives: T60 test-scenario 6/6 → **0/6 predicted yes**, accuracy 0.167 → 0.833; T56 0.650; T64 0.867 unchanged but still 60/60 yes, and the single runtime positive is missed. Runtime gates should include runtime negatives and default to no-update; the 0.833 is silence, not detection. |
-| Packaged sanity gate (T93) | `artifacts/goal/sanity-gate-runtime/` | Drop-in `gate.joblib` + `predict.py --text` (P(update), label). Rebuilt metrics: T56 0.650, T60 test 0/6 yes (0.833), T64 0.867. Use as a dampener, not a detector; S49 decides on wiring. |
+| Packaged sanity gate (T93) | `artifacts/goal/sanity-gate-runtime/` | Drop-in `gate.joblib` + `predict.py --text` (P(update), label). Rebuilt metrics: T56 0.633, T60 test 1/6 yes (1.0), T64 0.867. Use as a runtime dampener plus targeted runtime detection; S49 decides on wiring. |
+| Runtime positives (T94) | `artifacts/goal/sanity-runtime-transfer/` | 20 authored runtime stress inputs (audit 20/20) added to the mixed gate: T60 test predicted yes 0/6 → **1/6 (exact sanity-003)**, accuracy 0.833 → **1.0**; T56 0.633; T64 0.867. Direction established on 6 rows/1 positive; needs more real positives and calibration. |
 | Cross-world psyche (T64) | `artifacts/goal/psyche-crossworld/` | 60 test-only rows in 3 new worlds (lighthouse/railway/desert); T56-train transfer: text-only 0.467/0.412 vs text+eventType 0.733/0.767; blind update 20/20, eventType 19/20, delta ±2 17/20. |
 | EventType inference (T87) | `artifacts/goal/sanity-runtime-transfer/` | Text classifier on T56 eventType: held-out 0.30–0.35 (majority 0.09); on T60 runtime 0.00 accuracy, predicts severe_threat/death for almost all, misses the single expected_danger. T64's gain assumes eventType is given; lexical inference fails — use a model or explicit event tags. |
 | Cross-world decisions (T68) | `artifacts/goal/decision-grid-crossworld/` | 120 test-only rows in 3 new worlds (space/siege/rig); T49-train transfer input-only 0.200/0.067 vs text+condition 0.458/0.465; per world 0.50/0.45/0.425. Free-text conditions transfer far worse than T64's discrete eventType. |
@@ -139,8 +140,12 @@ modified. Each item names the code, the evidence, and the acceptance check.
   without hurting T56/T64 accuracy, but it also misses the single runtime positive and
   still predicts yes for all 60 T64 events. Silence, not detection.
 - **Packaged sanity gate** (T93): `sanity-gate-runtime/` — `gate.joblib` + `predict.py`
-  give P(update)/label for one runtime line; metrics T56 0.650, T60 test 0.833 (0/6 yes),
-  T64 0.867. Dampener only; S49 decides on wiring.
+  give P(update)/label for one runtime line; T94 metrics: T56 0.633, T60 test 1/6 yes
+  (1.0, exact sanity-003), T64 0.867. S49 decides on wiring.
+- **Runtime positives** (T94): `sanity-runtime-transfer/` — 20 authored runtime stress
+  inputs (audit 20/20) lift the held-out runtime gate from 0/6 to **1/6 yes, accuracy
+  1.0**, keeping 5 negatives silent; T56 0.633, T64 0.867 unchanged. Single hit on 6
+  rows/1 positive: direction, not strong evidence.
 - **New-scene narration** (T66): `new-scene-narration/` — 45 train-only points in 3 new
   worlds, targets 86–94 chars in product `src` format; consumer checker 24/45
   `result_unbound` (cue vocabulary, not fact defects); blind 15/15 after fixes.
