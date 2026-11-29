@@ -146,6 +146,8 @@ ENTRIES = [
      'test-only; never train', '15 srcs (10 multi-actor) by an author blind to both arms; S 10/15 accept, PA 13/15; joint 5 vs 9'),
     ('open-action-condref-rows', 'artifacts/goal/open-action-condref/rows.jsonl', 'semantic', 'general-zh',
      'train/dev (assistant parses, independently audited)', '40 inputs / 70 actions: conditions 25, reference 19, negated 11, hypothetical 16; compound 29; audit 29/40 first, 40/40 after fixes'),
+    ('npc-plan-records', 'artifacts/goal/npc-plans/rows.jsonl', 'semantic', 'general-zh',
+     'train 20 / dev 20 (by world)', '40 NPC continuous plans: 120 steps, 52 collaboration, 80 knowledge limits; audit 12/14 first, 14/14 after fixes'),
     ('decision-grid-crossworld-rows', 'artifacts/goal/decision-grid-crossworld/rows.jsonl', 'semantic', 'crossworld-3',
      'test-only; never train', '120 rows, 3 worlds x 8 scenarios x 5 conditions; T49-train transfer input-only 0.20 vs text+condition 0.458'),
     ('decision-condition-tags', 'artifacts/goal/decision-tags/tags.jsonl', 'semantic', 'general-zh',
@@ -428,6 +430,18 @@ def main():
         ROOT / 'artifacts/goal/open-action-condref/audit-final.jsonl', encoding='utf8') if l.strip())
         if r['verdict'] == 'accept'}
     t81_union = t81_first | t81_recheck | t81_final
+    npl_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/npc-plans/rows.jsonl',
+                                            encoding='utf8') if l.strip()]
+    npl_steps = sum(len(r['plan']) for r in npl_rows)
+    npl_collab = sum(len(r['collaboration']) for r in npl_rows)
+    npl_know = sum(len(r['knowledgeLimits']) for r in npl_rows)
+    npl_first = {r['id'] for r in (json.loads(l) for l in open(
+        ROOT / 'artifacts/goal/npc-plans/audit-first.jsonl', encoding='utf8') if l.strip())
+        if r['verdict'] == 'OK'}
+    npl_recheck = {r['id'] for r in (json.loads(l) for l in open(
+        ROOT / 'artifacts/goal/npc-plans/audit-recheck.jsonl', encoding='utf8') if l.strip())
+        if r['verdict'] == 'OK'}
+    npl_union = npl_first | npl_recheck
     hf_joint = sum(1 for r in hf_asm if r['id'] in hf_accept and 85 <= len(r['text']) <= 100)
     dgc_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/decision-grid-crossworld/rows.jsonl',
                                             encoding='utf8') if l.strip()]
@@ -593,6 +607,8 @@ def main():
          'result': f'{len(hs_rows)}/{hs_accept["S"]}/{hs_accept["PA"]}; joint {hs_joint["S"]}/{hs_joint["PA"]}'},
         {'check': 'T81 open-action rows / actions / conditions / reference, audit first->union',
          'result': f'{len(t81_rows)}/{t81_actions}/{t81_cond}/{t81_ref}; audit {len(t81_first)}->{len(t81_union)}'},
+        {'check': 'T96 NPC plans rows / steps / collab / knowledge, audit first->union',
+         'result': f'{len(npl_rows)}/{npl_steps}/{npl_collab}/{npl_know}; audit {len(npl_first)}->{len(npl_union)}'},
         {'check': 'T68 crossworld decisions / worlds / scenarios / rows',
          'result': f'{len(dgc_rows)}/{len({r["world"] for r in dgc_rows})}/'
                    f'{len({r["scenario"] for r in dgc_rows})}/{len(dgc_rows)}'},

@@ -738,6 +738,17 @@
    "note": "40 inputs / 70 actions: conditions 25, reference 19, negated 11, hypothetical 16; compound 29; audit 29/40 first, 40/40 after fixes"
   },
   {
+   "name": "npc-plan-records",
+   "path": "artifacts/goal/npc-plans/rows.jsonl",
+   "task": "semantic",
+   "world": "general-zh",
+   "split": "train 20 / dev 20 (by world)",
+   "rows": 40,
+   "bytes": 42792,
+   "sha256": "bc8da5240cb3d9c4b71aacbe1ca4181816a1a37644034916ecb58206af56f42e",
+   "note": "40 NPC continuous plans: 120 steps, 52 collaboration, 80 knowledge limits; audit 12/14 first, 14/14 after fixes"
+  },
+  {
    "name": "decision-grid-crossworld-rows",
    "path": "artifacts/goal/decision-grid-crossworld/rows.jsonl",
    "task": "semantic",
@@ -1230,6 +1241,10 @@
   {
    "check": "T81 open-action rows / actions / conditions / reference, audit first->union",
    "result": "40/70/25/19; audit 29->40"
+  },
+  {
+   "check": "T96 NPC plans rows / steps / collab / knowledge, audit first->union",
+   "result": "40/120/52/80; audit 12->14"
   },
   {
    "check": "T68 crossworld decisions / worlds / scenarios / rows",
