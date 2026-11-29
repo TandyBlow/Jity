@@ -1,0 +1,28 @@
+{
+ "minRows": 56,
+ "maxRows": 80,
+ "idPrefix": "te-",
+ "fields": {
+  "id": "str",
+  "session": "str",
+  "turn": "int",
+  "taskId": "str",
+  "goal": "str",
+  "conditions": "list",
+  "conditions[].label": "str",
+  "conditions[].state": "str",
+  "event": "str",
+  "result": "str",
+  "newSubtasks": "list",
+  "newSubtasks[].goal": "str",
+  "newSubtasks[].owner": "str",
+  "newSubtasks[].reason": "str",
+  "planChange": "str",
+  "collaboration": "str"
+ },
+ "enums": {
+  "result": ["achieved", "partial", "failed", "blocked"],
+  "conditions[].state": ["satisfied", "open", "failed"]
+ },
+ "split": {"field": "split", "train": 0.75, "group": "session"}
+}

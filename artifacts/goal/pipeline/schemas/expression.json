@@ -1,0 +1,21 @@
+{
+ "minRows": 100,
+ "maxRows": 140,
+ "idPrefix": "ex-",
+ "fields": {
+  "id": "str",
+  "representation": "dict",
+  "representation.action": "str",
+  "representation.result": "str",
+  "representation.facts": "list",
+  "representation.dialogue": "list",
+  "representation.psych": "list",
+  "target": "str",
+  "style": "str",
+  "kind": "str"
+ },
+ "enums": {
+  "kind": ["action", "environment", "dialogue", "reaction", "psych"]
+ },
+ "split": {"field": "split", "train": 0.8, "group": "id"}
+}

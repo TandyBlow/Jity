@@ -15,6 +15,7 @@
 | 复杂错误审查（T50） | 自然因果/归属/否定/知识越权/未结算错误 | `{facts[],prose,label,types[],violated[]}` | 助手撰写错误正文，不用程序注入 | `prose-complex/`：120 对 | 未见采用证据 | 60 accept + 60 reject；五类各 12；结构 0 problems | 待叙事侧按类型评 rejectR/acceptR；补盲标 |
 | 事实/事件选择（v3 第 1 项） | 选择 P 0.63/R 0.47；运行时目标 15% 词不在 facts，上限 0.84 | 每单位 `keep/drop` + `new`，8+ 回/会话 | 217 回合：56 助手撰写 + 161 独立标注；程序银标只作对照 | `narration-selection/`（T48/T49）：217 回合/35 会话 | 未见采用证据 | 独立标注 keep 893（覆盖率银标 1174），更严；结构 0 problems | 等叙事侧接选择头；银标只测基线 |
 | 篇章规划（v3 第 3 项） | 事件顺序/段落/职责/焦点/详略未标 | `order/paragraphs/functions/focus/detail` | 助手撰写 10 会话 × 8 回 | `narration-planning/`（T49）：80 行 | — | 结构核验 0 problems；会话留出 48/32 | 下一批扩会话与多参考 |
+| 语言表达（v3 第 4/5 项） | 表达未分型；对话/心理授权边界缺样本 | 结构化表示 → 正文 | 助手撰写五类各 24 | `expression/`（T52）：120 对 | — | 0 结构问题；单参考 | 补未授权心理/新增对白反例与第二参考 |
 | 教师正文扩量（T49） | 小模型仅 69 条教师行，规模不足 | 产品 prompt + 教师正文 | 4B 生成 + 助手逐条事实复核 | `narration-teacher/`：229 复核/188 accept；`sft-scale` 207 行 | HPC 283333/334/335 | harbor 0.719、检查 4/16（53 行 B：0.891、13/16）；雪站 0.899、检查 5/8（B：0.861、7/8） | 扩量把风格推向长改写；表面相似升、结构绑定降；需语义审查区分改写/错误 |
 | 焦点/排序/对话/文学/衔接（v3 第 2–6 项） | 任务拆分是否值得尚未定 | 按 v3 请求逐项 | 待与叙事侧确认标注格式 | 计划：分批 | — | — | 先做 selection + continuity，再看实验 |
 
@@ -23,13 +24,15 @@
 | 需求 / 任务 | 能力问题 | 格式与标签 | 来源与核验 | 已交付 | 使用实验 | 收益 / 结论 | 后续 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 人物自主决策（S31/S31c/S40） | 复杂意图被风格替换（S33）；结构化条件下判断 | 意图保持对：动词+对象是否仍在 | 程序构造 80 行，验证器 0 误判 | `intent-preservation/`（T35） | 未见采用证据 | — | 把 S33 真实输入接入做同格式测试 |
-| 伤情与危险理解（S40） | 76 行种子太小；正则 0.513、字符分类器 0.658，否定/归属/恢复切片失败 | `{text, labels{self,other,certainty,temporal,negated,hypothetical,severity}, evidence, slice, split}` | 助手撰写 360 条自然句 + 盲标复核（self 一致 0.986） | `injury-v1/`（T47）：360 条，300 train/60 test | 字符分类器 0.80（同分布）、切片留出 0.669；规则 0.55/0.60 | 主标签可复核；role 0.433、temporal/pretense 0.583 仍是能力缺口 | 下一批专做归属/长上下文；danger 标签另建 |
+| 伤情与危险理解（S40） | 76 行种子太小；正则 0.513、字符分类器 0.658，否定/归属/恢复切片失败 | `{text, labels{self,other,certainty,temporal,negated,hypothetical,severity}, evidence, slice, split}` | 助手撰写 360 条自然句 + 盲标复核（self 一致 0.986） | `injury-v1/`（T47）：360 条，300 train/60 test | 字符分类器 0.80（同分布）、切片留出 0.669；规则 0.55/0.60 | 主标签可复核；role 0.433、temporal/pretense 0.583 仍是能力缺口 | 下一批专做归属/长上下文 |
+| 危险理解（S40 danger） | dangerKnown 只读结构化条件，文本臂无标签 | `{text,danger,target,basis,slice}` | 助手撰写 120 条，六类各 20 | `danger/`（T51）：120 条，96/24 | — | 0 结构问题；imminent 仅 8 条 | 补 imminent；抽 40 条盲标 |
 | 人格变化（S36） | 持续影响、恢复、提示词污染 | 变化文本/操作序列/契约 | T29 守卫 84 行；T39 24 序列 | `personality-contract/`、`personality-persistence/` | 未见采用证据 | — | S36 实现后接真实回合 |
 | 理智变化（S35） | 旧机制=成功率；需事件严重程度 | 事件类别 + 幅度区间 + 数值 | T31 设计种子 48 行；T30 v2 契约 264 行 | `sanity-policy/`、`sanity-contract-v2/` | 未见采用证据 | — | 与 S35/S36 对照；值策略未验证 |
 | 任务合理性 / 子任务 | 动作句冒充目标；父任务/归属错误 | 目标/契约行 | T27 459 行，验证器 0 误判 | `subtask-contract/` | 未见采用证据 | — | 接 T15 真实生成输出 |
 | 开放行动解析（语义） | 行动理解易退化为关键词/正则 | 自然输入 + 完整 actions[]（复合/条件/否定/指代/隐含目标/意图） | 助手撰写，span 子串与 flag 机器校验 | `open-action/`（T49）：120 行/194 行动 | — | 0 结构问题；cancel=0、continue=3 是缺口 | 下一批补改口/取消与嵌套 |
 | NPC 行动价值（语义） | 缺同状态下多候选评分 | 3–4 候选 × 合理性/可执行/收益/风险 + 选择依据 | 助手按 rubric 撰写 | `npc-value/`（T49）：100 组/400 候选 | — | 0 结构问题；无 1 分负例 | 补负例 + 双人盲评一致性 |
 | 角色自主决策（语义） | 同输入不同人格/理智/任务/知识/经历缺条件矩阵 | 24 场景 × 5 条件 = 120，accept/adjust/hesitate/refuse/delay | 助手撰写；同场景同 input | `decision-grid/`（T49）：120 行 | — | 每场景恰五种 decision；95/25 按场景切分 | 接 S31c/S40 条件输入做对照 |
+| 任务演化（语义） | 跨回合达成/子任务/多条件/协作/失败改计划缺数据 | `{conditions[],result,newSubtasks[],planChange,collaboration}` | 助手撰写 8 会话 × 8 回 | `task-evolution/`（T53）：64 行 | — | 0 结构问题；achieved 28/partial 18/failed 11/blocked 7 | 扩到 30 会话；补多角色并行子任务 |
 | Support 对比训练（T07–T10） | info 模型低于规则，env 高于规则 | 匹配 claim/facts 对 | 真实结算 + 检查 | `support-hardneg/` | 未见采用证据 | T07 env 0.532→0.705；info 0.663→0.782 < 规则 0.871 | 语义 Agent 若采用需先过规则基线 |
 
 ## 标签来源与规则边界（2026-11-29 架构约束后）

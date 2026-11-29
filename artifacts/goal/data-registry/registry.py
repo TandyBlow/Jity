@@ -136,6 +136,12 @@ ENTRIES = [
      'train (bulk teacher; scale run holds out 3 actions)', '188 of 229 reviewed rows accepted; 154 used after action holdout'),
     ('prose-complex-rows', 'artifacts/goal/prose-complex/rows.jsonl', 'narration', 'general-zh',
      'train 95 / test 25 (hash split)', '120 pairs: 60 accept + 60 reject; 12 each causal/attribution/negation/knowledge/unsettled'),
+    ('danger-rows', 'artifacts/goal/danger/rows.jsonl', 'semantic', 'general-zh',
+     'train 96 / test 24', '120 rows, six slices x20; danger none/low/moderate/high/imminent'),
+    ('expression-pairs', 'artifacts/goal/expression/rows.jsonl', 'narration', 'general-zh',
+     'train 94 / test 26', '120 representation-to-prose pairs; 24 each action/environment/dialogue/reaction/psych'),
+    ('task-evolution-rows', 'artifacts/goal/task-evolution/rows.jsonl', 'semantic', 'general-zh',
+     'train 56 / test 8 (grouped by session)', '64 turns / 8 sessions; >=4 tasks per session; achieved/partial/failed/blocked'),
 ]
 
 
@@ -289,6 +295,12 @@ def main():
                                              encoding='utf8') if l.strip()]
     cx_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/prose-complex/rows.jsonl',
                                            encoding='utf8') if l.strip()]
+    dn_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/danger/rows.jsonl',
+                                           encoding='utf8') if l.strip()]
+    ex_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/expression/rows.jsonl',
+                                           encoding='utf8') if l.strip()]
+    te_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/task-evolution/rows.jsonl',
+                                           encoding='utf8') if l.strip()]
     n_eval = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/eval-samples.jsonl',
                                           encoding='utf8') if l.strip()]
     n_checked = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/teacher-checked.jsonl',
@@ -385,6 +397,14 @@ def main():
         {'check': 'T50 complex review accept/reject and reject types',
          'result': f'{sum(1 for r in cx_rows if r["label"] == "accept")}/{sum(1 for r in cx_rows if r["label"] == "reject")}; '
                    f'{len({t for r in cx_rows for t in r["types"]})}'},
+        {'check': 'T51 danger rows / slices / imminent',
+         'result': f'{len(dn_rows)}/{len({r["slice"] for r in dn_rows})}; '
+                   f'{sum(1 for r in dn_rows if r["danger"] == "imminent")} imminent'},
+        {'check': 'T52 expression pairs / kinds',
+         'result': f'{len(ex_rows)}/{len({r["kind"] for r in ex_rows})}'},
+        {'check': 'T53 task evolution sessions/rows/results',
+         'result': f'{len({r["session"] for r in te_rows})}/{len(te_rows)}/'
+                   f'{len({r["result"] for r in te_rows})}'},
     ]
     out = {'datasets': entries, 'checks': checks}
     (HERE / 'registry.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')

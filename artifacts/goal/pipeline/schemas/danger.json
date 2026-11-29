@@ -1,0 +1,19 @@
+{
+ "minRows": 100,
+ "maxRows": 140,
+ "idPrefix": "dn-",
+ "fields": {
+  "id": "str",
+  "text": "str",
+  "danger": "str",
+  "target": "str",
+  "basis": "str",
+  "slice": "str"
+ },
+ "enums": {
+  "danger": ["none", "low", "moderate", "high", "imminent"],
+  "target": ["self", "other", "both", "none"],
+  "slice": ["explicit", "implicit", "negated", "hypothetical", "temporal", "degree"]
+ },
+ "split": {"field": "split", "train": 0.8, "group": "id"}
+}

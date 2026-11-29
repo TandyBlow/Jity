@@ -681,6 +681,39 @@
    "bytes": 99283,
    "sha256": "c2fe8f4a83c42df1bdadacc17a2908d3cc4138bb6084dd4bad1342774af24ffe",
    "note": "120 pairs: 60 accept + 60 reject; 12 each causal/attribution/negation/knowledge/unsettled"
+  },
+  {
+   "name": "danger-rows",
+   "path": "artifacts/goal/danger/rows.jsonl",
+   "task": "semantic",
+   "world": "general-zh",
+   "split": "train 96 / test 24",
+   "rows": 120,
+   "bytes": 23782,
+   "sha256": "d8be06c661ae3207ab61a9f46b8758b0c62042a0ae501def07b9346c96b8b973",
+   "note": "120 rows, six slices x20; danger none/low/moderate/high/imminent"
+  },
+  {
+   "name": "expression-pairs",
+   "path": "artifacts/goal/expression/rows.jsonl",
+   "task": "narration",
+   "world": "general-zh",
+   "split": "train 94 / test 26",
+   "rows": 120,
+   "bytes": 79579,
+   "sha256": "32884362b7c346f7a1d05c4c177c1371a8ee09ef288016010c116c52257d8ff7",
+   "note": "120 representation-to-prose pairs; 24 each action/environment/dialogue/reaction/psych"
+  },
+  {
+   "name": "task-evolution-rows",
+   "path": "artifacts/goal/task-evolution/rows.jsonl",
+   "task": "semantic",
+   "world": "general-zh",
+   "split": "train 56 / test 8 (grouped by session)",
+   "rows": 64,
+   "bytes": 36075,
+   "sha256": "f5143db693515cfc32ef22645342c84996b90e812a75dcff8bffc6be96414564",
+   "note": "64 turns / 8 sessions; >=4 tasks per session; achieved/partial/failed/blocked"
   }
  ],
  "checks": [
@@ -871,6 +904,18 @@
   {
    "check": "T50 complex review accept/reject and reject types",
    "result": "60/60; 5"
+  },
+  {
+   "check": "T51 danger rows / slices / imminent",
+   "result": "120/6; 8 imminent"
+  },
+  {
+   "check": "T52 expression pairs / kinds",
+   "result": "120/5"
+  },
+  {
+   "check": "T53 task evolution sessions/rows/results",
+   "result": "8/64/4"
   }
  ]
 }
