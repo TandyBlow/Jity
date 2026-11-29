@@ -7,7 +7,8 @@
 `collect_variants.py` 合并。
 
 **当前数量（2026-11-29）.** 32 回合 × 3 变体 = 96 条候选：86 接受、10 拒绝。
-训练对 `scale-pairs.jsonl` = 32 gold + 86 variant = 118 行。
+训练对 `scale-pairs.jsonl` = 32 gold + 86 variant = 118 行。合并语料 `scale-pairs-all.jsonl`
+= 118 标注 + 69 教师（`narration-teacher/scale-pairs-harbor.jsonl`）+ 运行时 = 194 行 / 104 点。
 
 **拒绝记录（10 条）.** 事实新增或遗漏为主：w2-p01 感官（风扑脸、灯晃）、w2-p05 感官
 （刮响、水声密）、w2-p06 感官（只有水声、漏网眼撕开）、s06/s09/s11 等复述或新增。
@@ -18,7 +19,9 @@
 - `scale-pairs.jsonl`：118 行训练对；`build_scale_pairs.py` 生成。
 - `raw-pairs.jsonl`：从 101 份运行证据里抽出的 75 条唯一（playerInput, 结算结果）对，
   POV 过滤后按 `nearby` 裁剪；`extract_raw_pairs.py` 生成，供扩数据用。
-- `scripts/session-n{1,2}-10.json`：两条新 10 回合输入脚本，待跑真实会话。
+- `scripts/session-n{1,2}-10.json`：两条新 10 回合输入脚本；n1 已跑完 10/10。
+- `points.jsonl`：运行时格式样本（`facts` 为页面真实投影）；`extract_points.py` 抽取。
+- `eval-candidates.jsonl`：六维盲评输入（模型正文 vs Agent 正文）。
 - `hpc-scale-118-*.json`、`hpc-pointer-{98,118}-*.json`：118 对扫描与指针复制（N84）。
 - `hpc-holdE-*.json`、`hpc-ptrholdE-*.json`、`hpc-wl-*.json`、`hpc-lc-*.json`：
   会话留出 + 多参考、白名单、长度控制（N85）。

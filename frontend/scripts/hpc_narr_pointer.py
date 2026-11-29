@@ -11,8 +11,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-MAX_SRC = 220
-MAX_TGT = 160
+MAX_SRC = 1024
+MAX_TGT = 200
 CONFIGS = {
     '0.1M': {'d': 64, 'layers': 1, 'ff': 128, 'epochs': 300, 'lr': 3e-3},
     '1M': {'d': 160, 'layers': 2, 'ff': 384, 'epochs': 200, 'lr': 1.5e-3},

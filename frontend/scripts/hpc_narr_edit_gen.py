@@ -17,8 +17,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-MAX_SRC = 220
-MAX_TGT = 160
+MAX_SRC = 1024
+MAX_TGT = 200
 MAX_SPAN = 4
 
 CONFIGS = {
