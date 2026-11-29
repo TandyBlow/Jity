@@ -1,0 +1,11 @@
+{
+ "path": "artifacts\\goal\\prose-complex\\rows.jsonl",
+ "rows": 120,
+ "ids": 120,
+ "bySplit": {
+  "train": 95,
+  "test": 25
+ },
+ "problems": [],
+ "problemCount": 0
+}

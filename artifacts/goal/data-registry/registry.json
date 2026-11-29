@@ -665,11 +665,22 @@
    "path": "artifacts/goal/narration-teacher/sft-bulk.jsonl",
    "task": "narration",
    "world": "harbor-synth",
-   "split": "train (bulk teacher, 3 actions held out)",
+   "split": "train (bulk teacher; scale run holds out 3 actions)",
    "rows": 188,
    "bytes": 273621,
    "sha256": "32d37d544a6fb142a5155dec6e210734b2a87f197736c3a7598cdb2c7639c1a1",
-   "note": "188 of 229 reviewed rows accepted; 154 after action holdout"
+   "note": "188 of 229 reviewed rows accepted; 154 used after action holdout"
+  },
+  {
+   "name": "prose-complex-rows",
+   "path": "artifacts/goal/prose-complex/rows.jsonl",
+   "task": "narration",
+   "world": "general-zh",
+   "split": "train 95 / test 25 (hash split)",
+   "rows": 120,
+   "bytes": 99283,
+   "sha256": "c2fe8f4a83c42df1bdadacc17a2908d3cc4138bb6084dd4bad1342774af24ffe",
+   "note": "120 pairs: 60 accept + 60 reject; 12 each causal/attribution/negation/knowledge/unsettled"
   }
  ],
  "checks": [
@@ -856,6 +867,10 @@
   {
    "check": "T49 bulk teacher accepted rows (after action holdout)",
    "result": "188"
+  },
+  {
+   "check": "T50 complex review accept/reject and reject types",
+   "result": "60/60; 5"
   }
  ]
 }

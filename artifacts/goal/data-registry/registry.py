@@ -134,6 +134,8 @@ ENTRIES = [
      'train 48 / test 32 (grouped by session)', '80 turns / 10 sessions; order/paragraph/function checked'),
     ('teacher-bulk-sft', 'artifacts/goal/narration-teacher/sft-bulk.jsonl', 'narration', 'harbor-synth',
      'train (bulk teacher; scale run holds out 3 actions)', '188 of 229 reviewed rows accepted; 154 used after action holdout'),
+    ('prose-complex-rows', 'artifacts/goal/prose-complex/rows.jsonl', 'narration', 'general-zh',
+     'train 95 / test 25 (hash split)', '120 pairs: 60 accept + 60 reject; 12 each causal/attribution/negation/knowledge/unsettled'),
 ]
 
 
@@ -285,6 +287,8 @@ def main():
                                            encoding='utf8') if l.strip()]
     bulk_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/sft-bulk.jsonl',
                                              encoding='utf8') if l.strip()]
+    cx_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/prose-complex/rows.jsonl',
+                                           encoding='utf8') if l.strip()]
     n_eval = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/eval-samples.jsonl',
                                           encoding='utf8') if l.strip()]
     n_checked = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/teacher-checked.jsonl',
@@ -378,6 +382,9 @@ def main():
          'result': f'{len({r["session"] for r in np_rows})}/{len(np_rows)}'},
         {'check': 'T49 bulk teacher accepted rows (after action holdout)',
          'result': f'{len(bulk_rows)}'},
+        {'check': 'T50 complex review accept/reject and reject types',
+         'result': f'{sum(1 for r in cx_rows if r["label"] == "accept")}/{sum(1 for r in cx_rows if r["label"] == "reject")}; '
+                   f'{len({t for r in cx_rows for t in r["types"]})}'},
     ]
     out = {'datasets': entries, 'checks': checks}
     (HERE / 'registry.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')
