@@ -28,14 +28,14 @@
 | 伤情与危险理解（S40） | 76 行种子太小；正则 0.513、字符分类器 0.658，否定/归属/恢复切片失败 | `{text, labels{self,other,certainty,temporal,negated,hypothetical,severity}, evidence, slice, split}` | 助手撰写 360 条自然句 + 盲标复核（self 一致 0.986） | `injury-v1/`（T47）：360 条，300 train/60 test | 字符分类器 0.80（同分布）、切片留出 0.669；规则 0.55/0.60 | 主标签可复核；role 0.433、temporal/pretense 0.583 仍是能力缺口 | 下一批专做归属/长上下文 |
 | 危险理解（S40 danger） | dangerKnown 只读结构化条件，文本臂无标签 | `{text,danger,target,basis,slice}` | 助手撰写 120 条 + 补 40 条高危险 | `danger/`（T51）：160 条，131/29 | — | 0 结构问题；imminent 28；盲标相邻档 29/30 | 补长上下文与 imminent 真实场景 |
 | 伤情跨世界（S40） | 同分布 0.828，需测新世界 | 同 `injury-v1` 格式 | 作者只读 rubric，三套新世界 | `injury-crossworld/`（T55）：60 条 test-only | 字符探针训练 300 | 跨世界 0.759 vs 同分布 0.828；规则 0.463；盲标 self 0.983 | 补 negation/synonym 跨世界表达 |
-| 人格/理智变化（S36/S35） | 旧机制=成功率；缺“是否更新/幅度/恢复”标签 | `{baseline,event,eventType,judgment{sanityDelta,personalityChange,update,reason}}` | 助手撰写 170 行 + 11 类事件类型 | `psyche-transition/`（T56）：170 条，110/60 | S49 MiniRBT update 0.761；数据侧 text-only 区间 0.633/0.447，text+eventType **0.867/0.783** | 盲标 update 30/30、负向 bin 16/20；幅度不是标签噪声，是输入缺事件类型 | 事件类型/区间接 S49；精确 delta 仍不用 |
+| 人格/理智变化（S36/S35） | 旧机制=成功率；缺“是否更新/幅度/恢复”标签 | `{baseline,event,eventType,judgment{sanityDelta,personalityChange,update,reason}}` | 助手撰写 170 行 + 11 类事件类型 | `psyche-transition/`（T56）：170 条，110/60 | S49 MiniRBT update **0.761**（多数类 0.600）；severity 头 chance；数据侧 text-only 区间 0.633/0.447，text+eventType **0.867/0.783** | 门控 yes/no 已接浏览器臂；幅度不是标签噪声，是 S49 缺 eventType 输入 | 把 eventType/区间接给 S49 severity；精确 delta 仍不用 |
 | 环境部分变化（语义） | 程序词表判环境变化；缺“哪一部分被支持” | `{before,event,proposal,expected(none/partial/full/wrong),update}` | 助手撰写 30 场景 ×4 + 反事实 30 场景 ×4 | `env-change/`（T57）：120 + 120 条 | 首批 full 0.40、proposal-only 0.60；反事实 proposal-only 0.39；配对特征 0.929 | 首批盲标 24/24；反事实 31/32；确认瓶颈是输入表示 | 下一批扩 scene；模型用交叉编码而非 bag |
 | 人格变化（S36） | 持续影响、恢复、提示词污染 | 变化文本/操作序列/契约 | T29 守卫 84 行；T39 24 序列 | `personality-contract/`、`personality-persistence/` | 未见采用证据 | — | S36 实现后接真实回合 |
 | 理智变化（S35） | 旧机制=成功率；需事件严重程度 | 事件类别 + 幅度区间 + 数值 | T31 设计种子 48 行；T30 v2 契约 264 行 | `sanity-policy/`、`sanity-contract-v2/` | 未见采用证据 | — | 与 S35/S36 对照；值策略未验证 |
 | 任务合理性 / 子任务 | 动作句冒充目标；父任务/归属错误 | 目标/契约行 | T27 459 行，验证器 0 误判 | `subtask-contract/` | 未见采用证据 | — | 接 T15 真实生成输出 |
 | 开放行动解析（语义） | 行动理解易退化为关键词/正则 | 自然输入 + 完整 actions[]（复合/条件/否定/指代/隐含目标/意图） | 助手撰写，span 子串与 flag 机器校验 | `open-action/`（T49）：120 行/194 行动 | — | 0 结构问题；cancel=0、continue=3 是缺口 | 下一批补改口/取消与嵌套 |
-| NPC 行动价值（语义） | 缺同状态下多候选评分 | 3–4 候选 × 合理性/可执行/收益/风险 + 选择依据 | 助手按 rubric 撰写 | `npc-value/`（T49）：100 组/400 候选 | — | 0 结构问题；无 1 分负例 | 补负例 + 双人盲评一致性 |
-| 角色自主决策（语义） | 同输入不同人格/理智/任务/知识/经历缺条件矩阵 | 24 场景 × 5 条件 = 120，accept/adjust/hesitate/refuse/delay | 助手撰写；同场景同 input | `decision-grid/`（T49）：120 行 | — | 每场景恰五种 decision；95/25 按场景切分 | 接 S31c/S40 条件输入做对照 |
+| NPC 行动价值（语义） | 缺同状态下多候选评分 | 3–4 候选 × 合理性/可执行/收益/风险 + 选择依据 | 助手按 rubric 撰写 | `npc-value/`（T49）：100 组/400 候选 | S50 排序器 15/21 留出组胜过模板顺序；浏览器臂 `behaviorRank=lr` | 实时投影是短模板、训练是长自述，0.714 不外推；排序质量未证 | 补真实回合候选 + reasonable=1 负例 |
+| 角色自主决策（语义） | 同输入不同人格/理智/任务/知识/经历缺条件矩阵 | 24 场景 × 5 条件 = 120，accept/adjust/hesitate/refuse/delay | 助手撰写；同场景同 input | `decision-grid/`（T49）：120 行 | S48 43k char LR：25 留出 20/25（0.800）、macro 0.793；浏览器臂 `protagonistModel=lr` | 替换 regex 试验臂；实时投影 OOD（无经历、理智只有数字），运行臂不证质量 | 补真实回合条件标注 + ≥40 场景独立集 |
 | 任务演化（语义） | 跨回合达成/子任务/多条件/协作/失败改计划缺数据 | `{conditions[],result,newSubtasks[],planChange,collaboration}` | 助手撰写 8 会话 × 8 回 | `task-evolution/`（T53）：64 行 | — | 0 结构问题；achieved 28/partial 18/failed 11/blocked 7；盲标 24/24 | 扩到 30 会话；补多角色并行子任务 |
 | 子任务有效性（语义） | 旧数据为程序结构验证，不能作开放语义金标 | `{parentGoal,state,event,proposal,label(valid/restatement/wrong_owner/parent_conflict),update}` | 助手撰写 30 场景 ×4 | `subtask-validity/`（T59）：120 条 | — | 盲标 label/update 32/32；四类各 30 | 明确 wrong_owner/parent_conflict 优先级；接 T27 对照 |
 | Support 对比训练（T07–T10） | info 模型低于规则，env 高于规则 | 匹配 claim/facts 对 | 真实结算 + 检查 | `support-hardneg/` | 未见采用证据 | T07 env 0.532→0.705；info 0.663→0.782 < 规则 0.871 | 语义 Agent 若采用需先过规则基线 |
@@ -92,10 +92,20 @@
 - N91 明确要的数据：更多运行时回合、跨回合上下文、正文中带名字（当前 285 行名字只在
   首句出现）。
 
+## S48–S50 语义采纳（2026-11-29）
+
+- S48 决策：`decision-grid` 120 行，43k char LR 场景留出 20/25（0.800/0.793），
+  `?protagonistModel=lr` 浏览器臂替换 regex 试验臂；实时投影 OOD，运行结果不证质量。
+- S49 理智：T56 170 行，MiniRBT update **0.761**（多数类 0.600），severity 头 chance；
+  浏览器 `?sanityUpdate=minirbt` 只证端口/投影/证据，不证行为改进。数据侧 eventType
+  区间探针 0.867/0.783，说明 severity 可学，缺的是事件类型输入。
+- S50 NPC：`npc-value` 100 组，19.6k 参数 LR top-1 15/21（0.714 vs 随机 0.25），
+  `?behaviorRank=lr` 只排程序合法候选；实时投影 OOD，质量未证。
+
 ## 未采用与原因（2026-11-29 核查）
 
 - 叙事侧 N91 已采用选择/规划/表达/T50；T50 的 0.817 不外推，规划低于基线。
-- 语义侧尚未在 `design/research` 或 `design/goal` 中检索到对 `support-hardneg`、
-  `sanity-*`、`intent-preservation`、`npc-actions` 的引用。
-- 下一步优先级按两个方向当前问题：叙事=运行时回合/跨回合/带名字正文；语义=伤情/危险、
-  自主决策、人格/理智。
+- 语义侧 S48/S49/S50 已采用 decision-grid / psyche-transition / npc-value；其余
+  `support-hardneg`、`intent-preservation`、`npc-actions` 尚未见引用。
+- 下一步优先级：叙事=运行时回合/跨回合/带名字正文；语义=T56 eventType 接 S49 severity、
+  真实回合条件标注、NPC 负例。

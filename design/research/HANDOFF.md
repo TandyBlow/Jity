@@ -73,6 +73,11 @@ modified. Each item names the code, the evidence, and the acceptance check.
   expression style LoRA works but fabricates facts; T50-only LoRA 0.817 but runtime
   matched pairs 0.505, T46 addition hurts. N91 asks for more runtime turns, cross-turn
   context, and names beyond the first sentence.
+- **S48–S50 adoption**: decision-grid 43k LR 20/25 scenario-held-out and browser
+  `protagonistModel=lr`; T56 MiniRBT update 0.761, gate yes/no in browser; npc-value LR
+  top-1 15/21 and `behaviorRank=lr`. All are opt-in arms; runtime projections are OOD, so
+  the numbers do not prove product quality. T56 eventType + interval probe reaches
+  0.867/0.783, so S49's chance-level severity head is an input-representation gap.
 - **Psyche deltas**: update probe 0.767 vs 0.600. Added 50 negative rows (now 72 zero /
   30 positive / 39 small-neg / 29 large-neg); interval macro-F1 stays 0.43 (LR 0.567 acc,
   GBM 0.483). Negative-bin blind agreement 16/20; exact magnitude remains unreliable.
