@@ -290,3 +290,5 @@ G1 之后新增：
 - R16：离线 2/2、服务器关闭 2/2、两设备分叉 PASSED、跨世界 mistport 2/2+恢复；移动模拟 82.0/83.6 s，60 s 未过。
 - 环境模型端口（2026-11-29，S46）：SettlementOptions.environmentModel 输入结算事实+扫描实体（id/kind/name/appearance），输出外貌/环境文本变更（≤6 条、entity 必须在扫描内、文本 1–60 字、去重）；null/异常回退 EFFECTS 对照并记录。位置仍由位置阶段负责。单测 2 条。
 - NPC 生成端口（2026-11-29，S47）：ActionHandlerOptions.behaviorGenerator 输入 actor 场景/任务/知识/历史，输出有序提案；target/object/location id 必须解析，文本过 checkActionText，最多 6 条；首条合法提案执行，无合法提案回退模板并记录；程序打分器只在回退臂。单测 2 条。
+- 理智探针补充（2026-11-29，S44）：加入回合行动文本后 MAE 6.18（人格+任务 5.92、零基线 6.85）、符号 0.667 持平；T22 教师提示无结算事实，该批标签不能训练事实→理智模型，改用 T56 psyche-transition。`report-with-input.json`。
+- 主角决策模型（2026-11-29，S48）：数据 Agent 决策网格 120 行（24 场景 × 5 条件，助手标注，场景分组 95/25）；char 1–3 gram TF-IDF + 多项逻辑回归 43,150 参数；留出 25 行 acc 0.800 / macro-F1 0.793（多数类 0.20），TS 打分与 Python 25/25 一致。浏览器臂 `?protagonistModel=lr`：模型决定 hesitate、`source=model`、提示行与正文一致；1 回合 COMPLETED、0 失败。真实状态投影分布外、margin 小，只作链路证据。证据 `smoke-decision-lr-20261129.json`；S48。

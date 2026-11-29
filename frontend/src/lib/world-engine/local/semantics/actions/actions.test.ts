@@ -237,6 +237,45 @@ describe('action: autonomous, named and failed judgement', () => {
     codecAccepts(result);
   });
 
+  it('lets the decision model answer the autonomy arm (S48)', async () => {
+    const state = buildTestWorld();
+    const engine = new ScriptedEngine([]);
+    const seen: import('../../micro/protagonist').ProtagonistDecisionInput[] = [];
+    const handlers = createActionHandlers({
+      engine,
+      options: {
+        protagonistAutonomy: true,
+        protagonistDecisionModel: (input) => {
+          seen.push(input);
+          return { decision: 'refuse', reason: '' };
+        },
+      },
+    });
+    const result = await handlers.action('hero', actInput(state, 'hero', '我直接冲进书房。'));
+    expect(seen).toHaveLength(1);
+    expect(seen[0].text).toBe('我直接冲进书房。');
+    expect(seen[0].personality.length).toBeGreaterThan(0);
+    expect(seen[0].sanity).toBe(state.characters.hero.sanity);
+    expect(result.value).toEqual({ kind: 'skip' });
+    expect(result.issues.some((issue) => issue.message.includes('主角自主决定：refuse'))).toBe(true);
+    expect(engine.prompts).toHaveLength(0);
+  });
+
+  it('falls back to the program arm when the decision model cannot realize an adjust', async () => {
+    const state = buildTestWorld();
+    const handlers = createActionHandlers({
+      engine: new ScriptedEngine([]),
+      options: {
+        protagonistAutonomy: true,
+        protagonistDecisionModel: () => ({ decision: 'adjust', reason: '先看看' }),
+      },
+    });
+    const result = await handlers.action('hero', actInput(state, 'hero', '我直接冲进书房。'));
+    // adjust without a realized action is rejected; the control arm hesitates.
+    expect(result.value).toEqual({ kind: 'skip' });
+    expect(result.issues.some((issue) => issue.message.includes('主角自主决定：hesitate'))).toBe(true);
+  });
+
   it('never lets the model write the protagonist after the command was consumed', async () => {
     const state = buildTestWorld();
     const engine = new ScriptedEngine(['{"kind":"act","text":"路明非顺着箱盖的缝隙又顶了一下。"}']);

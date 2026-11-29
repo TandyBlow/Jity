@@ -174,6 +174,9 @@ export interface ActionHandlerOptions {
   /** S31c: force one situation flag so the same input can be replayed across
    * gear / injured ally / known danger / motive conditions. */
   protagonistConditions?: import('../../micro/protagonist').ProtagonistConditions;
+  /** S48 experiment port: model decision for the autonomy arm. Validated
+   * answers replace the regex arm; null/invalid falls back and is recorded. */
+  protagonistDecisionModel?: import('../../micro/protagonist').ProtagonistDecisionModel;
   /** S32: hand the verdict to the narration snapshot (read-only material). */
   onProtagonistDecision?: (verdict: import('../../micro/protagonist').ProtagonistVerdict) => void;
   /** S47 experiment port: model-generated NPC action proposals, in model order.

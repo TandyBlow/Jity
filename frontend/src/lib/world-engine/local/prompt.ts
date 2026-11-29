@@ -221,7 +221,7 @@ export function instructNarrationInput(before: WorldState | null, delta: { timeA
   // S32: the semantic decision is read-only material; the writer may show the
   // hesitation but must not turn a skip into a settled action.
   if (decision) {
-    sentences.push(`主角本回合的决定：${decision.decision}（${decision.reason}）`
+    sentences.push(`主角本回合的决定：${decision.decision}${decision.reason ? `（${decision.reason}）` : ''}`
       + `${decision.text ? `；实际动作：${decision.text}` : '；本回合没有行动'}`
       + `${decision.preservesIntent === false ? '；改变了行动意图' : ''}。`);
   }

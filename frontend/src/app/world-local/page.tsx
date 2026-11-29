@@ -24,6 +24,7 @@ import { createMicroTaskVerifier } from '@/lib/world-engine/local/micro/task-pro
 import { createMicroTaskProposer, type TaskLedgerSnapshot } from '@/lib/world-engine/local/micro/task-proposer';
 import { createMicroGoalTasks, type GoalTaskLedgerSnapshot } from '@/lib/world-engine/local/micro/goal-verifier';
 import { createProgramSubtasks } from '@/lib/world-engine/local/micro/subtasks';
+import { loadDecisionModel } from '@/lib/world-engine/local/micro/decision-model';
 import { LocalGameSession, type LocalGameSnapshot } from '@/lib/world-engine/local/session';
 import { openLocalProgressStore, migrateLegacySnapshot, type LocalProgressStore } from '@/lib/world-engine/local/persistence';
 import { SessionLeaseHeldError } from '@/lib/world-engine/local/persistence/types';
@@ -666,6 +667,8 @@ export default function WorldLocalPage() {
   // Experimental protagonist autonomy: player input is an intent, not a command.
   const [protagonistAutonomy] = useState(() => typeof window !== 'undefined'
     && new URLSearchParams(window.location.search).get('protagonist') === 'autonomy');
+  const [protagonistModel] = useState(() => typeof window !== 'undefined'
+    && new URLSearchParams(window.location.search).get('protagonistModel') === 'lr');
   const [protagonistPersonalityOverride] = useState(() => (typeof window === 'undefined' ? undefined
     : new URLSearchParams(window.location.search).get('protagonistPersonality') ?? undefined));
   const [protagonistSanityOverride] = useState(() => {
@@ -1155,6 +1158,9 @@ export default function WorldLocalPage() {
           }
           : undefined;
         const useModelPorts = microEnabled && semanticArm !== 'rules';
+        const protagonistDecisionModel = protagonistAutonomy && protagonistModel
+          ? await loadDecisionModel('/micro/decision-grid-lr.json') ?? undefined
+          : undefined;
         const microUpdates = useModelPorts
           ? createMicroUpdates({ onStats: (record) => recordMicro('updates', record) })
           : undefined;
@@ -1199,6 +1205,7 @@ export default function WorldLocalPage() {
             armInfo.action = actionSpace ? 'space' : (actionTemplateOnly || microOnly ? 'template' : 'llm');
             armInfo.exploreEpsilon = exploreEpsilon ?? null;
             armInfo.protagonist = protagonistAutonomy ? 'autonomy' : 'direct';
+            armInfo.protagonistModel = protagonistDecisionModel ? 'decision-grid-lr' : (protagonistModel ? 'decision-grid-lr-unavailable' : null);
             armInfo.protagonistPersonality = protagonistPersonalityOverride ?? null;
             armInfo.protagonistSanity = protagonistSanityOverride ?? null;
             armInfo.protagonistConditions = protagonistConditions ?? null;
@@ -1247,6 +1254,7 @@ export default function WorldLocalPage() {
           ...(exploreEpsilon !== undefined ? { exploreEpsilon } : {}),
           ...(protagonistAutonomy ? {
             protagonistAutonomy: true,
+            ...(protagonistDecisionModel ? { protagonistDecisionModel } : {}),
             ...(protagonistPersonalityOverride ? { protagonistPersonalityOverride } : {}),
             ...(protagonistSanityOverride !== undefined ? { protagonistSanityOverride } : {}),
             ...(protagonistConditions ? { protagonistConditions } : {}),

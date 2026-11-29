@@ -97,6 +97,9 @@ export interface GameModelOptions {
    * hesitate on or refuse. Default off keeps the frozen-command control arm. */
   protagonistAutonomy?: boolean;
   protagonistPersonalityOverride?: string;
+  /** S48 experiment port: model protagonist decision; absent keeps the regex
+   * arm as the control. */
+  protagonistDecisionModel?: import('./micro/protagonist').ProtagonistDecisionModel;
   protagonistSanityOverride?: number;
   protagonistConditions?: import('./micro/protagonist').ProtagonistConditions;
   /** Evaluation arm (S05): action/targets never fall back to the LLM. */
@@ -345,6 +348,7 @@ export class LocalGameModel implements WorldModelPort {
       exploreEpsilon: this.options.exploreEpsilon,
       exploreRandom: this.options.exploreRandom,
       protagonistAutonomy: this.options.protagonistAutonomy,
+      protagonistDecisionModel: this.options.protagonistDecisionModel,
       protagonistPersonalityOverride: this.options.protagonistPersonalityOverride,
       protagonistSanityOverride: this.options.protagonistSanityOverride,
       protagonistConditions: this.options.protagonistConditions,

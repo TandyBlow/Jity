@@ -37,7 +37,8 @@ import { judgeContext } from '../../micro/judges';
 import { resolveRuleTargets } from '../../micro/targets';
 import { structuredActionCandidates } from '../../micro/action-space';
 import { rankStructuredActions } from '../../micro/action-policy';
-import { decideProtagonistAction } from '../../micro/protagonist';
+import { decideProtagonistAction, buildProtagonistDecisionInput, readProtagonistVerdict } from '../../micro/protagonist';
+import type { ProtagonistVerdict } from '../../micro/protagonist';
 import { readActionStructure } from '../../micro/action-parse';
 import { checkActionText, checkReactionText, checkTargets, type CheckOptions } from './checks';
 import { longestSharedSpan } from './text';
@@ -56,6 +57,29 @@ export { buildScene, findMentions, nameTable, positionLabel, roomChain, sceneMen
 export { actionPrompt, reactionPrompt, targetsPrompt } from './prompts';
 
 const DEFAULT_TOKENS: Record<ActionTask, number> = { action: 96, targets: 96, reaction: 128 };
+
+/** S48: the autonomy decision comes from the model port when it answers
+ * validly; the regex arm is the recorded control and the fallback. */
+async function decideProtagonist(input: {
+  text: string; scene: ActionScene; state: WorldState; options: ActionHandlerOptions;
+}): Promise<ProtagonistVerdict & { source: 'model' | 'program' }> {
+  const { text, scene, state, options } = input;
+  if (options.protagonistDecisionModel) {
+    try {
+      const answer = await options.protagonistDecisionModel(
+        buildProtagonistDecisionInput({ text, scene, conditions: options.protagonistConditions }));
+      const verdict = readProtagonistVerdict(answer);
+      if (verdict) return { ...verdict, source: 'model' };
+    } catch {
+      // fall through to the program control
+    }
+    console.info('[world-local protagonist] source=program fallback model');
+  }
+  return {
+    ...decideProtagonistAction({ text, scene, state, conditions: options.protagonistConditions }),
+    source: 'program',
+  };
+}
 
 const TARGETS_SCHEMA = {
   type: 'object', additionalProperties: false, required: ['targets'],
@@ -278,13 +302,13 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
             },
           }
           : scene;
-        const verdict = decideProtagonistAction({ text: call.inputText, scene: decisionScene, state: call.state, conditions: options.protagonistConditions });
+        const verdict = await decideProtagonist({ text: call.inputText, scene: decisionScene, state: call.state, options });
         options.onProtagonistDecision?.(verdict);
-        console.info(`[world-local protagonist] decision=${verdict.decision} reason=${verdict.reason}`
+        console.info(`[world-local protagonist] source=${verdict.source} decision=${verdict.decision} reason=${verdict.reason}`
           + `${verdict.preservesIntent === undefined ? '' : ` preservesIntent=${verdict.preservesIntent}`}`);
         issues.push({
           code: 'protagonist_autonomy', severity: 'info',
-          message: `主角自主决定：${verdict.decision}（${verdict.reason}）`
+          message: `主角自主决定：${verdict.decision}${verdict.reason ? `（${verdict.reason}）` : ''}`
             + `${verdict.preservesIntent === false ? '；意图被转向' : ''}`,
         });
         if (verdict.decision === 'adjust' && verdict.text) {

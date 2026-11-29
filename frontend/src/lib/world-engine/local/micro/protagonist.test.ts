@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildTestWorld } from '../semantics/actions/fixtures';
 import { buildScene } from '../semantics/actions';
-import { decideProtagonistAction } from './protagonist';
+import { decideProtagonistAction, buildProtagonistDecisionInput, readProtagonistVerdict } from './protagonist';
 
 function sceneWith(personality: string, sanity: number, events: string[] = []) {
   const world = buildTestWorld();
@@ -102,5 +102,34 @@ describe('protagonist autonomy (experimental)', () => {
     const impulsive = sceneWith('急躁', 60);
     expect(inputs.map((text) => decideProtagonistAction({ text, scene: impulsive.scene, state: impulsive.world }).decision))
       .toEqual(['accept', 'accept', 'accept', 'accept']);
+  });
+});
+
+describe('protagonist decision model port (S48)', () => {
+  it('projects committed scene data and experiment flags into the model input', () => {
+    const { scene } = sceneWith('谨慎', 55, ['诺诺的短枪贴着黄线']);
+    const input = buildProtagonistDecisionInput({
+      text: '我直接冲进庭院', scene,
+      conditions: { gear: true, dangerKnown: true, prove: true },
+    });
+    expect(input.text).toBe('我直接冲进庭院');
+    expect(input.personality).toContain('谨慎');
+    expect(input.sanity).toBe(55);
+    expect(input.tasks).toContain(scene.actor.tasks.find((task) => task.status === 'pending')?.goal);
+    expect(input.knowledge).toContain('诺诺的短枪贴着黄线');
+    expect(input.knowledge).toContain('护具已经穿戴好');
+    expect(input.knowledge).toContain('知道那边正在交火');
+    expect(input.knowledge).toContain('急着证明自己的能力');
+    expect(input.experience).toEqual([]);
+  });
+
+  it('accepts a valid model verdict and rejects unrealizable or unknown ones', () => {
+    expect(readProtagonistVerdict({ decision: 'accept', reason: '' })?.decision).toBe('accept');
+    expect(readProtagonistVerdict({ decision: 'hesitate', preservesIntent: false })?.reason).toBe('');
+    expect(readProtagonistVerdict({ decision: 'adjust', reason: '先看看' })).toBeNull();
+    expect(readProtagonistVerdict({ decision: 'adjust', text: '先检查门锁，再按你说的做' })?.text).toBe('先检查门锁，再按你说的做');
+    expect(readProtagonistVerdict({ decision: 'charge' })).toBeNull();
+    expect(readProtagonistVerdict({ decision: 'accept', preservesIntent: 'yes' })).toBeNull();
+    expect(readProtagonistVerdict(null)).toBeNull();
   });
 });

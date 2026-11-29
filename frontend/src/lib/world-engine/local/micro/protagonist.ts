@@ -7,6 +7,8 @@ import { matchLocation } from '../semantics/settlement/fact-destinations';
 
 export type ProtagonistDecision = 'accept' | 'adjust' | 'hesitate' | 'refuse' | 'delay';
 
+export const PROTAGONIST_DECISIONS: ProtagonistDecision[] = ['accept', 'adjust', 'hesitate', 'refuse', 'delay'];
+
 export interface ProtagonistVerdict {
   decision: ProtagonistDecision;
   reason: string;
@@ -15,6 +17,23 @@ export interface ProtagonistVerdict {
    * A condition-driven redirect (rescue/detour) explicitly reports false. */
   preservesIntent?: boolean;
 }
+
+/** S48: what the decision model reads. The fields mirror the data Agent's
+ * condition grid (personality/sanity/tasks/knowledge/experience); the text
+ * projection is the model wrapper's job, not a rule's. */
+export interface ProtagonistDecisionInput {
+  text: string;
+  personality: string[];
+  sanity: number;
+  tasks: string[];
+  knowledge: string[];
+  experience: string[];
+}
+
+/** A model may answer, or return null to abstain; invalid answers fall back to
+ * the program control arm. */
+export type ProtagonistDecisionModel = (input: ProtagonistDecisionInput) =>
+  ProtagonistVerdict | null | Promise<ProtagonistVerdict | null>;
 
 /** Experimental arms may force one condition on the page so the same input can
  * be replayed across situations (S31c). Absent means "infer from the scene". */
@@ -53,9 +72,53 @@ function appraise(text: string, scene: ActionScene, state: WorldState, forced: P
   return { gear, ready, injured, dangerKnown, prove, taskServes };
 }
 
+/** S48: project committed scene data plus experiment flags into the fields the
+ * decision model was trained on. Flag-to-fact wording is input representation,
+ * not a judgment; absent flags stay out rather than being inferred from prose. */
+export function buildProtagonistDecisionInput(input: {
+  text: string; scene: ActionScene; conditions?: ProtagonistConditions;
+}): ProtagonistDecisionInput {
+  const { text, scene, conditions } = input;
+  const gear = conditions?.gear ?? scene.actor.held.some((held) => GEAR.test(held.name));
+  const facts: string[] = [];
+  if (gear) facts.push('护具已经穿戴好');
+  if (conditions?.ready) facts.push('已经做好行动准备');
+  if (conditions?.injured) facts.push('有同伴受伤倒地');
+  if (conditions?.dangerKnown) facts.push('知道那边正在交火');
+  if (conditions?.prove) facts.push('急着证明自己的能力');
+  return {
+    text,
+    personality: scene.actor.personality.filter(Boolean),
+    sanity: scene.actor.sanity,
+    tasks: scene.actor.tasks.filter((task) => task.status === 'pending').map((task) => task.goal),
+    knowledge: [...scene.recentEvents.slice(-3), ...facts],
+    experience: [],
+  };
+}
+
+/** Model answers cross the same boundary as any other port answer: unknown
+ * decisions, a missing adjust realization or a non-string reason are rejected
+ * and the caller falls back to the program arm. */
+export function readProtagonistVerdict(value: unknown): ProtagonistVerdict | null {
+  if (!value || typeof value !== 'object') return null;
+  const record = value as Record<string, unknown>;
+  const decision = record.decision;
+  if (typeof decision !== 'string' || !PROTAGONIST_DECISIONS.includes(decision as ProtagonistDecision)) return null;
+  const text = typeof record.text === 'string' ? record.text.trim() : undefined;
+  if (decision === 'adjust' && !text) return null;
+  if (record.text !== undefined && typeof record.text !== 'string') return null;
+  if (record.preservesIntent !== undefined && typeof record.preservesIntent !== 'boolean') return null;
+  const reason = typeof record.reason === 'string' ? record.reason.trim().slice(0, 60) : '';
+  return {
+    decision: decision as ProtagonistDecision,
+    reason,
+    ...(text ? { text } : {}),
+    ...(record.preservesIntent === undefined ? {} : { preservesIntent: record.preservesIntent as boolean }),
+  };
+}
+
 export function decideProtagonistAction(input: { text: string; scene: ActionScene; state: WorldState; conditions?: ProtagonistConditions }): ProtagonistVerdict {
-  const { text, scene, state, conditions } = input;
-  const personality = scene.actor.personality.join('，');
+  const { text, scene, state, conditions } = input;  const personality = scene.actor.personality.join('，');
   const sanity = scene.actor.sanity;
   const risky = RISK.test(text);
   const highRisk = HIGH_RISK.test(text);

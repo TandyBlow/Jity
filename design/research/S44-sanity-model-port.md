@@ -17,6 +17,10 @@
 
 33 行、缺事实原文，只能说明「人格+任务对教师变化有一点信号、程序零基线更差」，不能当模型可用；必须补带事实的独立样本。
 
+**加入回合行动文本后（2026-11-29）.** 同一批 33 行，把 `sanity-recalc/events.jsonl` 的 `input`（玩家行动）拼进特征，其余不变：MAE 6.18（人格+任务 5.92，零基线 6.85）、符号 0.667（持平）、相关 0.533（5.92 版 0.535）。行动文本没有带来增益。原因是 T22 教师提示本身只含人格变化、当前理智和行动，**没有结算事实**；这批标签不能训练「事实→理智」的模型。下一步改用数据 Agent 的 T56 `psyche-transition`（170 行，助手标注：update 0.767 vs 多数类 0.600，幅度仍不可学），先把输入投影改成「基线人格/理智 + 事件」。
+
+**Artifacts（补充）.** `artifacts/goal/sanity-model/{train_with_input.py,report-with-input.json}`。
+
 ## 模型端口
 
 - `SettlementOptions.sanityModel?: (input: {currentSanity, personality, facts: string[]}) => {delta, reason?} | null`。
