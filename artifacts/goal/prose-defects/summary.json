@@ -1,0 +1,15 @@
+{
+ "rows": 714,
+ "valid": 114,
+ "defects": 600,
+ "dropped": 68,
+ "byType": {
+  "result_missing": 55,
+  "wrong_actor": 109,
+  "invented_name": 112,
+  "invented_number": 113,
+  "contradiction": 48,
+  "low_grounding": 114,
+  "metadata": 49
+ }
+}

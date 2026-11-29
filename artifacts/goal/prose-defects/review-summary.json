@@ -1,0 +1,30 @@
+{
+ "controlled": {
+  "rows": 714,
+  "accept": 114,
+  "reject": 600,
+  "hardNegatives": 164,
+  "types": {
+   "未结算动作": 55,
+   "归属错": 109,
+   "新增事实": 225,
+   "结果矛盾": 48,
+   "元数据": 49,
+   "无依据复述": 114
+  },
+  "rejectWithoutViolatedId": 388
+ },
+ "real": {
+  "rows": 112,
+  "accept": 60,
+  "reject": 52,
+  "hardNegatives": 0,
+  "types": {
+   "长度不合格": 42,
+   "未结算动作": 35,
+   "无依据复述": 16,
+   "新增事实": 2
+  },
+  "rejectWithoutViolatedId": 17
+ }
+}

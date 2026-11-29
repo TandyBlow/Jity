@@ -1,0 +1,41 @@
+{
+ "rows": 112,
+ "ok": 60,
+ "defect": 52,
+ "byArm": {
+  "A2": {
+   "rows": 16,
+   "ok": 0
+  },
+  "A": {
+   "rows": 16,
+   "ok": 0
+  },
+  "B": {
+   "rows": 16,
+   "ok": 13
+  },
+  "S1": {
+   "rows": 16,
+   "ok": 15
+  },
+  "C": {
+   "rows": 16,
+   "ok": 16
+  },
+  "H": {
+   "rows": 16,
+   "ok": 12
+  },
+  "M": {
+   "rows": 16,
+   "ok": 4
+  }
+ },
+ "byLabel": {
+  "length": 42,
+  "result_unbound": 35,
+  "low_grounding_sentence": 16,
+  "invented_number": 2
+ }
+}

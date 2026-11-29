@@ -1,0 +1,24 @@
+{
+ "rows": 714,
+ "points": 114,
+ "mismatches": 0,
+ "byType": {
+  "contradiction/defect": 48,
+  "invented_name/defect": 112,
+  "invented_number/defect": 113,
+  "low_grounding/defect": 114,
+  "metadata/defect": 49,
+  "result_missing/defect": 55,
+  "valid/ok": 114,
+  "wrong_actor/defect": 109
+ },
+ "bySource": {
+  "me-teacher/defect": 221,
+  "me-teacher/ok": 45,
+  "narration-teacher/defect": 379,
+  "narration-teacher/ok": 69
+ },
+ "minChars": 60,
+ "maxChars": 186,
+ "bad": []
+}
