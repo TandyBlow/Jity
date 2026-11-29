@@ -135,7 +135,7 @@ Artifacts     evidence files, manifests, commits
 | N53 | Paragraph demo with oracle grouping: 0.915-0.930 paragraph similarity; long-clause decode loops remain | done |
 | N54 | End-to-end with predicted grouping: 0.730 mean paragraph similarity; three style candidates await the user anchor | done |
 | N55 | Focus-first rule pipeline: turn type + retrieval + introduced-set cuts facts to 2-4 per turn and stops repeats | done |
-| N56 | Revised continuous samples (no input restatement, facts fixed) + 27-turn dataset with known/new/literary layers across two worlds; selector gaps: observe recall, unseeded introduced-set, contradictory intent | done |
+| N56 | Revised continuous samples (no input restatement, facts fixed) + 32-turn dataset with known/new/literary layers across two worlds; selector gaps: observe recall, unseeded introduced-set, contradictory intent | done |
 | N57 | World-2 focus sample: old references list the visible state, focus version keeps the action object; settled dialogue rendered as direct speech | done |
 | N58 | Lighthouse five-turn demo: automatic NPC turn, failure as experience, partial success, shouted dialogue, cross-turn lamp motif | done |
 | N59 | Expression boundary by player impact (not description category) + proposal/validate protocol for model-invented details | done |
@@ -155,6 +155,7 @@ Artifacts     evidence files, manifests, commits
 | N73 | Insertion threshold 0.3 vs 0.5 changes nothing (0.493 vs 0.494); connective capacity, not threshold, is the limit | done |
 | N74 | Readability diagnostic: 1.67 semicolons vs 0.11 in gold, 35 vs 60 chars; gap is boundary choice and connectives, not clause length | done |
 | N75 | Programmatic boundary rewrite: semicolons 1.67 to 0 and similarity 0.475 to 0.497 at zero parameters | done |
+| N76 | Twenty-turn middle excerpt: five short/no-action turns added; s10/s12/s14 skipped on fixture contradictions | done |
 | T02 | Cross-world transfer: grouping AUC 0.56-0.65, projection covers 4/37 clauses, two references disagree on 27% of merges | done |
 | T01 | Entity-renaming probe: env head name-robust (0.955/0.962, 1.9% flips); info flips 3.4-11.5%; renaming augmentation loses to a same-size duplication control | done |
 | T03 | Action goal-copy audit: 61/124 accepted NPC actions copy >=8 goal chars; the current guard passes 17 of them (5 unique) | done |

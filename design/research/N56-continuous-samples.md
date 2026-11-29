@@ -52,10 +52,10 @@
 - 再看 A 段 s08：“说”被判成询问，位移句“从西侧服务巷走到了西回廊”因此没进检索；
   类型判定要看向动作对象，不能只看一个动词。
 
-**数据集.** `focus-annotation.json`：五段二十七回合（A 段八、B 段三、E 段八、C 段三、
-D 段五；E 为完整八场景会话，见 N64/N65；C/D 为世界 2，见 N57/N58）。每回合 action /
-type / focus / facts（句级）/ retrieved（N55 检索）/ skipped / prose / known / new /
-literary / omitted / introduced。
+**数据集.** `focus-annotation.json`：六段三十二回合（A 段八、B 段三、F 段五、E 段八、
+C 段三、D 段五；F 为二十回合中段选段，见 N76；E 为完整八场景会话，见 N64/N65；C/D 为
+世界 2，见 N57/N58）。每回合 action / type / focus / facts（句级）/ retrieved（N55
+检索）/ skipped / prose / known / new / literary / omitted / introduced。
 
 - 生成模型条件 = `new`（新增事实）+ 必要的 `known` 上下文；`literary` 是允许的表达，
   不是事实。

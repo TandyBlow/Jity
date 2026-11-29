@@ -44,6 +44,8 @@ def main():
     folds = {s: json.load(open(HERE / f'hpc-focus-facts-{s}.json', encoding='utf8')) for s in 'ABECD'}
     rows = []
     for session in data['sessions']:
+        if session['session'] not in folds:
+            continue
         for turn in session['turns']:
             pred = ''
             for run in folds[session['session']]['runs']:

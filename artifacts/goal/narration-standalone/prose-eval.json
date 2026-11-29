@@ -78,6 +78,36 @@
    "oldInputRecall": 0.425
   },
   {
+   "session": "F",
+   "id": "s09-confront",
+   "inputRecall": 0.2,
+   "newCoverage": 0.602
+  },
+  {
+   "session": "F",
+   "id": "s11-task-ask",
+   "inputRecall": 0.0,
+   "newCoverage": 0.667
+  },
+  {
+   "session": "F",
+   "id": "s13-already-acted",
+   "inputRecall": 0.1,
+   "newCoverage": 0.438
+  },
+  {
+   "session": "F",
+   "id": "s15-handback",
+   "inputRecall": 0.4,
+   "newCoverage": 0.333
+  },
+  {
+   "session": "F",
+   "id": "s16-time-check",
+   "inputRecall": 0.111,
+   "newCoverage": 0.4
+  },
+  {
    "session": "E",
    "id": "sc01-dialogue-nono-neutrality",
    "inputRecall": 0.022,

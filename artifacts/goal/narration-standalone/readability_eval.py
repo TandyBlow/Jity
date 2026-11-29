@@ -34,6 +34,8 @@ def main():
     folds = {s: load(f'hpc-focus-facts-{s}.json') for s in 'ABECD'}
     rows = []
     for session in data['sessions']:
+        if session['session'] not in folds:
+            continue
         for turn in session['turns']:
             pred = pred_for(folds[session['session']], turn['id'])
             rows.append({'id': turn['id'], 'session': session['session'],
