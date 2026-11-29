@@ -45,6 +45,10 @@ ENTRIES = [
      'test-only', '12 hand claims/facts; lexical rule 1.0'),
     ('env-partial-seed', 'artifacts/goal/partial-state/seed.jsonl', 'semantic', 'mistport',
      'seed-train/test', '16 program-constructed env rows (6 partial); model eval pending'),
+    ('real-actions-clean', 'artifacts/goal/action-realization/real-actions-clean.jsonl', 'semantic', 'dragon',
+     'eval/training-view', '251 clean unique real NPC actions (8,946 rows, 97.1% duplicate)'),
+    ('real-actions-structured', 'artifacts/goal/action-realization/real-actions-structured.jsonl', 'semantic', 'dragon',
+     'training-view', '166 of the clean actions with structured.category'),
 ]
 
 

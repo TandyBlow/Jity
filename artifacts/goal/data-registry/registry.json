@@ -186,6 +186,28 @@
    "bytes": 5926,
    "sha256": "8cf3228ebfa060a0286e8c137e9e68817d5465eacf030f1b21a70e4446718b04",
    "note": "16 program-constructed env rows (6 partial); model eval pending"
+  },
+  {
+   "name": "real-actions-clean",
+   "path": "artifacts/goal/action-realization/real-actions-clean.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "eval/training-view",
+   "rows": 251,
+   "bytes": 95303,
+   "sha256": "8153cebaab53a2640a4bf31e60cea0fb972ed7cc3fe34d409e2ac0418a02fc0d",
+   "note": "251 clean unique real NPC actions (8,946 rows, 97.1% duplicate)"
+  },
+  {
+   "name": "real-actions-structured",
+   "path": "artifacts/goal/action-realization/real-actions-structured.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "training-view",
+   "rows": 166,
+   "bytes": 64012,
+   "sha256": "8b6784dacab6162c94e556ec9938761a7d9d2ff3b2f97f8f56584f933b147a10",
+   "note": "166 of the clean actions with structured.category"
   }
  ],
  "checks": [

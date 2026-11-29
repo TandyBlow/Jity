@@ -9,7 +9,7 @@ cd D:/others/Jity
 PYTHONUTF8=1 python -X utf8 artifacts/goal/data-registry/registry.py
 ```
 
-## Datasets (17)
+## Datasets (19)
 
 | name | rows | role | world |
 | --- | --- | --- | --- |
@@ -30,6 +30,8 @@ PYTHONUTF8=1 python -X utf8 artifacts/goal/data-registry/registry.py
 | support-pairs | 105 | training view (matched claim/facts pairs: 54 info, 51 env) | dragon |
 | support-mistport-test | 12 | **test-only**; lexical rule 1.0 | mistport |
 | env-partial-seed | 16 | seed train/test; 6 partial, 4 success, 6 absent | mistport |
+| real-actions-clean | 251 | eval/training view; 8,946 rows deduped to 258 unique | dragon |
+| real-actions-structured | 166 | training view; clean actions with a category | dragon |
 
 `registry.json` carries the sha256 and byte size for each file.
 `scenario-tags.json` maps each semantic test scenario to the narration points

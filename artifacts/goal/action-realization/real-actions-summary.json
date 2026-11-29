@@ -1,0 +1,133 @@
+{
+ "evidenceFiles": 186,
+ "actionRows": 8946,
+ "uniqueActions": 258,
+ "duplicateRatio": 0.9712,
+ "perActor": {
+  "nono": {
+   "rows": 908,
+   "unique": 37
+  },
+  "qin": {
+   "rows": 807,
+   "unique": 9
+  },
+  "tang": {
+   "rows": 795,
+   "unique": 38
+  },
+  "fingel": {
+   "rows": 776,
+   "unique": 33
+  },
+  "manstein": {
+   "rows": 656,
+   "unique": 12
+  },
+  "su": {
+   "rows": 649,
+   "unique": 27
+  },
+  "shen": {
+   "rows": 646,
+   "unique": 17
+  },
+  "tomiyama": {
+   "rows": 646,
+   "unique": 18
+  },
+  "doctor": {
+   "rows": 644,
+   "unique": 18
+  },
+  "zhou": {
+   "rows": 642,
+   "unique": 10
+  }
+ },
+ "perFileUniqueMedian": 3,
+ "topRepeated": [
+  [
+   "诺诺走向服务巷。",
+   839
+  ],
+  [
+   "林亦舟在西回廊的第三根柱子旁，向能听见的人说明是实际扭伤，不是弗里嘉弹造成的暂时失能。",
+   612
+  ],
+  [
+   "富山雅史把红色识别带递给沈澄。",
+   598
+  ],
+  [
+   "周映查看中立白旗。",
+   580
+  ],
+  [
+   "曼施坦因查看旗台状态面板。",
+   571
+  ],
+  [
+   "楚子航守住顶层。",
+   570
+  ],
+  [
+   "沈澄查看休息区饮水杯。",
+   503
+  ],
+  [
+   "苏茜拿起演习长枪。",
+   491
+  ],
+  [
+   "秦越向芬格尔求助。",
+   469
+  ],
+  [
+   "唐骁拿起南端石花槽。",
+   453
+  ]
+ ],
+ "goalCopy8": 1,
+ "startsLet": 21,
+ "firstPerson": 0,
+ "clean": 251,
+ "structured": 166,
+ "cleanCategories": {
+  "wait": 4,
+  "guard": 21,
+  "observe": 80,
+  "communicate": 9,
+  "move": 12,
+  "other": 26,
+  "use": 8,
+  "assist": 6,
+  "null": 85
+ },
+ "allCategories": {
+  "wait": 4,
+  "guard": 21,
+  "observe": 81,
+  "communicate": 10,
+  "move": 15,
+  "other": 26,
+  "use": 8,
+  "assist": 6,
+  "null": 87
+ },
+ "cleanExamples": [
+  "凯撒留在红方集结点等待。",
+  "楚子航守住顶层。",
+  "顾岚查看医护空床。",
+  "芬格尔在器材棚内检查了相机备用电池和相关配件，准备拍摄有辨识度的争旗场面",
+  "林亦舟在西回廊的第三根柱子旁，向能听见的人说明是实际扭伤，不是弗里嘉弹造成的暂时失能。",
+  "曼施坦因查看旗台状态面板。",
+  "诺诺走向服务巷。",
+  "秦越向芬格尔求助。",
+  "沈澄查看休息区饮水杯。",
+  "苏茜拿起演习长枪。"
+ ],
+ "rejectedExamples": [
+  "向路明非询问当前红蓝两方局势和自己是否可以保持中立"
+ ]
+}

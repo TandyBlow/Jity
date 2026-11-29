@@ -20,5 +20,6 @@ Date: 2026-11-29.
 | Data registry and isolation audit | done | T06: 14 datasets with hashes; semantic test 0/8 in training; 6/8 test scenarios also used by narration; add the registry check to the training gate. |
 | Shared cross-task scenario tags | tagged, policy proposed | `scenario-tags.json`: 8/8 semantic test scenarios have narration inputs, 6 have narration gold; proposed policy = keep semantic test-only, agents decide. |
 | Action goal-copy audit (baseline NPC actions) | done | T03: 61/124 rows (11/29 unique) copy >=8 goal chars; the current guard passes 17; fix = contiguous span >=8 plus the 5 PASS fixtures. |
-| NPC action text realization (semantic S19, issue 1) | pilot | T04: 13 structures, 39 hand realizations + 31 template texts, 0 guard violations; scale with real scenes and keep the validator. |
+| Real action corpus diversity | done | T12: 8,946 rows -> 258 unique (97.1%), median 3 texts/file; 251 clean / 166 structured; candidate/acceptance is the bottleneck, not run count. |
+| NPC action text realization (semantic S19, issue 1) | pilot + real corpus | T04 hand seed (39 texts); T12 real corpus (251 clean, 166 structured) but only 258 unique from 8,946 rows. Candidate space must change; pair real distribution with hand tail. |
 | Action-scorer value ratings (semantic S19, next step) | blocked (human) | Human 1-5 ratings on real 0.6B NPC actions; needs the user/independent rater. |
