@@ -33,6 +33,12 @@ def main():
         except Exception:
             continue
         for turn in data.get('turns') or []:
+            turn_goals = dict(goals)
+            characters = (((turn.get('snapshotAfterTurn') or {}).get('transport') or {}).get('state') or {})
+            for character in (characters.get('characters') or {}).values():
+                for task in ((character or {}).get('tasks') or {}).values():
+                    if task.get('goal'):
+                        turn_goals[task['id']] = task['goal']
             points = (((turn.get('snapshotAfterTurn') or {}).get('transport') or {}).get('points') or {})
             for point_id, point in points.items():
                 for owner, delta in ((point or {}).get('entityDeltas') or {}).items():
@@ -43,7 +49,7 @@ def main():
                         rows.append({
                             'source': Path(path).name, 'turnId': turn.get('id'), 'pointId': point_id,
                             'ownerId': task.get('ownerId') or owner, 'parentTaskId': task.get('parentTaskId'),
-                            'parentGoal': goals.get(task.get('parentTaskId')),
+                            'parentGoal': turn_goals.get(task.get('parentTaskId')),
                             'goal': goal, 'status': task.get('status'),
                             'actionLike': bool(re.search(r'。$', goal)) or goal.startswith(tuple(names)),
                             'short': len(goal) < 6,

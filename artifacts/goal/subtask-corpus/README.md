@@ -18,7 +18,7 @@ subtask "goals" are action or fact sentences, not goals.
 | --- | --- |
 | rows / unique | 328 / **71** (78.4% duplicate) |
 | owners | caesar 70, fingel 1 |
-| parent goal known / missing | 28 / **43** |
+| parent goal known / missing (turn snapshot) | **71 / 0** |
 | **action-like goals** | **50 / 71 (70.4%)** |
 | short goals | 0 |
 | split | 67 train-run / 4 test-scenario |
@@ -33,8 +33,9 @@ Action-like examples: "路明非没有作出反应", "路明非把胸前护目�
   reject goals that are action/fact sentences (ending `。`, starting with a
   character name, containing result cues), that name the protagonist as actor,
   or whose parent is missing.
-- 21 non-action goals are candidate positives, but 43 missing parents mean they
-  need parent validation before training.
+- 21 non-action goals are candidate positives; parents resolve in the turn
+  snapshot (71/71). The static world table alone would falsely report 43
+  missing because new parent tasks are not in it.
 - Filter `split != 'test-scenario'` (4 rows).
 - Dedup before use; 78.4% duplicate.
 

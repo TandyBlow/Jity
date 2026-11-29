@@ -174,7 +174,7 @@ Artifacts     evidence files, manifests, commits
 | T12 | Real action corpus: 8,946 rows -> 258 unique (97.1% duplicate), median 3 unique per evidence file; 251 clean / 166 structured | done |
 | T13 | Task cross-turn corpus: 130 unique, 122 cross_turn; 16 test-scenario excluded, 114 train-run; verifier yes 85 / no 9 / partial 4 / none 32 | done |
 | T14 | Action-to-target corpus: 1,360 rows -> 113 unique (91.7% dup); model 64/program 46; 19 test-scenario; 5 shared actions agree 5/5 | done |
-| T15 | Added-subtask corpus: 328 rows -> 71 unique (78.4% dup); 50/71 action-like goals (70.4%); 43 parent goals missing; 4 test-scenario | done |
+| T15 | Added-subtask corpus: 328 rows -> 71 unique (78.4% dup); 50/71 action-like goals (70.4%); parents resolve 71/71; 4 test-scenario | done |
 | T16 | Personality corpus: 257 rows -> 29 unique; 6 prompt echoes, 5 knowledge-like, 18 clean; sanity deltas 0; 6 test-scenario | done (partial) |
 | T17 | Sanity audit: 186 files, 14 characters, 1 distinct sanity value each, 0 change events; duty unexercised, no corpus | done (negative) |
 | synthesis 2026-11-29 third lane | T07 positive support contrastive; cross-world T02/T08; T03/T04 data quality; T06 registry; handoffs | done |

@@ -238,8 +238,8 @@
    "world": "dragon",
    "split": "failure/hard-negative",
    "rows": 71,
-   "bytes": 25989,
-   "sha256": "aa92036c236548c6294b7e61ef2a69b2fed2e4ad1ca3289cbd842dd0de97be96",
+   "bytes": 28073,
+   "sha256": "86d88933748961db4c918822cefc938d102cd9779baf673d9d04d20bf435379e",
    "note": "71 unique added subtasks; 50 action-like goals; 4 test-scenario"
   },
   {
