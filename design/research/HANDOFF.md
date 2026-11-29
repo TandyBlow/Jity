@@ -67,8 +67,9 @@ modified. Each item names the code, the evidence, and the acceptance check.
 - **Selection probes**: char bag / structured linear lose to keep-all (turn F1 0.58/0.60
   vs 0.617); gradient boosting over structured+session features reaches unit F1 0.773,
   turn F1 0.741. Labels are learnable; architecture matters.
-- **Psyche deltas**: update probe 0.767 vs 0.600; interval labels acc 0.800 but macro-F1
-  0.438 because negatives are 18/120. Balance negative events next.
+- **Psyche deltas**: update probe 0.767 vs 0.600. Added 50 negative rows (now 72 zero /
+  30 positive / 39 small-neg / 29 large-neg); interval macro-F1 stays 0.43 (LR 0.567 acc,
+  GBM 0.483). Negative-bin blind agreement 16/20; exact magnitude remains unreliable.
 - **Offline tests (2026-11-29)**: `artifacts/goal/permission-isolation/` has 2 purity
   tests passed (adversarial + exception proxies) and the offline world-engine suite
   1396 passed / 17 skipped. Page/IndexedDB and real streaming-model exception still open.

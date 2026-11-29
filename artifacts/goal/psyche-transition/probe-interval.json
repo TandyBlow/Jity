@@ -1,11 +1,11 @@
 {
  "rows": {
-  "train": 60,
+  "train": 110,
   "test": 60
  },
  "distribution": {
-  "neg_small": 9,
-  "neg_large": 9,
+  "neg_small": 39,
+  "neg_large": 29,
   "zero": 72,
   "positive": 30
  },
@@ -14,11 +14,13 @@
   "acc": 0.6
  },
  "model": {
-  "acc": 0.8,
-  "f1macro": 0.438,
+  "acc": 0.567,
+  "f1macro": 0.429,
   "pred": {
-   "zero": 46,
-   "positive": 14
+   "neg_large": 16,
+   "zero": 24,
+   "positive": 9,
+   "neg_small": 11
   }
  }
 }

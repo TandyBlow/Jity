@@ -1,9 +1,9 @@
 {
  "path": "artifacts\\goal\\psyche-transition\\rows.jsonl",
- "rows": 120,
- "ids": 120,
+ "rows": 170,
+ "ids": 170,
  "bySplit": {
-  "train": 60,
+  "train": 110,
   "test": 60
  },
  "problems": [],

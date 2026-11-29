@@ -147,7 +147,7 @@ ENTRIES = [
     ('injury-crossworld-rows', 'artifacts/goal/injury-crossworld/rows.jsonl', 'semantic', 'crossworld-3',
      'test-only; never train', '60 rows, 10 per slice, three new worlds; blind self agreement 0.983'),
     ('psyche-transition-rows', 'artifacts/goal/psyche-transition/rows.jsonl', 'semantic', 'general-zh',
-     'train 60 / test 60 (grouped by character)', '120 rows, 5 slices x24; update yes48/no72; blind update 30/30'),
+     'train 110 / test 60 (grouped by character)', '170 rows: 120 base + 50 negative; update yes98/no72; blind update 30/30; negative bins 16/20'),
     ('env-change-rows', 'artifacts/goal/env-change/rows.jsonl', 'semantic', 'general-zh',
      'train 80 / test 40 (grouped by scene)', '120 rows, 30 scenes x4 proposals; proposal-only probe 0.60 flags wording shortcut'),
     ('env-counterfactual-rows', 'artifacts/goal/env-change/rows-counterfactual.jsonl', 'semantic', 'general-zh',

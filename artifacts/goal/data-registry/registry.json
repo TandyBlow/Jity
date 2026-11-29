@@ -742,11 +742,11 @@
    "path": "artifacts/goal/psyche-transition/rows.jsonl",
    "task": "semantic",
    "world": "general-zh",
-   "split": "train 60 / test 60 (grouped by character)",
-   "rows": 120,
-   "bytes": 57945,
-   "sha256": "f88af830df4dd44a61e3759a94adad0ae61492d76bcb2682272a13d2e7c8bf90",
-   "note": "120 rows, 5 slices x24; update yes48/no72; blind update 30/30"
+   "split": "train 110 / test 60 (grouped by character)",
+   "rows": 170,
+   "bytes": 83790,
+   "sha256": "abf2befc217a91f2aad2d1a4b2d4322072c5a7a8a22b0f8a33ff9d189ecb0f89",
+   "note": "170 rows: 120 base + 50 negative; update yes98/no72; blind update 30/30; negative bins 16/20"
   },
   {
    "name": "env-change-rows",
@@ -993,7 +993,7 @@
   },
   {
    "check": "T56 psyche rows / slices / updates",
-   "result": "120/5/48"
+   "result": "170/5/98"
   },
   {
    "check": "T57 env-change rows / scenes / slices",
