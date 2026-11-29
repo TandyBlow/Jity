@@ -142,6 +142,8 @@ ENTRIES = [
      'test-only; never train', '15 srcs by an author blind to the pipeline; 6/15 facts, 9/15 length, 3/15 joint; permission 5'),
     ('holdout3-mine-rows', 'artifacts/goal/holdout3-mine/mine.jsonl', 'narration', 'mine',
      'test-only; never train', '15 srcs by an author blind to both formats; inline 2/15 accept, structured 5/15; permission 4->0'),
+    ('holdout4-salt-rows', 'artifacts/goal/holdout4-salt/salt.jsonl', 'narration', 'salt',
+     'test-only; never train', '15 srcs (10 multi-actor) by an author blind to both arms; S 10/15 accept, PA 13/15; joint 5 vs 9'),
     ('decision-grid-crossworld-rows', 'artifacts/goal/decision-grid-crossworld/rows.jsonl', 'semantic', 'crossworld-3',
      'test-only; never train', '120 rows, 3 worlds x 8 scenarios x 5 conditions; T49-train transfer input-only 0.20 vs text+condition 0.458'),
     ('decision-condition-tags', 'artifacts/goal/decision-tags/tags.jsonl', 'semantic', 'general-zh',
@@ -396,6 +398,19 @@ def main():
     hm_joint = {arm: sum(1 for j, a in hm_map.items() if a == arm and hm_verdict[j]['verdict'] == 'accept'
                          and 85 <= len(hm_judge[[x['id'] for x in hm_judge].index(j)]['output']) <= 100)
                 for arm in ('inline', 's')}
+    hs_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/holdout4-salt/salt.jsonl',
+                                           encoding='utf8') if l.strip()]
+    hs_judge = [json.loads(l) for l in open(ROOT / 'artifacts/goal/holdout4-salt/judge-H4.jsonl',
+                                            encoding='utf8') if l.strip()]
+    hs_map = {m['jid']: m['arm'] for m in json.load(open(
+        ROOT / 'artifacts/goal/holdout4-salt/judge-H4-map.json', encoding='utf8'))}
+    hs_verdict = {r['id']: r for r in (json.loads(l) for l in open(
+        ROOT / 'artifacts/goal/holdout4-salt/judge-H4-out-a.jsonl', encoding='utf8') if l.strip())}
+    hs_accept = {arm: sum(1 for j, a in hs_map.items() if a == arm and hs_verdict[j]['verdict'] == 'accept')
+                 for arm in ('S', 'PA')}
+    hs_joint = {arm: sum(1 for j, a in hs_map.items() if a == arm and hs_verdict[j]['verdict'] == 'accept'
+                         and 85 <= len(hs_judge[[x['id'] for x in hs_judge].index(j)]['output']) <= 100)
+                for arm in ('S', 'PA')}
     hf_joint = sum(1 for r in hf_asm if r['id'] in hf_accept and 85 <= len(r['text']) <= 100)
     dgc_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/decision-grid-crossworld/rows.jsonl',
                                             encoding='utf8') if l.strip()]
@@ -557,6 +572,8 @@ def main():
          'result': f'{len(hf_rows)}/{len(hf_accept)}/{hf_joint}'},
         {'check': 'T77 mine rows / inline / structured accept, joint',
          'result': f'{len(hm_rows)}/{hm_accept["inline"]}/{hm_accept["s"]}; joint {hm_joint["inline"]}/{hm_joint["s"]}'},
+        {'check': 'T80 salt rows / S / PA accept, joint',
+         'result': f'{len(hs_rows)}/{hs_accept["S"]}/{hs_accept["PA"]}; joint {hs_joint["S"]}/{hs_joint["PA"]}'},
         {'check': 'T68 crossworld decisions / worlds / scenarios / rows',
          'result': f'{len(dgc_rows)}/{len({r["world"] for r in dgc_rows})}/'
                    f'{len({r["scenario"] for r in dgc_rows})}/{len(dgc_rows)}'},

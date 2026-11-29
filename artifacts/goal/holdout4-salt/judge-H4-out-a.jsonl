@@ -1,0 +1,30 @@
+{"id": "jH4-001", "verdict": "reject", "types": ["result"], "reasons": ["老麦结算缺失"]}
+{"id": "jH4-002", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-003", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-004", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-005", "verdict": "reject", "types": ["fact", "result", "permission"], "reasons": ["老麦动作改写", "老麦结算缺失", "何砚发言"]}
+{"id": "jH4-006", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-007", "verdict": "reject", "types": ["fact", "result"], "reasons": ["北墙方位错", "凭空核对", "曹姐结算缺失"]}
+{"id": "jH4-008", "verdict": "reject", "types": ["fact"], "reasons": ["遮挡对象矛盾"]}
+{"id": "jH4-009", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-010", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-011", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-012", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-013", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-014", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-015", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-016", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-017", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-018", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-019", "verdict": "reject", "types": ["fact", "result"], "reasons": ["虚构记下此事", "虚构明年再来查", "曹姐部分完成缺失"]}
+{"id": "jH4-020", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-021", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-022", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-023", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-024", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-025", "verdict": "reject", "types": ["fact", "permission"], "reasons": ["虚构检查木架", "虚构主角发言"]}
+{"id": "jH4-026", "verdict": "reject", "types": ["fact"], "reasons": ["地点错为书房"]}
+{"id": "jH4-027", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-028", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-029", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-030", "verdict": "accept", "types": [], "reasons": []}

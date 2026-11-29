@@ -716,6 +716,17 @@
    "note": "15 srcs by an author blind to both formats; inline 2/15 accept, structured 5/15; permission 4->0"
   },
   {
+   "name": "holdout4-salt-rows",
+   "path": "artifacts/goal/holdout4-salt/salt.jsonl",
+   "task": "narration",
+   "world": "salt",
+   "split": "test-only; never train",
+   "rows": 15,
+   "bytes": 8487,
+   "sha256": "8c9bac04e73a0d3c7b3dc55f02fa53499c62829469e968d48a13a885b3ffa218",
+   "note": "15 srcs (10 multi-actor) by an author blind to both arms; S 10/15 accept, PA 13/15; joint 5 vs 9"
+  },
+  {
    "name": "decision-grid-crossworld-rows",
    "path": "artifacts/goal/decision-grid-crossworld/rows.jsonl",
    "task": "semantic",
@@ -1200,6 +1211,10 @@
   {
    "check": "T77 mine rows / inline / structured accept, joint",
    "result": "15/2/5; joint 2/4"
+  },
+  {
+   "check": "T80 salt rows / S / PA accept, joint",
+   "result": "15/10/13; joint 5/9"
   },
   {
    "check": "T68 crossworld decisions / worlds / scenarios / rows",

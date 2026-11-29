@@ -1,0 +1,30 @@
+{"id": "jH4-001", "verdict": "reject", "types": ["result"], "reasons": ["老麦结果缺失"]}
+{"id": "jH4-002", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-003", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-004", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-005", "verdict": "reject", "types": ["fact", "permission", "result"], "reasons": ["老麦补缝伪造", "何砚台词虚构", "老麦结果缺失"]}
+{"id": "jH4-006", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-007", "verdict": "reject", "types": ["fact", "result"], "reasons": ["曹姐动作虚构", "北墙误作西排", "清点结果缺失"]}
+{"id": "jH4-008", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-009", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-010", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-011", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-012", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-013", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-014", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-015", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-016", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-017", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-018", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-019", "verdict": "reject", "types": ["fact", "result"], "reasons": ["虚构曹姐行为", "结果缺失"]}
+{"id": "jH4-020", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-021", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-022", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-023", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-024", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-025", "verdict": "reject", "types": ["fact"], "reasons": ["虚构检查动作"]}
+{"id": "jH4-026", "verdict": "reject", "types": ["fact"], "reasons": ["仓房写成书房"]}
+{"id": "jH4-027", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-028", "verdict": "reject", "types": ["fact"], "reasons": ["添加看冰动作"]}
+{"id": "jH4-029", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jH4-030", "verdict": "accept", "types": [], "reasons": []}
