@@ -13,9 +13,11 @@ points (same facts, different grouping and order).
 | `batch1.json` | Six references: point id, note, clauses with source indices. |
 | `check_batch1.py` | Runs the N16 checker on batch 1 (0 problems expected). |
 | `batch2.json` | 3 second references for gold points (same facts, different grouping). |
+| `batch3.json` | 4 new delta references (time estimate, pass-through, injury question, NPC-only). |
 | `check_batches.py` | Runs the N16 checker on every `batch*.json` (0 problems expected). |
 | `fragments.txt`, `fragments2.txt` | Fragment dumps used while writing batch 1 (inputs). |
 | `gold_fragments.txt` | Fragment dump used while writing batch 2 (inputs). |
+| `batch3_fragments.txt` | Fragment dump used while writing batch 3 (inputs). |
 
 ## Points
 
@@ -43,11 +45,27 @@ source-to-clause similarity 0.839.
 clauses/point, 317 chars, verbatim 0.852. Same facts as the A references, but
 different grouping and order — multi-reference training/eval data.
 
+## Batch 3 (new delta points)
+
+| point | action / outcome | clauses | omitted | chars |
+| --- | --- | --- | --- | --- |
+| `s04-act-wait:0` | estimate elapsed time by gunfire spacing, no success | 3 | 9 | 96 |
+| `s09-confront:0` | signal non-intervention, pass between two, no success | 5 | 3 | 209 |
+| `g8-t3-talk-lin:0` | ask about ankle and blue strip; 秦越 no answer, partial | 8 | 0 | 328 |
+| `g8-t2-move-shed:3` | NPC-only: both look at the shed, partial | 3 | 11 | 94 |
+
+4 new points, 19 clauses, **0 checker problems**; mean 4.75 clauses/point, 182
+chars, verbatim 0.881. Adds three action types (time estimate, pass-through,
+injury question) and one no-player-action point.
+
 ## How to use
 
-- Add batch 1 as new training/eval points and batch 2 as second references for
-  the gold points; each clause cites source fragments, so selection and
-  grouping are traceable.
+- Add batches 1 and 3 as new training/eval points and batch 2 as second
+  references for the gold points; each clause cites source fragments, so
+  selection and grouping are traceable.
+- Dedupe clause text before counting exposure: 6 clause texts recur across
+  batches 1-2 (7 extra occurrences) because the same scene facts are restated;
+  batch 3 adds no exact repeat.
 - All points come from `09-turns20-pi` (non-frozen-scenario); do not mix with
   the sc01-08 test set.
 - Run `PYTHONUTF8=1 python -X utf8 artifacts/goal/narration-expansion/check_batches.py`;

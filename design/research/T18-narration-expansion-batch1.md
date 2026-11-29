@@ -37,6 +37,19 @@
 28 条子句，0 problems；均值 9.33 句/point、317 字、verbatim 0.852。A 参考 6–8 句、
 B 8–11 句，覆盖同一事实集的不同组织；用于多参考训练/评价，不是新事实。
 
+**Batch 3（新 delta 点）.** 4 个新点，补三种动作与一个无玩家动作点：
+
+| point | 内容 | 子句 | 省略 | 字数 |
+| --- | --- | --- | --- | --- |
+| s04-act-wait:0 | 按枪声间隔估算时间，失败 | 3 | 9 | 96 |
+| s09-confront:0 | 示意不介入、从对峙两人中间穿过，失败 | 5 | 3 | 209 |
+| g8-t3-talk-lin:0 | 问脚踝与蓝布带，秦越未答、提问部分完成 | 8 | 0 | 328 |
+| g8-t2-move-shed:3 | 无玩家动作：芬格尔/秦越各查看，均部分 | 3 | 11 | 94 |
+
+19 条子句，0 problems；均值 4.75 句/point、182 字、verbatim 0.881。三批合计 13
+个参考、72 条子句；跨批有 6 条子句文本重复（7 次多余出现，均来自 batch1–2 的同场景
+事实复述），计数曝光前需去重。
+
 **Data defect.** 20 输入 bundle 里有些 `:1` 点的 `resultLines` 被截断（例如
 `s01-act-move:1` 的结果以“林亦舟在西回廊的”结束），无法写有依据的参考。batch 1 避开了
 这些点；它们应从 evidence 的完整回合重新生成后再用，不能直接进训练。
@@ -52,4 +65,5 @@ B 8–11 句，覆盖同一事实集的不同组织；用于多参考训练/评�
 未做人工盲评；不是 sc01-08 冻结场景。
 
 **Artifacts.** `artifacts/goal/narration-expansion/{batch1.json, batch2.json,
-check_batch1.py, check_batches.py, README.md, fragments.txt, fragments2.txt}`。T18。
+batch3.json, check_batch1.py, check_batches.py, README.md, fragments.txt,
+fragments2.txt, gold_fragments.txt, batch3_fragments.txt}`。T18。
