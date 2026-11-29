@@ -9,7 +9,7 @@ cd D:/others/Jity
 PYTHONUTF8=1 python -X utf8 artifacts/goal/data-registry/registry.py
 ```
 
-## Datasets (35)
+## Datasets (36)
 
 | name | rows | role | world |
 | --- | --- | --- | --- |
@@ -42,6 +42,7 @@ PYTHONUTF8=1 python -X utf8 artifacts/goal/data-registry/registry.py
 | sanity-teacher-train | 27 | **teacher-only** train view; 16/27 changed; test-scenario excluded | dragon |
 | narration-teacher-harbor-train | 53 | train (synthetic+teacher); strict free-text checks pass | harbor-synth |
 | narration-teacher-harbor-eval | 16 | **eval-only** (synthetic+teacher); 3 actions held out | harbor-synth |
+| sanity-contract-rows | 264 | train/eval (program-verified); 33 valid + 231 violations | dragon |
 | narration-expansion-batch1 | 6 | train/eval; 25 clauses, 0 N16 problems, delta style | dragon |
 | narration-expansion-batch2 | 3 | train/eval; 28 clauses, 0 N16 problems, second refs | dragon |
 | narration-expansion-batch3 | 4 | train/eval; 19 clauses, 0 N16 problems, delta refs | dragon |
@@ -80,6 +81,7 @@ and input rows that reuse it.
 | T22 teacher train rows with test-scenario | 0/27 |
 | T23 teacher narration kept / attempted points | 69/71 |
 | T23 train/eval action overlap and max text similarity | 0; 0.703 |
+| T25 sanity contract rows valid/invalid | 33/231 |
 | semantic test scenarios also used by narration W1 gold points | **6/8** (sc02, sc03, sc05, sc06, sc07, sc08) |
 | semantic test scenarios appearing in narration input rows | **8/8** (6-16 rows each) |
 

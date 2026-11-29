@@ -69,7 +69,9 @@ ENTRIES = [
     ('narration-teacher-harbor-train', 'artifacts/goal/narration-teacher/train-samples.jsonl', 'narration',
      'harbor-synth', 'train (synthetic+teacher)', '43 teacher paragraphs; strict free-text checks pass'),
     ('narration-teacher-harbor-eval', 'artifacts/goal/narration-teacher/eval-samples.jsonl', 'narration',
-     'harbor-synth', 'eval-only (synthetic+teacher)', '15 paragraphs; 堆沙袋/查看闸门/换电池 held out'),
+     'harbor-synth', 'eval-only (synthetic+teacher)', '16 paragraphs; 堆沙袋/查看闸门/换电池 held out'),
+    ('sanity-contract-rows', 'artifacts/goal/sanity-contract/rows.jsonl', 'semantic', 'dragon',
+     'train/eval (program-verified)', '264 rows: 33 valid + 231 single-rule violations; 0 label mismatches'),
     ('narration-expansion-batch1', 'artifacts/goal/narration-expansion/batch1.json', 'narration', 'dragon',
      'train/eval', '6 new verified refs; 0 N16 problems; delta style'),
     ('narration-expansion-batch2', 'artifacts/goal/narration-expansion/batch2.json', 'narration', 'dragon',
@@ -176,6 +178,8 @@ def main():
         ROOT / 'artifacts/goal/narration-teacher/synth-points.jsonl', encoding='utf8') if l.strip())}
     n_train = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/train-samples.jsonl',
                                            encoding='utf8') if l.strip()]
+    sc_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/sanity-contract/rows.jsonl',
+                                           encoding='utf8') if l.strip()]
     n_eval = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/eval-samples.jsonl',
                                           encoding='utf8') if l.strip()]
     n_checked = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/teacher-checked.jsonl',
@@ -220,6 +224,8 @@ def main():
          'result': f'{len(n_checked)}/{len(n_attempted)}'},
         {'check': 'T23 train/eval action overlap and max text similarity',
          'result': f'{len(n_train_actions & n_eval_actions)}; {round(n_cross, 3)}'},
+        {'check': 'T25 sanity contract rows valid/invalid',
+         'result': f'{sum(1 for r in sc_rows if r["label"] == "valid")}/{sum(1 for r in sc_rows if r["label"] == "invalid")}'},
     ]
     out = {'datasets': entries, 'checks': checks}
     (HERE / 'registry.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')

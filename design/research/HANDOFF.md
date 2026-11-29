@@ -15,7 +15,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Targets | `artifacts/goal/targets-corpus/targets-corpus.jsonl` | 94 train-run rows; model/program labels; exclude 19 test-scenario rows. |
 | Subtasks | `artifacts/goal/subtask-corpus/subtask-corpus.jsonl` | 50 action-like goals as hard negatives; 21 candidate positives need parent checks. |
 | Personality | `artifacts/goal/personality-corpus/personality-corpus.jsonl` + `GUARD.md` | 18 clean of 29; apply the rejection guard and fixtures; fix the prompt echo. |
-| Sanity | `artifacts/goal/sanity-teacher/` + `sanity-recalc/events.jsonl` | Real: 257 recalcs, all identity (T21). Teacher seed: 20/33 changed, 27 train + 6 eval (T22); probe MAE 6.17 vs identity 9.50 (T24). Teacher-only; validate with the 10 stress turns. |
+| Sanity | `artifacts/goal/sanity-teacher/` + `sanity-recalc/events.jsonl` + `sanity-contract/` | Real 257 recalcs all identity (T21); teacher seed 20/33 changed (T22); probe MAE 6.17 vs 9.50 (T24); 264 program-verified contract rows for a guard (T25). Validate with the 10 stress turns. |
 
 ## For the narration lane
 
@@ -31,7 +31,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 
 ## Shared
 
-- Data registry: `artifacts/goal/data-registry/registry.json` (35 entries, sha256,
+- Data registry: `artifacts/goal/data-registry/registry.json` (36 entries, sha256,
   isolation checks). Re-run `registry.py` after any data edit.
 - Synthesis: `design/research/synthesis-2026-11-29-third-lane.md`.
 - Do not train on any `test-scenario` row; do not treat proposer/model labels as

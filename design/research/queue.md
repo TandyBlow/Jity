@@ -25,7 +25,7 @@ Date: 2026-11-29.
 | Target recognition corpus | done | T14: 113 unique from 1,360 (91.7% dup); model 64/program 46; 19 test-scenario; 5 shared actions 5/5 agree. |
 | Subtask generation corpus | done | T15: 71 unique; 63/71 action/command-like (88.7%), only 6 clean goal candidates, parents resolve 71/71; failure/guard data. |
 | Personality/sanity corpus | done (partial) | T16: 29 unique, 18 clean; 6 prompt echoes, 5 knowledge-like; `GUARD.md` ready. |
-| Sanity channel | teacher seed + probe done; real validation open | T21 real: 257 recalcs, all identity. T22 teacher: 20/33 changed. T24 probe: MAE 6.17 vs identity 9.50, exact 0/6. Next: real stress runs (need the engine). |
+| Sanity channel | seed + probe + contract rows; real validation open | T21 real 257 recalcs all identity; T22 teacher 20/33 changed; T24 probe MAE 6.17 vs 9.50; T25 33 valid + 231 contract violations. Next: real stress runs (need the engine). |
 | Narration training-data expansion | batch 1-4 done | T18: 13 new points + 3 second refs, 88 clauses, all checker 0; 6 duplicate clause texts to dedupe; truncated-result points flagged; next batch needs new scenes. |
 | Synthetic-scene narration training set | seed ready | T19: 4 program-constructed points/19 clauses in a new scene, 0 N16 problems; train-only; next: train with vs without, evaluate on mistport (test-only). |
 | Teacher narration at scale | batch 1+2 partial (69) | T23: 71 attempted, 69 kept (53 train / 16 eval by action), strict checks; batch 2 stopped by memory at 11/240; do not restart without ask; training-gain/transfer tests next. |
