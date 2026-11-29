@@ -187,9 +187,9 @@ export function createMicroResults(options: MicroResultsOptions = {}): MicroResu
       const name = request.state.initial.characters[member.memberId]?.name ?? member.memberId;
       const roll = member.rolls[0];
       const rollText = `骰点：${roll ? roll.result : '?'}；资格：${roll ? String(roll.eligible) : '?'}；准入：${roll ? String(roll.admitted) : '?'}`;
-      const subActions = member.structured?.subActions?.length
+      const subActions: import('../semantics/actions/structure').SubAction[] = member.structured?.subActions?.length
         ? member.structured.subActions
-        : [{ id: 'sa1', text: member.actionText, category: member.structured?.category ?? 'other', itemIds: member.structured?.itemIds ?? [], destination: member.structured?.destination ?? null, order: 1, dependsOn: [] as string[] }];
+        : [{ id: 'sa1', text: member.actionText, category: member.structured?.category ?? 'other', targetIds: [], itemIds: member.structured?.itemIds ?? [], destination: member.structured?.destination ?? null, order: 1, dependsOn: [] as string[] }];
       const labels: string[] = [];
       const visibleNames = Object.entries(request.state.characters)
         .filter(([id]) => id !== member.memberId && roomOf(request.state, id) === roomOf(request.state, member.memberId))
@@ -235,7 +235,10 @@ export function createMicroResults(options: MicroResultsOptions = {}): MicroResu
           return null;
         } else {
           const { tok, session } = model;
-          const input = `角色：${name}；子动作：${subAction.text.slice(0, 80)}；${prior}${rollText}`;
+          const condition = subAction.condition ? `；条件：${subAction.condition.state}` : '';
+          const negatedObjects = subAction.negatedObjects ?? [];
+          const negated = negatedObjects.length ? `；否定：${negatedObjects.join(',')}` : '';
+          const input = `角色：${name}；子动作：${subAction.text.slice(0, 80)}${condition}${negated}；${prior}${rollText}`;
           const ids = tok.encode(input, 64);
           const data = BigInt64Array.from(ids, (value) => BigInt(value));
           const mask = BigInt64Array.from(ids, () => 1n);

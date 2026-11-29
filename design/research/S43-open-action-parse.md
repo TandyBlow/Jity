@@ -36,7 +36,8 @@
 
 - `micro/action-parse.ts`：`readActionStructure(value, state, actorId)` 做 id/依赖/形状校验；`ActionParser` 端口输入 `{text, state, actorId}`。
 - `ActionHandlerOptions.actionParser`：存在时先调用模型；合法则用模型结构，记录 `[world-local parse] source=model subActions=N`；非法/异常/空则记录 `source=program fallback` 并用程序结构（对照臂，不是目标产品）。
-- 结算消费：`dependsOn` 已由 results 的 `priorBlocked` 使用；`itemIds/targetIds/destination` 直接进入结构化结算；`condition` 作为结果模型输入证据；`negatedObjects` 不进入候选。
+- 结算消费：`dependsOn` 已由 results 的 `priorBlocked` 使用；`itemIds/targetIds/destination` 直接进入结构化结算；`condition` 与 `negatedObjects` 进入结果模型输入（`；条件：…；否定：…`），`reference` 已解析为 id；`intentChange/implicitGoal` 保留给叙事与决策。
+- 结果边界：`semantics/settlement/results.ts` 的 `parseActionStructure` 已携带新字段，不再在线上边界丢弃。
 - 已知限制：模型生成的行动文本（action 模型输出）仍在同步 check 回调里由程序结构器处理；下一步把该路径改为异步解析或后置解析。
 
 ## 数据需求（给数据 Agent）

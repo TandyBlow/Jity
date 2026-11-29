@@ -212,6 +212,10 @@ export async function runResults(
           memberIds: members.map((member) => member.memberId),
           factCount: parsedAnswer.facts.length,
           labels: parsedAnswer.judgments.map((judgment) => `${judgment.memberId}:${judgment.label}`),
+          // Micro facts are program output, not prose: they carry the outcome
+          // markers the sanity and personality stages read, so a page run can
+          // be explained from its own evidence without re-running the heads.
+          facts: parsedAnswer.facts,
           source: 'micro',
         });
         options.onTask?.('results', key, { ms, fallback: false, raw: '', promptChars: 0, source: 'micro' });
@@ -477,7 +481,7 @@ function parseActionStructure(raw: unknown, state: WorldState, memberId: Id): { 
       if (!isRecord(row)) return;
       const text = asString(row.text);
       if (!text) return;
-      subActions.push({
+      const sub: import('../actions/structure').SubAction = {
         id: asString(row.id) || `sa${index + 1}`,
         text,
         category: (asString(row.category) || 'other') as import('../actions/structure').ActionCategory,
@@ -486,7 +490,25 @@ function parseActionStructure(raw: unknown, state: WorldState, memberId: Id): { 
         destination: sanitizeDestination(row.destination, state, known),
         order: index + 1,
         dependsOn: Array.isArray(row.dependsOn) ? row.dependsOn.map(asString).filter(Boolean) : (index ? [`sa${index}`] : []),
-      });
+      };
+      const conditionRow = isRecord(row.condition) ? row.condition : null;
+      const condition = conditionRow ? asString(conditionRow.state) : null;
+      if (condition) {
+        const place = asString(conditionRow?.placeId);
+        sub.condition = { placeId: place && state.locations[place] ? place : null, state: condition.slice(0, 24) };
+      }
+      const negated = ids(row.negatedObjects);
+      if (negated.length) sub.negatedObjects = negated;
+      if (isRecord(row.reference)) {
+        const antecedent = asString(row.reference.antecedentId);
+        if (antecedent && known(antecedent)) {
+          sub.reference = { pronoun: asString(row.reference.pronoun) ?? '', antecedentId: antecedent };
+        }
+      }
+      if (row.intentChange === 'abandon' || row.intentChange === 'switch') sub.intentChange = row.intentChange;
+      const implicitGoal = asString(row.implicitGoal);
+      if (implicitGoal) sub.implicitGoal = implicitGoal.slice(0, 40);
+      subActions.push(sub);
     });
   }
   return {
