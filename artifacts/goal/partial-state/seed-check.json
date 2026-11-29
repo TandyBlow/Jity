@@ -1,0 +1,29 @@
+{
+ "rows": 16,
+ "classes": {
+  "env_partial": 6,
+  "env_success": 4,
+  "env_absent": 6
+ },
+ "labels": {
+  "1": 10,
+  "0": 6
+ },
+ "markerLeak": 0,
+ "ruleAcc": 0.938,
+ "ruleF1": 0.952,
+ "confusion": {
+  "0->0": 5,
+  "0->1": 1,
+  "1->1": 10
+ },
+ "wrong": [
+  {
+   "id": "ps14",
+   "label": false,
+   "pred": 1,
+   "text": "玩家：把海图摊在桌上查看。\n事实：沈砚把海图摊在桌上查看。（达到目的）；阿莉亚在灯塔擦灯罩。（只完成一部分）；温婆婆在礁石滩补网。（只完成一部分）"
+  }
+ ],
+ "note": "model evaluation pending; background probe stopped by the memory guard"
+}

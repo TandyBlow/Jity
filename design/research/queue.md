@@ -14,11 +14,11 @@ Date: 2026-11-29.
 | Matched-pair contrastive support training | done (env win) | T07: info 0.663→0.782 (below rule 0.871), env 0.532→0.705 (above rule 0.509), hard recall +0.32; pairs manifest + `HANDOFF.md`. |
 | Support rule baseline audit | done | T10: info 0.871, env 0.509, mistport 1.000; rule baseline required; hybrid routing in `HANDOFF.md`. |
 | Support pair-count curve | done | T09: hard recall saturates at 50%; acc/F1 still rise at 100%; keep the full 54 info pairs, 50% is a negative-only fallback. |
-| Semantic partial-state data (env_partial) | open | One train positive from E26; the partial-to-complete transition still yields a conflict fix set. |
+| Semantic partial-state data (env_partial) | seed ready, eval blocked | T11: 16 program-constructed mistport rows (6 partial), offline rule 0.938; model eval stopped by the memory guard, not restarted. |
 | Teacher-label quality without an external teacher | open | Current "teacher" frames are search-fitted from hand gold (N40/N43). Next: compare search-fitted frames vs hand-written frames on the same fact sets. |
-| Data-size curve on the narration corpus | paused | E41/E43/E46: 290 vs 339 rows no gain; needs new human/verified targets, not more template variants. |
+| Data-size curve on the narration corpus | closed (negative) | E41/E43/E46: 290 vs 339 rows no gain; needs new human targets, not more template variants. T09 covers the support pair curve. |
 | Data registry and isolation audit | done | T06: 14 datasets with hashes; semantic test 0/8 in training; 6/8 test scenarios also used by narration; add the registry check to the training gate. |
 | Shared cross-task scenario tags | tagged, policy proposed | `scenario-tags.json`: 8/8 semantic test scenarios have narration inputs, 6 have narration gold; proposed policy = keep semantic test-only, agents decide. |
 | Action goal-copy audit (baseline NPC actions) | done | T03: 61/124 rows (11/29 unique) copy >=8 goal chars; the current guard passes 17; fix = contiguous span >=8 plus the 5 PASS fixtures. |
 | NPC action text realization (semantic S19, issue 1) | pilot | T04: 13 structures, 39 hand realizations + 31 template texts, 0 guard violations; scale with real scenes and keep the validator. |
-| Action-scorer value ratings (semantic S19, next step) | open | Human 1-5 ratings on real 0.6B NPC actions, grouped by scenario; needs an independent rating sheet and agreement check. |
+| Action-scorer value ratings (semantic S19, next step) | blocked (human) | Human 1-5 ratings on real 0.6B NPC actions; needs the user/independent rater. |

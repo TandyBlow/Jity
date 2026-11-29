@@ -156,5 +156,6 @@ Artifacts     evidence files, manifests, commits
 | T08 | Cross-world support on mistport: rule 1.000, baseline 0.500, contrastive 0.667; the model fails a lexically solvable set | done (negative) |
 | T09 | Support pair-count curve: hard-negative recall saturates at 50% (0.825 vs 0.807), acc/F1 still rise at 100% (0.736/0.626 -> 0.798/0.723) | done |
 | T10 | Support rule audit: info 0.871, env 0.509, mistport 1.000; rule baseline required, model gains only on env and the 20 info hard negatives | done |
+| T11 | env_partial seed: 16 program-constructed mistport rows (6 partial); offline rule 0.938 / F1 0.952; model eval pending (memory guard) | seed ready |
 | synthesis 2026-11-29 third lane | T07 positive support contrastive; cross-world T02/T08; T03/T04 data quality; T06 registry; handoffs | done |
 | status 2026-11-29 | Goal completion checklist with evidence and open items | done |
