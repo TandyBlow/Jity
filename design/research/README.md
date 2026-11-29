@@ -133,6 +133,7 @@ Artifacts     evidence files, manifests, commits
 | N51 | Edit-op lexicon loses to verbatim copy (0.726/0.669 vs 0.812); the editor needs a contextual model | done |
 | N52 | HPC comparison: 192K free-generation seq2seq reaches 0.930 (25/32 exact), tagger 0.875, copy 0.786; 5M/10M collapse | done |
 | N53 | Paragraph demo with oracle grouping: 0.915-0.930 paragraph similarity; long-clause decode loops remain | done |
+| N54 | End-to-end with predicted grouping: 0.730 mean paragraph similarity; three style candidates await the user anchor | done |
 | T02 | Cross-world transfer: grouping AUC 0.56-0.65, projection covers 4/37 clauses, two references disagree on 27% of merges | done |
 | T01 | Entity-renaming probe: env head name-robust (0.955/0.962, 1.9% flips); info flips 3.4-11.5%; renaming augmentation loses to a same-size duplication control | done |
 | status 2026-11-29 | Goal completion checklist with evidence and open items | done |

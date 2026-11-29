@@ -12,6 +12,7 @@ import statistics
 from collections import Counter
 from pathlib import Path
 
+ROOT_DATA = ''
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -202,15 +203,81 @@ def run_family(family, cfg, train, test, device):
             'samples': [{'src': r['src'][:40], 'tgt': r['tgt'], 'pred': p} for p, r in list(zip(preds, test))[:4]]}
 
 
+def run_e2e(path, cfg, device):
+    e2e = json.load(open(path, encoding='utf8'))
+    rows, _, _ = load_pairs(ROOT_DATA)
+    points = sorted({r['point'] for r in rows})
+    results = []
+    for point in points:
+        train = [r for r in rows if r['point'] != point]
+        chars = sorted({c for r in train for c in r['src'] + r['tgt']})
+        vocab = {c: i + 3 for i, c in enumerate(chars)}
+        inv = {i: c for c, i in vocab.items()}
+        size = len(chars) + 3
+        xs = torch.zeros(len(train), MAX_SRC, dtype=torch.long)
+        xm = torch.zeros(len(train), MAX_SRC, dtype=torch.bool)
+        ys = torch.zeros(len(train), MAX_TGT + 1, dtype=torch.long)
+        ym = torch.zeros(len(train), MAX_TGT + 1, dtype=torch.bool)
+        for i, r in enumerate(train):
+            ids = [vocab.get(c, 0) for c in r['src'][:MAX_SRC]]
+            xs[i, :len(ids)] = torch.tensor(ids); xm[i, :len(ids)] = True
+            tgt = [1] + [vocab.get(c, 0) for c in r['tgt'][:MAX_TGT]] + [2]
+            ys[i, :len(tgt)] = torch.tensor(tgt); ym[i, :len(tgt)] = True
+        xs, xm, ys, ym = xs.to(device), xm.to(device), ys.to(device), ym.to(device)
+        net = Seq2Seq(size, cfg).to(device)
+        opt = torch.optim.AdamW(net.parameters(), lr=3e-3, weight_decay=0.01)
+        for _ in range(cfg['epochs']):
+            mask = torch.triu(torch.ones(MAX_TGT, MAX_TGT, device=device), diagonal=1).bool()
+            memory = net.encode(xs, xm)
+            logits = net(memory, xm, ys[:, :-1], mask)
+            loss = F.cross_entropy(logits[ym[:, 1:]], ys[:, 1:][ym[:, 1:]])
+            opt.zero_grad(); loss.backward(); opt.step()
+        net.eval()
+        row = next(r for r in e2e if r['point'] == point)
+        parts = []
+        with torch.no_grad():
+            for group in row['groups']:
+                ids = [vocab.get(c, 0) for c in group[:MAX_SRC]]
+                x = torch.zeros(1, MAX_SRC, dtype=torch.long, device=device)
+                m = torch.zeros(1, MAX_SRC, dtype=torch.bool, device=device)
+                x[0, :len(ids)] = torch.tensor(ids, device=device); m[0, :len(ids)] = True
+                memory = net.encode(x, m)
+                hist = torch.tensor([[1]], device=device)
+                out = []
+                for _ in range(MAX_TGT):
+                    h = net.dec(net.emb_t(hist) + net.pos_t[:, :hist.size(1)], memory,
+                                memory_key_padding_mask=~m)
+                    tok = int(net.out(h[:, -1]).argmax(-1)[0])
+                    if tok == 2:
+                        break
+                    out.append(tok)
+                    hist = torch.cat([hist, torch.tensor([[tok]], device=device)], dim=1)
+                parts.append(''.join(inv.get(t, '') for t in out))
+        pred = '。'.join(parts) + '。'
+        sim = difflib.SequenceMatcher(None, pred, row['gold']).ratio()
+        results.append({'point': point, 'sim': round(sim, 3), 'groups': len(row['groups']),
+                        'pred': pred, 'gold': row['gold']})
+        print(json.dumps({'point': point, 'sim': round(sim, 3)}, ensure_ascii=False), flush=True)
+    return {'e2e': True, 'points': len(results), 'meanSim': round(statistics.mean(r['sim'] for r in results), 3),
+            'results': results}
+
+
 def main():
+    global ROOT_DATA
     ap = argparse.ArgumentParser()
     ap.add_argument('--data', required=True)
     ap.add_argument('--out', required=True)
     ap.add_argument('--sizes', default='0.1M,1M,5M,10M')
     ap.add_argument('--families', default='tagger,seq2seq')
+    ap.add_argument('--e2e', default=None)
     args = ap.parse_args()
+    ROOT_DATA = args.data
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     torch.set_num_threads(8)
+    if args.e2e:
+        out = run_e2e(args.e2e, CONFIGS['0.1M'], torch.device('cuda' if torch.cuda.is_available() else 'cpu'))
+        Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')
+        return
     rows, train, test = load_pairs(args.data)
     results = {'device': str(device), 'train': len(train), 'test': len(test),
                'points': len({r['point'] for r in rows}), 'runs': []}
