@@ -1,0 +1,192 @@
+{
+ "datasets": [
+  {
+   "name": "semantic-existence",
+   "path": "artifacts/goal/micro-workflow/semantic-existence.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "train (holdout sm6- env, sm10- info)",
+   "rows": 383,
+   "bytes": 405916,
+   "sha256": "4cff2354b8e5b8398961648e7ad12941563030fbd2ca1b2741e30d3a19e1231d",
+   "note": "env/info existence labels; built by build_existence_data.py"
+  },
+  {
+   "name": "semantic-support",
+   "path": "artifacts/goal/micro-workflow/semantic-support.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "train (holdout per field)",
+   "rows": 273,
+   "bytes": 325397,
+   "sha256": "04180df9bd55bcf8ab56e40fc7ba989f06f1ab60a998f3d537f84ad4d8afcc95",
+   "note": "claim-vs-settled support labels"
+  },
+  {
+   "name": "semantic-extraction",
+   "path": "artifacts/goal/micro-workflow/semantic-extraction.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "train",
+   "rows": 55,
+   "bytes": 18411,
+   "sha256": "0cf72a0532b6cc5a0ee8e4cd1e26218e4dd03202b5b496a614167a4d7e28bc05",
+   "note": "action + appearance -> content span"
+  },
+  {
+   "name": "real-semantic-train",
+   "path": "artifacts/goal/micro-workflow/real-semantic-train.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "train",
+   "rows": 245,
+   "bytes": 1154150,
+   "sha256": "69a0628222539bc76777df14f65aad5c372d7a3b330a216b35f42a68b219cb9e",
+   "note": "20-input real pipeline; scenario runs excluded"
+  },
+  {
+   "name": "real-semantic-test",
+   "path": "artifacts/goal/micro-workflow/real-semantic-test.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "test-only",
+   "rows": 8,
+   "bytes": 23913,
+   "sha256": "baa7bf5d5f38a2c076c99dcf33d90c4f4c17351aee057891ad29006508523c5f",
+   "note": "8 frozen scenarios; never train"
+  },
+  {
+   "name": "semantic-probes-test",
+   "path": "artifacts/goal/platform/eval/semantic-probes-v1.test.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "test-only",
+   "rows": 13,
+   "bytes": 11748,
+   "sha256": "2b66fb1414b9b48d7865ffbd74d747e9568089c3dadf6ea651f3cb03d50ddad9",
+   "note": "platform eval probes; static-world appearances"
+  },
+  {
+   "name": "behavior-data",
+   "path": "artifacts/goal/micro-workflow/behavior-data.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "baseline-only",
+   "rows": 124,
+   "bytes": 60195,
+   "sha256": "f7ceba959c69e2d3437813604c5961755184f877a50e674f168bde5ec0a16ca8",
+   "note": "124 accepted 0.6B NPC actions, 29 unique; not gold"
+  },
+  {
+   "name": "continuation-data",
+   "path": "artifacts/goal/micro-workflow/continuation-data.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "train (grouped holdout)",
+   "rows": 432,
+   "bytes": 262774,
+   "sha256": "66d08b89965751c18554e39b4ca3ca8e8e86be95f7a584f8d67199be4da865f5",
+   "note": "continuation heads; 432 rows per ledger"
+  },
+  {
+   "name": "narration-w1-gold",
+   "path": "artifacts/goal/narration-standalone/natural-reference.json",
+   "task": "narration",
+   "world": "dragon",
+   "split": "train+eval",
+   "rows": 21,
+   "bytes": 33103,
+   "sha256": "b4c81bfa0151f5e084473f05d6d3f27d586f271af4d0913e52122ef50e417f62",
+   "note": "20 hand gold points + one 策略B variant"
+  },
+  {
+   "name": "narration-w1-pairs",
+   "path": "artifacts/goal/narration-standalone/pairs.jsonl",
+   "task": "narration",
+   "world": "dragon",
+   "split": "input",
+   "rows": 51,
+   "bytes": 130448,
+   "sha256": "d0e20d4932805ff2a2235217b94e22572edc4f2ae44ceae74bf37bc0bb93763a",
+   "note": "exact point inputs with product prose"
+  },
+  {
+   "name": "cross-world-points",
+   "path": "artifacts/goal/cross-world/points.jsonl",
+   "task": "narration",
+   "world": "mistport",
+   "split": "test-only",
+   "rows": 8,
+   "bytes": 4844,
+   "sha256": "35b9d94aeff812f0f3b82cb4c08b9b31327805a41807a9410990c65fd5aad27f",
+   "note": "8 hand points for cross-world transfer"
+  },
+  {
+   "name": "cross-world-refs",
+   "path": "artifacts/goal/cross-world/references.json",
+   "task": "narration",
+   "world": "mistport",
+   "split": "test-only",
+   "rows": 13,
+   "bytes": 10820,
+   "sha256": "09f39009ba13a41d3fe87e14cdcb4972d0b922f8d4494da54f3c5d2588663d44",
+   "note": "13 references (A/B) checked by N16"
+  },
+  {
+   "name": "multi-reference-w1-b",
+   "path": "artifacts/goal/multi-reference/w1_refs_b.json",
+   "task": "narration",
+   "world": "dragon",
+   "split": "eval-only",
+   "rows": 3,
+   "bytes": 4917,
+   "sha256": "7c028a9863d29b26bedabd80e95b8578ed895f28334500d735ef7b062ddef870",
+   "note": "3 second references for T05"
+  },
+  {
+   "name": "action-realization",
+   "path": "artifacts/goal/action-realization/structures.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "pilot-train",
+   "rows": 13,
+   "bytes": 9229,
+   "sha256": "adb15af68d83497e00ea7fa76802eb25c93cf1a3c533b14b82e82a29f80937bf",
+   "note": "13 structures + 39 hand realizations + 31 template texts"
+  }
+ ],
+ "checks": [
+  {
+   "check": "real-semantic test ids in existence training data",
+   "result": "0/8"
+  },
+  {
+   "check": "real-semantic train ids in existence data",
+   "result": "245/245"
+  },
+  {
+   "check": "world-1 vs world-2 exact reference text duplicates",
+   "result": "0"
+  },
+  {
+   "check": "world-1 vs world-2 max reference similarity",
+   "result": 0.426
+  },
+  {
+   "check": "T04 realizations equal recorded baseline texts",
+   "result": "0"
+  },
+  {
+   "check": "platform probe playerLine in existence texts",
+   "result": "0/13"
+  },
+  {
+   "check": "semantic test scenarios also used by narration W1 points",
+   "result": "sc02-conflict-yard-cover, sc03-move-shed, sc05-move-hatch, sc06-env-hatch-route, sc07-move-foyer, sc08-env-foyer-table"
+  },
+  {
+   "check": "world-2 point ids in world-1 ids",
+   "result": "0"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+# Data registry and isolation audit (T06)
+
+One list of the third-lane datasets with path, rows, role, world, split and
+sha256, plus the train/test and cross-dataset overlap checks. Regenerate after
+any data edit:
+
+```bash
+cd D:/others/Jity
+PYTHONUTF8=1 python -X utf8 artifacts/goal/data-registry/registry.py
+```
+
+## Datasets (14)
+
+| name | rows | role | world |
+| --- | --- | --- | --- |
+| semantic-existence | 383 | train; env holdout `sm6-`, info `sm10-` | dragon |
+| semantic-support | 273 | train; per-field holdout | dragon |
+| semantic-extraction | 55 | train | dragon |
+| real-semantic-train | 245 | train; scenario runs excluded | dragon |
+| real-semantic-test | 8 | **test-only** (sc01-08) | dragon |
+| semantic-probes-test | 13 | **test-only** | dragon |
+| behavior-data | 124 | baseline only, not gold | dragon |
+| continuation-data | 432 | train; grouped holdout | dragon |
+| narration-w1-gold | 21 | train + eval | dragon |
+| narration-w1-pairs | 51 | input | dragon |
+| cross-world-points | 8 | **test-only** | mistport |
+| cross-world-refs | 13 | **test-only** | mistport |
+| multi-reference-w1-b | 3 | eval only | dragon |
+| action-realization | 13 | pilot train (39 hand + 31 template texts) | dragon |
+
+`registry.json` carries the sha256 and byte size for each file.
+
+## Checks
+
+| check | result |
+| --- | --- |
+| real-semantic test ids in existence training data | **0/8** |
+| real-semantic train ids in existence data | 245/245 |
+| world-1 vs world-2 exact reference duplicates | 0 |
+| world-1 vs world-2 max reference similarity | 0.426 |
+| T04 realizations equal recorded baseline texts | 0 |
+| probe playerLine exact in existence texts | 0/13 |
+| world-2 point ids in world-1 ids | 0 |
+| semantic test scenarios also used by narration W1 points | **6/8** (sc02, sc03, sc05, sc06, sc07, sc08) |
+
+## Reading
+
+The semantic scenario test set is clean against the semantic existence training
+data, but 6 of its 8 scenarios were also used as narration W1 points. That is
+not current contamination of the semantic heads (narration gold is not semantic
+training), but it breaks scenario-level isolation **across tasks**: do not train
+semantic heads on narration-derived facts from those scenarios, and tag test
+scenarios across lanes.
+
+Boundaries: manual entry list; checks are exact id/text comparisons, not
+semantic similarity; hashes change when the files change.

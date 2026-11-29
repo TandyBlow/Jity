@@ -1,0 +1,107 @@
+# -*- coding: utf-8 -*-
+"""T06: data registry and isolation audit for the third-lane datasets.
+Writes registry.json (path, sha256, rows, role, split) and checks the declared
+train/test separations plus cross-dataset text overlap."""
+import difflib
+import hashlib
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+
+ENTRIES = [
+    ('semantic-existence', 'artifacts/goal/micro-workflow/semantic-existence.jsonl', 'semantic', 'dragon',
+     'train (holdout sm6- env, sm10- info)', 'env/info existence labels; built by build_existence_data.py'),
+    ('semantic-support', 'artifacts/goal/micro-workflow/semantic-support.jsonl', 'semantic', 'dragon',
+     'train (holdout per field)', 'claim-vs-settled support labels'),
+    ('semantic-extraction', 'artifacts/goal/micro-workflow/semantic-extraction.jsonl', 'semantic', 'dragon',
+     'train', 'action + appearance -> content span'),
+    ('real-semantic-train', 'artifacts/goal/micro-workflow/real-semantic-train.jsonl', 'semantic', 'dragon',
+     'train', '20-input real pipeline; scenario runs excluded'),
+    ('real-semantic-test', 'artifacts/goal/micro-workflow/real-semantic-test.jsonl', 'semantic', 'dragon',
+     'test-only', '8 frozen scenarios; never train'),
+    ('semantic-probes-test', 'artifacts/goal/platform/eval/semantic-probes-v1.test.jsonl', 'semantic', 'dragon',
+     'test-only', 'platform eval probes; static-world appearances'),
+    ('behavior-data', 'artifacts/goal/micro-workflow/behavior-data.jsonl', 'semantic', 'dragon',
+     'baseline-only', '124 accepted 0.6B NPC actions, 29 unique; not gold'),
+    ('continuation-data', 'artifacts/goal/micro-workflow/continuation-data.jsonl', 'semantic', 'dragon',
+     'train (grouped holdout)', 'continuation heads; 432 rows per ledger'),
+    ('narration-w1-gold', 'artifacts/goal/narration-standalone/natural-reference.json', 'narration', 'dragon',
+     'train+eval', '20 hand gold points + one 策略B variant'),
+    ('narration-w1-pairs', 'artifacts/goal/narration-standalone/pairs.jsonl', 'narration', 'dragon',
+     'input', 'exact point inputs with product prose'),
+    ('cross-world-points', 'artifacts/goal/cross-world/points.jsonl', 'narration', 'mistport',
+     'test-only', '8 hand points for cross-world transfer'),
+    ('cross-world-refs', 'artifacts/goal/cross-world/references.json', 'narration', 'mistport',
+     'test-only', '13 references (A/B) checked by N16'),
+    ('multi-reference-w1-b', 'artifacts/goal/multi-reference/w1_refs_b.json', 'narration', 'dragon',
+     'eval-only', '3 second references for T05'),
+    ('action-realization', 'artifacts/goal/action-realization/structures.jsonl', 'semantic', 'dragon',
+     'pilot-train', '13 structures + 39 hand realizations + 31 template texts'),
+]
+
+
+def sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def rows_of(path):
+    if path.suffix == '.jsonl':
+        return sum(1 for line in open(path, encoding='utf8') if line.strip())
+    data = json.loads(path.read_text(encoding='utf8'))
+    return len(data) if isinstance(data, list) else 1
+
+
+def load_ids(path):
+    rows = [json.loads(l) for l in open(path, encoding='utf8') if l.strip()]
+    return {r.get('rowId') or r.get('id') for r in rows}
+
+
+def main():
+    entries = []
+    for name, rel, task, world, split, note in ENTRIES:
+        path = ROOT / rel
+        entries.append({'name': name, 'path': rel, 'task': task, 'world': world, 'split': split,
+                        'rows': rows_of(path), 'bytes': path.stat().st_size, 'sha256': sha256(path),
+                        'note': note})
+    ex_ids = load_ids(ROOT / 'artifacts/goal/micro-workflow/semantic-existence.jsonl')
+    train_ids = load_ids(ROOT / 'artifacts/goal/micro-workflow/real-semantic-train.jsonl')
+    test_ids = load_ids(ROOT / 'artifacts/goal/micro-workflow/real-semantic-test.jsonl')
+    w1 = [r for r in json.loads((ROOT / 'artifacts/goal/narration-standalone/natural-reference.json')
+                                .read_text(encoding='utf8')) if not r['note'].startswith('策略 B')]
+    w2 = json.loads((ROOT / 'artifacts/goal/cross-world/references.json').read_text(encoding='utf8'))
+    w1t = {c['text'] for r in w1 for c in r['clauses']}
+    w2t = {c['text'] for r in w2 for c in r['clauses']}
+    max_sim = max((difflib.SequenceMatcher(None, a, b).ratio() for a in w2t for b in w1t), default=0.0)
+    behavior = {json.loads(l)['text'] for l in open(ROOT / 'artifacts/goal/micro-workflow/behavior-data.jsonl',
+                                                    encoding='utf8') if l.strip()}
+    t4 = [json.loads(l) for l in open(ROOT / 'artifacts/goal/action-realization/structures.jsonl',
+                                      encoding='utf8') if l.strip()]
+    t4t = {x for r in t4 for x in r['realizations']}
+    probes = [json.loads(l) for l in open(ROOT / 'artifacts/goal/platform/eval/semantic-probes-v1.test.jsonl',
+                                          encoding='utf8') if l.strip()]
+    ex_text = '\n'.join(json.loads(l)['text'] for l in open(
+        ROOT / 'artifacts/goal/micro-workflow/semantic-existence.jsonl', encoding='utf8') if l.strip())
+    w1_ids = {r['id'] for r in w1}
+    w2_points = [json.loads(l) for l in open(ROOT / 'artifacts/goal/cross-world/points.jsonl',
+                                             encoding='utf8') if l.strip()]
+    w2_ids = {r['id'] for r in w2_points}
+    scenario_overlap = sorted(t for t in test_ids if any(t in w1id for w1id in w1_ids))
+    checks = [
+        {'check': 'real-semantic test ids in existence training data', 'result': f'{len(test_ids & ex_ids)}/{len(test_ids)}'},
+        {'check': 'real-semantic train ids in existence data', 'result': f'{len(train_ids & ex_ids)}/{len(train_ids)}'},
+        {'check': 'world-1 vs world-2 exact reference text duplicates', 'result': f'{len(w1t & w2t)}'},
+        {'check': 'world-1 vs world-2 max reference similarity', 'result': round(max_sim, 3)},
+        {'check': 'T04 realizations equal recorded baseline texts', 'result': f'{len(t4t & behavior)}'},
+        {'check': 'platform probe playerLine in existence texts', 'result': f'{sum(1 for p in probes if p.get("input", {}).get("playerLine") and p["input"]["playerLine"] in ex_text)}/{len(probes)}'},
+        {'check': 'semantic test scenarios also used by narration W1 points', 'result': ', '.join(scenario_overlap) or 'none'},
+        {'check': 'world-2 point ids in world-1 ids', 'result': f'{len(w2_ids & w1_ids)}'},
+    ]
+    out = {'datasets': entries, 'checks': checks}
+    (HERE / 'registry.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')
+    print(json.dumps({'datasets': len(entries), 'checks': checks}, ensure_ascii=False, indent=1))
+
+
+if __name__ == '__main__':
+    main()
