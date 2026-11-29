@@ -1,0 +1,31 @@
+{
+ "rows": 120,
+ "full": {
+  "testRows": 25,
+  "testScenarios": 5,
+  "acc": 0.84,
+  "variableScenarios": 5,
+  "predictedVariable": 5,
+  "variableIds": [
+   "sc-03-smuggle",
+   "sc-15-burn",
+   "sc-19-heal",
+   "sc-20-oath",
+   "sc-23-abandon-mission"
+  ]
+ },
+ "inputOnly": {
+  "testRows": 25,
+  "testScenarios": 5,
+  "acc": 0.2,
+  "variableScenarios": 5,
+  "predictedVariable": 0,
+  "variableIds": [
+   "sc-03-smuggle",
+   "sc-15-burn",
+   "sc-19-heal",
+   "sc-20-oath",
+   "sc-23-abandon-mission"
+  ]
+ }
+}

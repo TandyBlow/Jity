@@ -30,6 +30,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Cross-world psyche (T64) | `artifacts/goal/psyche-crossworld/` | 60 test-only rows in 3 new worlds (lighthouse/railway/desert); T56-train transfer: text-only 0.467/0.412 vs text+eventType 0.733/0.767; blind update 20/20, eventType 19/20, delta ±2 17/20. |
 | EventType inference (T87) | `artifacts/goal/sanity-runtime-transfer/` | Text classifier on T56 eventType: held-out 0.30–0.35 (majority 0.09); on T60 runtime 0.00 accuracy, predicts severe_threat/death for almost all, misses the single expected_danger. T64's gain assumes eventType is given; lexical inference fails — use a model or explicit event tags. |
 | Cross-world decisions (T68) | `artifacts/goal/decision-grid-crossworld/` | 120 test-only rows in 3 new worlds (space/siege/rig); T49-train transfer input-only 0.200/0.067 vs text+condition 0.458/0.465; per world 0.50/0.45/0.425. Free-text conditions transfer far worse than T64's discrete eventType. |
+| Decision condition-flip (T89) | `artifacts/goal/decision-flip/` | T49 scenario-held-out: input+condition 0.84 with **5/5** variable-scenario predictions varying; input-only 0.20 with 0/5. In-domain conditions are genuinely used; cross-world failure is transfer, not condition neglect. |
 | Condition tags (T69) | `artifacts/goal/decision-tags/` | 215 condition tags over 5 fields (personality/sanity/task/knowledge/experience), tagged without seeing decisions. Leave-one-world tagsOnly mean 0.475 vs text 0.450 (siege +0.10, space −0.025, rig 0). Input representation, not labels. |
 
 ## For the narration lane
@@ -195,6 +196,9 @@ modified. Each item names the code, the evidence, and the acceptance check.
   new worlds (space/siege/rig); T49-train transfer input-only 0.200/0.067 vs
   text+condition 0.458/0.465 (per world 0.50/0.45/0.425). Free-text conditions transfer
   far worse than T64's discrete eventType.
+- **Decision condition-flip** (T89): `decision-flip/` — T49 scenario-held-out: full
+  0.84 with 5/5 variable-scenario predictions varying; input-only 0.20 with 0/5.
+  In-domain conditions are used; cross-world failure is a transfer problem.
 - **Condition tags** (T69): `decision-tags/` — 215 condition tags (5 fields), tagged
   without decisions; leave-one-world tagsOnly mean 0.475 vs text 0.450, siege +0.10,
   space/rig 0. Coarse taxonomy is insufficient; a finer or learned condition encoder is
