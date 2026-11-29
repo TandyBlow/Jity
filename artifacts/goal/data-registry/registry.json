@@ -276,6 +276,28 @@
    "note": "33 unique sanitySet events (257 observations), all keep the current value"
   },
   {
+   "name": "sanity-teacher-seed",
+   "path": "artifacts/goal/sanity-teacher/seed.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "teacher-only eval view; 6 test-scenario",
+   "rows": 33,
+   "bytes": 12806,
+   "sha256": "c807ba264ad94e3eb6c18bc3ad62fbc39edcb21fe4a064619bd7422a6513ef6e",
+   "note": "33 teacher values on rebuilt prompts; 20 changed; not gold"
+  },
+  {
+   "name": "sanity-teacher-train",
+   "path": "artifacts/goal/sanity-teacher/train-seed.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "teacher-only train view; 27 rows",
+   "rows": 27,
+   "bytes": 10433,
+   "sha256": "2ee584c4a6f2a686a0513d77e55b4eefb03a4b6f1140c84eb2bcbcd34c1132ab",
+   "note": "16/27 changed; test-scenario excluded"
+  },
+  {
    "name": "narration-expansion-batch1",
    "path": "artifacts/goal/narration-expansion/batch1.json",
    "task": "narration",
@@ -422,6 +444,14 @@
   {
    "check": "T21 sanity recalc events with changed value / test-scenario",
    "result": "0/33; test 6"
+  },
+  {
+   "check": "T22 teacher seed changed values / rows",
+   "result": "20/33"
+  },
+  {
+   "check": "T22 teacher train rows with test-scenario",
+   "result": "0/27"
   }
  ]
 }

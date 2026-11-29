@@ -184,6 +184,7 @@ Artifacts     evidence files, manifests, commits
 | T19 | Synthetic-scene narration: 4 program-constructed points, new scene/characters, 19 clauses, 0 N16 problems; train-only, transfer test on mistport | seed ready |
 | T20 | Second-reference grouping augmentation: base 0.964 vs augment 0.955 (14 clean points 0.966 vs 0.960); alternate labels are not extra ground truth | done (negative) |
 | T21 | Sanity recalc events: 257 observations, 33 unique, all pair with personality changes and all keep the current value; shape/negative seed, positives need a value policy | done |
+| T22 | Sanity teacher seed: 33 rebuilt prompts, 33/33 parsed, teacher changed 20 values (16/27 train-run), product 0; teacher-only, not gold | seed ready |
 | synthesis 2026-11-29 third lane | T07 positive support contrastive; cross-world T02/T08; T03/T04 data quality; T06 registry; handoffs | done |
 | handoff 2026-11-29 | Apply-ready handoff index: support pair patch, 8-char guard, projection fixtures, data list | ready |
 | status 2026-11-29 | Goal completion checklist with evidence and open items | done |

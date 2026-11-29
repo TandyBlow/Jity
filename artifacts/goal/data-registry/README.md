@@ -9,7 +9,7 @@ cd D:/others/Jity
 PYTHONUTF8=1 python -X utf8 artifacts/goal/data-registry/registry.py
 ```
 
-## Datasets (31)
+## Datasets (33)
 
 | name | rows | role | world |
 | --- | --- | --- | --- |
@@ -38,6 +38,8 @@ PYTHONUTF8=1 python -X utf8 artifacts/goal/data-registry/registry.py
 | personality-corpus | 29 | eval/seed; 18 clean, 6 prompt echoes, 5 knowledge-like | dragon |
 | sanity-audit | 1 | audit; 0 sanity changes in 186 evidence files, values static | dragon |
 | sanity-recalc-events | 33 | eval/negative view; 257 observations, all keep the current value; 6 test-scenario | dragon |
+| sanity-teacher-seed | 33 | **teacher-only** eval view; 20/33 changed values; 6 test-scenario; not gold | dragon |
+| sanity-teacher-train | 27 | **teacher-only** train view; 16/27 changed; test-scenario excluded | dragon |
 | narration-expansion-batch1 | 6 | train/eval; 25 clauses, 0 N16 problems, delta style | dragon |
 | narration-expansion-batch2 | 3 | train/eval; 28 clauses, 0 N16 problems, second refs | dragon |
 | narration-expansion-batch3 | 4 | train/eval; 19 clauses, 0 N16 problems, delta refs | dragon |
@@ -72,6 +74,8 @@ and input rows that reuse it.
 | T18 expansion duplicate clause occurrences across refs | 7/88 |
 | T19 synthetic refs/clauses and clause overlap with W1/W2 refs | 4/19; overlap 0 |
 | T21 sanity recalc events with changed value / test-scenario | 0/33; test 6 |
+| T22 teacher seed changed values / rows | 20/33 |
+| T22 teacher train rows with test-scenario | 0/27 |
 | semantic test scenarios also used by narration W1 gold points | **6/8** (sc02, sc03, sc05, sc06, sc07, sc08) |
 | semantic test scenarios appearing in narration input rows | **8/8** (6-16 rows each) |
 

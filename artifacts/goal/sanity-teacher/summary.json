@@ -1,0 +1,16 @@
+{
+ "teacherPrompts": 33,
+ "parsed": 33,
+ "failed": [],
+ "changedByTeacher": 20,
+ "productIdentity": 33,
+ "bySplit": {
+  "train-run": 27,
+  "test-scenario": 6
+ },
+ "changedTrainRun": 16,
+ "deltaRange": [
+  -6,
+  32
+ ]
+}

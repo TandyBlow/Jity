@@ -25,7 +25,7 @@ Date: 2026-11-29.
 | Target recognition corpus | done | T14: 113 unique from 1,360 (91.7% dup); model 64/program 46; 19 test-scenario; 5 shared actions 5/5 agree. |
 | Subtask generation corpus | done | T15: 71 unique; 63/71 action/command-like (88.7%), only 6 clean goal candidates, parents resolve 71/71; failure/guard data. |
 | Personality/sanity corpus | done (partial) | T16: 29 unique, 18 clean; 6 prompt echoes, 5 knowledge-like; `GUARD.md` ready. |
-| Sanity channel | shape data ready; positives blocked | T21: 257 recalcs, 33 unique, all identity; shape/negative seed extracted. Positives need a value policy plus the stress runs (`stress-turns.jsonl`). |
+| Sanity channel | teacher seed ready; validation open | T21 real: 257 recalcs, 33 unique, all identity. T22 teacher: 33 prompts, 20 changed, train 27/eval 6. Next: train the stage/probe and run the 10 stress turns. |
 | Narration training-data expansion | batch 1-4 done | T18: 13 new points + 3 second refs, 88 clauses, all checker 0; 6 duplicate clause texts to dedupe; truncated-result points flagged; next batch needs new scenes. |
 | Synthetic-scene narration training set | seed ready | T19: 4 program-constructed points/19 clauses in a new scene, 0 N16 problems; train-only; next: train with vs without, evaluate on mistport (test-only). |
 | NPC action text realization (semantic S19, issue 1) | pilot + real corpus | T04 hand seed (39 texts); T12 real corpus (251 clean, 166 structured) but only 258 unique from 8,946 rows. Candidate space must change; pair real distribution with hand tail. |

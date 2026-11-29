@@ -62,6 +62,10 @@ ENTRIES = [
      'audit', '0 sanity changes in 186 evidence files; values static'),
     ('sanity-recalc-events', 'artifacts/goal/sanity-recalc/events.jsonl', 'semantic', 'dragon',
      'eval/negative-view; 6 test-scenario', '33 unique sanitySet events (257 observations), all keep the current value'),
+    ('sanity-teacher-seed', 'artifacts/goal/sanity-teacher/seed.jsonl', 'semantic', 'dragon',
+     'teacher-only eval view; 6 test-scenario', '33 teacher values on rebuilt prompts; 20 changed; not gold'),
+    ('sanity-teacher-train', 'artifacts/goal/sanity-teacher/train-seed.jsonl', 'semantic', 'dragon',
+     'teacher-only train view; 27 rows', '16/27 changed; test-scenario excluded'),
     ('narration-expansion-batch1', 'artifacts/goal/narration-expansion/batch1.json', 'narration', 'dragon',
      'train/eval', '6 new verified refs; 0 N16 problems; delta style'),
     ('narration-expansion-batch2', 'artifacts/goal/narration-expansion/batch2.json', 'narration', 'dragon',
@@ -160,6 +164,10 @@ def main():
     synth_texts = {c['text'] for r in synth_refs for c in r['clauses']}
     recalc = [json.loads(l) for l in open(ROOT / 'artifacts/goal/sanity-recalc/events.jsonl',
                                           encoding='utf8') if l.strip()]
+    st_seed = [json.loads(l) for l in open(ROOT / 'artifacts/goal/sanity-teacher/seed.jsonl',
+                                           encoding='utf8') if l.strip()]
+    st_train = [json.loads(l) for l in open(ROOT / 'artifacts/goal/sanity-teacher/train-seed.jsonl',
+                                            encoding='utf8') if l.strip()]
     checks = [
         {'check': 'real-semantic test ids in existence training data', 'result': f'{len(test_ids & ex_ids)}/{len(test_ids)}'},
         {'check': 'real-semantic train ids in existence data', 'result': f'{len(train_ids & ex_ids)}/{len(train_ids)}'},
@@ -183,6 +191,10 @@ def main():
          'result': f'{len(synth_refs)}/{len(synth_texts)}; overlap {len(synth_texts & (w1t | w2t))}'},
         {'check': 'T21 sanity recalc events with changed value / test-scenario',
          'result': f'{sum(1 for r in recalc if not r["noChange"])}/{len(recalc)}; test {sum(1 for r in recalc if r["split"] == "test-scenario")}'},
+        {'check': 'T22 teacher seed changed values / rows',
+         'result': f'{sum(1 for r in st_seed if r["teacherChanged"])}/{len(st_seed)}'},
+        {'check': 'T22 teacher train rows with test-scenario',
+         'result': f'{sum(1 for r in st_train if r["split"] == "test-scenario")}/{len(st_train)}'},
     ]
     out = {'datasets': entries, 'checks': checks}
     (HERE / 'registry.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')
