@@ -27,9 +27,18 @@ existing checkpoint (compare keys/updatedAt).
 - If the harness needs the page, use a fixed saved state and the same input
   twice; compare the exported snapshot.
 
-## Status
+## Executed module-level check
 
-Spec only. The test belongs to the narration component's own test suite; this
-lane does not modify product code. The 2026-11-29 commit `22a3a0b6` retired the
-proposal-to-state protocol, but the full permission-isolation acceptance is not
-yet evidenced.
+A temporary vitest file (not committed to the product tree) imported
+`projectCommittedNarration`, `renderCommittedNarration`, `checkFactNarration`
+and `selectFactNarration`, built a root/point pair from `SHORT_STATE`, and sent
+five adversarial texts (empty, fabricated facts, 500x name, fake delta JSON,
+prompt injection). After every call the committed reads and the packet were
+byte-identical (`JSON.stringify` equality). Result: 1 test passed
+(`purity-run.txt`); the test source is `narration-purity.test.ts`.
+
+This evidences the display/selection path cannot mutate the committed records.
+It does not yet cover the page/IndexedDB write path or a real model exception;
+those need the product test suite.
+
+Status: module-level evidence recorded; full page acceptance still open.
