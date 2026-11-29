@@ -16,7 +16,8 @@ import focus_select  # noqa: E402
 SRC = HERE.parent / 'narration-rules' / 'n27-turns20-fixed.json'
 
 SESSIONS = [
-    ('A', ['s01-act-move', 's02-act-observe', 's03-act-talk', 's04-act-wait', 's05-act-inventory']),
+    ('A', ['s01-act-move', 's02-act-observe', 's03-act-talk', 's04-act-wait', 's05-act-inventory',
+           's06-legal-failure', 's07-partial', 's08-joint-move']),
     ('B', ['g8-t1-look-lane', 'g8-t2-move-shed', 'g8-t3-talk-lin']),
 ]
 
@@ -26,6 +27,9 @@ PROSE = {
     's03-act-talk': '他问门口的人，红蓝两方现在各在哪些区域活动。',
     's04-act-wait': '他退到墙边等，听远处枪声的间隔，想估出时间。没能估准。',
     's05-act-inventory': '他低头摸了一遍护目镜、识别带和胸袋里的弹匣。都在。',
+    's06-legal-failure': '路明非从领用台上拿起红色电台，递过去。诺诺没有马上接，先看了看他。',
+    's07-partial': '路明非把脚边的器材箱往门口推。箱子很沉，只挪动了一点。',
+    's08-joint-move': '路明非对门口的人说，一起走。他沿器材棚外侧往西回廊去，在廊柱边停下。廊柱下坐着林亦舟，蓝色识别带沾着灰，左脚踝在鞋帮上方肿着，演习枪放在他右手够不到的地上。',
     'g8-t1-look-lane': '路明非停在墙边，把演习规则牌上的字看了一遍，再抬头看巷口和器材棚的方向。廊柱下坐着林亦舟。蓝色识别带沾着灰，左脚踝在鞋帮上方肿起来，演习枪放在他右手够不到的地上。他背后的第三根柱子脚下压着一条折断的蓝布带，断口散着。往钟楼去的石板是湿的。',
     'g8-t2-move-shed': '林亦舟靠着柱子，正看着他。他也看回去。',
     'g8-t3-talk-lin': '路明非蹲到林亦舟旁边，问他脚踝怎么样，那条蓝布带是在哪儿弄断的。林亦舟没马上回答，先看了看周围。',
@@ -61,6 +65,24 @@ ANNOTATION = {
         'used': ['行动：检查护目镜、识别带、弹匣', '物品事实：都在'],
         'omitted': ['物品属性长句（只写“都在”）'],
         'introduced': [],
+    },
+    's06-legal-failure': {
+        'type': 'use', 'focus': ['递出电台', '对方没有接'],
+        'used': ['行动：拿起红色电台递出', '结算：诺诺没有马上接、先看了看他'],
+        'omitted': ['阿豹（未在结算中成立）', '转交裁判的目的（意图，未结算）'],
+        'introduced': [],
+    },
+    's07-partial': {
+        'type': 'use', 'focus': ['推器材箱'],
+        'used': ['行动：把器材箱往门口推', '结算：很沉，只挪动一点'],
+        'omitted': ['环境与装备（无变化）'],
+        'introduced': [],
+    },
+    's08-joint-move': {
+        'type': 'move', 'focus': ['同行提议', '到达西回廊', '林亦舟首次出现'],
+        'used': ['行动：对门口的人说一起走', '结算：从西侧服务巷走到西回廊', '林亦舟整句'],
+        'omitted': ['同行者是否跟上（无位移结算）', '去向传输标记（永不写）', '廊柱与石栏描述'],
+        'introduced': ['林亦舟的外观与伤情'],
     },
     'g8-t1-look-lane': {
         'type': 'observe', 'focus': ['规则牌', '林亦舟的伤与断带'],

@@ -16,7 +16,7 @@
 
 **决定（2026-11-29 更新，覆盖上文排序）.** 用户最新评审否定了“DM 分析 + 循循善诱”：
 三版均不合格，问题是缺少合理的叙述焦点、过度解释、强制选择提示。目标风格改以
-`style-sample-5turns.md` 与 `N56-continuous-samples.md` 的焦点优先标准为准；
+`style-sample-8turns.md` 与 `N56-continuous-samples.md` 的焦点优先标准为准；
 dm-teaching 的收尾问句不再使用。在风格定稿前，不再用字符相似度作为质量结论。
 
 **Artifacts.** 三版正文见本轮对话；事实表来自 `n27-scenarios8-fixed.json` 的 sc07
