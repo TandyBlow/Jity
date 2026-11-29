@@ -12,11 +12,12 @@ Date: 2026-11-29.
 | Entity-renaming invariance of env/info heads | done | T01 (HPC 283128): env 0.955/0.962, 1.9% flips; info 0.919/0.912, 3.4% flips (local 11.5%); rename augmentation loses to the duplication control. |
 | Cross-world semantic heads | partial | T08 mistport support: positives transfer (6/6), negatives do not (0/6 baseline, 2/6 contrastive); T01 existence heads are name-robust. Next: program `信息=` feature or world-specific negatives. |
 | Matched-pair contrastive support training | done (positive) | T07: CV acc +0.119 info / +0.173 env, hard-negative recall +0.32; pairs manifest + `HANDOFF.md`. Cross-world T08 weak. |
+| Support pair-count curve | done | T09: hard recall saturates at 50%; acc/F1 still rise at 100%; keep the full 54 info pairs, 50% is a negative-only fallback. |
 | Semantic partial-state data (env_partial) | open | One train positive from E26; the partial-to-complete transition still yields a conflict fix set. |
 | Teacher-label quality without an external teacher | open | Current "teacher" frames are search-fitted from hand gold (N40/N43). Next: compare search-fitted frames vs hand-written frames on the same fact sets. |
 | Data-size curve on the narration corpus | paused | E41/E43/E46: 290 vs 339 rows no gain; needs new human/verified targets, not more template variants. |
 | Data registry and isolation audit | done | T06: 14 datasets with hashes; semantic test 0/8 in training; 6/8 test scenarios also used by narration; add the registry check to the training gate. |
-| Shared cross-task scenario tags | tagged | `scenario-tags.json`: 8/8 semantic test scenarios have narration inputs, 6 have narration gold; policy decision stays open. |
+| Shared cross-task scenario tags | tagged, policy proposed | `scenario-tags.json`: 8/8 semantic test scenarios have narration inputs, 6 have narration gold; proposed policy = keep semantic test-only, agents decide. |
 | Action goal-copy audit (baseline NPC actions) | done | T03: 61/124 rows (11/29 unique) copy >=8 goal chars; the current guard passes 17; fix = contiguous span >=8 plus the 5 PASS fixtures. |
 | NPC action text realization (semantic S19, issue 1) | pilot | T04: 13 structures, 39 hand realizations + 31 template texts, 0 guard violations; scale with real scenes and keep the validator. |
 | Action-scorer value ratings (semantic S19, next step) | open | Human 1-5 ratings on real 0.6B NPC actions, grouped by scenario; needs an independent rating sheet and agreement check. |

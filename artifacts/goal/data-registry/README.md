@@ -54,7 +54,8 @@ narration gold points. That is not current contamination of the semantic heads
 (narration gold is not semantic training), but it breaks scenario-level
 isolation **across tasks**: do not train semantic heads on narration-derived
 facts from those scenarios, and tag test scenarios across lanes. Per-scenario
-mapping: `scenario-tags.json`.
+mapping and the proposed policy (keep the eight semantic test-only; agents
+decide): `scenario-tags.json`.
 
 Boundaries: manual entry list; checks are exact id/text comparisons, not
 semantic similarity; hashes change when the files change.

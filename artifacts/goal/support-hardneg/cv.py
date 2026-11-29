@@ -49,6 +49,7 @@ def main():
     parser.add_argument('--field', choices=['info', 'env'], default='info')
     parser.add_argument('--seeds', default='20261127,20261128')
     parser.add_argument('--epochs', type=int, default=20)
+    parser.add_argument('--fractions', default='1.0')
     args = parser.parse_args()
     rows = [json.loads(l) for l in open(DATA, encoding='utf8') if l.strip()]
     rows = [r for r in rows if r['field'] == args.field]
@@ -56,13 +57,18 @@ def main():
     tok = BertTokenizer.from_pretrained(SNAP)
     lossf = nn.CrossEntropyLoss(reduction='none')
     report = {'field': args.field, 'rows': len(rows), 'folds': FOLDS, 'arms': {}}
-    for arm in ('baseline', 'contrastive'):
+    fractions = [float(x) for x in args.fractions.split(',')]
+    arms = ['baseline'] + [f'contrastive@{f}' for f in fractions]
+    for arm in arms:
         confusion, hard, per_fold = Counter(), Counter(), []
         for seed in [int(x) for x in args.seeds.split(',')]:
             for fold in range(FOLDS):
                 train = [r for r in rows if fold_of(r) != fold]
                 test = [r for r in rows if fold_of(r) == fold]
-                pair_map = {r['claim']: r for r in train if not r['label'] and r.get('reason') == 'other_fact_set'}
+                fraction = 1.0 if arm == 'baseline' else float(arm.split('@')[1])
+                pair_map = {r['claim']: r for r in train
+                            if not r['label'] and r.get('reason') == 'other_fact_set'
+                            and int(hashlib.md5(r['claim'].encode()).hexdigest(), 16) % 100 < fraction * 100}
                 random.seed(seed)
                 torch.manual_seed(seed)
                 model = Head().to(device)
@@ -75,7 +81,7 @@ def main():
                         opt.zero_grad()
                         logits = model(ids.to(device), mask.to(device))
                         loss = lossf(logits, torch.tensor([int(row['label'])], device=device)).mean()
-                        if arm == 'contrastive' and row['label'] and row['claim'] in pair_map:
+                        if arm.startswith('contrastive') and row['label'] and row['claim'] in pair_map:
                             neg = pair_map[row['claim']]
                             nids, nmask = encode(tok, f"主张：{neg['claim']}\n结算事实：{neg['facts']}")
                             nlogits = model(nids.to(device), nmask.to(device))

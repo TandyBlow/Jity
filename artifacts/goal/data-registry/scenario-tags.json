@@ -89,5 +89,11 @@
    ],
    "recommendation": "semantic test-only; do not derive semantic training labels from the narration points in this scenario"
   }
- ]
+ ],
+ "policy": {
+  "decision": "proposed",
+  "rule": "Keep sc01-sc08 semantic test-only. Do not derive semantic training labels from narration points/inputs in these scenarios. If semantic training needs them, remove them from the semantic test set first.",
+  "owner": "semantic and narration lanes",
+  "date": "2026-11-29"
+ }
 }

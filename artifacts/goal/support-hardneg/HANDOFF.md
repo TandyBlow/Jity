@@ -35,6 +35,13 @@ term, retrain, and run the existing parity/deployment gate. For cross-world,
 add a program feature "claim appears in the `信息=` line" rather than relying
 on the head alone.
 
+## Isolation note
+
+The semantic test scenarios sc01-sc08 are also used by narration points/inputs
+(T06). Keep them semantic test-only; do not derive semantic training labels from
+the narration data in those scenarios. `data-registry/scenario-tags.json` has
+the per-scenario mapping and the proposed policy.
+
 ## Caveats
 
 10-row fixed holdout plus grouped 3-fold CV (HPC 283134); MiniRBT-H256; one

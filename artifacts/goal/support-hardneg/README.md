@@ -45,6 +45,18 @@ to all-negative, F1 0).
 Both fields move in the same direction; hard-negative recall +0.32. The gain is
 in-world (see the mistport check below), not cross-world.
 
+## Pair-count curve (info, 1 seed, 3-fold CV)
+
+| pairs used | acc | F1 | hard-negative recall |
+| --- | --- | --- | --- |
+| 0% (baseline) | 0.663 | 0.604 | 0.544 |
+| 50% | 0.736 | 0.626 | **0.825** |
+| 100% | **0.798** | **0.723** | 0.807 |
+
+Hard-negative recall saturates at 50% of the pairs; accuracy/F1 keep rising at
+100%, so keep the full 54 info pairs for the head. 50% is a cheap fallback but
+loses positive recall (0.632 vs 0.754).
+
 ## Cross-world check (mistport, 12 hand rows)
 
 | arm | acc | F1 | confusion |
