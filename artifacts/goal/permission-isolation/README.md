@@ -145,3 +145,5 @@ Status: module-level + exception + offline page-shell + session recovery +
 sync/lineage + IndexedDB backend + real 1.7B turn/restore + semantic 0.6B
 turn/restore + mid-stream abort recovery + partial two-browser
 restore/divergence recorded; a clean two-browser completed-turn fork still open.
+The clean-fork attempt was stopped by the system memory guard (dev server
+killed, 2026-11-29); it was not restarted on our own.
