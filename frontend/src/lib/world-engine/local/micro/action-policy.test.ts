@@ -74,4 +74,14 @@ describe('structured action ranking (W1 prototype)', () => {
     expect(ranked[0]?.reasons).toContain('follow_up_after_move');
     expect(ranked.find((entry) => entry.row.id === 'b')?.reasons).toContain('wander_after_move');
   });
+
+  it('prefers the next unfinished plan stage and suppresses a completed one', () => {
+    const ranked = rankStructuredActions([
+      row('a', { taskId: 't1', planStage: 'approach' }),
+      row('b', { taskId: 't1', planStage: 'confirm' }),
+    ], [{ verb: '确认', taskId: 't1', planStage: 'confirm', outcome: 'achieved' }], nameOf);
+    expect(ranked[0]?.row.id).toBe('a');
+    expect(ranked[0]?.reasons).toContain('stage_approach');
+    expect(ranked.find((entry) => entry.row.id === 'b')?.reasons).toContain('stage_done');
+  });
 });

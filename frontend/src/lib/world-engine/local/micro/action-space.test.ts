@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildTestWorld } from '../semantics/actions/fixtures';
+import { buildTestWorld, withPosition } from '../semantics/actions/fixtures';
 import { buildScene } from '../semantics/actions';
 import { structuredActionCandidates } from './action-space';
 
@@ -26,6 +26,37 @@ describe('structured action candidates (W1 prototype)', () => {
     const rows = structuredActionCandidates(buildScene(world, 'hero'), world);
     expect(rows.some((row) => row.verb === '递给' || row.verb === '放下')).toBe(false);
     expect(rows.some((row) => row.category === 'assist')).toBe(false);
+  });
+
+  it('stages a task: approach when away, confirm when on site', () => {
+    const world = state();
+    world.characters.hero.tasks.task_hero_key.goal = '确认书房的路线';
+    world.initial.characters.hero.tasks.task_hero_key.goal = '确认书房的路线';
+    const away = structuredActionCandidates(buildScene(world, 'hero'), world);
+    expect(away.some((row) => row.planStage === 'approach' && row.locationId === 'study')).toBe(true);
+    const onSite = withPosition(world, 'hero', { containerId: 'study' });
+    const here = structuredActionCandidates(buildScene(onSite, 'hero'), onSite);
+    expect(here.some((row) => row.planStage === 'confirm' && row.locationId === 'study')).toBe(true);
+  });
+
+  it('does not repeat the room name in a confirm text', () => {
+    const world = state();
+    world.characters.hero.tasks.task_hero_key.goal = '确认大厅';
+    world.initial.characters.hero.tasks.task_hero_key.goal = '确认大厅';
+    const rows = structuredActionCandidates(buildScene(world, 'hero'), world);
+    const confirm = rows.find((row) => row.planStage === 'confirm' && row.locationId === 'hall');
+    expect(confirm?.text).toContain('确认现场情况');
+    expect(confirm?.text).not.toContain('确认大厅');
+  });
+
+  it('lets a leader delegate a scout instead of going personally', () => {
+    const world = state();
+    world.initial.characters.ally.initialPersonality = '带领蓝方，果断，习惯先确认路线。';
+    world.characters.ally.tasks.task_ally_watch.goal = '去书房确认撤离路线';
+    world.initial.characters.ally.tasks.task_ally_watch.goal = '去书房确认撤离路线';
+    const scene = buildScene(world, 'ally');
+    const rows = structuredActionCandidates(scene, world);
+    expect(rows.some((row) => row.planStage === 'delegate' && row.text.includes('路明非') && row.locationId === 'study')).toBe(true);
   });
 
   it('keeps every referenced entity legal and texts unique', () => {

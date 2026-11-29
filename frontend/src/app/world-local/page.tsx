@@ -647,10 +647,10 @@ export default function WorldLocalPage() {
   const [actionSpace] = useState(() => typeof window !== 'undefined'
     && new URLSearchParams(window.location.search).get('action') === 'space');
   const [actionHistory] = useState(() => {
-    const rows = new Map<string, Array<{ text: string; verb: string; objectId?: string; targetId?: string; locationId?: string; outcome?: string }>>();
+    const rows = new Map<string, Array<{ text: string; verb: string; objectId?: string; targetId?: string; locationId?: string; taskId?: string | null; planStage?: string; outcome?: string }>>();
     return {
       get: (actorId: string) => rows.get(actorId) ?? [],
-      push: (actorId: string, entry: { text: string; verb: string; objectId?: string; targetId?: string; locationId?: string; outcome?: string }) => {
+      push: (actorId: string, entry: { text: string; verb: string; objectId?: string; targetId?: string; locationId?: string; taskId?: string | null; planStage?: string; outcome?: string }) => {
         const list = rows.get(actorId) ?? [];
         list.push(entry);
         rows.set(actorId, list.slice(-3));

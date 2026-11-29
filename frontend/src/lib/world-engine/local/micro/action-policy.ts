@@ -23,15 +23,19 @@ const PERSONALITY_HINTS: Array<[RegExp, StructuredAction['category'][]]> = [
   [/守住|撤离|守备|规则|不能冒险|护栏|安全|撤退/u, ['guard', 'wait', 'observe']],
   [/热心|帮忙|安抚|配合|照顾|帮助|分流/u, ['assist', 'communicate']],
   [/自信|决定|证明|被看见|计划|不甘心/u, ['move', 'communicate']],
+  [/带领|指挥|负责|安排|带队|队长/u, ['communicate', 'move']],
   [/寡言|冷淡|沉默|不爱说话/u, ['observe', 'hide']],
   [/坚持|固执|不甘/u, ['move', 'guard']],
 ];
 const URGENT = /停赛前|之前|尽快|立即|马上|紧急|优先|必须|否则|来不及/u;
+const STAGE_WEIGHT: Record<string, number> = {
+  approach: 1.5, confirm: 1.5, hold: 1.2, delegate: 1.0, coordinate: 0.6, support: 1.0,
+};
 const DANGER = /枪声|受伤|流血|危险|交火|倒下|冲突/u;
 
 export function rankStructuredActions(
   rows: readonly StructuredAction[],
-  recent: ReadonlyArray<Pick<StructuredAction, 'verb' | 'objectId' | 'targetId' | 'locationId'> & { outcome?: string }>,
+  recent: ReadonlyArray<Pick<StructuredAction, 'verb' | 'objectId' | 'targetId' | 'locationId'> & { outcome?: string; taskId?: string | null; planStage?: string }>,
   nameOf: (id: string) => string,
   personality: readonly string[] = [],
   events: readonly string[] = [],
@@ -58,6 +62,13 @@ export function rankStructuredActions(
         .map((id) => nameOf(id));
       if (named.some((name) => name && row.taskGoal!.includes(name))) { score += 1; reasons.push('goal_names_entity'); }
       if (URGENT.test(row.taskGoal)) { score += 2; reasons.push('urgent_goal'); }
+    }
+    // Plan stage: approach before confirm, hold when on site, delegate for leaders.
+    if (row.planStage) { score += STAGE_WEIGHT[row.planStage] ?? 0; reasons.push(`stage_${row.planStage}`); }
+    if (row.taskId && row.planStage && recent.some((entry) => entry.taskId === row.taskId
+      && entry.planStage === row.planStage
+      && ['achieved', 'completed', '达到目的'].includes(entry.outcome ?? ''))) {
+      score -= 1.5; reasons.push('stage_done');
     }
     if (personaCats.has(row.category)) { score += 1; reasons.push('personality'); }
     if (danger && ['assist', 'guard', 'hide', 'observe'].includes(row.category)) { score += 1; reasons.push('scene_danger'); }

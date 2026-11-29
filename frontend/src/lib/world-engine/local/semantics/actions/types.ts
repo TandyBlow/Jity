@@ -122,6 +122,8 @@ export interface ActionSpaceHistoryEntry {
   objectId?: Id;
   targetId?: Id;
   locationId?: Id;
+  taskId?: Id | null;
+  planStage?: string;
   /** Last settled outcome for this action; bad outcomes strengthen the novelty penalty. */
   outcome?: string;
 }

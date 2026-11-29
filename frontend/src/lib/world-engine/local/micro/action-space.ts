@@ -11,6 +11,8 @@ import { matchItems } from '../semantics/actions/structure';
 import { matchLocation } from '../semantics/settlement/fact-destinations';
 import type { ActionScene } from '../semantics/actions/scene';
 
+export type ActionPlanStage = 'approach' | 'confirm' | 'coordinate' | 'delegate' | 'hold' | 'support';
+
 export interface StructuredAction {
   id: string;
   category: ActionCategory;
@@ -21,6 +23,7 @@ export interface StructuredAction {
   objectId?: Id;
   targetId?: Id;
   locationId?: Id;
+  planStage?: ActionPlanStage;
 }
 
 function core(name: string): string {
@@ -61,6 +64,7 @@ export function topicOf(goal: string): string {
 }
 
 const MAX_ACTIONS = 60;
+const LEADER = /带领|指挥|队长|负责|带队|安排/u;
 
 export function structuredActionCandidates(
   scene: ActionScene,
@@ -101,7 +105,8 @@ export function structuredActionCandidates(
     push({ ...neutral, category: 'observe', verb: '查看', text: `${actorName}查看${core(item.name)}。`, objectId: item.id });
     push({ ...neutral, category: 'observe', verb: '检查', text: `${actorName}检查${core(item.name)}的状态。`, objectId: item.id });
   }
-  // 任务相关的地点/物品/人物：文本直接携带任务目的（topic）。
+  // 任务相关的地点/物品/人物：文本直接携带任务目的（topic）与计划阶段。
+  const leader = LEADER.test(scene.actor.personality.join('，'));
   for (const task of pending) {
     const purpose = { taskId: task.id, taskGoal: task.goal };
     const location = matchLocation(state, task.goal);
@@ -110,9 +115,25 @@ export function structuredActionCandidates(
       ?? (itemId ? core(items.find((row) => row.id === itemId)?.name ?? itemId) : null)
       ?? topicOf(task.goal);
     if (location && location.id !== scene.roomId) {
-      push({ ...purpose, category: 'move', verb: '走向', text: `${actorName}走向${location.name}。`, locationId: location.id });
+      push({ ...purpose, category: 'move', verb: '走向', text: `${actorName}走向${location.name}。`, locationId: location.id, planStage: 'approach' });
+      // 指挥型角色可以先派人侦察，而不是亲自跑。
+      if (leader) {
+        for (const person of scene.visible) {
+          push({
+            ...purpose, category: 'communicate', verb: '委派',
+            text: `${actorName}让${person.name}去${location.name}查看情况。`,
+            targetId: person.id, locationId: location.id, planStage: 'delegate',
+          });
+        }
+      }
     } else if (location && location.id === scene.roomId) {
-      push({ ...purpose, category: 'guard', verb: '守住', text: `${actorName}守住${location.name}。`, locationId: location.id });
+      const holds = /守住|守|护住|挡住/u.test(task.goal);
+      const confirmTopic = topic === location.name ? '现场情况' : topic;
+      push({
+        ...purpose, category: holds ? 'guard' : 'observe', verb: holds ? '守住' : '确认',
+        text: holds ? `${actorName}守住${location.name}。` : `${actorName}在${location.name}确认${confirmTopic}。`,
+        locationId: location.id, planStage: holds ? 'hold' : 'confirm',
+      });
     }
     if (itemId) {
       const itemCore = core(items.find((row) => row.id === itemId)?.name ?? itemId);
@@ -120,11 +141,12 @@ export function structuredActionCandidates(
       push({
         ...purpose, category: held ? 'use' : 'observe', verb: held ? '查看' : '检查',
         text: held ? `${actorName}把${itemCore}拿在手里查看。` : `${actorName}检查${itemCore}。`, objectId: itemId,
+        planStage: held ? 'support' : 'confirm',
       });
     }
     for (const person of scene.visible) {
       for (const verb of ['询问', '提醒', '报告', '求助'] as const) {
-        push({ ...purpose, category: 'communicate', verb, text: purposeText(actorName, person.name, verb, topic), targetId: person.id });
+        push({ ...purpose, category: 'communicate', verb, text: purposeText(actorName, person.name, verb, topic), targetId: person.id, planStage: 'coordinate' });
       }
     }
   }
