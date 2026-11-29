@@ -149,8 +149,9 @@ Artifacts     evidence files, manifests, commits
 | T04 | Structured-action realization seed: 13 structures, 39 hand realizations and 31 template texts, all guard-clean; the recorded baseline fails the 8-char guard in 12/13 | pilot |
 | T05 | World-1 second reference: 19/31 merge labels agree (0.613), verbatim score moves 0.014; combined with T02 38/57 | done |
 | T06 | Data registry: 14 datasets hashed; semantic test 0/8 in training; 6/8 test scenarios also used by narration W1 | done |
-| T07 | Matched-pair contrastive support: CV acc 0.663->0.782 (info), 0.532->0.705 (env); fixed holdout 5/10 -> 9/10 (3 seeds) | done |
-| T08 | Cross-world support on mistport: baseline 0.500, contrastive 0.667; positives transfer, negatives do not | done (negative) |
+| T07 | Matched-pair contrastive support: info 0.663->0.782 (below rule 0.871), env 0.532->0.705 (above rule 0.509); fixed holdout 5/10 -> 9/10 | done |
+| T08 | Cross-world support on mistport: rule 1.000, baseline 0.500, contrastive 0.667; the model fails a lexically solvable set | done (negative) |
 | T09 | Support pair-count curve: hard-negative recall saturates at 50% (0.825 vs 0.807), acc/F1 still rise at 100% (0.736/0.626 -> 0.798/0.723) | done |
+| T10 | Support rule audit: info 0.871, env 0.509, mistport 1.000; rule baseline required, model gains only on env and the 20 info hard negatives | done |
 | synthesis 2026-11-29 third lane | T07 positive support contrastive; cross-world T02/T08; T03/T04 data quality; T06 registry; handoffs | done |
 | status 2026-11-29 | Goal completion checklist with evidence and open items | done |

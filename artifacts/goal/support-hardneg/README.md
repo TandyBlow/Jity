@@ -57,6 +57,18 @@ Hard-negative recall saturates at 50% of the pairs; accuracy/F1 keep rising at
 100%, so keep the full 54 info pairs for the head. 50% is a cheap fallback but
 loses positive recall (0.632 vs 0.754).
 
+## Rule baseline (T10)
+
+| field | rule acc / F1 | contrastive |
+| --- | --- | --- |
+| info 163 | **0.871 / 0.842** | 0.782 / 0.698 |
+| env 110 | 0.509 / 0.036 | **0.705 / 0.751** |
+| mistport 12 | **1.000 / 1.000** | 0.667 / 0.750 |
+
+The rule is `claim in facts` after punctuation stripping. Info is mostly lexical
+and the rule beats the model; env needs the model; mistport is fully lexical.
+Use the rule first, the pairwise model for env and the 20 info hard negatives.
+
 ## Cross-world check (mistport, 12 hand rows)
 
 | arm | acc | F1 | confusion |

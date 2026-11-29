@@ -1,4 +1,4 @@
-# T07 匹配对对比训练：support-info CV 0.663→0.782，env 0.532→0.705
+# T07 匹配对对比训练：info 0.663→0.782（仍低于规则 0.871），env 0.532→0.705（高于规则 0.509）
 
 **Question.** support-info 头在留出集上接近随机（5/10，概率 0.46–0.58），且 4 个
 `other_fact_set` 负例全部判正。数据里已经有“同一 claim + 自己的 facts（正）/ 另一行的
@@ -39,13 +39,16 @@ facts（负）”的匹配对；加上 pairwise 训练目标能否把这类误�
 - 两个字段方向一致：acc +0.119（info）/ +0.173（env），F1 +0.121 / +0.103，
   困难负例召回 +0.316 / +0.318。
 - 固定 10 行留出（3 seed，HPC）也一致：baseline 0.533、contrastive 0.900。
+- **规则基线（T10）**：info 0.871/0.842、env 0.509/0.036。对比模型在 info 上仍**低于**
+  词面规则，在 env 上**高于**规则；support 必须分字段报告。
 - 跨世界 mistport（T08）只有 0.500→0.667：增益在演习世界内成立，不自动跨世界。
 
-**Interpretation.** 数据里已有匹配对，缺的是训练目标；pairwise 项把模型从“claim 看起来
-像事实”拉到“这份 facts 是否支持这个 claim”。CV 与固定留出、两台机器、两个字段都确认
-方向一致。交付 `support-pairs.jsonl`、`probe.py`/`cv.py` 与训练建议
-（`support-hardneg/HANDOFF.md`）给语义 Agent；不直接改产品组件。跨世界 support 仍弱
-（T08），不能把 in-world 0.9 当跨世界能力。
+**Interpretation.** 数据里已有匹配对，缺的是 pairwise 目标；CV 与固定留出、两台机器、
+两个字段都确认它相对 CE 的方向一致。但 T10 的规则基线把结论收窄了：**info 上规则 0.871
+仍高于模型 0.782**；**env 上模型 0.705 高于规则 0.509**，这才是模型相对规则的真正增益。
+交付 `support-pairs.jsonl`、`probe.py`/`cv.py` 与训练建议（`support-hardneg/HANDOFF.md`）：
+env 用 pairwise 训练，info 先跑规则、规则未命中的 20 条困难负例交给模型（或继续补这
+类数据）；跨世界先用规则。不直接改产品组件，不把 in-world 0.9 当跨世界能力。
 
 **Conditions.** CV 163/110 行、3 组折、2 seed；固定留出 10 行、3 seed；单一演习世界、
 MiniRBT-H256；对比对是派生视图，不是新标签；跨世界只有 12 条手写 mistport 行。CV 的
