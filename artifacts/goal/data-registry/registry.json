@@ -230,6 +230,17 @@
    "bytes": 28067,
    "sha256": "367f9a2ae68476e803f56833a73eaeadfc8ddc22f7becfcfb1f2d3d6b6dee307",
    "note": "113 unique action->target rows; model/program labels; 19 test-scenario"
+  },
+  {
+   "name": "subtask-corpus",
+   "path": "artifacts/goal/subtask-corpus/subtask-corpus.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "failure/hard-negative",
+   "rows": 71,
+   "bytes": 25989,
+   "sha256": "aa92036c236548c6294b7e61ef2a69b2fed2e4ad1ca3289cbd842dd0de97be96",
+   "note": "71 unique added subtasks; 50 action-like goals; 4 test-scenario"
   }
  ],
  "checks": [
@@ -284,6 +295,10 @@
   {
    "check": "T14 test-scenario target rows (must be excluded from training)",
    "result": "19/113"
+  },
+  {
+   "check": "T15 test-scenario subtask rows (must be excluded from training)",
+   "result": "4/71"
   }
  ]
 }

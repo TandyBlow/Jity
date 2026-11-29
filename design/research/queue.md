@@ -23,5 +23,6 @@ Date: 2026-11-29.
 | Real action corpus diversity | done | T12: 8,946 rows -> 258 unique (97.1%), median 3 texts/file; 251 clean / 166 structured; candidate/acceptance is the bottleneck, not run count. |
 | Task achievement cross-turn corpus | done | T13: 130 unique, 122 cross_turn; 16 frozen-scenario rows excluded, 114 train-run; verifier yes 85 / no 9 / partial 4 / none 32. |
 | Target recognition corpus | done | T14: 113 unique from 1,360 (91.7% dup); model 64/program 46; 19 test-scenario; 5 shared actions 5/5 agree. |
+| Subtask generation corpus | done | T15: 71 unique from 328; 50/71 action-like (70.4%), 43 parent missing, 4 test-scenario; failure/guard data. |
 | NPC action text realization (semantic S19, issue 1) | pilot + real corpus | T04 hand seed (39 texts); T12 real corpus (251 clean, 166 structured) but only 258 unique from 8,946 rows. Candidate space must change; pair real distribution with hand tail. |
 | Action-scorer value ratings (semantic S19, next step) | blocked (human) | Human 1-5 ratings on real 0.6B NPC actions; needs the user/independent rater. |

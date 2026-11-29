@@ -1,0 +1,40 @@
+# T15 子任务提案语料：71 条唯一里 50 条是动作/事实句（70.4%）
+
+**Question.** 真实运行里新增的子任务长什么样？它们是“目标”还是把动作/事实句当目标？
+父任务、角色分布和冻结场景隔离如何？
+
+**Setup.** 186 个 `evidence-*.json`；取
+`snapshotAfterTurn.transport.points[*].entityDeltas[*].subtasksAdded`；按（owner、parent、
+goal）去重。`actionLike` = 以句号结尾或以人物名开头；`parentGoal` 从静态世界任务表补；
+冻结场景标 `split=test-scenario`。
+
+**Results.**
+
+| 指标 | 值 |
+| --- | --- |
+| 行 / 唯一 | 328 / **71**（78.4% 重复） |
+| owner | caesar 70、fingel 1 |
+| 父任务目标已知 / 缺失 | 28 / **43** |
+| **actionLike** | **50 / 71（70.4%）** |
+| 过短（<6 字） | 0 |
+| split | 67 train-run / **4 test-scenario** |
+| 高频 | “拍到有辨识度的争旗场面”23 次、“路明非抓住检修盖…”12 次 |
+
+动作/事实句样例：“路明非没有作出反应”、“路明非把胸前护目镜…取下来”、
+“路明非沿楼梯走上钟楼顶层。”、“路明非推开顶层玻璃门，走到旗台外廊”。
+
+**Interpretation.**
+- 子任务提案的主要失败是**目标形态**：70% 是动作/事实句，且经常把主角路明非写成执行者，
+  owner 却挂在 caesar；43 条父任务在静态世界里找不到（可能是新父任务，也可能是悬挂）。
+  这不是可用的正例集，是**负例/困难样本集**。
+- 建议守卫：目标不得以句号结尾、不得以人物名开头、不得含结果短语；不得把主角当 actor；
+  父任务必须存在。S13 的“复述型子任务”修复可能已覆盖一部分，但证据跨构建，需重跑确认。
+- 交付 `subtask-corpus.jsonl`：50 条 actionLike 作负例，21 条非动作句作候选正例（父任务
+  先校验）。4 条冻结场景排除。
+- 继续生成应针对“目标 vs 动作句”的分类/守卫数据，而不是增加同一批动作复述。
+
+**Conditions.** 跨多个构建；部分提案早于 S13 修复；父任务缺失不等于错误（可能新父任务）；
+单一世界，owner 几乎全是 caesar，角色分布不平衡。
+
+**Artifacts.** `artifacts/goal/subtask-corpus/{extract.py, subtask-corpus.jsonl,
+subtask-summary.json, README.md}`。T15。
