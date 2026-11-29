@@ -18,6 +18,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Protagonist intent | `artifacts/goal/intent-preservation/rows.jsonl` | 80 program rows (8 intents × 5 personas × kept/replaced); verb+object validator; encodes the S33 failure. |
 | Open semantics | `artifacts/goal/open-semantics/rows.jsonl` | 60 program sentence/parse rows: negation, compound, condition, reference; marker/order validator. |
 | Real-input open actions (T63) | `artifacts/goal/open-action-real/` | 50 real train-run inputs (290 unique) parsed independently (81 actions, 22 compound); program baseline 47 actions, 22/22 compound rows ≤1 action, 9 destination gaps, 28 target gaps; blind 20/20. |
+| Real NPC candidates (T65) | `artifacts/goal/npc-value-real/` | 40 sets/120 candidates anchored on real engine NPC actions; real action judged best in only 18/40; blind best 16/20, worst 20/20; 31/9 split. Use as distribution anchor, not choice gold. |
 | Personality | `personality-corpus/` + `personality-contract/` + `personality-persistence/` | T29 84 guard rows (11 valid); T39 24 persistence/replace/remove/recovery sequences with a state-machine validator. |
 | Sanity | `sanity-teacher/` + `sanity-recalc/` + `sanity-contract-v2/` + `sanity-policy/` + `sanity-real-s35/` + `sanity-runtime/` | S35 allows independent sanity. Real old recalcs 257 (T21); 24 real S35 transitions, +1/-2 only (T34); teacher 20/33 (T22); probe 6.17 vs 9.50 (T24); v2 contract 66/198 (T30); 48-row design-range policy seed (T31, not validated); T60 runtime projection 33 real recalc contexts, independent 1/33 update (-2, test-scenario), training view 0 positives — baseline/calibration only. T25 legacy. |
 | Cross-world psyche (T64) | `artifacts/goal/psyche-crossworld/` | 60 test-only rows in 3 new worlds (lighthouse/railway/desert); T56-train transfer: text-only 0.467/0.412 vs text+eventType 0.733/0.767; blind update 20/20, eventType 19/20, delta ±2 17/20. |
@@ -80,6 +81,9 @@ modified. Each item names the code, the evidence, and the acceptance check.
 - **Cross-world psyche** (T64): `psyche-crossworld/` — 60 test-only rows in 3 new worlds;
   T56-train transfer text-only 0.467/0.412 vs text+eventType 0.733/0.767; blind update
   20/20, eventType 19/20, delta ±2 17/20. The eventType gain replicates cross-world.
+- **Real NPC candidates** (T65): `npc-value-real/` — 40 sets/120 candidates anchored on
+  real engine actions; the real action is judged best in only 18/40; blind best 16/20,
+  worst 20/20; 31/9 split. Real actions are a distribution anchor, not choice gold.
 - **Scale/source result** (4B source = clean run 283264; 283263 file damaged):
   53 rows harbor 0.891/13-16, snow 0.861/7-8; +assistant45
   0.859/16-16, 0.940/8-8; +4B45 0.829/9-16, 0.913/7-8; mixed 138 0.854/15-16, 0.925/7-8;

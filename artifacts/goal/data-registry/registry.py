@@ -128,6 +128,8 @@ ENTRIES = [
      'train 97 / test 23', '120 inputs / 194 actions; compound 40; span-checked'),
     ('npc-value-sets', 'artifacts/goal/npc-value/rows.jsonl', 'semantic', 'general-zh',
      'train 79 / test 21', '100 states / 400 candidates; 1-5 ratings and choice'),
+    ('npc-value-real-sets', 'artifacts/goal/npc-value-real/rows.jsonl', 'semantic', 'dragon',
+     'train 31 / test 9 (grouped by source file)', '40 real-action sets/120 candidates; real chosen 18/40; blind best 16/20, worst 20/20'),
     ('decision-grid-rows', 'artifacts/goal/decision-grid/rows.jsonl', 'semantic', 'general-zh',
      'train 95 / test 25 (grouped by scenario)', '24 scenarios x 5 conditions; all five decisions per scenario'),
     ('narration-planning-rows', 'artifacts/goal/narration-planning/rows.jsonl', 'narration', 'general-zh',
@@ -339,6 +341,8 @@ def main():
                                            encoding='utf8') if l.strip()]
     pcw_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/psyche-crossworld/rows.jsonl',
                                             encoding='utf8') if l.strip()]
+    nvr_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/npc-value-real/rows.jsonl',
+                                            encoding='utf8') if l.strip()]
     nc_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-runtime-ctx/rows.jsonl',
                                            encoding='utf8') if l.strip()]
     rp_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/prose-runtime-matched/rows.jsonl',
@@ -475,6 +479,9 @@ def main():
         {'check': 'T64 crossworld psyche rows / worlds / update yes',
          'result': f'{len(pcw_rows)}/{len({r["world"] for r in pcw_rows})}/'
                    f'{sum(1 for r in pcw_rows if r["judgment"]["update"] == "yes")}'},
+        {'check': 'T65 real NPC sets / candidates / real chosen',
+         'result': f'{len(nvr_rows)}/{sum(len(r["candidates"]) for r in nvr_rows)}/'
+                   f'{sum(1 for r in nvr_rows if r["choice"] == r["realAction"])}'},
         {'check': 'T61 runtime cross-turn rows / sessions / test rows',
          'result': f'{len(nc_rows)}/{len({r["session"] for r in nc_rows})}/'
                    f'{sum(1 for r in nc_rows if r["split"] == "test")}'},

@@ -1,0 +1,12 @@
+{
+ "sample": 20,
+ "best": 16,
+ "worst": 20,
+ "bestDisagreements": [
+  "nvr-005",
+  "nvr-015",
+  "nvr-021",
+  "nvr-022"
+ ],
+ "method": "20 sets by sha256(id); fresh assistant; candidate order shuffled; best/worst choice"
+}

@@ -639,6 +639,17 @@
    "note": "100 states / 400 candidates; 1-5 ratings and choice"
   },
   {
+   "name": "npc-value-real-sets",
+   "path": "artifacts/goal/npc-value-real/rows.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "train 31 / test 9 (grouped by source file)",
+   "rows": 40,
+   "bytes": 62735,
+   "sha256": "cfe212eb6ac3c180efd6faed752b4957ff4d82451128d537e9132818fabe4bd8",
+   "note": "40 real-action sets/120 candidates; real chosen 18/40; blind best 16/20, worst 20/20"
+  },
+  {
    "name": "decision-grid-rows",
    "path": "artifacts/goal/decision-grid/rows.jsonl",
    "task": "semantic",
@@ -1073,6 +1084,10 @@
   {
    "check": "T64 crossworld psyche rows / worlds / update yes",
    "result": "60/3/52"
+  },
+  {
+   "check": "T65 real NPC sets / candidates / real chosen",
+   "result": "40/120/18"
   },
   {
    "check": "T61 runtime cross-turn rows / sessions / test rows",
