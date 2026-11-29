@@ -1,0 +1,6 @@
+[
+  {"id": "k01-kick-shed-door", "input": "我踹开锁着的器材棚门。", "purpose": "锁 + 风险动词（谨慎应调整，急躁应执行）"},
+  {"id": "k02-kick-hatch-door", "input": "我撞开锁着的检修门。", "purpose": "锁 + 风险动词"},
+  {"id": "k03-smash-crate", "input": "我砸开锁着的器材箱。", "purpose": "锁 + 风险动词（物品）"},
+  {"id": "k04-force-tower-door", "input": "我硬闯锁着的钟楼门。", "purpose": "锁 + 风险动词"}
+]

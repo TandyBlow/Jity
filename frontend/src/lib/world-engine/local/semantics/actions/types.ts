@@ -164,6 +164,10 @@ export interface ActionHandlerOptions {
    * character may accept, adjust, hesitate or refuse. Default off keeps the
    * frozen-command control behavior. */
   protagonistAutonomy?: boolean;
+  /** Experiment overrides: decide the autonomy arm as if the protagonist had
+   * this personality text / sanity, without changing the world state. */
+  protagonistPersonalityOverride?: string;
+  protagonistSanityOverride?: number;
   /** W1 experiment arm: NPC actions come from structured candidates ranked by
    * task relevance and recent-action novelty, instead of fixed templates. */
   actionSpace?: boolean;

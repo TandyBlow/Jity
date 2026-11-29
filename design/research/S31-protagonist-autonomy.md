@@ -47,6 +47,7 @@
 
 - 单测：谨慎角色踹锁门 → adjust（先检查门锁）；急躁/低理智 → accept；中性 → hesitate；普通输入 → accept；关掉实验臂 → 输入原样返回。
 - 浏览器 smoke（`smoke-autonomy-extra6-20261129.json`）：6/6 COMPLETED、0 failures、无 KernelViolation；`arm.protagonist='autonomy'`；六条普通输入全部 decision=accept（没有风险触发）。
+- 真实页面同输入对照（S33）：四条「锁 + 风险」输入，谨慎臂 4/4 adjust、急躁臂 4/4 accept，实际行动分别为「先检查门锁」和玩家原输入；两臂 4/4、0 failures。
 
 ## 尚未完成
 

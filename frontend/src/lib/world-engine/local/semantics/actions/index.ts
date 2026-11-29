@@ -245,7 +245,18 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
         return evidence('action', key, { kind: 'skip' }, 'program', started, issues, [], '');
       }
       if (options.protagonistAutonomy) {
-        const verdict = decideProtagonistAction({ text: call.inputText, scene, state: call.state });
+        const override = options.protagonistPersonalityOverride || options.protagonistSanityOverride !== undefined;
+        const decisionScene = override
+          ? {
+            ...scene,
+            actor: {
+              ...scene.actor,
+              personality: options.protagonistPersonalityOverride ? [options.protagonistPersonalityOverride] : scene.actor.personality,
+              sanity: options.protagonistSanityOverride ?? scene.actor.sanity,
+            },
+          }
+          : scene;
+        const verdict = decideProtagonistAction({ text: call.inputText, scene: decisionScene, state: call.state });
         console.info(`[world-local protagonist] decision=${verdict.decision} reason=${verdict.reason}`);
         issues.push({
           code: 'protagonist_autonomy', severity: 'info',

@@ -91,6 +91,8 @@ export interface GameModelOptions {
   /** Experimental: the player's input is an intent the protagonist may adjust,
    * hesitate on or refuse. Default off keeps the frozen-command control arm. */
   protagonistAutonomy?: boolean;
+  protagonistPersonalityOverride?: string;
+  protagonistSanityOverride?: number;
   /** Evaluation arm (S05): action/targets never fall back to the LLM. */
   templateOnly?: boolean;
   targetsNoLlm?: boolean;
@@ -323,6 +325,8 @@ export class LocalGameModel implements WorldModelPort {
       structuredActions: this.options.structuredActions,
       actionSpace: this.options.actionSpace,
       protagonistAutonomy: this.options.protagonistAutonomy,
+      protagonistPersonalityOverride: this.options.protagonistPersonalityOverride,
+      protagonistSanityOverride: this.options.protagonistSanityOverride,
       actionHistory: this.options.actionHistory,
       onActionChosen: (entry) => {
         // Delegations are registered from settled results; choosing the
