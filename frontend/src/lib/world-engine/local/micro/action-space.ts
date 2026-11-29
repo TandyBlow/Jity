@@ -10,6 +10,7 @@ import type { ActionCategory } from '../semantics/actions/structure';
 import { matchItems } from '../semantics/actions/structure';
 import { matchLocation } from '../semantics/settlement/fact-destinations';
 import type { ActionScene } from '../semantics/actions/scene';
+import { decomposeTask, type TaskConditions } from './task-progress';
 
 export type ActionPlanStage = 'approach' | 'confirm' | 'coordinate' | 'delegate' | 'hold' | 'support';
 
@@ -24,6 +25,8 @@ export interface StructuredAction {
   targetId?: Id;
   locationId?: Id;
   planStage?: ActionPlanStage;
+  benefit?: number;
+  delegated?: boolean;
 }
 
 function core(name: string): string {
@@ -66,6 +69,19 @@ export function topicOf(goal: string): string {
 const MAX_ACTIONS = 60;
 const LEADER = /带领|指挥|队长|负责|带队|安排/u;
 
+/** 预期收益（0–2）：这一阶段能覆盖该任务多少已分解条件。 */
+function benefitOf(stage: ActionPlanStage | undefined, c: TaskConditions): number {
+  switch (stage) {
+    case 'confirm': return (c.confirmation ? 1 : 0) + (c.location ? 0.5 : 0) + (c.item ? 0.5 : 0);
+    case 'hold': return (c.action ? 1 : 0) + (c.location ? 0.5 : 0);
+    case 'support': return (c.item ? 1 : 0) + (c.action ? 0.5 : 0);
+    case 'coordinate': return (c.target ? 1 : 0) + (c.confirmation ? 0.5 : 0);
+    case 'approach': return c.location ? 1 : 0.5;
+    case 'delegate': return c.location ? 0.5 : 0;
+    default: return 0;
+  }
+}
+
 export function structuredActionCandidates(
   scene: ActionScene,
   state: WorldState,
@@ -91,6 +107,18 @@ export function structuredActionCandidates(
   if (scene.recentEvents.length) {
     push({ ...neutral, category: 'observe', verb: '查看', text: `${actorName}查看${scene.roomName}里的变化。` });
   }
+  // 委派闭环：最近的事件点名让本角色去某地查看时，给出对应移动候选。
+  for (const event of scene.recentEvents.slice(-3)) {
+    const asked = new RegExp(`让${scene.actorName}去([^，。；]{2,12}?)(?:查看|看|侦察|确认)`, 'u').exec(event);
+    if (!asked) continue;
+    const place = matchLocation(state, asked[1]);
+    if (place && place.id !== scene.roomId) {
+      push({
+        ...neutral, category: 'move', verb: '走向', text: `${actorName}走向${place.name}，查看被委派的情况。`,
+        locationId: place.id, planStage: 'approach', delegated: true, benefit: 0.5,
+      });
+    }
+  }
 
   // 无任务关联的交互动词：保留自主行为空间。
   for (const person of scene.visible) {
@@ -109,13 +137,17 @@ export function structuredActionCandidates(
   const leader = LEADER.test(scene.actor.personality.join('，'));
   for (const task of pending) {
     const purpose = { taskId: task.id, taskGoal: task.goal };
+    const conditions = decomposeTask(task.goal, state, scene.actorName);
     const location = matchLocation(state, task.goal);
     const itemId = matchItems(task.goal, items, actorName)[0];
     const topic = location?.name
       ?? (itemId ? core(items.find((row) => row.id === itemId)?.name ?? itemId) : null)
       ?? topicOf(task.goal);
     if (location && location.id !== scene.roomId) {
-      push({ ...purpose, category: 'move', verb: '走向', text: `${actorName}走向${location.name}。`, locationId: location.id, planStage: 'approach' });
+      push({
+        ...purpose, category: 'move', verb: '走向', text: `${actorName}走向${location.name}。`,
+        locationId: location.id, planStage: 'approach', benefit: benefitOf('approach', conditions),
+      });
       // 指挥型角色可以先派人侦察，而不是亲自跑。
       if (leader) {
         for (const person of scene.visible) {
@@ -123,6 +155,7 @@ export function structuredActionCandidates(
             ...purpose, category: 'communicate', verb: '委派',
             text: `${actorName}让${person.name}去${location.name}查看情况。`,
             targetId: person.id, locationId: location.id, planStage: 'delegate',
+            benefit: benefitOf('delegate', conditions),
           });
         }
       }
@@ -133,6 +166,7 @@ export function structuredActionCandidates(
         ...purpose, category: holds ? 'guard' : 'observe', verb: holds ? '守住' : '确认',
         text: holds ? `${actorName}守住${location.name}。` : `${actorName}在${location.name}确认${confirmTopic}。`,
         locationId: location.id, planStage: holds ? 'hold' : 'confirm',
+        benefit: benefitOf(holds ? 'hold' : 'confirm', conditions),
       });
     }
     if (itemId) {
@@ -142,11 +176,15 @@ export function structuredActionCandidates(
         ...purpose, category: held ? 'use' : 'observe', verb: held ? '查看' : '检查',
         text: held ? `${actorName}把${itemCore}拿在手里查看。` : `${actorName}检查${itemCore}。`, objectId: itemId,
         planStage: held ? 'support' : 'confirm',
+        benefit: benefitOf(held ? 'support' : 'confirm', conditions),
       });
     }
     for (const person of scene.visible) {
       for (const verb of ['询问', '提醒', '报告', '求助'] as const) {
-        push({ ...purpose, category: 'communicate', verb, text: purposeText(actorName, person.name, verb, topic), targetId: person.id, planStage: 'coordinate' });
+        push({
+          ...purpose, category: 'communicate', verb, text: purposeText(actorName, person.name, verb, topic),
+          targetId: person.id, planStage: 'coordinate', benefit: benefitOf('coordinate', conditions),
+        });
       }
     }
   }

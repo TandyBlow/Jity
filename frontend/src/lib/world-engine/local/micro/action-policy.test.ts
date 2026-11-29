@@ -84,4 +84,13 @@ describe('structured action ranking (W1 prototype)', () => {
     expect(ranked[0]?.reasons).toContain('stage_approach');
     expect(ranked.find((entry) => entry.row.id === 'b')?.reasons).toContain('stage_done');
   });
+
+  it('rewards a delegated move and a higher benefit', () => {
+    const ranked = rankStructuredActions([
+      row('a', { delegated: true, benefit: 0.5 }),
+      row('b', { benefit: 1.5 }),
+    ], [], nameOf);
+    expect(ranked[0]?.row.id).toBe('a');
+    expect(ranked[0]?.reasons).toEqual(expect.arrayContaining(['delegated', 'benefit']));
+  });
 });

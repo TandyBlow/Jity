@@ -65,6 +65,8 @@ export function rankStructuredActions(
     }
     // Plan stage: approach before confirm, hold when on site, delegate for leaders.
     if (row.planStage) { score += STAGE_WEIGHT[row.planStage] ?? 0; reasons.push(`stage_${row.planStage}`); }
+    if (row.benefit) { score += row.benefit; reasons.push('benefit'); }
+    if (row.delegated) { score += 3; reasons.push('delegated'); }
     if (row.taskId && row.planStage && recent.some((entry) => entry.taskId === row.taskId
       && entry.planStage === row.planStage
       && ['achieved', 'completed', '达到目的'].includes(entry.outcome ?? ''))) {
@@ -72,6 +74,7 @@ export function rankStructuredActions(
     }
     if (personaCats.has(row.category)) { score += 1; reasons.push('personality'); }
     if (danger && ['assist', 'guard', 'hide', 'observe'].includes(row.category)) { score += 1; reasons.push('scene_danger'); }
+    if (danger && row.taskGoal && /救助|伤员|受伤|救护|接诊/u.test(row.taskGoal)) { score += 1.5; reasons.push('critical_task'); }
     // Continuity: arrive somewhere, then look/talk/guard there; don't wander again.
     if (last?.verb === '走向' && row.locationId && row.locationId === last.locationId
       && ['observe', 'communicate', 'guard'].includes(row.category)) {

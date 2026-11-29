@@ -59,6 +59,30 @@ describe('structured action candidates (W1 prototype)', () => {
     expect(rows.some((row) => row.planStage === 'delegate' && row.text.includes('路明非') && row.locationId === 'study')).toBe(true);
   });
 
+  it('answers a delegation naming this actor with a move to the place', () => {
+    const world = state();
+    const scene = buildScene(world, 'ally', { events: ['楚子航让阿宁去书房查看情况'] });
+    const rows = structuredActionCandidates(scene, world);
+    const delegated = rows.find((row) => row.delegated && row.locationId === 'study');
+    expect(delegated?.planStage).toBe('approach');
+    expect(delegated?.text).toContain('被委派');
+  });
+
+  it('attaches a condition-based benefit to task candidates', () => {
+    const world = state();
+    world.characters.hero.tasks.task_hero_key.goal = '打开手电并确认电量';
+    world.initial.characters.hero.tasks.task_hero_key.goal = '打开手电并确认电量';
+    const rows = structuredActionCandidates(buildScene(world, 'hero'), world);
+    const support = rows.find((row) => row.planStage === 'support' && row.taskId === 'task_hero_key');
+    expect(support?.benefit).toBeGreaterThanOrEqual(1.5);
+    const located = state();
+    located.characters.hero.tasks.task_hero_key.goal = '确认书房的撤离路线';
+    located.initial.characters.hero.tasks.task_hero_key.goal = '确认书房的撤离路线';
+    const approach = structuredActionCandidates(buildScene(located, 'hero'), located)
+      .find((row) => row.planStage === 'approach');
+    expect(approach?.benefit).toBe(1);
+  });
+
   it('keeps every referenced entity legal and texts unique', () => {
     const world = state();
     const rows = structuredActionCandidates(buildScene(world, 'hero'), world);
