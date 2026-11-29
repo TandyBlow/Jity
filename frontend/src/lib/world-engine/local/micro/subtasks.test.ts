@@ -30,6 +30,22 @@ describe('program subtask proposer', () => {
     ]);
   });
 
+  it('proposes a route check only for a registered place', async () => {
+    const world = state();
+    world.characters.hero.tasks.task_hero_key.goal = '确认书房的通行路线';
+    world.initial.characters.hero.tasks.task_hero_key.goal = '确认书房的通行路线';
+    const ok = await createProgramSubtasks({
+      state: world, ownerIds: ['hero'],
+      facts: [{ id: 'f1', memberId: 'hero', text: '路明非确认了书房的通行情况（达到目的）。' }],
+    });
+    expect(ok?.subtasks[0]?.goal).toBe('确认书房是否仍能通行');
+    const bad = await createProgramSubtasks({
+      state: world, ownerIds: ['hero'],
+      facts: [{ id: 'f2', memberId: 'hero', text: '路明非确认了短讯机电池与相机的情况（达到目的）。' }],
+    });
+    expect(bad?.subtasks).toEqual([]);
+  });
+
   it('returns no new goal when the fact has no structured marker', async () => {
     const out = await createProgramSubtasks({
       state: state(), ownerIds: ['hero'],

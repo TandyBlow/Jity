@@ -36,6 +36,7 @@ node scripts/product-acceptance/accept-world-local.mjs \
 | 最终二十输入（S10/S11 修复后） | 20/20、0 failures；位置与混合臂**全 20 回合 0 差异**；targets 非空 45（前 25）；`semanticBlock.requests=[]`；8 个微型头 | `smoke-micro-only-final-turns20-20261129.json` |
 | 额外六场景（S13） | 6/6、0 failures；x03 保留目标 nono；x04 不移动、x05 进 shed；产生 2 条复述型子任务（信息模板已移除） | `smoke-micro-only-final-extra6-20261129.json` |
 | `action=space` 实验臂（S19） | 6/6、0 failures、10.5–30.2 s；85 次 action 全 program；每 NPC 6 回合 4–7 条不同动作；0 新增任务；只有 1.7B | `smoke-space-extra6-20261129.json` |
+| `action=space` 目的性复跑（S22） | 78 条动作 59 条任务挂接（75.6%）；11/11 失败后换做法；6 条任务达成；1 条错误子任务（路线模板，已修） | `smoke-space2-extra6-20261129.json` |
 | 离线两回合 | 运行中，见 `smoke-micro-only-offline-20261129.json` | — |
 
 ## 端口与代码

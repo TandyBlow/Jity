@@ -4,6 +4,7 @@
  * restatements and ungrounded goals. */
 import type { Id, WorldState } from '../../types';
 import { sharesGoalWording } from '../semantics/settlement/updates';
+import { matchLocation } from '../semantics/settlement/fact-destinations';
 import type { MicroSubtasksFn } from '../semantics/settlement/types';
 
 function entityName(state: WorldState, id: string): string | null {
@@ -18,7 +19,11 @@ function entityName(state: WorldState, id: string): string | null {
 function candidatesFor(state: WorldState, memberId: Id, text: string): string[] {
   const out: string[] = [];
   const route = /确认了?([^，。；]{2,12}?)的(?:通行|路况|情况)/u.exec(text);
-  if (route) out.push(`确认${route[1]}是否仍能通行`);
+  if (route) {
+    // Only a registered place can be about 通行; "电池与相机" is not a route.
+    const place = matchLocation(state, route[1]);
+    if (place) out.push(`确认${place.name}是否仍能通行`);
+  }
   const partial = /环境=([^:；]+):已被部分([^；。]+)/u.exec(text);
   if (partial) {
     const name = entityName(state, partial[1]);
