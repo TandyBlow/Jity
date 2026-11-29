@@ -641,9 +641,11 @@ export class LocalGameModel implements WorldModelPort {
       const owned = this.turnPointFacts.get(pointId);
       if (owned) for (const fact of owned) this.turnFacts.delete(fact);
       const beforeFacts = new Set(this.turnFacts);
+      const visibleNames = [view, ...visibleCharacters(after, view)]
+        .map((id) => String(after.initial.characters[id]?.name ?? id));
       const text = rulesNarration({
         sentences: input.sentences, resultsText, skipFacts: this.turnFacts,
-        skipResults: this.turnResults,
+        skipResults: this.turnResults, visibleNames,
         names: Object.values(after.initial.characters).map((entry) => String(entry.name ?? '')),
         protagonist: after.initial.characters[view]?.name ?? view,
       });

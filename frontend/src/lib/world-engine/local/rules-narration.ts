@@ -21,6 +21,8 @@ export interface RulesNarrationInput {
   skipFacts?: Set<string>;
   /** 本回合已经写过的结算结果（跨 point 去重同一句话）。 */
   skipResults?: Set<string>;
+  /** 主角所在地能看见的角色名；给出时，场外角色的结算不写进正文。 */
+  visibleNames?: string[];
   names: string[];
   protagonist: string;
 }
@@ -102,13 +104,18 @@ export function rulesNarration(input: RulesNarrationInput): string {
   const seenResults = input.skipResults ?? new Set<string>();
   const results = input.resultsText.split(/[；]/u).map(resultLine)
     .filter((line): line is string => Boolean(line))
+    // 视角：场外角色的行动不写进正文（主角看不见，也读不成场景）
+    .filter((line) => {
+      if (!input.visibleNames) return true;
+      const actor = input.names.find((name) => line.startsWith(name));
+      return !actor || input.visibleNames.includes(actor);
+    })
     .filter((line) => {
       if (seenResults.has(line)) return false;
       seenResults.add(line);
       return true;
     });
   const written = facts.map((part) => projectFact(part, input.names) ?? part);
-  const time = input.sentences.find((part) => TIME.test(part)) ?? '';
   const declared = openingOf(input.sentences);
   const opening = declared && results.some((line) => covers(line, declared)) ? null : declared;
   const body: string[] = [];
@@ -117,9 +124,10 @@ export function rulesNarration(input: RulesNarrationInput): string {
   const merged = mergeSameHead(body.map((part) => part.replace(/。$/u, '')), input.names);
   const paragraphs: string[] = [];
   if (merged.length) paragraphs.push(`${merged.join('。')}。`);
-  if (time) {
-    if (paragraphs.length) paragraphs[paragraphs.length - 1] += time;
-    else paragraphs.push(time);
+  // 本 point 没有可见的新内容时，用时间行兜底，避免空正文被判失败
+  if (!paragraphs.length) {
+    const time = input.sentences.find((part) => TIME.test(part));
+    paragraphs.push(time ?? `${input.protagonist}这边暂时没有新的动静。`);
   }
   return paragraphs.join('\n\n');
 }

@@ -127,4 +127,5 @@ Artifacts     evidence files, manifests, commits
 | N46 | Tuple-shaped input: automatic frame selection keeps only 18.2% of attributes; coverage-first chaining keeps 100%; dataset materialized | done |
 | N47 | Cross-point result dedupe: duplicate sentences 10→0 with result binding unchanged at 0.968 | done |
 | N48 | Frame model asset: 98,994 params, 456 KB ONNX, 80/80 parity, 1.13 ms CPU | done |
+| N49 | POV filter and bookkeeping removal: sc01 prose 594→317 chars, off-screen results dropped | done |
 | status 2026-11-29 | Goal completion checklist with evidence and open items | done |

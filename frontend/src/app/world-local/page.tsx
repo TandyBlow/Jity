@@ -1330,7 +1330,8 @@ export default function WorldLocalPage() {
               const segments = progress.segments?.map((segment) => ({ id: segment.id, kind: segment.kind, source: segment.source, text: segment.text }));
               if (index < 0) points.push({ pointId: progress.pointId, text, source, ...(segments ? { segments } : {}) });
               else points[index] = { ...points[index], pointId: progress.pointId, text, source, ...(segments ? { segments } : {}) };
-              const ordered = inPointOrder(points);
+              // 只含时间行的 point 是记分板，不写进正文，也留在记录之外
+              const ordered = inPointOrder(points).filter((part) => !isBookkeepingText(part.text ?? ''));
               // Evidence: the turn record carries the same per-point prose the
               // article renders, so a driver can compare them verbatim.
               if (record) record.points = ordered.map((part) => ({ ...part }));
@@ -2084,7 +2085,7 @@ export default function WorldLocalPage() {
                   </div>
                   {entry.points && entry.points.length > 0 ? (
                     <div className={styles.points}>
-                      {entry.points.map((part) => (
+                      {entry.points.filter((part) => !isBookkeepingText(part.text)).map((part) => (
                         <div key={part.pointId}>
                           <div className={styles.partText}>{part.text}</div>
                           <div className={`${styles.partSource} ${part.source === 'model' ? styles.partSourceModel : styles.partSourceLegacy}`}>
@@ -2221,8 +2222,17 @@ function updateLast(list: TurnEntry[], update: (entry: TurnEntry) => TurnEntry):
 }
 
 /** 规则正文的每个 point 都写完整场景；同一回合内同一句只保留一次。 */
+const BOOKKEEPING_TEXT = /^(?:时间到了[^。]*。|.+这边暂时没有新的动静。)$/u;
+
+function isBookkeepingText(text: string): boolean {
+  return BOOKKEEPING_TEXT.test(text.trim());
+}
+
 function joinPointTexts(points: Array<{ text: string }>): string {
-  return points.map((part) => part.text).filter((text) => text.trim()).join(String.fromCharCode(10, 10));
+  // 只含时间行的 point 是记分板，不进正文
+  return points.map((part) => part.text)
+    .filter((text) => text.trim() && !isBookkeepingText(text))
+    .join(String.fromCharCode(10, 10));
 }
 
 
