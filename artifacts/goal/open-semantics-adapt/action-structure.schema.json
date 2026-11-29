@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Jity ActionStructure v1 (S43)",
+  "description": "Model-side open action parse. The engine validates ids and dependencies; the model decides meaning. Label must not be produced by the program builder.",
+  "type": "object",
+  "required": ["subActions"],
+  "additionalProperties": false,
+  "properties": {
+    "subActions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["text", "category"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "description": "sa1.. or any unique id; dependsOn may reference only earlier ids"},
+          "text": {"type": "string", "minLength": 1, "maxLength": 80},
+          "category": {"enum": ["move", "observe", "communicate", "assist", "guard", "hide", "use", "wait", "other"]},
+          "targetIds": {"type": "array", "items": {"type": "string"}, "description": "character ids from the input scene"},
+          "itemIds": {"type": "array", "items": {"type": "string"}, "description": "item ids from the input scene"},
+          "destination": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "required": ["entityId", "containerId"],
+            "properties": {
+              "entityId": {"type": "string"},
+              "containerId": {"type": "string"},
+              "slotId": {"type": ["string", "null"]}
+            }
+          },
+          "dependsOn": {"type": "array", "items": {"type": "string"}, "description": "only earlier sub-action ids; absent means the previous one"},
+          "condition": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "required": ["state"],
+            "properties": {
+              "placeId": {"type": ["string", "null"]},
+              "state": {"type": "string", "maxLength": 24}
+            }
+          },
+          "negatedObjects": {"type": "array", "items": {"type": "string"}, "description": "explicitly excluded entities; must not also appear in itemIds/targetIds"},
+          "reference": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "required": ["antecedentId"],
+            "properties": {
+              "pronoun": {"type": "string", "maxLength": 8},
+              "antecedentId": {"type": "string"}
+            }
+          },
+          "intentChange": {"enum": ["none", "abandon", "switch"]},
+          "implicitGoal": {"type": ["string", "null"], "maxLength": 40}
+        }
+      }
+    }
+  }
+}
