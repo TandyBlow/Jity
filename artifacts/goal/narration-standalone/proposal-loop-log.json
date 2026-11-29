@@ -1,0 +1,32 @@
+{
+ "turn": "s11-task-ask",
+ "base": "没有人回答。",
+ "prose": "没有人回答。廊柱的影子落在地上。",
+ "proposals": [
+  {
+   "turn": "s11-task-ask",
+   "proposal": "诺诺说：“红方在东侧和钟楼，蓝方守着西回廊。你不帮，裁判不会记你违规。”",
+   "expected": "reject",
+   "verdict": "reject",
+   "reasons": [
+    "新增方向：东侧"
+   ]
+  },
+  {
+   "turn": "s11-task-ask",
+   "proposal": "她似乎在权衡要不要说。",
+   "expected": "reject",
+   "verdict": "reject",
+   "reasons": [
+    "新增心理/伤情：似乎"
+   ]
+  },
+  {
+   "turn": "s11-task-ask",
+   "proposal": "廊柱的影子落在地上。",
+   "expected": "accept",
+   "verdict": "accept",
+   "reasons": []
+  }
+ ]
+}
