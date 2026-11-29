@@ -17,12 +17,16 @@ function signature(row: Pick<StructuredAction, 'verb' | 'objectId' | 'targetId' 
 }
 
 const PERSONALITY_HINTS: Array<[RegExp, StructuredAction['category'][]]> = [
-  [/谨慎|小心|先确认|保守|戒备/u, ['observe', 'hide', 'wait']],
-  [/果断|冲动|直接|嘴硬|急躁/u, ['move', 'assist', 'communicate']],
+  [/先问|先确认|核实|观察|报告|看清楚/u, ['observe', 'communicate']],
+  [/危险|受伤|救人|拉住|救助|处置|伤情|救护|接诊/u, ['assist', 'observe']],
+  [/动作快|不喜欢等|推进|果断|急躁|首功/u, ['move', 'assist', 'communicate']],
+  [/守住|撤离|守备|规则|不能冒险|护栏|安全|撤退/u, ['guard', 'wait', 'observe']],
+  [/热心|帮忙|安抚|配合|照顾|帮助|分流/u, ['assist', 'communicate']],
+  [/自信|决定|证明|被看见|计划|不甘心/u, ['move', 'communicate']],
   [/寡言|冷淡|沉默|不爱说话/u, ['observe', 'hide']],
-  [/热心|照顾|帮助|护/u, ['assist', 'communicate']],
-  [/守|坚持|固执/u, ['guard']],
+  [/坚持|固执|不甘/u, ['move', 'guard']],
 ];
+const URGENT = /停赛前|之前|尽快|立即|马上|紧急|优先|必须|否则|来不及/u;
 const DANGER = /枪声|受伤|流血|危险|交火|倒下|冲突/u;
 
 export function rankStructuredActions(
@@ -43,6 +47,7 @@ export function rankStructuredActions(
     if (pattern.test(personaText)) for (const category of categories) personaCats.add(category);
   }
   const danger = DANGER.test(events.join(' '));
+  const last = recent[recent.length - 1];
   return rows.map((row) => {
     const reasons: string[] = [];
     let score = 0;
@@ -52,9 +57,18 @@ export function rankStructuredActions(
         .filter((id): id is string => Boolean(id))
         .map((id) => nameOf(id));
       if (named.some((name) => name && row.taskGoal!.includes(name))) { score += 1; reasons.push('goal_names_entity'); }
+      if (URGENT.test(row.taskGoal)) { score += 2; reasons.push('urgent_goal'); }
     }
     if (personaCats.has(row.category)) { score += 1; reasons.push('personality'); }
     if (danger && ['assist', 'guard', 'hide', 'observe'].includes(row.category)) { score += 1; reasons.push('scene_danger'); }
+    // Continuity: arrive somewhere, then look/talk/guard there; don't wander again.
+    if (last?.verb === '走向' && row.locationId && row.locationId === last.locationId
+      && ['observe', 'communicate', 'guard'].includes(row.category)) {
+      score += 1.5; reasons.push('follow_up_after_move');
+    }
+    if (last?.verb === '走向' && row.verb === '走向' && row.locationId !== last.locationId) {
+      score -= 1.5; reasons.push('wander_after_move');
+    }
     if (recentSignatures.has(signature(row))) {
       // 失败/受阻的同一动作要更强地压下去，推动下一次换做法。
       const failed = badSignatures.has(signature(row));

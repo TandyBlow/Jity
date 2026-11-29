@@ -54,4 +54,24 @@ describe('structured action ranking (W1 prototype)', () => {
     expect(ranked[0]?.row.id).toBe('a');
     expect(ranked[0]?.reasons).toContain('scene_danger');
   });
+
+  it('weights an urgent task goal above an ordinary one', () => {
+    const ranked = rankStructuredActions([
+      row('a', { taskId: 't1', taskGoal: '查明桥面情况' }),
+      row('b', { taskId: 't2', taskGoal: '在15:45停赛前把旗台控制权确认下来' }),
+    ], [], nameOf);
+    expect(ranked[0]?.row.id).toBe('b');
+    expect(ranked[0]?.reasons).toContain('urgent_goal');
+  });
+
+  it('continues at the place it just moved to instead of wandering', () => {
+    const arrived = [{ verb: '走向', locationId: 'yard' }];
+    const ranked = rankStructuredActions([
+      row('a', { category: 'observe', locationId: 'yard' }),
+      row('b', { category: 'move', verb: '走向', locationId: 'study' }),
+    ], arrived, nameOf);
+    expect(ranked[0]?.row.id).toBe('a');
+    expect(ranked[0]?.reasons).toContain('follow_up_after_move');
+    expect(ranked.find((entry) => entry.row.id === 'b')?.reasons).toContain('wander_after_move');
+  });
 });
