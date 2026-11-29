@@ -18,22 +18,23 @@ Controlled training-gain test for the T23 teacher data.
 Same-round retrain A2 (348 rows, seed 0), H (base+26 teacher, seed 0), B
 (base+53 teacher, seed 0), S1 (base+53 teacher, seed 1):
 
-| eval | A2 base | H +26 | B +53 s0 | S1 +53 s1 |
-| --- | --- | --- | --- | --- |
-| drill holdout charF1 | 0.818 | **0.820** | 0.803 | 0.811 |
-| drill holdout wordRatio | 0.740 | 0.737 | 0.709 | 0.732 |
-| drill holdout coverage | 0.815 | 0.818 | 0.795 | 0.803 |
-| drill holdout invented | 6.1 | 5.9 | 6.3 | 6.4 |
-| harbor charF1 | 0.410 | 0.866 | 0.891 | **0.900** |
-| harbor free-text check pass | 0/16 | 12/16 | 13/16 | **15/16** |
-| harbor mean chars | 39.6 | 80.2 | 84.8 | 87.1 |
+| eval | A2 base | H +26 | B +53 s0 | S1 +53 s1 | C +53+self |
+| --- | --- | --- | --- | --- | --- |
+| drill holdout charF1 | 0.818 | **0.820** | 0.803 | 0.811 | 0.815 |
+| drill holdout wordRatio | 0.740 | 0.737 | 0.709 | 0.732 | 0.746 |
+| drill holdout coverage | 0.815 | 0.818 | 0.795 | 0.803 | 0.818 |
+| drill holdout invented | 6.1 | 5.9 | 6.3 | 6.4 | 6.0 |
+| harbor charF1 | 0.410 | 0.866 | 0.891 | 0.900 | **0.904** |
+| harbor free-text check pass | 0/16 | 12/16 | 13/16 | 15/16 | **16/16** |
+| harbor mean chars | 39.6 | 80.2 | 84.8 | 87.1 | 87.1 |
 
 The older v13 adapter (previous round) scored 0.798 / 0.417 for reference.
 
 Decision: the harbor gain replicates across two seeds and against a same-round
 base (0.410 → 0.891/0.900). At 26 rows the gain is nearly complete (0.866) with
 no holdout cost; 53 rows add +0.025 harbor at a small holdout cost (-0.007 to
--0.015). 26 rows is the better cost/benefit point at this data scale.
+-0.015). 26 rows is the better cost/benefit point at this data scale. The
+self-augmented arm C (T36) reaches 0.904 / 16 of 16 checks at 0.815 holdout.
 
 ## Cross-world check (T28)
 

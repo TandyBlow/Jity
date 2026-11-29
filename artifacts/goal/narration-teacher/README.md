@@ -58,7 +58,9 @@ charF1 on the held-out actions vs 0.693 for copy, with 0/16 check passes. The
 
 The B adapter generated the 229 unattempted points; 212 (92.6%) passed the same
 free-text check. Split by action: 183 train / 29 eval. This is model-generated
-self-training data, not teacher data and not gold.
+self-training data, not teacher data and not gold. Arm C (base+teacher+self,
+584 rows) reaches 0.904 harbor charF1 / 16 of 16 checks at 0.815 drill holdout
+(T36).
 
 ## A/B result (T26)
 
