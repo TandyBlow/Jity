@@ -30,18 +30,20 @@ CONFIGS = {
 }
 
 
-def load_pairs(path, holdout=None):
+def load_pairs(path, holdout=None, test_source=None):
     rows = [json.loads(l) for l in open(path, encoding='utf8') if l.strip()]
     if holdout:
         train = [r for r in rows if r.get('session') != holdout]
         test = [r for r in rows if r.get('session') == holdout]
-        return rows, train, test
-    points = sorted({r['point'] for r in rows})
-    rng = random.Random(0)
-    rng.shuffle(points)
-    test_points = set(points[:4])
-    train = [r for r in rows if r['point'] not in test_points]
-    test = [r for r in rows if r['point'] in test_points]
+    else:
+        points = sorted({r['point'] for r in rows})
+        rng = random.Random(0)
+        rng.shuffle(points)
+        test_points = set(points[:4])
+        train = [r for r in rows if r['point'] not in test_points]
+        test = [r for r in rows if r['point'] in test_points]
+    if test_source:
+        test = [r for r in test if r.get('source') == test_source]
     return rows, train, test
 
 
@@ -198,7 +200,7 @@ def run_family(family, cfg, train, test, device, length_control=False, ins_thres
         ys = torch.zeros(len(train), MAX_TGT + 1, dtype=torch.long)
         ym = torch.zeros(len(train), MAX_TGT + 1, dtype=torch.bool)
         for i, r in enumerate(train):
-            tgt = [bos] + [vocab.get(c, 0) for c in r['tgt'][:MAX_TGT]] + [eos]
+            tgt = [bos] + [vocab.get(c, 0) for c in r['tgt'][:MAX_TGT - 1]] + [eos]
             ys[i, :len(tgt)] = torch.tensor(tgt)
             ym[i, :len(tgt)] = True
         net = Seq2Seq(size, cfg).to(device)
@@ -273,7 +275,7 @@ def run_e2e(path, cfg, device):
         for i, r in enumerate(train):
             ids = [vocab.get(c, 0) for c in r['src'][:MAX_SRC]]
             xs[i, :len(ids)] = torch.tensor(ids); xm[i, :len(ids)] = True
-            tgt = [1] + [vocab.get(c, 0) for c in r['tgt'][:MAX_TGT]] + [2]
+            tgt = [1] + [vocab.get(c, 0) for c in r['tgt'][:MAX_TGT - 1]] + [2]
             ys[i, :len(tgt)] = torch.tensor(tgt); ym[i, :len(tgt)] = True
         xs, xm, ys, ym = xs.to(device), xm.to(device), ys.to(device), ym.to(device)
         net = Seq2Seq(size, cfg).to(device)
@@ -336,6 +338,7 @@ def main():
     ap.add_argument('--length-control', action='store_true')
     ap.add_argument('--ins-threshold', type=float, default=0.5)
     ap.add_argument('--ins-whitelist', action='store_true')
+    ap.add_argument('--test-source', default=None)
     args = ap.parse_args()
     ROOT_DATA = args.data
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -344,7 +347,7 @@ def main():
         out = run_e2e(args.e2e, CONFIGS['0.1M'], torch.device('cuda' if torch.cuda.is_available() else 'cpu'))
         Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')
         return
-    rows, train, test = load_pairs(args.data, args.holdout)
+    rows, train, test = load_pairs(args.data, args.holdout, args.test_source)
     results = {'device': str(device), 'train': len(train), 'test': len(test),
                'points': len({r['point'] for r in rows}), 'runs': []}
     for name in args.sizes.split(','):
