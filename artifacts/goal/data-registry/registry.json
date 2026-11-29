@@ -296,6 +296,17 @@
    "bytes": 4146,
    "sha256": "7889fba9e1cb700b77808f94d9afa7526f67da2dcd357f1fb40d6e48b8bee8e9",
    "note": "4 new delta refs; 0 N16 problems; two NPC-only/partial points"
+  },
+  {
+   "name": "narration-expansion-batch4",
+   "path": "artifacts/goal/narration-expansion/batch4.json",
+   "task": "narration",
+   "world": "dragon",
+   "split": "train/eval",
+   "rows": 3,
+   "bytes": 3165,
+   "sha256": "1fcd90f924e950e6ffd005dc9b71e74c57598b56b3e8552a96ddaed27fb19e9e",
+   "note": "3 new refs: full NPC schedule, injury explanation, no-action round; 0 N16 problems"
   }
  ],
  "checks": [
@@ -365,11 +376,11 @@
   },
   {
    "check": "T18 expansion refs from frozen scenarios",
-   "result": "0/13"
+   "result": "0/16"
   },
   {
    "check": "T18 expansion duplicate clause texts across refs",
-   "result": "7/72"
+   "result": "7/88"
   }
  ]
 }

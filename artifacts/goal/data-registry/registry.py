@@ -66,6 +66,8 @@ ENTRIES = [
      'train/eval', '3 second refs for gold points; 0 N16 problems; full coverage'),
     ('narration-expansion-batch3', 'artifacts/goal/narration-expansion/batch3.json', 'narration', 'dragon',
      'train/eval', '4 new delta refs; 0 N16 problems; two NPC-only/partial points'),
+    ('narration-expansion-batch4', 'artifacts/goal/narration-expansion/batch4.json', 'narration', 'dragon',
+     'train/eval', '3 new refs: full NPC schedule, injury explanation, no-action round; 0 N16 problems'),
 ]
 
 

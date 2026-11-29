@@ -9,7 +9,7 @@ cd D:/others/Jity
 PYTHONUTF8=1 python -X utf8 artifacts/goal/data-registry/registry.py
 ```
 
-## Datasets (27)
+## Datasets (28)
 
 | name | rows | role | world |
 | --- | --- | --- | --- |
@@ -40,6 +40,7 @@ PYTHONUTF8=1 python -X utf8 artifacts/goal/data-registry/registry.py
 | narration-expansion-batch1 | 6 | train/eval; 25 clauses, 0 N16 problems, delta style | dragon |
 | narration-expansion-batch2 | 3 | train/eval; 28 clauses, 0 N16 problems, second refs | dragon |
 | narration-expansion-batch3 | 4 | train/eval; 19 clauses, 0 N16 problems, delta refs | dragon |
+| narration-expansion-batch4 | 3 | train/eval; 16 clauses, 0 N16 problems, schedule/no-action | dragon |
 
 `registry.json` carries the sha256 and byte size for each file.
 `scenario-tags.json` maps each semantic test scenario to the narration points
@@ -64,8 +65,8 @@ and input rows that reuse it.
 | T15 test-scenario subtask rows (exclude from training) | 4/71 |
 | T16 test-scenario personality rows / clean unique | 6/29; clean 18 |
 | T17 sanity change events in evidence | 0 |
-| T18 expansion refs from frozen scenarios | 0/13 |
-| T18 expansion duplicate clause occurrences across refs | 7/72 |
+| T18 expansion refs from frozen scenarios | 0/16 |
+| T18 expansion duplicate clause occurrences across refs | 7/88 |
 | semantic test scenarios also used by narration W1 gold points | **6/8** (sc02, sc03, sc05, sc06, sc07, sc08) |
 | semantic test scenarios appearing in narration input rows | **8/8** (6-16 rows each) |
 
