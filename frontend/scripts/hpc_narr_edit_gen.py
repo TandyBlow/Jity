@@ -26,7 +26,7 @@ CONFIGS = {
     '1M': {'d': 160, 'layers': 2, 'ff': 384, 'epochs': 200, 'lr': 1.5e-3},
     '5M': {'d': 320, 'layers': 3, 'ff': 768, 'epochs': 120, 'lr': 8e-4},
     '10M': {'d': 448, 'layers': 4, 'ff': 1024, 'epochs': 80, 'lr': 5e-4},
-    '30M': {'d': 768, 'layers': 6, 'ff': 2048, 'epochs': 40, 'lr': 2e-4},
+    '30M': {'d': 768, 'layers': 6, 'ff': 2048, 'epochs': 40, 'lr': 2e-4, 'minibatch': True},
 }
 
 
@@ -147,10 +147,11 @@ def run_family(family, cfg, train, test, device, length_control=False, ins_thres
         net = Tagger(size, len(ins_list) + 1, cfg).to(device)
         opt = torch.optim.AdamW(net.parameters(), lr=cfg.get('lr', 3e-3), weight_decay=0.01)
         xs, xm, roles, dl, il = xs.to(device), xm.to(device), roles.to(device), dl.to(device), il.to(device)
+        batch_t = 32 if cfg.get('minibatch') else len(train)
         for _ in range(cfg['epochs']):
             order = torch.randperm(len(train), device=device)
-            for start in range(0, len(train), 32):
-                idx = order[start:start + 32]
+            for start in range(0, len(train), batch_t):
+                idx = order[start:start + batch_t]
                 keep = xm[idx]
                 dlogit, ilogit = net(xs[idx], xm[idx], roles[idx])
                 loss = F.binary_cross_entropy_with_logits(dlogit[keep], dl[idx][keep])
@@ -228,9 +229,10 @@ def run_family(family, cfg, train, test, device, length_control=False, ins_thres
         best, best_state, patience = float('inf'), None, 0
         for epoch in range(cfg['epochs']):
             net.train()
+            batch_s = 8 if cfg.get('minibatch') else len(tr)
             order = torch.randperm(len(tr), device=device)
-            for start in range(0, len(tr), 8):
-                idx = order[start:start + 8]
+            for start in range(0, len(tr), batch_s):
+                idx = order[start:start + batch_s]
                 memory = net.encode(xs[idx], xm[idx])
                 logits = net(memory, xm[idx], ys[idx, :-1], mask)
                 loss = F.cross_entropy(logits[ym[idx, 1:]], ys[idx, 1:][ym[idx, 1:]])
