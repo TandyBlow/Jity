@@ -331,6 +331,17 @@
    "note": "264 rows: 33 valid + 231 single-rule violations; 0 label mismatches"
   },
   {
+   "name": "subtask-contract-rows",
+   "path": "artifacts/goal/subtask-contract/rows.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "train/eval (program-verified)",
+   "rows": 459,
+   "bytes": 188020,
+   "sha256": "48da829160a62bc4736473aa29af85b233af2120e6bda26801993df196e19c0f",
+   "note": "459 rows: 65 valid + 6 real invalid + 388 mutations; 0 label mismatches"
+  },
+  {
    "name": "narration-expansion-batch1",
    "path": "artifacts/goal/narration-expansion/batch1.json",
    "task": "narration",
@@ -497,6 +508,10 @@
   {
    "check": "T25 sanity contract rows valid/invalid",
    "result": "33/231"
+  },
+  {
+   "check": "T27 subtask contract rows valid/invalid",
+   "result": "65/394"
   }
  ]
 }

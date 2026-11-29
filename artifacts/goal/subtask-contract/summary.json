@@ -1,0 +1,14 @@
+{
+ "rows": 459,
+ "valid": 65,
+ "realInvalid": 6,
+ "mutations": 388,
+ "violations": {
+  "missing_parent": 65,
+  "owner_mismatch": 65,
+  "empty_goal": 65,
+  "short_goal": 65,
+  "prompt_echo": 65,
+  "copy_parent": 69
+ }
+}

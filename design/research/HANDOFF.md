@@ -13,7 +13,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | env_partial seed | `artifacts/goal/partial-state/seed.jsonl` | 16 program rows; model eval pending (memory guard); do not cite model numbers. |
 | Task cross-turn | `artifacts/goal/task-cross-turn/task-cross-turn.jsonl` | 114 train-run supports with verifier labels; exclude 16 test-scenario rows. |
 | Targets | `artifacts/goal/targets-corpus/targets-corpus.jsonl` | 94 train-run rows; model/program labels; exclude 19 test-scenario rows. |
-| Subtasks | `artifacts/goal/subtask-corpus/subtask-corpus.jsonl` | 50 action-like goals as hard negatives; 21 candidate positives need parent checks. |
+| Subtasks | `artifacts/goal/subtask-corpus/subtask-corpus.jsonl` + `subtask-contract/` | 50 action-like goals as hard negatives; 459-row program-verified contract set (65 valid / 394 invalid) for owner/parent/copy/echo guards. |
 | Personality | `artifacts/goal/personality-corpus/personality-corpus.jsonl` + `GUARD.md` | 18 clean of 29; apply the rejection guard and fixtures; fix the prompt echo. |
 | Sanity | `artifacts/goal/sanity-teacher/` + `sanity-recalc/events.jsonl` + `sanity-contract/` | Real 257 recalcs all identity (T21); teacher seed 20/33 changed (T22); probe MAE 6.17 vs 9.50 (T24); 264 program-verified contract rows for a guard (T25). Validate with the 10 stress turns. |
 
@@ -31,7 +31,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 
 ## Shared
 
-- Data registry: `artifacts/goal/data-registry/registry.json` (36 entries, sha256,
+- Data registry: `artifacts/goal/data-registry/registry.json` (37 entries, sha256,
   isolation checks). Re-run `registry.py` after any data edit.
 - Synthesis: `design/research/synthesis-2026-11-29-third-lane.md`.
 - Do not train on any `test-scenario` row; do not treat proposer/model labels as
