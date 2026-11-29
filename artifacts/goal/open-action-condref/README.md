@@ -10,6 +10,7 @@ hypothetical and compound inputs in two new worlds (高原驿站, 沙漠商队).
   no duplicate texts, split=train.
 - Coverage: conditions 25, reference 19, negated 11, hypothetical 16;
   compound inputs 29; intents new 61 / cancel 4 / modify 3 / continue 2.
+- Split: 20 train (高原驿站) / 20 dev (沙漠商队), by world.
 - Audits (assistant-authored parses, independent assistant auditors):
   - `audit-first.jsonl` — first full-coverage pass over all 40: **29/40 accept**.
     A second independent pass on shard 2 is in `audit-first-shard2b.jsonl`

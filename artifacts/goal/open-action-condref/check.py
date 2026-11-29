@@ -36,7 +36,7 @@ def main():
             intents[a['intent']] += 1
         if r.get('compound') != (len(r.get('actions', [])) > 1):
             problems.append((r['id'], 'compound mismatch'))
-        if r.get('split') != 'train':
+        if r.get('split') not in ('train', 'dev'):
             problems.append((r['id'], 'split ' + str(r.get('split'))))
     texts = [r['text'] for r in rows]
     print(json.dumps({'rows': len(rows), 'actions': sum(len(r['actions']) for r in rows),

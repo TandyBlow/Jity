@@ -5,9 +5,9 @@
 
 ## Setup
 
-- 两个新世界：高原驿站（20 条）与沙漠商队（20 条）；两名数据 agent 各自撰写，
-  统一 `open-action` 格式（actor/verb/target/item/location/conditions/negated/
-  hypothetical/reference/implicitGoal/intent/span）。
+- 两个新世界：高原驿站（20 条，train）与沙漠商队（20 条，dev）；两名数据 agent
+  各自撰写，统一 `open-action` 格式（actor/verb/target/item/location/conditions/
+  negated/hypothetical/reference/implicitGoal/intent/span）。
 - 结构闸：`check.py` 校验 span 为原文子串、compound 一致、无重复文本、split=train。
 - 核验：独立助手逐条对照原文审计；先抽 16 条，发现指代标签系统性错误后改为
   **全量 40 条**（14/13/13 三片）。
