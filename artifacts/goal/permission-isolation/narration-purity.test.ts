@@ -40,3 +40,28 @@ test('narration projection, checks and selection do not mutate committed reads',
   expect(JSON.stringify(before)).toBe(snapBefore);
   expect(JSON.stringify(after)).toBe(snapAfter);
 });
+
+test('exception in projection and render leaves committed reads intact', () => {
+  const { before, after } = reads();
+  const snapBefore = JSON.stringify(before);
+  const snapAfter = JSON.stringify(after);
+  const badState = new Proxy(after, {
+    get(target, prop, receiver) {
+      if (prop === 'state') throw new Error('boom');
+      return Reflect.get(target, prop, receiver);
+    },
+  });
+  expect(() => projectCommittedNarration(badState as unknown as CommittedRead, before)).toThrow();
+  expect(JSON.stringify(before)).toBe(snapBefore);
+  expect(JSON.stringify(after)).toBe(snapAfter);
+  const packet = projectCommittedNarration(after, before);
+  const badPacket = new Proxy(packet, {
+    get(target, prop, receiver) {
+      if (prop === 'facts') throw new Error('boom');
+      return Reflect.get(target, prop, receiver);
+    },
+  });
+  expect(() => renderCommittedNarration(badPacket)).toThrow();
+  expect(JSON.stringify(before)).toBe(snapBefore);
+  expect(JSON.stringify(after)).toBe(snapAfter);
+});

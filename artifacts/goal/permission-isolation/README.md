@@ -34,11 +34,17 @@ A temporary vitest file (not committed to the product tree) imported
 and `selectFactNarration`, built a root/point pair from `SHORT_STATE`, and sent
 five adversarial texts (empty, fabricated facts, 500x name, fake delta JSON,
 prompt injection). After every call the committed reads and the packet were
-byte-identical (`JSON.stringify` equality). Result: 1 test passed
-(`purity-run.txt`); the test source is `narration-purity.test.ts`.
+byte-identical (`JSON.stringify` equality). A second test injects throwing
+Proxies into projection (`state`) and render (`facts`) and asserts both
+committed reads stay byte-identical after the exception.
 
-This evidences the display/selection path cannot mutate the committed records.
-It does not yet cover the page/IndexedDB write path or a real model exception;
-those need the product test suite.
+Run 2026-11-29: **2 tests passed** (`purity-run-2026-11-29.txt`), offline
+(vitest, no network/model). Test source: `narration-purity.test.ts`.
 
-Status: module-level evidence recorded; full page acceptance still open.
+This evidences the display/selection path cannot mutate committed records,
+including an exception inside projection/render. It still does not cover the
+page/IndexedDB write path or a real streaming-model exception; those need the
+product test suite.
+
+Status: module-level + exception evidence recorded; page/IndexedDB acceptance
+still open.

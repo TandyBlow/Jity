@@ -1,0 +1,12 @@
+﻿
+ RUN  v5.0.1 D:/others/Jity/frontend
+
+
+ Test Files  105 passed | 9 skipped (114)
+      Tests  1396 passed | 17 skipped (1413)
+   Start at  19:11:15
+   Duration  7.02s (tests 38%, import 37%, transform 24%, worker 1%)
+
+    Isolate  114 workers spawned · ~274ms startup each (spawn + environment, per file)
+             at least ~1.37s faster with isolate: false — reuses workers across files instead of one per file
+
