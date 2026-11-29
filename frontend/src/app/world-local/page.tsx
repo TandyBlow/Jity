@@ -662,6 +662,7 @@ export default function WorldLocalPage() {
     const query = new URLSearchParams(window.location.search);
     const conditions: import('@/lib/world-engine/local/micro/protagonist').ProtagonistConditions = {};
     if (query.get('protagonistGear') === '1') conditions.gear = true;
+    if (query.get('protagonistReady') === '1') conditions.ready = true;
     if (query.get('protagonistInjured') === '1') conditions.injured = true;
     if (query.get('protagonistDanger') === '1') conditions.dangerKnown = true;
     if (query.get('protagonistProve') === '1') conditions.prove = true;

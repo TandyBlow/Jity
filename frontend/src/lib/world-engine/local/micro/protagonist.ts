@@ -17,6 +17,7 @@ export interface ProtagonistVerdict {
  * be replayed across situations (S31c). Absent means "infer from the scene". */
 export interface ProtagonistConditions {
   gear?: boolean;
+  ready?: boolean;
   injured?: boolean;
   dangerKnown?: boolean;
   prove?: boolean;
@@ -35,17 +36,18 @@ const GEAR = /护具|护目镜|防弹背心|演习背心|头盔|护膝|面罩/u;
  * text, and explicit conditions. Injury, danger knowledge and motives are not
  * inferred from prose (S40) — they come from settlement state or an experiment. */
 function appraise(text: string, scene: ActionScene, state: WorldState, forced: ProtagonistConditions = {}): {
-  gear: boolean; injured: boolean; dangerKnown: boolean; prove: boolean; taskServes: boolean;
+  gear: boolean; ready: boolean; injured: boolean; dangerKnown: boolean; prove: boolean; taskServes: boolean;
 } {
   const target = matchLocation(state, text);
   const gear = forced.gear ?? scene.actor.held.some((held) => GEAR.test(held.name));
+  const ready = forced.ready ?? false;
   const injured = forced.injured ?? false;
   const dangerKnown = forced.dangerKnown ?? false;
   const prove = forced.prove ?? false;
   const taskServes = target
     ? scene.actor.tasks.some((task) => task.status === 'pending' && task.goal.includes(target.name))
     : false;
-  return { gear, injured, dangerKnown, prove, taskServes };
+  return { gear, ready, injured, dangerKnown, prove, taskServes };
 }
 
 export function decideProtagonistAction(input: { text: string; scene: ActionScene; state: WorldState; conditions?: ProtagonistConditions }): ProtagonistVerdict {
@@ -98,6 +100,9 @@ export function decideProtagonistAction(input: { text: string; scene: ActionScen
   }
   if (situation.taskServes && situation.gear) {
     return { decision: 'accept', reason: '任务指向这里，护具也已备好' };
+  }
+  if (situation.ready && situation.gear) {
+    return { decision: 'accept', reason: '护具齐备且已准备行动' };
   }
   if (situation.prove && !cautious) {
     return { decision: 'accept', reason: '想证明自己，愿意冒险进入' };

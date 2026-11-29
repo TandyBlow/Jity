@@ -73,6 +73,11 @@ describe('protagonist autonomy (experimental)', () => {
     expect(decideProtagonistAction({
       text: '我直接冲进书房', scene: eager.scene, state: eager.world, conditions: { prove: true },
     }).decision).toBe('accept');
+
+    const ready = sceneWith('普通', 60);
+    expect(decideProtagonistAction({
+      text: '我直接冲进书房', scene: ready.scene, state: ready.world, conditions: { gear: true, ready: true },
+    }).decision).toBe('accept');
   });
 
   it('runs the same input across personalities and sanity as a decision matrix', () => {
