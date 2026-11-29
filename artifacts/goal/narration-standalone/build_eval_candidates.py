@@ -26,7 +26,8 @@ def main():
                       {'label': 'B', 'text': accepted[pid][0]['prose']}]
         mapping = {'A': 'model', 'B': 'agent'}
         if index % 2:
-            candidates.reverse()
+            candidates = [{'label': 'B', 'text': candidates[0]['text']},
+                          {'label': 'A', 'text': candidates[1]['text']}]
             mapping = {'A': 'agent', 'B': 'model'}
         out.append({'id': pid, 'action': point['action'], 'facts': point['facts'],
                     'candidates': candidates, 'mapping': mapping})

@@ -50,6 +50,7 @@ def main(paths):
             verdict = next((v for v in verdicts.get(point_id, []) if v['style'] == variant['style']), None)
             record = {'id': f"{point_id}-{variant['style']}", 'turn': point_id,
                       'action': point['action'], 'facts': point['facts'],
+                      'literary': (point_layers or {}).get('literary') or [],
                       'prose': variant['text'], 'style': variant['style'],
                       'source': 'runtime', 'verification': verdict}
             if verdict and verdict['verdict'] == 'accept':
