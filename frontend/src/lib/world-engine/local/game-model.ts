@@ -21,6 +21,7 @@ import { requireSettlementValue } from './semantics/settlement';
 import { createSettlementModelPort, type PortSubmission, type SettlementModelPort, type SettlementPortSummary } from './turn-execution';
 import { describeCharacter, describeDelta, describeItem, describeLocation, instructNarrationInput, legacyNarrationInput, locationName, roomName, roomOf, sameRoomItems, taskText, visibleCharacters, activeText } from './prompt';
 import { destinationsMatchState } from './semantics/settlement/fact-destinations';
+import { knowledgeView, type KnowledgeLedger } from './micro/knowledge';
 
 /** One worked example for the instruct brief (evaluation arm). Names and
  * props belong to another scene; the instructions forbid copying them. */
@@ -224,6 +225,7 @@ export class LocalGameModel implements WorldModelPort {
   /** Planned actors per point; the action line follows this, not the delta. */
   private readonly plannedActors = new Map<Id, Id[]>();
   private recentEvents: string[] = [];
+  private knowledgeLedger: KnowledgeLedger | null = null;
   private delegationEvents: Array<{ text: string; targetId: string }> = [];
   private readonly narrationRunner: NarrationRunner | null;
   /** Last accepted prose (model or candidate). Only real prose is fed back as
@@ -459,10 +461,27 @@ export class LocalGameModel implements WorldModelPort {
       const text = data.advance?.inputText?.trim();
       if (text) this.lastPlayerInput = text;
     }
+    // S38 gate: a scene the actor has never seen is not a move candidate.
+    const knownLocations = data.actor ? this.knownLocations(data.actor) : null;
+    const enriched = knownLocations
+      ? { ...(input as Record<string, Json>), knowledge: { locations: knownLocations } }
+      : input;
     // Every actor the controller freezes is judged; the old "unnamed NPC is
     // skipped" budget was a product shortcut, not a model decision. Scene scope
     // for those judgements is owned by the settlement port, not this gate.
-    return this.reportAction(await this.actionHandlers.action(key, input));
+    return this.reportAction(await this.actionHandlers.action(key, enriched));
+  }
+
+  setKnowledge(ledger: KnowledgeLedger | null): void { this.knowledgeLedger = ledger; }
+
+  private knownLocations(actor: Id): Id[] | null {
+    if (!this.knowledgeLedger) return null;
+    const view = knowledgeView(this.knowledgeLedger, actor);
+    const ids = new Set<Id>();
+    for (const fact of this.knowledgeLedger.facts) {
+      if (fact.kind === 'location' && fact.subjectId === actor && view.knowsLocation(fact.objectId)) ids.add(fact.objectId);
+    }
+    return [...ids].sort();
   }
 
   private async targets(key: Id, input: Json): Promise<Generated> {

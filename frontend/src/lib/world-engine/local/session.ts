@@ -28,6 +28,7 @@ export interface NarrationSourceNote { source: 'model' | 'mixed' | 'program' | '
 
 import type { TaskLedgerSnapshot } from './micro/task-proposer';
 import type { GoalTaskLedgerSnapshot } from './micro/goal-verifier';
+import { rebuildKnowledge } from './micro/knowledge';
 
 export interface LocalGameSnapshot {
   transport: ReturnType<LocalWorldTransport['snapshot']>;
@@ -205,6 +206,10 @@ export class LocalGameSession {
         if (event.phase !== 'committed') return;
         const pointId = (event.request as { pointId?: Id }).pointId;
         if (pointId) productModel.onPointCommitted?.(pointId);
+        // Knowledge is derived from committed points only; a later action must
+        // not treat an unvisited place as a destination (S38).
+        const record = transport.snapshot();
+        productModel.setKnowledge?.(rebuildKnowledge(record.initial, Object.values(record.points)));
       },
     }, seed, state ?? { world: null }, { narrationOverlap: options.narrationOverlap ?? true, splitPointUpdates: options.splitPointUpdates ?? true, turnBudgetMs: options.turnBudgetMs ?? 240_000, forceHandback: options.forceHandback ?? false });
     if (this.storage && options.leaseHeartbeat !== false) this.startHeartbeat();
@@ -299,6 +304,8 @@ export class LocalGameSession {
       // Provenance saved with the previous page must survive a reload: the
       // in-memory source ref is empty on a fresh page.
       session.restoredSources = restoredSources;
+      const restoredRecord = transport.snapshot();
+      model.setKnowledge?.(rebuildKnowledge(restoredRecord.initial, Object.values(restoredRecord.points)));
       options.onRestoreTaskLedger?.(snapshot.taskLedger ?? null);
       options.onRestoreGoalTaskLedger?.(snapshot.goalTaskLedger ?? null);
       const savedIds = snapshot.commandPointIds;

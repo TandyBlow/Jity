@@ -317,7 +317,7 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
     if (options.actionSpace) {
       const history = options.actionHistory;
       const recentRows = history?.get(scene.actorId) ?? [];
-      const rows = structuredActionCandidates(scene, call.state, recentRows.map((row) => row.text));
+      const rows = structuredActionCandidates(scene, call.state, recentRows.map((row) => row.text), call.knownLocations ?? undefined);
       const nameOf = (id: string): string => call.state.initial.characters[id]?.name
         ?? call.state.initial.items[id]?.name ?? call.state.initial.locations[id]?.name ?? id;
       const ranked = rankStructuredActions(rows, recentRows, nameOf, scene.actor.personality, scene.recentEvents);
@@ -360,7 +360,7 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
       try {
         const recent = options.recentEvents?.() ?? [];
         const total = (score: { task: number; personality: number; scene: number }) => score.task + score.personality + score.scene;
-        const candidates = behaviorCandidates(scene, call.state)
+        const candidates = behaviorCandidates(scene, call.state, call.knownLocations ?? undefined)
           .filter((row) => !checkActionText(row.text, scene, call.state, checkOptions).issues.some((issue) => issue.severity === 'error'))
           .filter((row) => !recent.some((event) => event.includes(row.text.slice(1, 6))));
         if (candidates.length) {
@@ -416,7 +416,7 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
         const category = await options.behavior({
           input: `角色：${scene.actorName}；位置：${scene.roomName}；个性：${scene.actor.personality.join('，').slice(0, 40)}；待办：${pending.map((task) => `${task.id}=${task.goal}`).join('；').slice(0, 120)}`,
         });
-        const candidate = category ? behaviorCandidates(scene, call.state).find((row) => row.category === category) : null;
+        const candidate = category ? behaviorCandidates(scene, call.state, call.knownLocations ?? undefined).find((row) => row.category === category) : null;
         const text = candidate?.text ?? null;
         if (text) {
           const checked = checkActionText(text, scene, call.state, checkOptions);
@@ -439,7 +439,7 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
     // already has checked template candidates; use one instead of paying two
     // repair calls for a sentence the model cannot make concrete.
     const templateFallback = options.templateFallback === false ? null : (judgedFallback ?? (() => {
-      for (const row of behaviorCandidates(scene, call.state)) {
+      for (const row of behaviorCandidates(scene, call.state, call.knownLocations ?? undefined)) {
         const checked = checkActionText(row.text, scene, call.state, checkOptions);
         if (checked.issues.some((item) => item.severity === 'error')) continue;
         return {

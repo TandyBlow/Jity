@@ -101,9 +101,11 @@ export interface KnowledgeView {
 
 ## 7. 当前状态（2026-11-29）
 
-- 第一步已落地：`micro/knowledge.ts`（seed + 逐点重放 + 视图）与 `knowledge.test.ts` 7 条通过；未接线路由、未改任何现有文件；WorldState/stateDigest 不变。
-- 测试覆盖：起点种子、移动双向见证、物品移动、任务/子任务归属、重放顺序无关、notes 越界丢弃、重放不改 start。
-- 下一步：接线 `semantics/actions/candidates.ts` 与 `micro/action-space.ts` 的 (a) 地点/物品闸门，再跑 space 臂对比 6 回合。
+- 第一步已落地：`micro/knowledge.ts`（seed + 逐点重放 + 视图）与 `knowledge.test.ts` 7 条通过；WorldState/stateDigest 不变。
+- 闸门 (a) 已接线：`GameModel.setKnowledge` 接收账本；`session.ts` 在每次 commit 与 restore 时 `rebuildKnowledge`；`action` 输入携带 `knowledge.locations`；`structuredActionCandidates` 与 `behaviorCandidates` 过滤未知地点的移动，改为「打听/找路」候选。未知时不硬拦截整回合。
+- 闸门 (b) 委派目标、(c) POV 叙事尚未接线。
+- 测试覆盖：起点种子、移动双向见证、物品移动、任务/子任务归属、重放顺序无关、notes 越界丢弃、重放不改 start；未知地点不生成 move、已知地点生成。
+- 下一步：跑 space 臂六回合看被过滤的移动与打听候选；再接收委派与 POV 过滤。
 
-**Artifacts.** `micro/knowledge.ts`、`micro/knowledge.test.ts`、本文件。
+**Artifacts.** `micro/knowledge.ts`、`micro/knowledge.test.ts`、`action-space.ts`、`candidates.ts`、`inputs.ts`、`game-model.ts`、`session.ts`、本文件。
 

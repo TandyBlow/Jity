@@ -27,6 +27,7 @@ export interface ReadActionCall {
   inputText: string | null;
   intentStatus: 'pending' | 'consumed' | 'expired';
   state: WorldState;
+  knownLocations: Set<Id> | null;
 }
 
 export function readActionCall(key: string, input: unknown): ReadActionCall {
@@ -38,12 +39,16 @@ export function readActionCall(key: string, input: unknown): ReadActionCall {
   const advance = asRecord(data.advance);
   const text = typeof advance?.inputText === 'string' ? advance.inputText : null;
   const status = advance?.intentStatus;
+  const known = Array.isArray(data.knowledge?.locations)
+    ? new Set(data.knowledge.locations.filter((id): id is Id => typeof id === 'string' && id.length > 0))
+    : null;
   return {
     actor,
     protagonistId: state.protagonistId,
     inputText: text && text.trim().length ? text : null,
     intentStatus: status === 'consumed' || status === 'expired' ? status : 'pending',
     state,
+    knownLocations: known,
   };
 }
 

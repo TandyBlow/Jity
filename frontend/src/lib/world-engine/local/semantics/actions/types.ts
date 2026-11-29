@@ -251,6 +251,8 @@ export interface ActionCallInput {
   actor?: Id;
   advance?: { inputText?: string | null; intentStatus?: string } | null;
   workingState?: unknown;
+  /** S38 gate: locations this actor knows; absent means "no gate". */
+  knowledge?: { locations?: Id[] } | null;
 }
 
 export interface TargetsCallInput {

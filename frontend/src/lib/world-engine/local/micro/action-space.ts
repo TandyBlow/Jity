@@ -86,6 +86,7 @@ export function structuredActionCandidates(
   scene: ActionScene,
   state: WorldState,
   recent: readonly string[] = [],
+  knownLocations?: ReadonlySet<Id>,
 ): StructuredAction[] {
   const out: StructuredAction[] = [];
   const seen = new Set<string>();
@@ -112,7 +113,7 @@ export function structuredActionCandidates(
     const asked = new RegExp(`让${scene.actorName}去([^，。；]{2,12}?)(?:查看|看|侦察|确认)`, 'u').exec(event);
     if (!asked) continue;
     const place = matchLocation(state, asked[1]);
-    if (place && place.id !== scene.roomId) {
+    if (place && place.id !== scene.roomId && (!knownLocations || knownLocations.has(place.id))) {
       push({
         ...neutral, category: 'move', verb: '走向', text: `${actorName}走向${place.name}，查看被委派的情况。`,
         locationId: place.id, planStage: 'approach', delegated: true, benefit: 0.5,
@@ -148,7 +149,23 @@ export function structuredActionCandidates(
     const topic = location?.name
       ?? (itemId ? core(items.find((row) => row.id === itemId)?.name ?? itemId) : null)
       ?? topicOf(task.goal);
-    if (location && location.id !== scene.roomId) {
+    if (location && location.id !== scene.roomId && knownLocations && !knownLocations.has(location.id)) {
+      // S38: unknown place, known task: ask for directions instead of walking.
+      for (const person of scene.visible) {
+        push({
+          ...purpose, category: 'observe', verb: '打听',
+          text: `${actorName}向${person.name}打听${location.name}怎么走。`,
+          targetId: person.id, planStage: 'approach', benefit: benefitOf('approach', conditions),
+        });
+      }
+      if (!scene.visible.length) {
+        push({
+          ...purpose, category: 'observe', verb: '找路',
+          text: `${actorName}在${scene.roomName}里找路线或地图。`,
+          planStage: 'approach', benefit: benefitOf('approach', conditions),
+        });
+      }
+    } else if (location && location.id !== scene.roomId) {
       push({
         ...purpose, category: 'move', verb: '走向', text: `${actorName}走向${location.name}。`,
         locationId: location.id, planStage: 'approach', benefit: benefitOf('approach', conditions),
