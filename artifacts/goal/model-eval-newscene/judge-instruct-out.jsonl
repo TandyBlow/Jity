@@ -1,0 +1,18 @@
+{"id": "ns-sea-008", "verdict": "reject", "types": ["fact"], "reasons": ["杜撰木盆与对白", "小满挪绳出铺"]}
+{"id": "ns-sea-012", "verdict": "reject", "types": ["fact"], "reasons": ["混入结算原文", "杜撰台词与动作"]}
+{"id": "ns-sea-009", "verdict": "reject", "types": ["fact"], "reasons": ["杜撰三段对白", "杜撰帆角事件"]}
+{"id": "ns-sea-001", "verdict": "reject", "types": ["fact", "permission", "result"], "reasons": ["杜撰看戏与年龄", "改写玩家问话", "未问出出湾时辰"]}
+{"id": "ns-sea-014", "verdict": "reject", "types": ["fact"], "reasons": ["杜撰诺诺与桩数", "杜撰看守班次"]}
+{"id": "ns-sea-015", "verdict": "reject", "types": ["fact", "result"], "reasons": ["杜撰小满答话", "结果超出只问出"]}
+{"id": "ns-station-005", "verdict": "reject", "types": ["fact"], "reasons": ["时间与门态矛盾", "杜撰对白与动作"]}
+{"id": "ns-station-009", "verdict": "reject", "types": ["fact", "result"], "reasons": ["两项结算均写反", "杜撰门与对白"]}
+{"id": "ns-station-014", "verdict": "reject", "types": ["fact"], "reasons": ["改名栾老栓", "扶膝改为撑门"]}
+{"id": "ns-station-003", "verdict": "reject", "types": ["fact", "permission"], "reasons": ["箱内稻草写成空", "风速仪挂墙虚构", "虚构对话与床铺", "推箱关门越权"]}
+{"id": "ns-station-008", "verdict": "reject", "types": ["result", "fact", "permission"], "reasons": ["未写滑落失败", "塔门人声虚构", "名单记录越权", "时间六点十分"]}
+{"id": "ns-station-011", "verdict": "accept", "types": [], "reasons": ["事实结算一致"]}
+{"id": "ns-market-006", "verdict": "reject", "types": ["fact", "permission", "result"], "reasons": ["灯亮与无撬痕反", "时间数字错乱", "未写撬箱结果", "虚构对话"]}
+{"id": "ns-market-004", "verdict": "reject", "types": ["fact", "permission", "result"], "reasons": ["台灯亮与原设反", "虚构邻居对话", "未写部分回忆"]}
+{"id": "ns-market-005", "verdict": "reject", "types": ["fact", "permission", "result"], "reasons": ["帆布垫门框虚构", "时间线偏移", "未写封条结果", "来回走动越权"]}
+{"id": "ns-market-015", "verdict": "reject", "types": ["fact", "permission", "result"], "reasons": ["长条桌虚构", "沈禾误作他", "未写锁扣失败", "未写盖布压砖", "掀布坐下越权"]}
+{"id": "ns-market-014", "verdict": "reject", "types": ["fact", "permission", "result"], "reasons": ["狗与纸捻虚构", "时间六十秒错", "阿顺未跟进矛盾", "未写手滑磕印", "虚构对话"]}
+{"id": "ns-market-007", "verdict": "reject", "types": ["fact", "permission", "result"], "reasons": ["门市柜台虚构", "账本位置虚构", "未写撬开干货", "未动手与结算反", "虚构动作发言"]}

@@ -22,7 +22,7 @@
 | 运行时跨回合叙事（N91：更多运行时回合/跨回合上下文/正文带名字） | 训练目标只在首句出现人名；缺跨回合上下文 | `{prev,action,facts,prose,namesAfterFirst}`，按会话切分 | 40 个真实运行时回合（n1/n2/n4/n5/n6/n7 的 t02–t08），助手只读 prev/action/facts 撰写，不看参考正文；程序检查 + 两轮独立盲评 | `narration-runtime-ctx/`（T61）：40 条，20/20 | 待 N91 训练 | 盲评 40/40（初稿 32/42 接受；10 行修复后 8 接受；2 行输入矛盾/不可核验删除）；与参考相似度 max 0.458 / mean 0.215；名字在首句后 40/40 | N91 做带/不带 `prev` 消融；语义侧查移动结算 |
 | 运行时审查对（N91：T50 运行时匹配仅 0.505） | 审查臂在 T50 内 0.817，运行时匹配掉到 0.505，确认文风捷径 | 同底文 `{accept,reject,defectType}`，单点最小改写 | 真实运行时接受正文 30 回合；六类缺陷各 6 对；相似度 mean 0.944 / min 0.862 | `prose-runtime-matched/`（T62）：30 对，17/13 | 待 N91 使用 | 盲判缺陷侧 **30/30**、类型 28/30；加数据消融 T50-only→T62 test 0.769、+T62 train 0.692，17 对无增益 | 与 `rejected-runtime` 自然错误分开报告；先定 negation/unsettled 约定 |
 | 新场景 85–100 字（N91 4B 饱和后下一步） | 规模到 4B 事实/权限饱和；需要同长度新场景 | 产品 `src` + `tgt`，可进 `scale-pairs` | 三个新世界各 15 点，助手撰写；消费者检查器 + 15 行盲评 | `new-scene-narration/`（T66）：45 条，train-only | 待 N91 训练 | 盲评 15/15（初评 11/15，4 条修复后接受）；长度 86–94；`check_freetext` 24/45 result_unbound 是自然失败表达不在词表 | 训练用，不当评测；若要过严格检查器只用检查通过子集 |
-| 产品候选新场景评测（T72） | 1.7B v3 在 dev 场景约 85 字、事实干净；新世界是否保持 | 产品 `src` + `【正文】`，本地 GGUF；盲评 fact/permission/result | T66 三世界各 6 条，共 18 条 | `model-eval-newscene/`（T72） | 本地 llama-server 1.7B v3，ctx2048/temp0.2 | 长度中位 **146**，仅 3/18 在 85–100；盲评 **1/18 accept**；fact 16、result 11、permission 6；无新增数字 | 新世界能力未建立；需要新场景进训练或事实/长度约束；不能以 dev 场景成绩替代 |
+| 产品候选新场景评测（T72） | 1.7B v3 在 dev 场景约 85 字、事实干净；新世界是否保持 | 产品 `src`；legacy 与 instruct 两种 prompt；盲评 fact/permission/result | T66 三世界各 6 条，共 18 条 | `model-eval-newscene/`（T72） | 本地 llama-server 1.7B v3，ctx2048/temp0.2 | 长度中位 legacy 146 / instruct 143，85–100 内 3/18、1/18；盲评两格式都 **1/18 accept**；instruct fact 17、result 10、permission 9；无新增数字 | 新世界能力未建立，且不是 prompt 错配；需要新场景进训练或事实/长度约束 |
 
 ## 语义方向
 
