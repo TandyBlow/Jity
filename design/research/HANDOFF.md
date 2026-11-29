@@ -24,6 +24,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Cross-world set | `artifacts/goal/cross-world/` | Test-only mistport; run `cross_world_eval.py`; do not train on it. |
 | Projection regressions | `artifacts/goal/cross-world/PROJECTION_FIXTURES.json` | Container-drop and multi-entity cases for `fact-projection.ts`. |
 | Multi-reference protocol | `artifacts/goal/multi-reference/` | Report the second-reference band beside every grouping arm (38/57 agree). |
+| Narration expansion batch 1 | `artifacts/goal/narration-expansion/batch1.json` | 6 new verified refs, 25 clauses, 0 N16 problems; add to training/eval; avoid the truncated `:1` points. |
 | Scenario tags | `artifacts/goal/data-registry/scenario-tags.json` | Keep sc01-08 semantic test-only; proposed policy included. |
 
 ## Shared

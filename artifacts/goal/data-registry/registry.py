@@ -5,6 +5,7 @@ train/test separations plus cross-dataset text overlap."""
 import difflib
 import hashlib
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -59,6 +60,8 @@ ENTRIES = [
      'eval/seed; 18 clean', '29 unique personality changes; 6 prompt echoes, 5 knowledge-like; sanity absent'),
     ('sanity-audit', 'artifacts/goal/sanity-audit/sanity-audit.json', 'semantic', 'dragon',
      'audit', '0 sanity changes in 186 evidence files; duty unexercised'),
+    ('narration-expansion-batch1', 'artifacts/goal/narration-expansion/batch1.json', 'narration', 'dragon',
+     'train/eval', '6 new verified refs; 0 N16 problems; delta style'),
 ]
 
 
@@ -133,6 +136,8 @@ def main():
     personality_test = sum(1 for r in personality_rows if r.get('split') == 'test-scenario')
     personality_clean = sum(1 for r in personality_rows if not r.get('promptLike') and not r.get('knowledgeLike'))
     sanity = json.load(open(ROOT / 'artifacts/goal/sanity-audit/sanity-audit.json', encoding='utf8'))
+    expand = json.load(open(ROOT / 'artifacts/goal/narration-expansion/batch1.json', encoding='utf8'))
+    expand_test = sum(1 for r in expand if re.search(r'sc0[1-8]', r['id']))
     checks = [
         {'check': 'real-semantic test ids in existence training data', 'result': f'{len(test_ids & ex_ids)}/{len(test_ids)}'},
         {'check': 'real-semantic train ids in existence data', 'result': f'{len(train_ids & ex_ids)}/{len(train_ids)}'},
@@ -150,6 +155,7 @@ def main():
         {'check': 'T15 test-scenario subtask rows (must be excluded from training)', 'result': f'{subtask_test}/{len(subtask_rows)}'},
         {'check': 'T16 test-scenario personality rows / clean unique', 'result': f'{personality_test}/{len(personality_rows)}; clean {personality_clean}'},
         {'check': 'T17 sanity change events in evidence', 'result': f"{sanity['changeEvents'] or 0}"},
+        {'check': 'T18 expansion refs from frozen scenarios', 'result': f'{expand_test}/{len(expand)}'},
     ]
     out = {'datasets': entries, 'checks': checks}
     (HERE / 'registry.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')

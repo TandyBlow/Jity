@@ -238,8 +238,8 @@
    "world": "dragon",
    "split": "failure/hard-negative",
    "rows": 71,
-   "bytes": 28073,
-   "sha256": "86d88933748961db4c918822cefc938d102cd9779baf673d9d04d20bf435379e",
+   "bytes": 29480,
+   "sha256": "05fc23fbbbc7c82477dddd7ff2a1e043a98a3bbbd22ab7265073803a9d83c445",
    "note": "71 unique added subtasks; 50 action-like goals; 4 test-scenario"
   },
   {
@@ -263,6 +263,17 @@
    "bytes": 905,
    "sha256": "0d0cb896a6ef777a5579a77110e2f4a3fbf1c8b288b25c83597c17d6ea5892f0",
    "note": "0 sanity changes in 186 evidence files; duty unexercised"
+  },
+  {
+   "name": "narration-expansion-batch1",
+   "path": "artifacts/goal/narration-expansion/batch1.json",
+   "task": "narration",
+   "world": "dragon",
+   "split": "train/eval",
+   "rows": 6,
+   "bytes": 6514,
+   "sha256": "b73208c3e914764f1b07b5284e25fac29795030eb9114811a38084281dbe3a39",
+   "note": "6 new verified refs; 0 N16 problems; delta style"
   }
  ],
  "checks": [
@@ -329,6 +340,10 @@
   {
    "check": "T17 sanity change events in evidence",
    "result": "0"
+  },
+  {
+   "check": "T18 expansion refs from frozen scenarios",
+   "result": "0/6"
   }
  ]
 }
