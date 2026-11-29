@@ -29,4 +29,24 @@ scenario alone?
   condition wording/world changes. The gap is transfer, not condition neglect.
 - Caveat: 5 test scenarios, all variable; the flip metric is coarse.
 
-Label source: T49 assistant-authored conditions/decisions.
+## Cross-world flip (T90)
+
+Same probe trained on T49, tested on T68 (120 rows, 24 new-world scenarios).
+
+| arm | acc | variable scenarios | predicted variable |
+| --- | --- | --- | --- |
+| input + condition | 0.542 | 24 | **24/24** |
+| input only | 0.200 | 24 | 0/24 |
+
+- Cross-world the model still varies every scenario's prediction with the
+  condition (24/24), so it is not collapsing to one decision per scenario; it is
+  varying but wrong on about 46% of rows.
+- The earlier T68 arm (0.458/0.465) used a different setup; 0.542 is not a new
+  SOTA, only a flip-behavior measurement.
+- The cross-world gap is a semantic-mapping problem, not condition blindness;
+  next experiments should target mapping accuracy, not more condition text.
+
+`artifacts/goal/decision-flip/{README.md, probe_flip.py, probe-flip.json,
+probe_flip_cross.py, probe-flip-cross.json}`. T89, T90.
+
+Label source: T49/T68 assistant-authored conditions/decisions.
