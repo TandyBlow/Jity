@@ -1660,15 +1660,46 @@ async function stagePersonality(ctx: StageContext): Promise<StageOutcome> {
   }
 }
 
+function sanityDeltaForFact(text: string): number {
+  if (/（被阻止）|（没有成功）/u.test(text)) return -2;
+  if (/（只完成一部分）/u.test(text)) return -1;
+  if (/（达到目的）/u.test(text)) {
+    if (/受伤|交火|枪声|危险|倒下/u.test(text)) return -1;
+    if (/救|扶|包扎|医护|安慰|帮|护送|守住/u.test(text)) return 1;
+  }
+  return 0;
+}
+
+/** micro-only sanity: deterministic outcome-driven change, clamped to 0..100. */
+function programSanity(ctx: StageContext): StageOutcome {
+  const totals = new Map<Id, number>();
+  for (const fact of resultFacts(ctx.results)) {
+    const delta = sanityDeltaForFact(fact.text);
+    if (!delta || !ctx.state.characters[fact.memberId]) continue;
+    totals.set(fact.memberId, (totals.get(fact.memberId) ?? 0) + delta);
+  }
+  const changes: Record<Id, Partial<EntityDelta>> = {};
+  const values: Record<Id, number> = {};
+  for (const [id, delta] of totals) {
+    const current = ctx.state.characters[id].sanity;
+    const next = Math.max(0, Math.min(100, current + delta));
+    if (next === current) continue;
+    changes[id] = { sanitySet: next };
+    values[id] = next;
+  }
+  return {
+    changes,
+    detail: { owners: Object.keys(values).sort(), values, source: 'program_outcome' },
+    fallback: false,
+    calls: [],
+  };
+}
+
 async function stageSanity(ctx: StageContext): Promise<StageOutcome> {
+  if (ctx.options.microOnly) return programSanity(ctx);
   const owners = [...ctx.personalityOwners].filter((id) => Boolean(ctx.state.characters[id])).sort();
   if (!owners.length) {
     return { changes: {}, detail: { owners: [], skipped: 'no_personality_change' }, fallback: false, calls: [] };
-  }
-  if (ctx.options.microOnly) {
-    const changes: Record<Id, Partial<EntityDelta>> = {};
-    for (const owner of owners) changes[owner] = { sanitySet: ctx.state.characters[owner].sanity };
-    return { changes, detail: { owners, fallback: 'micro_only_current_sanity' }, fallback: false, calls: [] };
   }
   const prompt = buildSanityPrompt(ctx, owners);
   try {

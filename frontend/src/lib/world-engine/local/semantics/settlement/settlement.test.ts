@@ -1079,6 +1079,38 @@ describe('common-group results', () => {
     expect(detail.stageDetail?.skipped).toBe('micro_only_no_change');
   });
 
+  it('micro-only sanity drops after a failed outcome without the engine', async () => {
+    const engine = new ScriptedEngine([]);
+    const state = world();
+    const before = state.characters.a.sanity;
+    const outcome = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('group_1#sanity', {
+      groupId: 'group_1', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: '甲把工具拿到手（没有成功）。' }, workingState: state,
+    } as unknown as Json);
+    expect(engine.prompts).toHaveLength(0);
+    const call = outcome.value as UpdatesCall;
+    expect(call.stage).toBe('sanity');
+    expect(call.changes.a?.sanitySet).toBe(Math.max(0, before - 2));
+  });
+
+  it('micro-only sanity rises after care and clamps at 100', async () => {
+    const engine = new ScriptedEngine([]);
+    const state = world();
+    const before = state.characters.a.sanity;
+    const lifted = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('group_1#sanity', {
+      groupId: 'group_1', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: '甲扶起乙并包扎（达到目的）。' }, workingState: state,
+    } as unknown as Json);
+    expect((lifted.value as UpdatesCall).changes.a?.sanitySet).toBe(Math.min(100, before + 1));
+    const full = world();
+    full.characters.a.sanity = 100;
+    const capped = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('group_2#sanity', {
+      groupId: 'group_2', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: '甲扶起乙并包扎（达到目的）。' }, workingState: full,
+    } as unknown as Json);
+    expect((capped.value as UpdatesCall).changes.a?.sanitySet).toBeUndefined();
+  });
+
   it('commits a goal-level task decision without any engine call', async () => {
     const engine = new ScriptedEngine([]);
     const outcome = await createSettlementHandlers({

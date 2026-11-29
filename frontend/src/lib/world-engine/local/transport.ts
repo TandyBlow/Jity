@@ -129,8 +129,10 @@ function validateUnit(record: PersistedRecord, unit: SettlementGroup): void {
     || !expectedPersonality.every((id) => unit.personalityCoverageIds.includes(id))) {
     refuse('request_malformed', 'personality coverage must be empty without achieved tasks, else the full cast');
   }
-  if (same(Object.keys(unit.sanities).sort(), Object.keys(unit.personalities).sort()) === false) {
-    refuse('request_malformed', 'personality changes and sanity recalculation must pair');
+  // A personality change still requires its paired sanity recalculation, but
+  // sanity may now move alone for temporary emotion / outcome effects (S35).
+  if (!Object.keys(unit.personalities).every((id) => id in unit.sanities)) {
+    refuse('request_malformed', 'personality changes must carry their sanity recalculation');
   }
   if (Object.keys(unit.personalities).length && !Object.values(unit.tasksAchieved).some((list) => list.length > 0)) {
     refuse('request_malformed', 'personality stage requires newly achieved tasks');
