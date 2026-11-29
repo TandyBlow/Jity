@@ -1,0 +1,93 @@
+{
+ "generatedFor": "T06",
+ "scenarios": [
+  {
+   "scenario": "sc01-dialogue-nono-neutrality",
+   "semanticSplit": "test",
+   "inSemanticExistenceTraining": false,
+   "narrationGoldPoints": 0,
+   "narrationInputRows": 12,
+   "narrationExamples": [],
+   "recommendation": "semantic test-only; do not derive semantic training labels from the narration points in this scenario"
+  },
+  {
+   "scenario": "sc02-conflict-yard-cover",
+   "semanticSplit": "test",
+   "inSemanticExistenceTraining": false,
+   "narrationGoldPoints": 2,
+   "narrationInputRows": 15,
+   "narrationExamples": [
+    "10-scenarios-pi-2026-11-28T1041-fbe4:sc02-conflict-yard-cover:point_round_auto_mx0a95pd_4_1",
+    "10-scenarios-pi-2026-11-28T1041-fbe4:sc02-conflict-yard-cover:0"
+   ],
+   "recommendation": "semantic test-only; do not derive semantic training labels from the narration points in this scenario"
+  },
+  {
+   "scenario": "sc03-move-shed",
+   "semanticSplit": "test",
+   "inSemanticExistenceTraining": false,
+   "narrationGoldPoints": 1,
+   "narrationInputRows": 16,
+   "narrationExamples": [
+    "10-scenarios-pi-2026-11-28T1041-fbe4:sc03-move-shed:0"
+   ],
+   "recommendation": "semantic test-only; do not derive semantic training labels from the narration points in this scenario"
+  },
+  {
+   "scenario": "sc04-item-magazine",
+   "semanticSplit": "test",
+   "inSemanticExistenceTraining": false,
+   "narrationGoldPoints": 0,
+   "narrationInputRows": 16,
+   "narrationExamples": [],
+   "recommendation": "semantic test-only; do not derive semantic training labels from the narration points in this scenario"
+  },
+  {
+   "scenario": "sc05-move-hatch",
+   "semanticSplit": "test",
+   "inSemanticExistenceTraining": false,
+   "narrationGoldPoints": 2,
+   "narrationInputRows": 6,
+   "narrationExamples": [
+    "10-scenarios-pi-2026-11-28T1041-fbe4:sc05-move-hatch:point_round_86_2",
+    "10-scenarios-pi-2026-11-28T1041-fbe4:sc05-move-hatch:0"
+   ],
+   "recommendation": "semantic test-only; do not derive semantic training labels from the narration points in this scenario"
+  },
+  {
+   "scenario": "sc06-env-hatch-route",
+   "semanticSplit": "test",
+   "inSemanticExistenceTraining": false,
+   "narrationGoldPoints": 1,
+   "narrationInputRows": 11,
+   "narrationExamples": [
+    "10-scenarios-pi-2026-11-28T1041-fbe4:sc06-env-hatch-route:point_round_106_2"
+   ],
+   "recommendation": "semantic test-only; do not derive semantic training labels from the narration points in this scenario"
+  },
+  {
+   "scenario": "sc07-move-foyer",
+   "semanticSplit": "test",
+   "inSemanticExistenceTraining": false,
+   "narrationGoldPoints": 3,
+   "narrationInputRows": 8,
+   "narrationExamples": [
+    "10-scenarios-pi-2026-11-28T1041-fbe4:sc07-move-foyer:point_round_127_2",
+    "10-scenarios-pi-2026-11-28T1041-fbe4:sc07-move-foyer:0",
+    "12-scenarios-q4kv:sc07-move-foyer:0"
+   ],
+   "recommendation": "semantic test-only; do not derive semantic training labels from the narration points in this scenario"
+  },
+  {
+   "scenario": "sc08-env-foyer-table",
+   "semanticSplit": "test",
+   "inSemanticExistenceTraining": false,
+   "narrationGoldPoints": 1,
+   "narrationInputRows": 8,
+   "narrationExamples": [
+    "10-scenarios-pi-2026-11-28T1041-fbe4:sc08-env-foyer-table:point_round_147_2"
+   ],
+   "recommendation": "semantic test-only; do not derive semantic training labels from the narration points in this scenario"
+  }
+ ]
+}

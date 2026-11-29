@@ -29,6 +29,8 @@ PYTHONUTF8=1 python -X utf8 artifacts/goal/data-registry/registry.py
 | action-realization | 13 | pilot train (39 hand + 31 template texts) | dragon |
 
 `registry.json` carries the sha256 and byte size for each file.
+`scenario-tags.json` maps each semantic test scenario to the narration points
+and input rows that reuse it.
 
 ## Checks
 
@@ -41,16 +43,18 @@ PYTHONUTF8=1 python -X utf8 artifacts/goal/data-registry/registry.py
 | T04 realizations equal recorded baseline texts | 0 |
 | probe playerLine exact in existence texts | 0/13 |
 | world-2 point ids in world-1 ids | 0 |
-| semantic test scenarios also used by narration W1 points | **6/8** (sc02, sc03, sc05, sc06, sc07, sc08) |
+| semantic test scenarios also used by narration W1 gold points | **6/8** (sc02, sc03, sc05, sc06, sc07, sc08) |
+| semantic test scenarios appearing in narration input rows | **8/8** (6-16 rows each) |
 
 ## Reading
 
 The semantic scenario test set is clean against the semantic existence training
-data, but 6 of its 8 scenarios were also used as narration W1 points. That is
-not current contamination of the semantic heads (narration gold is not semantic
-training), but it breaks scenario-level isolation **across tasks**: do not train
-semantic heads on narration-derived facts from those scenarios, and tag test
-scenarios across lanes.
+data, but all 8 scenarios appear in narration input rows and 6 of them have
+narration gold points. That is not current contamination of the semantic heads
+(narration gold is not semantic training), but it breaks scenario-level
+isolation **across tasks**: do not train semantic heads on narration-derived
+facts from those scenarios, and tag test scenarios across lanes. Per-scenario
+mapping: `scenario-tags.json`.
 
 Boundaries: manual entry list; checks are exact id/text comparisons, not
 semantic similarity; hashes change when the files change.

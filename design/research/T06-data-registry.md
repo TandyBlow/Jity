@@ -26,9 +26,10 @@ point；世界 2 point id 是否落在世界 1。
 - 叙事跨世界隔离成立：两份参考文本 0 重复，最高相似度 0.426 来自通用结果措辞
   （“…只完成了一部分”），不是事实或句式迁移。
 - T04 的 39 条实现是新写的，和记录基线 0 重复；基线仍是 baseline-only，不是金标。
-- **跨任务场景复用**是唯一的结构性风险：语义测试的 6 个场景同时是叙事 W1 的 point
-  （sc02/03/05/06/07/08）。现在没有直接污染语义头（叙事 gold 不进语义训练），但如果以后
-  用叙事数据派生语义标签，这 6 个场景的语义测试就不再独立。
+- **跨任务场景复用**是唯一的结构性风险：语义测试的 6 个场景同时是叙事 W1 的 gold point
+  （sc02/03/05/06/07/08）；按输入行匹配则是 8/8 场景都有叙事输入（每场景 6–16 行，
+  `scenario-tags.json`）。现在没有直接污染语义头（叙事 gold 不进语义训练），但如果以后
+  用叙事数据派生语义标签，这些场景的语义测试就不再独立。
 
 **Interpretation.**
 - “test-only”是任务域内的属性，不是场景的全局属性。需要一张跨任务的场景标签表：某个
@@ -44,4 +45,5 @@ point；世界 2 point id 是否落在世界 1。
 **Principle.** 独立评价不是“文件名叫 test”就成立；要检查它和训练集在 id、文本、场景、
 事实集四个层面都不相交，并把跨任务复用显式记录下来。
 
-**Artifacts.** `artifacts/goal/data-registry/{registry.py, registry.json, README.md}`。T06。
+**Artifacts.** `artifacts/goal/data-registry/{registry.py, registry.json, scenario-tags.json,
+README.md}`。T06。
