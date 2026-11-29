@@ -34,7 +34,11 @@
 - 交付 `personality-corpus.jsonl`（29，带 flags）；干净 18 条可用于评价/种子。
   `GUARD.md` 给出可直接接入的拒绝规则与夹具（提示回声/知识句/长度）。
 
-**Conditions.** 单一世界、多构建；29 条唯一；没有理智；没有 supersedes。
+**Correction（T21，2026-11-29）.** 本记录的“point 差分 sanityDelta 0”查错了字段：真实
+字段是 `sanitySet`，257 个 point 差分全部带它，并与人格变化 100% 配对；只是输出值全部
+等于当前值（0 次变化）。据此 T21 建了 33 条唯一的理智重算事件；理智不是“不可见”。
+
+**Conditions.** 单一世界、多构建；29 条唯一；没有理智变化；没有 supersedes。
 
 **Artifacts.** `artifacts/goal/personality-corpus/{extract.py, personality-corpus.jsonl,
 personality-summary.json, README.md}`。T16。

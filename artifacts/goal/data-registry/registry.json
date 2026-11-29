@@ -262,7 +262,18 @@
    "rows": 1,
    "bytes": 905,
    "sha256": "0d0cb896a6ef777a5579a77110e2f4a3fbf1c8b288b25c83597c17d6ea5892f0",
-   "note": "0 sanity changes in 186 evidence files; duty unexercised"
+   "note": "0 sanity changes in 186 evidence files; values static"
+  },
+  {
+   "name": "sanity-recalc-events",
+   "path": "artifacts/goal/sanity-recalc/events.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "eval/negative-view; 6 test-scenario",
+   "rows": 33,
+   "bytes": 13529,
+   "sha256": "cdfb05765d0f62d5f964a0d788b3cc041ff3f8bbcd494e1464fec707e01df863",
+   "note": "33 unique sanitySet events (257 observations), all keep the current value"
   },
   {
    "name": "narration-expansion-batch1",
@@ -407,6 +418,10 @@
   {
    "check": "T19 synthetic refs/clauses and clause overlap with W1/W2 refs",
    "result": "4/19; overlap 0"
+  },
+  {
+   "check": "T21 sanity recalc events with changed value / test-scenario",
+   "result": "0/33; test 6"
   }
  ]
 }

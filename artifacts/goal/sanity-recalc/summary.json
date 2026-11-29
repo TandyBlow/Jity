@@ -1,0 +1,31 @@
+{
+ "events": 257,
+ "unique": 33,
+ "characters": {
+  "lu": 10,
+  "fingel": 6,
+  "qin": 1,
+  "manstein": 2,
+  "nono": 3,
+  "caesar": 2,
+  "doctor": 2,
+  "lin": 1,
+  "shen": 3,
+  "chu": 1,
+  "tang": 1,
+  "tomiyama": 1
+ },
+ "noChange": 33,
+ "changed": 0,
+ "pairedPersonality": 33,
+ "pairedTasks": 19,
+ "valueRange": [
+  29,
+  84
+ ],
+ "split": {
+  "test-scenario": 6,
+  "train-run": 27
+ },
+ "conclusion": "sanity recalc exists and always pairs with a personality change; every observed recalc keeps the value equal to the current sanity"
+}

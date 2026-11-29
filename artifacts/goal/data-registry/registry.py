@@ -59,7 +59,9 @@ ENTRIES = [
     ('personality-corpus', 'artifacts/goal/personality-corpus/personality-corpus.jsonl', 'semantic', 'dragon',
      'eval/seed; 18 clean', '29 unique personality changes; 6 prompt echoes, 5 knowledge-like; sanity absent'),
     ('sanity-audit', 'artifacts/goal/sanity-audit/sanity-audit.json', 'semantic', 'dragon',
-     'audit', '0 sanity changes in 186 evidence files; duty unexercised'),
+     'audit', '0 sanity changes in 186 evidence files; values static'),
+    ('sanity-recalc-events', 'artifacts/goal/sanity-recalc/events.jsonl', 'semantic', 'dragon',
+     'eval/negative-view; 6 test-scenario', '33 unique sanitySet events (257 observations), all keep the current value'),
     ('narration-expansion-batch1', 'artifacts/goal/narration-expansion/batch1.json', 'narration', 'dragon',
      'train/eval', '6 new verified refs; 0 N16 problems; delta style'),
     ('narration-expansion-batch2', 'artifacts/goal/narration-expansion/batch2.json', 'narration', 'dragon',
@@ -156,6 +158,8 @@ def main():
                                              encoding='utf8') if l.strip()]
     synth_refs = json.load(open(ROOT / 'artifacts/goal/synthetic-narration/references.json', encoding='utf8'))
     synth_texts = {c['text'] for r in synth_refs for c in r['clauses']}
+    recalc = [json.loads(l) for l in open(ROOT / 'artifacts/goal/sanity-recalc/events.jsonl',
+                                          encoding='utf8') if l.strip()]
     checks = [
         {'check': 'real-semantic test ids in existence training data', 'result': f'{len(test_ids & ex_ids)}/{len(test_ids)}'},
         {'check': 'real-semantic train ids in existence data', 'result': f'{len(train_ids & ex_ids)}/{len(train_ids)}'},
@@ -177,6 +181,8 @@ def main():
         {'check': 'T18 expansion duplicate clause texts across refs', 'result': f'{expand_dups}/{len(expand_texts)}'},
         {'check': 'T19 synthetic refs/clauses and clause overlap with W1/W2 refs',
          'result': f'{len(synth_refs)}/{len(synth_texts)}; overlap {len(synth_texts & (w1t | w2t))}'},
+        {'check': 'T21 sanity recalc events with changed value / test-scenario',
+         'result': f'{sum(1 for r in recalc if not r["noChange"])}/{len(recalc)}; test {sum(1 for r in recalc if r["split"] == "test-scenario")}'},
     ]
     out = {'datasets': entries, 'checks': checks}
     (HERE / 'registry.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')
