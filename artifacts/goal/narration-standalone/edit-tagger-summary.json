@@ -1,0 +1,8 @@
+{
+ "clauses": 152,
+ "taggerSim": 0.815,
+ "copySim": 0.812,
+ "exact": 7,
+ "lenRatio": 1.09,
+ "params": 65066
+}

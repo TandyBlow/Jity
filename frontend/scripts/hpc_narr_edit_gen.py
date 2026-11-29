@@ -1,0 +1,228 @@
+# -*- coding: utf-8 -*-
+"""HPC: contextual edit tagger vs free-generation seq2seq at several sizes.
+
+Same clause pairs (source text -> gold clause), grouped split by point.
+Reports character similarity, exact match, length ratio and the copy baseline.
+"""
+import argparse
+import difflib
+import json
+import random
+import statistics
+from collections import Counter
+from pathlib import Path
+
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+MAX_SRC = 180
+MAX_TGT = 120
+MAX_SPAN = 4
+
+CONFIGS = {
+    '0.1M': {'d': 64, 'layers': 1, 'ff': 128, 'epochs': 300},
+    '1M': {'d': 160, 'layers': 2, 'ff': 384, 'epochs': 200},
+    '5M': {'d': 320, 'layers': 3, 'ff': 768, 'epochs': 120},
+    '10M': {'d': 448, 'layers': 4, 'ff': 1024, 'epochs': 80},
+}
+
+
+def load_pairs(path):
+    rows = [json.loads(l) for l in open(path, encoding='utf8') if l.strip()]
+    points = sorted({r['point'] for r in rows})
+    rng = random.Random(0)
+    rng.shuffle(points)
+    test_points = set(points[:4])
+    train = [r for r in rows if r['point'] not in test_points]
+    test = [r for r in rows if r['point'] in test_points]
+    return rows, train, test
+
+
+def edit_labels(src, tgt):
+    dels = [False] * len(src)
+    ins = [''] * (len(src) + 1)
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, src, tgt).get_opcodes():
+        if tag == 'equal':
+            continue
+        if tag in ('delete', 'replace'):
+            for k in range(i1, min(i2, len(src))):
+                dels[k] = True
+        if tag in ('insert', 'replace') and 0 < (j2 - j1) <= MAX_SPAN:
+            ins[min(i1, len(src))] = tgt[j1:j2]
+    return dels, ins
+
+
+class Tagger(nn.Module):
+    def __init__(self, vocab_size, n_ins, cfg):
+        super().__init__()
+        d = cfg['d']
+        self.emb = nn.Embedding(vocab_size, d, padding_idx=0)
+        layer = nn.TransformerEncoderLayer(d, 4, cfg['ff'], batch_first=True, dropout=0.1)
+        self.enc = nn.TransformerEncoder(layer, cfg['layers'])
+        self.del_head = nn.Linear(d, 1)
+        self.ins_head = nn.Linear(d, n_ins)
+
+    def forward(self, x, mask):
+        h = self.enc(self.emb(x), src_key_padding_mask=~mask)
+        return self.del_head(h).squeeze(-1), self.ins_head(h)
+
+
+class Seq2Seq(nn.Module):
+    def __init__(self, vocab_size, cfg):
+        super().__init__()
+        d = cfg['d']
+        self.emb_s = nn.Embedding(vocab_size, d, padding_idx=0)
+        self.emb_t = nn.Embedding(vocab_size, d, padding_idx=0)
+        self.pos_s = nn.Parameter(torch.zeros(1, MAX_SRC, d))
+        self.pos_t = nn.Parameter(torch.zeros(1, MAX_TGT + 1, d))
+        enc_layer = nn.TransformerEncoderLayer(d, 4, cfg['ff'], batch_first=True, dropout=0.1)
+        self.enc = nn.TransformerEncoder(enc_layer, cfg['layers'])
+        dec_layer = nn.TransformerDecoderLayer(d, 4, cfg['ff'], batch_first=True, dropout=0.1)
+        self.dec = nn.TransformerDecoder(dec_layer, cfg['layers'])
+        self.out = nn.Linear(d, vocab_size)
+
+    def encode(self, src, mask):
+        return self.enc(self.emb_s(src) + self.pos_s[:, :src.size(1)], src_key_padding_mask=~mask)
+
+    def forward(self, memory, src_mask, tgt, tgt_mask):
+        h = self.dec(self.emb_t(tgt) + self.pos_t[:, :tgt.size(1)], memory,
+                     tgt_mask=tgt_mask, memory_key_padding_mask=~src_mask)
+        return self.out(h)
+
+
+def params_of(net):
+    return sum(p.numel() for p in net.parameters())
+
+
+def run_family(family, cfg, train, test, device):
+    bos, eos = 1, 2
+    chars = sorted({c for r in train for c in r['src'] + r['tgt']})
+    vocab = {c: i + 3 for i, c in enumerate(chars)}
+    size = len(chars) + 3
+    inv = {i: c for c, i in vocab.items()}
+
+    xs = torch.zeros(len(train), MAX_SRC, dtype=torch.long)
+    xm = torch.zeros(len(train), MAX_SRC, dtype=torch.bool)
+    for i, r in enumerate(train):
+        ids = [vocab.get(c, 0) for c in r['src'][:MAX_SRC]]
+        xs[i, :len(ids)] = torch.tensor(ids)
+        xm[i, :len(ids)] = True
+
+    if family == 'tagger':
+        ins_counter = Counter()
+        labels = [edit_labels(r['src'], r['tgt']) for r in train]
+        for _, ins in labels:
+            for text in ins:
+                if text:
+                    ins_counter[text] += 1
+        ins_list = [t for t, _ in ins_counter.most_common(60)]
+        ins_index = {t: i + 1 for i, t in enumerate(ins_list)}
+        dl = torch.zeros(len(train), MAX_SRC)
+        il = torch.zeros(len(train), MAX_SRC, dtype=torch.long)
+        for i, (dels, ins) in enumerate(labels):
+            n = min(len(dels), MAX_SRC)
+            dl[i, :n] = torch.tensor([1.0 if b else 0.0 for b in dels[:n]])
+            il[i, :n] = torch.tensor([ins_index.get(ins[k], 0) if k < len(ins) else 0 for k in range(n)])
+        net = Tagger(size, len(ins_list) + 1, cfg).to(device)
+        opt = torch.optim.AdamW(net.parameters(), lr=3e-3, weight_decay=0.01)
+        xs, xm, dl, il = xs.to(device), xm.to(device), dl.to(device), il.to(device)
+        for _ in range(cfg['epochs']):
+            dlogit, ilogit = net(xs, xm)
+            loss = F.binary_cross_entropy_with_logits(dlogit[xm], dl[xm])
+            loss = loss + F.cross_entropy(ilogit[xm], il[xm])
+            opt.zero_grad(); loss.backward(); opt.step()
+        net.eval()
+        preds = []
+        with torch.no_grad():
+            for r in test:
+                ids = [vocab.get(c, 0) for c in r['src'][:MAX_SRC]]
+                x = torch.zeros(1, MAX_SRC, dtype=torch.long, device=device)
+                m = torch.zeros(1, MAX_SRC, dtype=torch.bool, device=device)
+                x[0, :len(ids)] = torch.tensor(ids, device=device)
+                m[0, :len(ids)] = True
+                dlogit, ilogit = net(x, m)
+                dp = (dlogit[0, :len(ids)].sigmoid() > 0.5).tolist()
+                ip = ilogit[0, :len(ids)].argmax(-1).tolist()
+                out = []
+                for k, ch in enumerate(r['src'][:len(ids)]):
+                    tok = ip[k]
+                    if tok and ins_list[tok - 1]:
+                        out.append(ins_list[tok - 1])
+                    if not dp[k]:
+                        out.append(ch)
+                preds.append(''.join(out))
+    else:
+        ys = torch.zeros(len(train), MAX_TGT + 1, dtype=torch.long)
+        ym = torch.zeros(len(train), MAX_TGT + 1, dtype=torch.bool)
+        for i, r in enumerate(train):
+            tgt = [bos] + [vocab.get(c, 0) for c in r['tgt'][:MAX_TGT]] + [eos]
+            ys[i, :len(tgt)] = torch.tensor(tgt)
+            ym[i, :len(tgt)] = True
+        net = Seq2Seq(size, cfg).to(device)
+        opt = torch.optim.AdamW(net.parameters(), lr=3e-3, weight_decay=0.01)
+        xs, xm, ys, ym = xs.to(device), xm.to(device), ys.to(device), ym.to(device)
+        for _ in range(cfg['epochs']):
+            mask = torch.triu(torch.ones(MAX_TGT, MAX_TGT, device=device), diagonal=1).bool()
+            memory = net.encode(xs, xm)
+            logits = net(memory, xm, ys[:, :-1], mask)
+            loss = F.cross_entropy(logits[ym[:, 1:]], ys[:, 1:][ym[:, 1:]])
+            opt.zero_grad(); loss.backward(); opt.step()
+        net.eval()
+        preds = []
+        with torch.no_grad():
+            for r in test:
+                ids = [vocab.get(c, 0) for c in r['src'][:MAX_SRC]]
+                x = torch.zeros(1, MAX_SRC, dtype=torch.long, device=device)
+                m = torch.zeros(1, MAX_SRC, dtype=torch.bool, device=device)
+                x[0, :len(ids)] = torch.tensor(ids, device=device)
+                m[0, :len(ids)] = True
+                memory = net.encode(x, m)
+                hist = torch.tensor([[bos]], device=device)
+                out = []
+                for _ in range(MAX_TGT):
+                    h = net.dec(net.emb_t(hist) + net.pos_t[:, :hist.size(1)], memory,
+                                memory_key_padding_mask=~m)
+                    tok = int(net.out(h[:, -1]).argmax(-1)[0])
+                    if tok == eos:
+                        break
+                    out.append(tok)
+                    hist = torch.cat([hist, torch.tensor([[tok]], device=device)], dim=1)
+                preds.append(''.join(inv.get(t, '') for t in out))
+
+    sims = [difflib.SequenceMatcher(None, p, r['tgt']).ratio() for p, r in zip(preds, test)]
+    copy = [difflib.SequenceMatcher(None, r['src'], r['tgt']).ratio() for r in test]
+    ratios = [len(p) / max(1, len(r['tgt'])) for p, r in zip(preds, test)]
+    return {'family': family, 'params': params_of(net),
+            'sim': round(statistics.mean(sims), 3),
+            'copySim': round(statistics.mean(copy), 3),
+            'exact': sum(1 for p, r in zip(preds, test) if p == r['tgt']),
+            'lenRatio': round(statistics.mean(ratios), 2),
+            'samples': [{'src': r['src'][:40], 'tgt': r['tgt'], 'pred': p} for p, r in list(zip(preds, test))[:4]]}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--data', required=True)
+    ap.add_argument('--out', required=True)
+    ap.add_argument('--sizes', default='0.1M,1M,5M,10M')
+    ap.add_argument('--families', default='tagger,seq2seq')
+    args = ap.parse_args()
+    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    torch.set_num_threads(8)
+    rows, train, test = load_pairs(args.data)
+    results = {'device': str(device), 'train': len(train), 'test': len(test),
+               'points': len({r['point'] for r in rows}), 'runs': []}
+    for name in args.sizes.split(','):
+        cfg = CONFIGS[name]
+        for family in args.families.split(','):
+            torch.manual_seed(0)
+            res = run_family(family, cfg, train, test, device)
+            res['size'] = name
+            results['runs'].append(res)
+            print(json.dumps({k: v for k, v in res.items() if k != 'samples'}, ensure_ascii=False), flush=True)
+    Path(args.out).write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding='utf8')
+
+
+if __name__ == '__main__':
+    main()
