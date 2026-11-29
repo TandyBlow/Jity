@@ -1,0 +1,46 @@
+{
+ "v1": {
+  "rows": 42,
+  "accept": 32,
+  "reject": 10,
+  "rejectIds": [
+   "nr-n1-t07-help-lin",
+   "nr-n5-t02-cage-lock",
+   "nr-n6-t04-tunnel-walk",
+   "nr-n6-t05-up-ladder",
+   "nr-n6-t07-iron-door",
+   "nr-n6-t08-table-pull",
+   "nr-n7-t04-nono-answer",
+   "nr-n7-t05-check-gear",
+   "nr-n7-t06-wait-lane",
+   "nr-n7-t07-lane-move"
+  ]
+ },
+ "v2_fixed": {
+  "rows": 10,
+  "accept": 8,
+  "reject": 2,
+  "rejectIds": [
+   "nr-n6-t05-up-ladder",
+   "nr-n7-t04-nono-answer"
+  ]
+ },
+ "v3_refixed": {
+  "rows": 2,
+  "accept": 0,
+  "reject": 2,
+  "rejectIds": [
+   "nr-n6-t05-up-ladder",
+   "nr-n7-t04-nono-answer"
+  ]
+ },
+ "dropped": [
+  "nr-n6-t05-up-ladder",
+  "nr-n7-t04-nono-answer"
+ ],
+ "final": {
+  "rows": 40,
+  "accepted": 40
+ },
+ "method": "fresh assistant, facts+prev+prose only; default reject when uncertain"
+}

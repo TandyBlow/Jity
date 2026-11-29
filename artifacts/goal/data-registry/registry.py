@@ -150,6 +150,8 @@ ENTRIES = [
      'train 110 / test 60 (grouped by character)', '170 rows: 120 base + 50 negative; eventType 11 classes; text+type interval 0.867/0.783'),
     ('sanity-runtime-rows', 'artifacts/goal/sanity-runtime/rows.jsonl', 'semantic', 'dragon',
      'runtime projection; 27 train-run / 6 test-scenario', '33 real recalc contexts; assistant labels, 1 update (-2); program emitted identity 33/33'),
+    ('narration-runtime-ctx-rows', 'artifacts/goal/narration-runtime-ctx/rows.jsonl', 'narration', 'dragon',
+     'train 21 / test 21 (grouped by session)', '42 real runtime turns t02-t08 with prev context; authored prose; name after sentence 1 on 42/42'),
     ('env-change-rows', 'artifacts/goal/env-change/rows.jsonl', 'semantic', 'general-zh',
      'train 80 / test 40 (grouped by scene)', '120 rows, 30 scenes x4 proposals; proposal-only probe 0.60 flags wording shortcut'),
     ('env-counterfactual-rows', 'artifacts/goal/env-change/rows-counterfactual.jsonl', 'semantic', 'general-zh',
@@ -329,6 +331,8 @@ def main():
                                            encoding='utf8') if l.strip()]
     sr_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/sanity-runtime/rows.jsonl',
                                            encoding='utf8') if l.strip()]
+    nc_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-runtime-ctx/rows.jsonl',
+                                           encoding='utf8') if l.strip()]
     n_eval = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/eval-samples.jsonl',
                                           encoding='utf8') if l.strip()]
     n_checked = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/teacher-checked.jsonl',
@@ -453,6 +457,9 @@ def main():
         {'check': 'T60 runtime sanity rows / update yes / test-scenario',
          'result': f'{len(sr_rows)}/{sum(1 for r in sr_rows if r["label"]["update"] == "yes")}/'
                    f'{sum(1 for r in sr_rows if r["split"] == "test-scenario")}'},
+        {'check': 'T61 runtime cross-turn rows / sessions / test rows',
+         'result': f'{len(nc_rows)}/{len({r["session"] for r in nc_rows})}/'
+                   f'{sum(1 for r in nc_rows if r["split"] == "test")}'},
     ]
     out = {'datasets': entries, 'checks': checks}
     (HERE / 'registry.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')

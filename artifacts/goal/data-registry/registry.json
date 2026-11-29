@@ -760,6 +760,17 @@
    "note": "33 real recalc contexts; assistant labels, 1 update (-2); program emitted identity 33/33"
   },
   {
+   "name": "narration-runtime-ctx-rows",
+   "path": "artifacts/goal/narration-runtime-ctx/rows.jsonl",
+   "task": "narration",
+   "world": "dragon",
+   "split": "train 21 / test 21 (grouped by session)",
+   "rows": 40,
+   "bytes": 76033,
+   "sha256": "4af081f4fb103940aea1be29391db246b44c902e00190f1bfbe5ed6b6e73d0d5",
+   "note": "42 real runtime turns t02-t08 with prev context; authored prose; name after sentence 1 on 42/42"
+  },
+  {
    "name": "env-change-rows",
    "path": "artifacts/goal/env-change/rows.jsonl",
    "task": "semantic",
@@ -1021,6 +1032,10 @@
   {
    "check": "T60 runtime sanity rows / update yes / test-scenario",
    "result": "33/1/6"
+  },
+  {
+   "check": "T61 runtime cross-turn rows / sessions / test rows",
+   "result": "40/6/20"
   }
  ]
 }

@@ -1,0 +1,22 @@
+{
+ "minRows": 40,
+ "maxRows": 50,
+ "idPrefix": "nr-",
+ "fields": {
+  "id": "str",
+  "session": "str",
+  "turn": "str",
+  "prev": "str",
+  "action": "str",
+  "facts": "str",
+  "prose": "str",
+  "namesAfterFirst": "list",
+  "source": "str"
+ },
+ "uniqueText": "prose",
+ "split": {
+  "field": "split",
+  "train": 0.4,
+  "group": "session"
+ }
+}

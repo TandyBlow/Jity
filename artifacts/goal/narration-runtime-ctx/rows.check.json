@@ -1,0 +1,43 @@
+{
+ "rows": 40,
+ "failed": 9,
+ "failedIds": [
+  "nr-n1-t02-mag-check",
+  "nr-n1-t05-lin-ask-hurt",
+  "nr-n1-t07-help-lin",
+  "nr-n2-t03-lane-rest",
+  "nr-n2-t04-listen-guns",
+  "nr-n2-t05-mag-check2",
+  "nr-n4-t03-call-tang",
+  "nr-n4-t08-lin-reply",
+  "nr-n5-t06-take-one"
+ ],
+ "soft": 17,
+ "softIds": [
+  "nr-n1-t02-mag-check",
+  "nr-n2-t02-fingel-photo",
+  "nr-n2-t04-listen-guns",
+  "nr-n2-t05-mag-check2",
+  "nr-n2-t06-qin-route",
+  "nr-n2-t07-white-line",
+  "nr-n4-t03-call-tang",
+  "nr-n4-t05-bench-search",
+  "nr-n4-t07-corridor-lin",
+  "nr-n5-t04-qin-reply",
+  "nr-n5-t05-ammo-count",
+  "nr-n5-t06-take-one",
+  "nr-n5-t07-fingel-photo2",
+  "nr-n5-t08-look-photo",
+  "nr-n6-t07-iron-door",
+  "nr-n7-t06-wait-lane",
+  "nr-n7-t07-lane-move"
+ ],
+ "problemTypes": [
+  "low_grounding_sentence",
+  "result_unbound"
+ ],
+ "softTypes": [
+  "cue_unclear",
+  "success_with_cue"
+ ]
+}
