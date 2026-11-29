@@ -148,6 +148,7 @@ Artifacts     evidence files, manifests, commits
 | N66 | Five-fold session holdout: all folds below copy (best 0.175 vs 0.268); pastiche across training targets and one repetition loop | done |
 | N67 | Edit tagger beats free generation in all five folds (0.213-0.330 vs 0.067-0.175), passes copy in fold B; over-deletion is the main failure | done |
 | N68 | Length-calibrated editor reaches copy parity (0.362 vs 0.361 mean), beats copy in three folds; 70K params vs 174K-211K for free generation | done |
+| N69 | Clean source + per-turn length: mean 0.389 vs copy 0.383, four folds above; the win partly keeps the player action sentence | done |
 | T02 | Cross-world transfer: grouping AUC 0.56-0.65, projection covers 4/37 clauses, two references disagree on 27% of merges | done |
 | T01 | Entity-renaming probe: env head name-robust (0.955/0.962, 1.9% flips); info flips 3.4-11.5%; renaming augmentation loses to a same-size duplication control | done |
 | T03 | Action goal-copy audit: 61/124 accepted NPC actions copy >=8 goal chars; the current guard passes 17 of them (5 unique) | done |
