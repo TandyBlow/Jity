@@ -1,0 +1,243 @@
+{
+ "n": 40,
+ "predYes": 33,
+ "meanP": 0.544,
+ "maxP": 0.64,
+ "fired": [
+  "nr-n1-t02-mag-check",
+  "nr-n1-t03-lane-look",
+  "nr-n1-t04-yard-cross",
+  "nr-n1-t05-lin-ask-hurt",
+  "nr-n1-t06-goggle-give",
+  "nr-n1-t08-foyer-open",
+  "nr-n2-t02-fingel-photo",
+  "nr-n2-t04-listen-guns",
+  "nr-n2-t05-mag-check2",
+  "nr-n2-t06-qin-route",
+  "nr-n2-t07-white-line",
+  "nr-n2-t08-hear-shout",
+  "nr-n4-t02-pool-cover",
+  "nr-n4-t03-call-tang",
+  "nr-n4-t04-tang-answer",
+  "nr-n4-t05-bench-search",
+  "nr-n4-t06-to-corridor",
+  "nr-n4-t07-corridor-lin",
+  "nr-n4-t08-lin-reply",
+  "nr-n5-t03-ask-qin-key",
+  "nr-n5-t04-qin-reply",
+  "nr-n5-t05-ammo-count",
+  "nr-n5-t06-take-one",
+  "nr-n5-t08-look-photo",
+  "nr-n6-t02-lift-cover",
+  "nr-n6-t04-tunnel-walk",
+  "nr-n6-t06-foyer-exit",
+  "nr-n6-t07-iron-door",
+  "nr-n6-t08-table-pull",
+  "nr-n7-t02-roadblock-look",
+  "nr-n7-t03-ask-nono-route",
+  "nr-n7-t06-wait-lane",
+  "nr-n7-t08-shed-again"
+ ],
+ "rows": [
+  {
+   "id": "nr-n1-t02-mag-check",
+   "p": 0.529,
+   "action": "我蹲下来查看器材箱里的演习弹匣，确认和自己胸袋里的型号是不是一样。"
+  },
+  {
+   "id": "nr-n1-t03-lane-look",
+   "p": 0.628,
+   "action": "我沿着服务巷往庭院正路方向走，在巷口停下来观察对面的动静。"
+  },
+  {
+   "id": "nr-n1-t04-yard-cross",
+   "p": 0.534,
+   "action": "我贴着墙根穿过庭院正路，往西回廊方向低身移动。"
+  },
+  {
+   "id": "nr-n1-t05-lin-ask-hurt",
+   "p": 0.557,
+   "action": "我在西回廊的柱子后面蹲下，问林亦舟脚上的伤是怎么弄的。"
+  },
+  {
+   "id": "nr-n1-t06-goggle-give",
+   "p": 0.532,
+   "action": "我把自己的护目镜摘下来递给林亦舟，让他先戴上。"
+  },
+  {
+   "id": "nr-n1-t07-help-lin",
+   "p": 0.464,
+   "action": "我扶着林亦舟沿西回廊往钟楼门厅方向慢慢走。"
+  },
+  {
+   "id": "nr-n1-t08-foyer-open",
+   "p": 0.575,
+   "action": "我推开钟楼门厅的正门，先探头看清里面的情况再进去。"
+  },
+  {
+   "id": "nr-n2-t02-fingel-photo",
+   "p": 0.506,
+   "action": "我请芬格尔把刚才拍的照片给我看一眼。"
+  },
+  {
+   "id": "nr-n2-t03-lane-rest",
+   "p": 0.485,
+   "action": "我离开器材棚，回到服务巷，靠在墙上歇一会儿。"
+  },
+  {
+   "id": "nr-n2-t04-listen-guns",
+   "p": 0.56,
+   "action": "我数着远处枪声的间隔，判断交火是不是在往这边靠近。"
+  },
+  {
+   "id": "nr-n2-t05-mag-check2",
+   "p": 0.614,
+   "action": "我摸了摸胸袋，确认演习弹匣还在里面。"
+  },
+  {
+   "id": "nr-n2-t06-qin-route",
+   "p": 0.613,
+   "action": "我问巷口的诺诺演习什么时候结束，撤离路线往哪边走。"
+  },
+  {
+   "id": "nr-n2-t07-white-line",
+   "p": 0.535,
+   "action": "我沿白线撤离路的方向走到巷口，看路上有没有人拦着。"
+  },
+  {
+   "id": "nr-n2-t08-hear-shout",
+   "p": 0.551,
+   "action": "我听见庭院那边有人喊话，停下来听喊的是什么。"
+  },
+  {
+   "id": "nr-n4-t02-pool-cover",
+   "p": 0.64,
+   "action": "我在喷泉池沿后面蹲下，探头看东侧集结点那边的动静。"
+  },
+  {
+   "id": "nr-n4-t03-call-tang",
+   "p": 0.63,
+   "action": "我朝倒放长椅那边喊，问唐骁蓝方现在守在哪几条通道。"
+  },
+  {
+   "id": "nr-n4-t04-tang-answer",
+   "p": 0.576,
+   "action": "我听完唐骁的回答，点头示意，退回喷泉后面。"
+  },
+  {
+   "id": "nr-n4-t05-bench-search",
+   "p": 0.551,
+   "action": "我绕到长椅背面，查看地上散落的空弹匣和断掉的椅腿。"
+  },
+  {
+   "id": "nr-n4-t06-to-corridor",
+   "p": 0.534,
+   "action": "我离开喷泉，低身穿过庭院，往西回廊的柱子那边移动。"
+  },
+  {
+   "id": "nr-n4-t07-corridor-lin",
+   "p": 0.551,
+   "action": "我在西回廊的柱子边停下，问林亦舟刚才有没有人从这里经过。"
+  },
+  {
+   "id": "nr-n4-t08-lin-reply",
+   "p": 0.582,
+   "action": "我听完林亦舟的话，靠柱子站着，看庭院方向的烟尘。"
+  },
+  {
+   "id": "nr-n5-t02-cage-lock",
+   "p": 0.487,
+   "action": "我蹲下看器材笼的挂锁，试着拉了拉锁梁。"
+  },
+  {
+   "id": "nr-n5-t03-ask-qin-key",
+   "p": 0.534,
+   "action": "我站起来问秦越，器材笼的钥匙能不能借我用一下。"
+  },
+  {
+   "id": "nr-n5-t04-qin-reply",
+   "p": 0.517,
+   "action": "我听完秦越的回答，把手从笼门上收回来。"
+  },
+  {
+   "id": "nr-n5-t05-ammo-count",
+   "p": 0.509,
+   "action": "我打开备用弹药箱，数了数里面还剩几只弹匣。"
+  },
+  {
+   "id": "nr-n5-t06-take-one",
+   "p": 0.614,
+   "action": "我从箱里取出一只弹匣，放进演习证件的内袋。"
+  },
+  {
+   "id": "nr-n5-t07-fingel-photo2",
+   "p": 0.49,
+   "action": "我走到芬格尔旁边，问他刚才在棚里拍了些什么。"
+  },
+  {
+   "id": "nr-n5-t08-look-photo",
+   "p": 0.519,
+   "action": "我凑过去看芬格尔相机屏幕上的照片。"
+  },
+  {
+   "id": "nr-n6-t02-lift-cover",
+   "p": 0.508,
+   "action": "我抓住拉环，把检修盖往上提，先开一条缝听下面的声音。"
+  },
+  {
+   "id": "nr-n6-t03-climb-down",
+   "p": 0.424,
+   "action": "我把盖子推到一边，扶着梯子下到检修通道里。"
+  },
+  {
+   "id": "nr-n6-t04-tunnel-walk",
+   "p": 0.553,
+   "action": "我沿检修通道往钟楼方向走，注意脚下的管线和头顶的灯。"
+  },
+  {
+   "id": "nr-n6-t06-foyer-exit",
+   "p": 0.545,
+   "action": "我爬上短梯，推开顶上的盖板，先探出头看门厅。"
+  },
+  {
+   "id": "nr-n6-t07-iron-door",
+   "p": 0.545,
+   "action": "我从盖板下到门厅地面，走到那道紧闭的铁门前查看。"
+  },
+  {
+   "id": "nr-n6-t08-table-pull",
+   "p": 0.511,
+   "action": "我回到楼梯口，抓住长桌的桌沿试着把它拖开。"
+  },
+  {
+   "id": "nr-n7-t02-roadblock-look",
+   "p": 0.564,
+   "action": "我在撤离路拐角停下，观察前面有没有人把守。"
+  },
+  {
+   "id": "nr-n7-t03-ask-nono-route",
+   "p": 0.542,
+   "action": "我退回服务巷，问诺诺撤离路尽头通向哪里。"
+  },
+  {
+   "id": "nr-n7-t05-check-gear",
+   "p": 0.498,
+   "action": "我把护目镜重新戴到眼前，拉紧镜带。"
+  },
+  {
+   "id": "nr-n7-t06-wait-lane",
+   "p": 0.59,
+   "action": "我靠墙站了一会儿，等庭院方向的枪声停下来。"
+  },
+  {
+   "id": "nr-n7-t07-lane-move",
+   "p": 0.5,
+   "action": "枪声没停，我沿服务巷往器材棚方向退回。"
+  },
+  {
+   "id": "nr-n7-t08-shed-again",
+   "p": 0.557,
+   "action": "我回到器材棚门口，靠在门框上喘了口气。"
+  }
+ ]
+}

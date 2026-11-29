@@ -45,6 +45,12 @@ def load_pos2():
     return [{'text': r['text'], 'y': 1} for r in rows]
 
 
+def load_t61():
+    rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-runtime-ctx/rows.jsonl',
+                                        encoding='utf8') if l.strip()]
+    return [r['action'] for r in rows]
+
+
 def evaluate(vec, clf, rows):
     p = clf.predict(vec.transform([r['text'] for r in rows]))
     return {'n': len(rows), 'trueYes': sum(r['y'] for r in rows), 'predYes': int(sum(p)),
@@ -57,6 +63,7 @@ def main():
     t64 = load64()
     pos = load_pos()
     pos2 = load_pos2()
+    t61 = load_t61()
     train = ([r for r in t56 if r['split'] == 'train']
              + [r for r in t60 if r['split'] == 'train-run'] + pos + pos2)
     vec = TfidfVectorizer(analyzer='char', ngram_range=(1, 3), min_df=1, max_features=4000)
@@ -69,7 +76,8 @@ def main():
         't56Test': evaluate(vec, clf, [r for r in t56 if r['split'] == 'test']),
         't60Test': evaluate(vec, clf, [r for r in t60 if r['split'] == 'test-scenario']),
         't64': evaluate(vec, clf, t64),
-        'note': 'trained with T56 + T60 runtime negatives + 39 runtime positives; catches the held-out runtime positive (n=6, 1 positive) and 19/19 held-out authored positives',
+        't61Unlabeled': {'n': len(t61), 'predYes': int(sum(clf.predict(vec.transform(t61))))},
+        'note': 'trained with T56 + T60 runtime negatives + 39 runtime positives; catches the held-out runtime positive (n=6, 1 positive) and 19/19 held-out authored positives, but over-fires on T61 real actions (see t61Unlabeled)',
     }
     (HERE / 'metrics.json').write_text(json.dumps(metrics, ensure_ascii=False, indent=1), encoding='utf8')
     fixtures = []

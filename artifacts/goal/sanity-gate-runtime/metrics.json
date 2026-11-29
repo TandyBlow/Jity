@@ -19,5 +19,9 @@
   "predYes": 60,
   "acc": 0.867
  },
- "note": "trained with T56 + T60 runtime negatives + 39 runtime positives; catches the held-out runtime positive (n=6, 1 positive) and 19/19 held-out authored positives"
+ "t61Unlabeled": {
+  "n": 40,
+  "predYes": 33
+ },
+ "note": "trained with T56 + T60 runtime negatives + 39 runtime positives; catches the held-out runtime positive (n=6, 1 positive) and 19/19 held-out authored positives, but over-fires on T61 real actions (see t61Unlabeled)"
 }

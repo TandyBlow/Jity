@@ -29,7 +29,8 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Runtime-negative mixed gate (T88) | `artifacts/goal/sanity-runtime-transfer/` | T56 + 27 T60 train-run negatives: T60 test-scenario 6/6 → **0/6 predicted yes**, accuracy 0.167 → 0.833; T56 0.650; T64 0.867 unchanged but still 60/60 yes, and the single runtime positive is missed. Runtime gates should include runtime negatives and default to no-update; the 0.833 is silence, not detection. |
 | Packaged sanity gate (T93) | `artifacts/goal/sanity-gate-runtime/` | Drop-in `gate.joblib` + `predict.py --text` (P(update), label). Rebuilt metrics: T56 0.633, T60 test 1/6 yes (1.0), T64 0.867. Use as a runtime dampener plus targeted runtime detection; S49 decides on wiring. |
 | Runtime positives (T94) | `artifacts/goal/sanity-runtime-transfer/` | 20 authored runtime stress inputs (audit 20/20) added to the mixed gate: T60 test predicted yes 0/6 → **1/6 (exact sanity-003)**, accuracy 0.833 → **1.0**; T56 0.633; T64 0.867. Direction established on 6 rows/1 positive; needs more real positives and calibration. |
-| Held-out runtime positives (T95) | `artifacts/goal/sanity-runtime-transfer/` | Train on rp1 only, test on independently authored rp2 (19 valid after audit): **19/19 detected**; T60 still 1/6 exact, accuracy 1.0; T56 0.633. Package retrained on 176 rows / 39 positives. Detection transfers across authors; real runtime positives still missing, and T64 remains 60/60 yes. |
+| Held-out runtime positives (T95) | `artifacts/goal/sanity-runtime-transfer/` | Train on rp1 only, test on independently authored rp2 (19 valid after audit): **19/19 detected**; T60 still 1/6 exact, accuracy 1.0; T56 0.633. Package retrained on 176 rows / 39 positives. But T97: on 40 real T61 actions the same gate fires 33/40 — not runtime-safe. |
+| Gate over-fires on T61 (T97) | `artifacts/goal/sanity-runtime-transfer/` | Packaged gate on 40 real runtime actions (no sanity labels): **33/40 predicted yes** (magazine checks, walking, asking directions; P 0.5–0.64). The T60 6-row result does not generalize; synthetic positives taught "action line → yes". Do not ship the gate; retrain with T61-like real negatives. |
 | NPC continuous plans (T96) | `artifacts/goal/npc-plans/` | 40 records in 2 new worlds (20 train / 20 dev): 120 plan steps, 52 collaboration links, 80 knowledge limits; structural gate passes; audit 12/14 first, 14/14 after fixing one duplicate-recent step and one contradictory condition. Assistant-authored, independently audited; not rule gold. |
 | Cross-world psyche (T64) | `artifacts/goal/psyche-crossworld/` | 60 test-only rows in 3 new worlds (lighthouse/railway/desert); T56-train transfer: text-only 0.467/0.412 vs text+eventType 0.733/0.767; blind update 20/20, eventType 19/20, delta ±2 17/20. |
 | EventType inference (T87) | `artifacts/goal/sanity-runtime-transfer/` | Text classifier on T56 eventType: held-out 0.30–0.35 (majority 0.09); on T60 runtime 0.00 accuracy, predicts severe_threat/death for almost all, misses the single expected_danger. T64's gain assumes eventType is given; lexical inference fails — use a model or explicit event tags. |
@@ -149,8 +150,11 @@ modified. Each item names the code, the evidence, and the acceptance check.
   1.0**, keeping 5 negatives silent; T56 0.633, T64 0.867 unchanged.
 - **Held-out runtime positives** (T95): same dir — train on rp1, test on independently
   authored rp2: **19/19 detected** (one audited out), T60 still 1/6 exact (1.0), T56
-  0.633; package retrained on 176 rows / 39 positives. Cross-author detection holds;
-  real runtime positives remain the gap.
+  0.633; package retrained on 176 rows / 39 positives. Cross-author detection holds.
+- **Gate over-fire on T61** (T97): same dir — the same gate predicts update for
+  **33/40 real T61 actions** (routine checks/walking/asking; P 0.5–0.64). T95's
+  runtime safety does not generalize; the package is a research artifact, not a gate.
+  Next: retrain with T61-like real negatives and re-check both samples.
 - **NPC continuous plans** (T96): `npc-plans/` — 40 records, 2 worlds, 120 steps,
   52 collaboration links, 80 knowledge limits; 20 train / 20 dev; audit 12/14 first,
   14/14 after fixes. Assistant-authored + independent audit; not rule gold.
