@@ -3,6 +3,7 @@ import type { WorldState } from '../../types';
 import { destinationHint, programEnvAllowed, programMoveAllowed, settledDestination } from './results';
 import { environmentHint, environmentPhrase, readEnvironments } from '../semantics/settlement/fact-environments';
 import { readDestinations } from './updates';
+import { destinationsMatchState, type DestinationConflict } from '../semantics/settlement/fact-destinations';
 
 const state = {
   initial: {
@@ -10,6 +11,8 @@ const state = {
     items: { water: { name: '水壶' }, goggles: { name: '护目镜' } },
     locations: { yard: { name: '庭院' } },
   },
+  characters: { lu: { position: { containerId: 'yard' } }, nono: { position: { containerId: 'yard' } } },
+  items: { water: { position: { containerId: 'yard' } }, goggles: { position: { containerId: 'yard' } } },
 } as unknown as WorldState;
 
 describe('micro results -> updates chain', () => {
@@ -37,6 +40,19 @@ describe('micro results -> updates chain', () => {
   });
   it('ignores facts without a hint', () => {
     expect(readDestinations(['路明非蹲在墙角（没有变化）']).size).toBe(0);
+  });
+  it('rejects a destination the committed state did not take', () => {
+    expect(destinationsMatchState(state, '路明非走进庭院（达到目的）；去向=lu:yard')).toBe(true);
+    expect(destinationsMatchState(state, '路明非走向远处（达到目的）；去向=lu:far')).toBe(false);
+    expect(destinationsMatchState(state, '路明非把水壶递给诺诺（达到目的）；去向=water:yard')).toBe(true);
+    expect(destinationsMatchState(state, '路明非把水壶递给诺诺；去向=water:nono')).toBe(false);
+    expect(destinationsMatchState(state, '路明非站在原地。')).toBe(true);
+  });
+  it('keeps the first destination and records a same-group conflict', () => {
+    const conflicts: DestinationConflict[] = [];
+    const map = readDestinations(['去向=lu:yard', '去向=lu:far'], conflicts);
+    expect(map.get('lu')?.containerId).toBe('yard');
+    expect(conflicts).toEqual([{ entityId: 'lu', kept: { containerId: 'yard', slotId: null }, dropped: { containerId: 'far', slotId: null } }]);
   });
   it('asserts the destination only for an achieved action', () => {
     const dest = { entityId: 'water', containerId: 'nono', slotId: null };

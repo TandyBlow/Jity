@@ -8,14 +8,36 @@ export interface FactDestination {
   slotId: string | null;
 }
 
-export function readDestinations(texts: string[]): Map<string, FactDestination> {
+export interface DestinationConflict { entityId: string; kept: FactDestination; dropped: FactDestination }
+
+/** First hint wins, matching the point-level merge; a second differing hint for
+ * the same entity is a conflict, not a silent overwrite. */
+export function readDestinations(texts: string[], conflicts?: DestinationConflict[]): Map<string, FactDestination> {
   const map = new Map<string, FactDestination>();
   for (const text of texts) {
     for (const match of text.matchAll(/去向=([^:；\s]+):([^/\s；]+)(?:\/([^\s；]+))?/gu)) {
-      map.set(match[1], { containerId: match[2], slotId: match[3] ?? null });
+      const next = { containerId: match[2], slotId: match[3] ?? null };
+      const prev = map.get(match[1]);
+      if (prev && (prev.containerId !== next.containerId || (prev.slotId ?? null) !== next.slotId)) {
+        conflicts?.push({ entityId: match[1], kept: prev, dropped: next });
+        continue;
+      }
+      map.set(match[1], next);
     }
   }
   return map;
+}
+
+/** A fact's `去向=` must agree with the committed state. A point-level
+ * first-wins merge can drop a later group's move; its fact must not reach the
+ * narrator as if the move happened. The state is authoritative. */
+export function destinationsMatchState(state: WorldState, text: string): boolean {
+  for (const [entityId, destination] of readDestinations([text])) {
+    const position = state.characters[entityId]?.position ?? state.items[entityId]?.position;
+    if (!position || position.containerId !== destination.containerId) return false;
+    if (destination.slotId != null && (position.slotId ?? null) !== destination.slotId) return false;
+  }
+  return true;
 }
 
 /** Registered location named by a text. A full-name match always wins over a

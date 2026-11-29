@@ -20,6 +20,7 @@ import { createNarrationRunner, type NarrationRunner } from './narration-candida
 import { requireSettlementValue } from './semantics/settlement';
 import { createSettlementModelPort, type PortSubmission, type SettlementModelPort, type SettlementPortSummary } from './turn-execution';
 import { describeCharacter, describeDelta, describeItem, describeLocation, instructNarrationInput, legacyNarrationInput, locationName, roomName, roomOf, sameRoomItems, taskText, visibleCharacters, activeText } from './prompt';
+import { destinationsMatchState } from './semantics/settlement/fact-destinations';
 
 /** One worked example for the instruct brief (evaluation arm). Names and
  * props belong to another scene; the instructions forbid copying them. */
@@ -666,8 +667,14 @@ export class LocalGameModel implements WorldModelPort {
     const actors = this.plannedActors.get(pointId);
     const inPoint = actors && after.protagonistId ? actors.includes(after.protagonistId) : true;
     const playerInput = inPoint ? (snapshot?.playerInput ?? this.lastPlayerInput) : '';
-    const resultsText = snapshot?.resultsText ?? '';
-    const settledFacts = snapshot?.facts ?? [];
+    // A later group's move can lose the point-level first-wins merge; a fact
+    // that still claims the dropped destination must not reach the narrator.
+    const rawResultsText = snapshot?.resultsText ?? '';
+    const rawFacts = snapshot?.facts ?? [];
+    const resultsText = rawResultsText.split('；').filter((text) => destinationsMatchState(after, text)).join('；');
+    const settledFacts = rawFacts.filter((fact) => destinationsMatchState(after, fact.text));
+    const stale = rawResultsText.split('；').filter((text) => !destinationsMatchState(after, text));
+    if (stale.length) console.warn(`[world-local conflict] narration dropped ${stale.length} stale position fact(s)`);
 
     // Candidate path: one settled point in, the candidate's own beat text out.
     // Nothing here inspects, refuses, rewrites or replaces that text.

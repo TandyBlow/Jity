@@ -26,4 +26,11 @@
 2. 同组内 `readDestinations` 对同一实体多条去向取最后一条（Map 覆盖），仍会静默丢一条。
 3. 冲突日志只是观测；没有进入任务/叙事证据链。
 
-**Artifacts.** `state.ts`（PositionConflict）、`transport.ts`、`state.test.ts`、`action-space.ts`/test；`smoke-space17-extra6-20261129.json`；S26。
+## 2026-11-29 收口
+
+- 同组覆盖已改：`readDestinations` 先到者生效，第二条冲突写入 `DestinationConflict[]` 并在结算层打 `[world-local conflict]`；单测覆盖 kept/dropped。
+- 叙事消费侧已改：`destinationsMatchState` 逐条核对事实的 `去向=` 与已提交状态；不一致的事实不进入叙事 brief/resultsText，并记 `[world-local conflict] narration dropped N stale position fact(s)`；单测覆盖角色/物品的正反例。
+- 状态仍是唯一权威；事实文本不重写，只在叙事入口被过滤。
+- 仍待真实页面证据：需要同点两组移动同一物品的夹具；现有 extra6 没有触发。
+
+**Artifacts.** `state.ts`（PositionConflict）、`transport.ts`、`state.test.ts`、`action-space.ts`/test、`fact-destinations.ts`、`game-model.ts`、`chain.test.ts`；`smoke-space17-extra6-20261129.json`；S26。

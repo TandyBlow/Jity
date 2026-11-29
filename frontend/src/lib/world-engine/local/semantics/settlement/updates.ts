@@ -22,7 +22,7 @@ import {
 } from './support';
 import { isGlobalFact, projectPoint, type PointProjection } from './projection';
 import { PersonalityLedger } from '../../micro/personality-ledger';
-import { APPEARANCE_WORDS, FAILURE_WORDS, MOVEMENT_WORDS, matchLocation, readDestinations } from './fact-destinations';
+import { APPEARANCE_WORDS, FAILURE_WORDS, MOVEMENT_WORDS, matchLocation, readDestinations, type DestinationConflict } from './fact-destinations';
 import { readEnvironments } from './fact-environments';
 import type { SettlementStage } from './support';
 
@@ -41,7 +41,9 @@ interface UpdatesInput {
 function programScenePositions(state: WorldState, results: Record<Id, string>, scanned: Id[]): Array<{ entityId: Id; containerId: Id; slotId: Id | null }> | null {
   const facts = resultFacts(results);
   if (facts.some((fact) => APPEARANCE_WORDS.some((word) => fact.text.includes(word)))) return null;
-  const hints = readDestinations(facts.map((fact) => fact.text));
+  const destinationConflicts: DestinationConflict[] = [];
+  const hints = readDestinations(facts.map((fact) => fact.text), destinationConflicts);
+  if (destinationConflicts.length) console.warn(`[world-local conflict] ${JSON.stringify(destinationConflicts)}`);
   if (!hints.size) return null;
   const scannedSet = new Set(scanned);
   const rows: Array<{ entityId: Id; containerId: Id; slotId: Id | null }> = [];
