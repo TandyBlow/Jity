@@ -88,6 +88,24 @@ This tests the real backend code and transaction semantics, not the browser's
 IndexedDB or the page's restore path. Running it again needs
 `npm install --no-save fake-indexeddb` in `frontend/`.
 
+## Real model turn + browser IndexedDB restore (2026-11-29)
+
+Edge 158 headless, Next dev 127.0.0.1:3011, every non-3011 request aborted
+(save server at 8000 blocked). The page loaded the default Qwen3-1.7B narration
+LoRA (the `?model=semantic` query did not switch it), reached "本地世界已就绪"
+in ~15 s, then one submitted action completed in **143.1 s**, first prose at
+12.7 s, 4 committed points, 4 history entries, `已行动：1 次`.
+
+IndexedDB `jity-local-progress`: revision **102**, digest
+`978448d6…c2480f`, 524 KB snapshot. After `page.reload()`, the page showed
+"已恢复本地存档，继续上次的进度。" with the same 4 history points and the same
+revision/digest. 0 page errors. Raw record:
+`device-model-turn-restore-2026-11-29.json`.
+
+This covers a real wllama stream, a committed turn, browser IndexedDB write and
+reload restore with the save server blocked. Not covered: two real browsers /
+device fork, non-headless phone, and a forced exception during the real stream.
+
 Status: module-level + exception + offline page-shell + session recovery +
-sync/lineage + IndexedDB-backend evidence recorded; real-model stream, browser
-IndexedDB restore, and a true two-browser run still open.
+sync/lineage + IndexedDB backend + real model turn/restore evidence recorded;
+a true two-browser fork and a real-stream exception still open.

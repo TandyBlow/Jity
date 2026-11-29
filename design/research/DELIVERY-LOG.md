@@ -73,7 +73,7 @@
 | 伤情跨世界 | 60 条 | self 59/60（0.983）；other_injured 0.233 是约定差异，不用于评价 |
 | 环境变化 | 32 行 | partial/full/wrong 24/24；none/wrong 8 行是约定边界；update 按定义 32/32 |
 | 子任务有效性 | 32 行 | label 32/32、update 32/32 |
-| 权限隔离/离线 | 2026-11-29 | 2 purity tests（对抗文本 + 投影/渲染异常代理）通过；world-engine 离线 1396 passed / 17 skipped；failure/session recovery 21 passed（正文引擎连续抛错后恢复）；progress-sync/lineage 40 passed / 4 skipped；IndexedDB 后端（fake-indexeddb）写/读/中止/租约 1 passed；Edge 158 headless 离线页面壳 HTTP 200、DOM 8.9 s/load 10.3 s、0 page errors（存档服务被阻断）；真实模型流/浏览器 IndexedDB/双浏览器仍未测 |
+| 权限隔离/离线 | 2026-11-29 | 2 purity tests（对抗文本 + 投影/渲染异常代理）通过；world-engine 离线 1396 passed / 17 skipped；failure/session recovery 21 passed（正文引擎连续抛错后恢复）；progress-sync/lineage 40 passed / 4 skipped；IndexedDB 后端（fake-indexeddb）写/读/中止/租约 1 passed；Edge 158 headless 离线页面壳 HTTP 200、DOM 8.9 s/load 10.3 s、0 page errors；真实 1.7B 回合 143.1 s、首句 12.7 s、4 点，IDB revision 102/摘要 reload 后不变并恢复存档；双浏览器分叉/真实流异常仍未测 |
 
 全局违规清单与替换计划：`design/research/rule-boundary-audit.md`（2026-11-29）。数据侧
 整改：选择 217 回合全部改为独立标注（`rows.jsonl` 0 coverage-silver）；T46 标注为结构
