@@ -55,13 +55,16 @@ def main():
             rows.append(row)
             print(json.dumps(row, ensure_ascii=False))
     current = [row['inputRecall'] for row in rows]
+    matched = [row['inputRecall'] for row in rows if 'oldInputRecall' in row]
     previous = [row['oldInputRecall'] for row in rows if 'oldInputRecall' in row]
     mean = lambda xs: round(sum(xs) / len(xs), 3) if xs else None
     print(json.dumps({
         'meanInputRecall': mean(current),
+        'meanMatchedInputRecall': mean(matched),
         'meanOldInputRecall': mean(previous),
         'meanNewCoverage': mean([row['newCoverage'] for row in rows]),
         'turns': len(rows),
+        'matchedTurns': len(matched),
     }, ensure_ascii=False))
     (HERE / 'prose-eval.json').write_text(json.dumps({'rows': rows}, ensure_ascii=False, indent=1), encoding='utf8')
 
