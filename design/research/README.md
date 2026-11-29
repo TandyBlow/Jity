@@ -159,6 +159,7 @@ Artifacts     evidence files, manifests, commits
 | N77 | Six-fold 32-turn: editor 0.510 vs copy 0.518; boundary rewrite lifts to 0.529, four folds above copy | done |
 | N78 | Five-judge evaluation: naturalness 1.70/5, readability 2.17/5 despite 0.529 similarity; insertion artifacts and fabrication | done |
 | N79 | Insertion whitelist removes fabrication but produces function-word spam ("的门", "有是"); char-edit approach at its ceiling | done |
+| N80 | Program baseline beats the model 3.25 vs 1.75 naturalness (10 wins, 1 loss, 5 ties); product baseline should be program-first | done |
 | T02 | Cross-world transfer: grouping AUC 0.56-0.65, projection covers 4/37 clauses, two references disagree on 27% of merges | done |
 | T01 | Entity-renaming probe: env head name-robust (0.955/0.962, 1.9% flips); info flips 3.4-11.5%; renaming augmentation loses to a same-size duplication control | done |
 | T03 | Action goal-copy audit: 61/124 accepted NPC actions copy >=8 goal chars; the current guard passes 17 of them (5 unique) | done |

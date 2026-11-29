@@ -1,0 +1,116 @@
+{
+ "note": "two A/B judges with swapped labels; means of the two",
+ "program": {
+  "naturalness": 3.25,
+  "readability": 3.56,
+  "factual": 3.56
+ },
+ "model": {
+  "naturalness": 1.75,
+  "readability": 2.19,
+  "factual": 2.5
+ },
+ "wins": {
+  "program": 10,
+  "model": 1,
+  "tie": 5
+ },
+ "turns": {
+  "s01": {
+   "program": [
+    2,
+    2.5,
+    3
+   ],
+   "model": [
+    1,
+    1,
+    2
+   ]
+  },
+  "s05": {
+   "program": [
+    3.5,
+    4,
+    4.5
+   ],
+   "model": [
+    3.5,
+    4.5,
+    4.5
+   ]
+  },
+  "s09": {
+   "program": [
+    4,
+    4.5,
+    4
+   ],
+   "model": [
+    1,
+    2,
+    3
+   ]
+  },
+  "s11": {
+   "program": [
+    5,
+    5,
+    4.5
+   ],
+   "model": [
+    1,
+    1.5,
+    2
+   ]
+  },
+  "sc02": {
+   "program": [
+    2,
+    2,
+    2.5
+   ],
+   "model": [
+    2,
+    2,
+    2.5
+   ]
+  },
+  "sc07": {
+   "program": [
+    3.5,
+    3.5,
+    3
+   ],
+   "model": [
+    3.5,
+    3.5,
+    3
+   ]
+  },
+  "w2-p02": {
+   "program": [
+    3,
+    3.5,
+    3
+   ],
+   "model": [
+    1,
+    2,
+    2
+   ]
+  },
+  "w2-p07": {
+   "program": [
+    3,
+    3.5,
+    4
+   ],
+   "model": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}
