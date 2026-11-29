@@ -28,6 +28,24 @@ authored worlds.
 - 5 rows use a different settlement template and are not covered by the pipeline
   at all — a format gap for the runtime lane.
 
+## Clause splitting on runtime segments (T101)
+
+Split the trimmed runtime settlement segment on `；` into one prompt per clause
+(48 prompts from 35 rows), assemble, and judge with two fresh judges.
+
+| arm | accept (A/B) | length | joint | reject types (A) |
+| --- | --- | --- | --- | --- |
+| T100 single prompt | 9 / 10 | 31/35 | 8/35 | result 19, fact 13, permission 3 |
+| T101 split clauses | **11 / 11** | 31/35 | **10/35** | result 18, fact 11, permission 0 |
+
+- Splitting gives a small real gain: accept 9–10 → 11, joint 8 → 10, permission
+  3 → 0, result 19 → 18; judges agree 35/35.
+- But runtime accept remains ~31%, far below authored worlds (T66 54%, salt
+  67%). The remaining failures are result/fact inside clauses; more prompt surgery
+  is not the lever — a stronger model or training is.
+- Files: `prompts-split.jsonl`, `outputs-split.jsonl`, `assembled-split.jsonl`,
+  `judge-RS*`.
+
 ## Reading
 
 - The runtime distribution needs its own pipeline path: split `；` clauses (and

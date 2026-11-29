@@ -1,0 +1,35 @@
+{"id": "jRS-001", "verdict": "reject", "types": ["result"], "reasons": ["缺部分完成"]}
+{"id": "jRS-002", "verdict": "reject", "types": ["result"], "reasons": ["未体现未成功"]}
+{"id": "jRS-003", "verdict": "reject", "types": ["fact"], "reasons": ["虚构纸条", "漏问脚伤"]}
+{"id": "jRS-004", "verdict": "reject", "types": ["fact"], "reasons": ["戴镜者错位", "加视线变化"]}
+{"id": "jRS-005", "verdict": "reject", "types": ["result"], "reasons": ["缺部分完成"]}
+{"id": "jRS-006", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRS-007", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRS-008", "verdict": "reject", "types": ["result"], "reasons": ["缺部分完成"]}
+{"id": "jRS-009", "verdict": "reject", "types": ["result"], "reasons": ["缺未成功", "缺部分完成"]}
+{"id": "jRS-010", "verdict": "reject", "types": ["fact", "result"], "reasons": ["虚构门后推进", "芬格尔缺部分", "路明非缺失败"]}
+{"id": "jRS-011", "verdict": "reject", "types": ["fact"], "reasons": ["虚构喊名字", "漏停下聆听"]}
+{"id": "jRS-012", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRS-013", "verdict": "reject", "types": ["result"], "reasons": ["缺部分完成"]}
+{"id": "jRS-014", "verdict": "reject", "types": ["result", "fact"], "reasons": ["缺部分完成", "加石阶", "擅自同意"]}
+{"id": "jRS-015", "verdict": "reject", "types": ["result", "fact"], "reasons": ["缺部分完成", "查看变记下"]}
+{"id": "jRS-016", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRS-017", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRS-018", "verdict": "reject", "types": ["fact"], "reasons": ["虚构四个孩子", "行动变台词"]}
+{"id": "jRS-019", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRS-020", "verdict": "reject", "types": ["fact"], "reasons": ["凭空艾希礼", "行动变台词"]}
+{"id": "jRS-021", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRS-022", "verdict": "reject", "types": ["result"], "reasons": ["缺部分完成"]}
+{"id": "jRS-023", "verdict": "reject", "types": ["result"], "reasons": ["缺部分完成"]}
+{"id": "jRS-024", "verdict": "reject", "types": ["result"], "reasons": ["缺部分完成"]}
+{"id": "jRS-025", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRS-026", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRS-027", "verdict": "reject", "types": ["result"], "reasons": ["缺部分完成", "写成已完成"]}
+{"id": "jRS-028", "verdict": "reject", "types": ["fact"], "reasons": ["梯子盖板混淆", "漏爬上短梯"]}
+{"id": "jRS-029", "verdict": "reject", "types": ["result"], "reasons": ["缺部分完成"]}
+{"id": "jRS-030", "verdict": "reject", "types": ["result"], "reasons": ["缺拖开结果"]}
+{"id": "jRS-031", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRS-032", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRS-033", "verdict": "reject", "types": ["fact", "result"], "reasons": ["地点错庭院", "缺部分完成"]}
+{"id": "jRS-034", "verdict": "reject", "types": ["result", "fact"], "reasons": ["诺诺缺部分", "枪声未提"]}
+{"id": "jRS-035", "verdict": "reject", "types": ["result"], "reasons": ["缺未成功", "漏靠门框"]}

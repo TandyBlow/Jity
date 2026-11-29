@@ -1,0 +1,177 @@
+[
+ {
+  "jid": "jRS-001",
+  "arm": "RTS",
+  "row": "nr-n1-t02-mag-check"
+ },
+ {
+  "jid": "jRS-002",
+  "arm": "RTS",
+  "row": "nr-n1-t03-lane-look"
+ },
+ {
+  "jid": "jRS-003",
+  "arm": "RTS",
+  "row": "nr-n1-t05-lin-ask-hurt"
+ },
+ {
+  "jid": "jRS-004",
+  "arm": "RTS",
+  "row": "nr-n1-t06-goggle-give"
+ },
+ {
+  "jid": "jRS-005",
+  "arm": "RTS",
+  "row": "nr-n2-t02-fingel-photo"
+ },
+ {
+  "jid": "jRS-006",
+  "arm": "RTS",
+  "row": "nr-n2-t03-lane-rest"
+ },
+ {
+  "jid": "jRS-007",
+  "arm": "RTS",
+  "row": "nr-n2-t04-listen-guns"
+ },
+ {
+  "jid": "jRS-008",
+  "arm": "RTS",
+  "row": "nr-n2-t05-mag-check2"
+ },
+ {
+  "jid": "jRS-009",
+  "arm": "RTS",
+  "row": "nr-n2-t06-qin-route"
+ },
+ {
+  "jid": "jRS-010",
+  "arm": "RTS",
+  "row": "nr-n2-t07-white-line"
+ },
+ {
+  "jid": "jRS-011",
+  "arm": "RTS",
+  "row": "nr-n2-t08-hear-shout"
+ },
+ {
+  "jid": "jRS-012",
+  "arm": "RTS",
+  "row": "nr-n4-t02-pool-cover"
+ },
+ {
+  "jid": "jRS-013",
+  "arm": "RTS",
+  "row": "nr-n4-t03-call-tang"
+ },
+ {
+  "jid": "jRS-014",
+  "arm": "RTS",
+  "row": "nr-n4-t04-tang-answer"
+ },
+ {
+  "jid": "jRS-015",
+  "arm": "RTS",
+  "row": "nr-n4-t05-bench-search"
+ },
+ {
+  "jid": "jRS-016",
+  "arm": "RTS",
+  "row": "nr-n4-t06-to-corridor"
+ },
+ {
+  "jid": "jRS-017",
+  "arm": "RTS",
+  "row": "nr-n4-t07-corridor-lin"
+ },
+ {
+  "jid": "jRS-018",
+  "arm": "RTS",
+  "row": "nr-n4-t08-lin-reply"
+ },
+ {
+  "jid": "jRS-019",
+  "arm": "RTS",
+  "row": "nr-n5-t02-cage-lock"
+ },
+ {
+  "jid": "jRS-020",
+  "arm": "RTS",
+  "row": "nr-n5-t03-ask-qin-key"
+ },
+ {
+  "jid": "jRS-021",
+  "arm": "RTS",
+  "row": "nr-n5-t04-qin-reply"
+ },
+ {
+  "jid": "jRS-022",
+  "arm": "RTS",
+  "row": "nr-n5-t05-ammo-count"
+ },
+ {
+  "jid": "jRS-023",
+  "arm": "RTS",
+  "row": "nr-n5-t06-take-one"
+ },
+ {
+  "jid": "jRS-024",
+  "arm": "RTS",
+  "row": "nr-n5-t07-fingel-photo2"
+ },
+ {
+  "jid": "jRS-025",
+  "arm": "RTS",
+  "row": "nr-n5-t08-look-photo"
+ },
+ {
+  "jid": "jRS-026",
+  "arm": "RTS",
+  "row": "nr-n6-t02-lift-cover"
+ },
+ {
+  "jid": "jRS-027",
+  "arm": "RTS",
+  "row": "nr-n6-t03-climb-down"
+ },
+ {
+  "jid": "jRS-028",
+  "arm": "RTS",
+  "row": "nr-n6-t06-foyer-exit"
+ },
+ {
+  "jid": "jRS-029",
+  "arm": "RTS",
+  "row": "nr-n6-t07-iron-door"
+ },
+ {
+  "jid": "jRS-030",
+  "arm": "RTS",
+  "row": "nr-n6-t08-table-pull"
+ },
+ {
+  "jid": "jRS-031",
+  "arm": "RTS",
+  "row": "nr-n7-t02-roadblock-look"
+ },
+ {
+  "jid": "jRS-032",
+  "arm": "RTS",
+  "row": "nr-n7-t05-check-gear"
+ },
+ {
+  "jid": "jRS-033",
+  "arm": "RTS",
+  "row": "nr-n7-t06-wait-lane"
+ },
+ {
+  "jid": "jRS-034",
+  "arm": "RTS",
+  "row": "nr-n7-t07-lane-move"
+ },
+ {
+  "jid": "jRS-035",
+  "arm": "RTS",
+  "row": "nr-n7-t08-shed-again"
+ }
+]
