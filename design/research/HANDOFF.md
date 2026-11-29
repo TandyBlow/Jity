@@ -65,8 +65,9 @@ modified. Each item names the code, the evidence, and the acceptance check.
   +4B154 0.719/4-16, 0.899/5-8. Assistant rows are the fidelity anchor; 4B scale peaks
   near 103 then overfits.
 - **Selection probes**: char bag / structured linear lose to keep-all (turn F1 0.58/0.60
-  vs 0.617); gradient boosting over structured+session features reaches unit F1 0.773,
-  turn F1 0.741. Labels are learnable; architecture matters.
+  vs 0.617); gradient boosting over structured+session features reaches unit F1 0.823 /
+  turn F1 0.805 in 5-fold session CV (every fold > keep-all). Labels are learnable;
+  architecture matters.
 - **Psyche deltas**: update probe 0.767 vs 0.600. Added 50 negative rows (now 72 zero /
   30 positive / 39 small-neg / 29 large-neg); interval macro-F1 stays 0.43 (LR 0.567 acc,
   GBM 0.483). Negative-bin blind agreement 16/20; exact magnitude remains unreliable.
