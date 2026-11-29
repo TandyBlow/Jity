@@ -1,0 +1,21 @@
+{
+ "rows": 45,
+ "sampleFirst": 15,
+ "acceptFirst": 11,
+ "rejectFirst": [
+  "ns-sea-001",
+  "ns-sea-008",
+  "ns-sea-012",
+  "ns-sea-014"
+ ],
+ "fixedReverified": {
+  "sample": 4,
+  "accept": 4
+ },
+ "final": "15/15 sampled rows accepted after fixes",
+ "lengths": {
+  "min": 86,
+  "max": 94
+ },
+ "method": "fresh assistants; src+tgt only; default reject when uncertain"
+}

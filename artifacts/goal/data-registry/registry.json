@@ -650,6 +650,17 @@
    "note": "40 real-action sets/120 candidates; real chosen 18/40; blind best 16/20, worst 20/20"
   },
   {
+   "name": "new-scene-narration",
+   "path": "artifacts/goal/new-scene-narration/rows.jsonl",
+   "task": "narration",
+   "world": "new-3worlds",
+   "split": "train-only; never eval",
+   "rows": 45,
+   "bytes": 44966,
+   "sha256": "4240d0f2c7048cd73102a6c3f23c864fe88618132e6cfb138f7e7ea370d8cc9f",
+   "note": "45 points, 3 new worlds, 86-94 chars; checker 24/45 result_unbound; blind 15/15 after fixes"
+  },
+  {
    "name": "decision-grid-rows",
    "path": "artifacts/goal/decision-grid/rows.jsonl",
    "task": "semantic",
@@ -1088,6 +1099,10 @@
   {
    "check": "T65 real NPC sets / candidates / real chosen",
    "result": "40/120/18"
+  },
+  {
+   "check": "T66 new-scene rows / worlds / total chars",
+   "result": "45/3/3993"
   },
   {
    "check": "T61 runtime cross-turn rows / sessions / test rows",

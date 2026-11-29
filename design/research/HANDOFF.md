@@ -39,6 +39,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Permission isolation | `artifacts/goal/permission-isolation/` | 2026-11-29: 5 adversarial texts + throwing-proxy projection/render exceptions leave committed reads byte-identical (2 tests passed). Offline engine suite 1396 passed / 17 skipped. Failure/session recovery 21 passed (narration engine throws 4×, recovery continues). Progress sync/lineage 40 passed / 4 skipped. IndexedDB backend (fake-indexeddb) write/read/abort/lease 1 passed. Edge 158 headless offline page shell: HTTP 200, DOM 8.9 s / load 10.3 s, 0 page errors, save server blocked. Real 1.7B turn: 143.1 s, first prose 12.7 s, 4 points, IDB revision 102/digest unchanged after reload, restored "已恢复本地存档", 0 errors. Semantic 0.6B path (`?narrationModel=semantic`, only 0.6B requested, ready 28 s): 220.9 s, 850–931 chars, fact-list copying and repeated paragraphs, "他没有成功" leak; still restores same digest. Mid-stream abort at 14.2 s (tab closed), reopen restores 1 committed point, digest 61ef…, “没有结算成功；已结算部分保留”. Two-browser partial: B restored A offline, diverged to c664… vs A 978…, both loops hit 240 s. Clean-fork run was stopped by the memory guard (dev server killed) and not restarted. |
 | Runtime cross-turn (T61) | `artifacts/goal/narration-runtime-ctx/` | 40 real runtime turns (t02–t08 of 6 sessions) with `prev` = last two sentences of the previous committed prose; authored targets, blind 40/40; 20/20 by session; names after sentence 1 on 40/40; similarity to reference max 0.458 / mean 0.215. Train with and without `prev` for the ablation. |
 | Runtime defect pairs (T62) | `artifacts/goal/prose-runtime-matched/` | 30 same-base pairs on real accepted runtime prose (6 per type); similarity mean 0.944 / min 0.862; blind side 30/30, type 28/30 (negation/unsettled boundary). Use for review training/eval; keep separate from natural rejected rows. |
+| New-scene narration (T66) | `artifacts/goal/new-scene-narration/` | 45 train-only points in 3 new worlds (sea/station/market), targets 86–94 chars in product `src` format; consumer checker 24/45 `result_unbound` (natural failure cues not in its list); blind 15/15 after 4 fixes. For `scale-pairs` training, not eval. |
 
 ## 2026-11-29 parallel batches (T46–T54)
 
@@ -84,6 +85,9 @@ modified. Each item names the code, the evidence, and the acceptance check.
 - **Real NPC candidates** (T65): `npc-value-real/` — 40 sets/120 candidates anchored on
   real engine actions; the real action is judged best in only 18/40; blind best 16/20,
   worst 20/20; 31/9 split. Real actions are a distribution anchor, not choice gold.
+- **New-scene narration** (T66): `new-scene-narration/` — 45 train-only points in 3 new
+  worlds, targets 86–94 chars in product `src` format; consumer checker 24/45
+  `result_unbound` (cue vocabulary, not fact defects); blind 15/15 after fixes.
 - **Scale/source result** (4B source = clean run 283264; 283263 file damaged):
   53 rows harbor 0.891/13-16, snow 0.861/7-8; +assistant45
   0.859/16-16, 0.940/8-8; +4B45 0.829/9-16, 0.913/7-8; mixed 138 0.854/15-16, 0.925/7-8;

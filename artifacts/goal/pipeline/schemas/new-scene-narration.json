@@ -1,0 +1,19 @@
+{
+ "minRows": 40,
+ "maxRows": 50,
+ "fields": {
+  "id": "str",
+  "world": "str",
+  "session": "str",
+  "action": "str",
+  "src": "str",
+  "tgt": "str",
+  "source": "str",
+  "role": "str"
+ },
+ "enums": {
+  "world": ["sea", "station", "market"],
+  "role": ["train-only"]
+ },
+ "uniqueText": "tgt"
+}

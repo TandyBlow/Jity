@@ -1,0 +1,35 @@
+{
+ "rows": 45,
+ "hardFailed": 24,
+ "softFailed": 0,
+ "hardIds": [
+  "ns-market-001",
+  "ns-market-003",
+  "ns-market-004",
+  "ns-market-006",
+  "ns-market-012",
+  "ns-sea-001",
+  "ns-sea-002",
+  "ns-sea-004",
+  "ns-sea-005",
+  "ns-sea-006",
+  "ns-sea-007",
+  "ns-sea-009",
+  "ns-sea-010",
+  "ns-sea-011",
+  "ns-sea-012",
+  "ns-sea-013",
+  "ns-sea-015",
+  "ns-station-001",
+  "ns-station-003",
+  "ns-station-006",
+  "ns-station-008",
+  "ns-station-011",
+  "ns-station-013",
+  "ns-station-015"
+ ],
+ "softIds": [],
+ "problemTypes": [
+  "result_unbound"
+ ]
+}
