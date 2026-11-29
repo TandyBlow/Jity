@@ -116,6 +116,12 @@ ENTRIES = [
      'train-only (synthetic)', '4 program-constructed points; new scene and characters; never eval'),
     ('synthetic-harbor-refs', 'artifacts/goal/synthetic-narration/references.json', 'narration', 'harbor-synth',
      'train-only (synthetic)', '4 references, 19 clauses, 0 N16 problems (names extended locally)'),
+    ('prose-defects-controlled', 'artifacts/goal/prose-defects/rows.jsonl', 'narration', 'harbor-synth',
+     'train/dev (injected single defect)', '714 pairs: 114 accept + 600 reject; 164 hard negatives; 0 mismatches'),
+    ('prose-defects-real', 'artifacts/goal/prose-defects/real-rows.jsonl', 'narration', 'harbor-synth',
+     'dev/eval (real arm outputs)', '112 pairs: 60 accept + 52 reject; A2/A/B/S1/C/H/M on harbor'),
+    ('injury-v1-rows', 'artifacts/goal/injury-v1/injury-v1.jsonl', 'semantic', 'general-zh',
+     'train 300 / test 60 (10 per slice)', '360 rows, 6 capability slices; blind self agreement 0.986'),
 ]
 
 
@@ -248,6 +254,13 @@ def main():
                                              encoding='utf8') if l.strip()]
     si_refs = [json.loads(l) for l in open(ROOT / 'artifacts/goal/independent-test/refs.jsonl',
                                            encoding='utf8') if l.strip()]
+    pd_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/prose-defects/rows.jsonl',
+                                           encoding='utf8') if l.strip()]
+    pd_real = [json.loads(l) for l in open(ROOT / 'artifacts/goal/prose-defects/real-rows.jsonl',
+                                           encoding='utf8') if l.strip()]
+    inj_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/injury-v1/injury-v1.jsonl',
+                                           encoding='utf8') if l.strip()]
+    inj_agree = json.loads((ROOT / 'artifacts/goal/injury-v1/verify/agreement.json').read_text(encoding='utf8'))
     n_eval = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/eval-samples.jsonl',
                                           encoding='utf8') if l.strip()]
     n_checked = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/teacher-checked.jsonl',
@@ -318,6 +331,14 @@ def main():
          'result': f'{len(mt_rows)}+{len(mt2_rows)}+{len(mt3_rows)}'},
         {'check': 'T45 independent snow test points/refs',
          'result': f'{len(si_points)}/{len(si_refs)}'},
+        {'check': 'T46 controlled review accept/reject and hard negatives',
+         'result': f'{sum(1 for r in pd_rows if r["label"] == "ok")}/{sum(1 for r in pd_rows if r["label"] == "defect")}; '
+                   f'{sum(1 for r in pd_rows if r.get("defectType") in ("wrong_actor", "result_missing"))}'},
+        {'check': 'T46 real review accept/reject',
+         'result': f'{sum(1 for r in pd_real if r["label"] == "ok")}/{sum(1 for r in pd_real if r["label"] == "defect")}'},
+        {'check': 'T47 injury rows train/test and blind self agreement',
+         'result': f'{sum(1 for r in inj_rows if r["split"] == "train")}/{sum(1 for r in inj_rows if r["split"] == "test")}; '
+                   f'{inj_agree["agreement"]["self_injured"]}'},
     ]
     out = {'datasets': entries, 'checks': checks}
     (HERE / 'registry.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')

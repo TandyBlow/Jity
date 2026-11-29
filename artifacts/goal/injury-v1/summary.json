@@ -1,0 +1,39 @@
+{
+ "rows": 360,
+ "splits": {
+  "train": 300,
+  "test": 60
+ },
+ "slices": {
+  "synonym": 60,
+  "degree": 60,
+  "negation": 60,
+  "pretense": 60,
+  "role": 60,
+  "temporal": 60
+ },
+ "self": {
+  "yes": 183,
+  "no": 168,
+  "unknown": 9
+ },
+ "other": {
+  "no": 268,
+  "yes": 76,
+  "unknown": 16
+ },
+ "temporal": {
+  "current": 317,
+  "past": 16,
+  "healed": 27
+ },
+ "severity": {
+  "moderate": 92,
+  "mild": 65,
+  "severe": 21,
+  "none": 168,
+  "unknown": 14
+ },
+ "problems": [],
+ "problemCount": 0
+}

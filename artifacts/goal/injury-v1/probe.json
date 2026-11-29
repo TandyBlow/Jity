@@ -1,0 +1,71 @@
+{
+ "rows": {
+  "train": 300,
+  "test": 60
+ },
+ "baselines": [
+  {
+   "name": "keyword",
+   "acc3": 0.55,
+   "f1macro3": 0.353,
+   "binaryAcc": 0.569,
+   "pred": {
+    "no": 15,
+    "yes": 45
+   }
+  },
+  {
+   "name": "keyword+negation",
+   "acc3": 0.6,
+   "f1macro3": 0.399,
+   "binaryAcc": 0.621,
+   "pred": {
+    "no": 21,
+    "yes": 39
+   }
+  },
+  {
+   "name": "char-ngram",
+   "acc3": 0.8,
+   "f1macro3": 0.542,
+   "binaryAcc": 0.828,
+   "pred": {
+    "yes": 31,
+    "no": 29
+   }
+  }
+ ],
+ "sliceHeldOut": [
+  {
+   "slice": "degree",
+   "acc": 0.867,
+   "f1macro": 0.42
+  },
+  {
+   "slice": "negation",
+   "acc": 0.717,
+   "f1macro": 0.484
+  },
+  {
+   "slice": "pretense",
+   "acc": 0.583,
+   "f1macro": 0.358
+  },
+  {
+   "slice": "role",
+   "acc": 0.433,
+   "f1macro": 0.29
+  },
+  {
+   "slice": "synonym",
+   "acc": 0.833,
+   "f1macro": 0.531
+  },
+  {
+   "slice": "temporal",
+   "acc": 0.583,
+   "f1macro": 0.374
+  }
+ ],
+ "sliceHeldOutMean": 0.669
+}

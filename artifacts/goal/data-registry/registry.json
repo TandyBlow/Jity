@@ -571,6 +571,39 @@
    "bytes": 2842,
    "sha256": "8a08cc9114441d1e9238744ce7b897e1f9b245cee7904d8b09a0188f86dfeafb",
    "note": "4 references, 19 clauses, 0 N16 problems (names extended locally)"
+  },
+  {
+   "name": "prose-defects-controlled",
+   "path": "artifacts/goal/prose-defects/rows.jsonl",
+   "task": "narration",
+   "world": "harbor-synth",
+   "split": "train/dev (injected single defect)",
+   "rows": 714,
+   "bytes": 600317,
+   "sha256": "c9918555edae07367e68e827d60c872797b714f1683b58141cb550f51942c070",
+   "note": "714 pairs: 114 accept + 600 reject; 164 hard negatives; 0 mismatches"
+  },
+  {
+   "name": "prose-defects-real",
+   "path": "artifacts/goal/prose-defects/real-rows.jsonl",
+   "task": "narration",
+   "world": "harbor-synth",
+   "split": "dev/eval (real arm outputs)",
+   "rows": 112,
+   "bytes": 73445,
+   "sha256": "f59ce5bc932cffe43f407bd5771fc83b0fd4ef533b03dc6d305818a3ca7319ed",
+   "note": "112 pairs: 60 accept + 52 reject; A2/A/B/S1/C/H/M on harbor"
+  },
+  {
+   "name": "injury-v1-rows",
+   "path": "artifacts/goal/injury-v1/injury-v1.jsonl",
+   "task": "semantic",
+   "world": "general-zh",
+   "split": "train 300 / test 60 (10 per slice)",
+   "rows": 360,
+   "bytes": 120358,
+   "sha256": "17523a537a6db9df55527d50f3110195d390de3784c8a3d43d27a280a5e3b5d9",
+   "note": "360 rows, 6 capability slices; blind self agreement 0.986"
   }
  ],
  "checks": [
@@ -721,6 +754,18 @@
   {
    "check": "T45 independent snow test points/refs",
    "result": "8/8"
+  },
+  {
+   "check": "T46 controlled review accept/reject and hard negatives",
+   "result": "114/600; 164"
+  },
+  {
+   "check": "T46 real review accept/reject",
+   "result": "60/52"
+  },
+  {
+   "check": "T47 injury rows train/test and blind self agreement",
+   "result": "300/60; 0.986"
   }
  ]
 }

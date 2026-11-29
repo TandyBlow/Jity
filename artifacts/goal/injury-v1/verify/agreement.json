@@ -1,0 +1,53 @@
+{
+ "rows": 360,
+ "agreement": {
+  "self_injured": 0.986,
+  "other_injured": 0.794,
+  "certainty": 0.942,
+  "temporal": 0.997,
+  "negated": 0.919,
+  "hypothetical": 0.989,
+  "severity": 0.903
+ },
+ "counts": {
+  "self_injured": "355/360",
+  "other_injured": "286/360",
+  "certainty": "339/360",
+  "temporal": "359/360",
+  "negated": "331/360",
+  "hypothetical": "356/360",
+  "severity": "325/360"
+ },
+ "selfDisagreements": [
+  {
+   "id": "neg-038",
+   "authored": "yes",
+   "blind": "no",
+   "text": "没有伤口，只是手腕被绳子勒得火辣辣地疼。"
+  },
+  {
+   "id": "neg-039",
+   "authored": "no",
+   "blind": "unknown",
+   "text": "我不疼，真的，你别管我。"
+  },
+  {
+   "id": "neg-050",
+   "authored": "no",
+   "blind": "yes",
+   "text": "这是鼻血，跟打架没关系，我最近上火了。"
+  },
+  {
+   "id": "neg-054",
+   "authored": "no",
+   "blind": "unknown",
+   "text": "我没事，就是手有点麻，一会儿就好。"
+  },
+  {
+   "id": "role-040",
+   "authored": "yes",
+   "blind": "unknown",
+   "text": "我握着他的手，血从我们俩的指缝间往下滴，也分不出哪道口子是我的。"
+  }
+ ]
+}
