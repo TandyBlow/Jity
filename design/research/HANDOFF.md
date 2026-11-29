@@ -35,9 +35,33 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Independent snow test | `artifacts/goal/independent-test/` | **Test-only**, built after development: 8 new points/actions, checker 0, maxSpan 10. Zero-shot: A2 0.446, M 0.738, S1 0.849, B 0.861, C 0.891. Rebuild another set after any tuning. |
 | Permission isolation | `artifacts/goal/permission-isolation/` | Module-level purity test executed: 5 adversarial texts leave committed reads and packet byte-identical (1 test passed). Page/IndexedDB and exception paths still need the product suite. |
 
+## 2026-11-29 parallel batches (T46–T54)
+
+- **Rule-boundary audit**: `design/research/rule-boundary-audit.md`. Program rules still
+  in the default path: movement regex + name override, CLAIM_WORDS sentence filtering,
+  EVENT_VERBS narration gate, action category rules, NPC template candidates, settlement
+  word-list stages, environment/information/result/projection rules, narration review/gate/
+  best-of-n, and Python historical equivalents. Replace per capability; rules only as
+  oracle/control.
+- **Selection**: `artifacts/goal/narration-selection/` — 217 turns / 35 sessions, all
+  independent labels (56 authored + 161 assistant-independent); `rows-silver.jsonl` is a
+  coverage baseline only. Second-pass sample: exact 27/58, Jaccard 0.76–0.88; treat as noisy.
+- **Review**: `prose-defects/` T46 is a structural baseline only; N89 shows no real-OOD
+  transfer. `prose-complex/` T50 has 120 natural pairs (60/60, five error types ×12).
+- **Semantic batches**: `open-action/` 120 inputs/194 actions; `npc-value/` 100 sets/400
+  candidates; `decision-grid/` 24 scenarios × 5 conditions; `task-evolution/` 64 turns;
+  `danger/` 120 rows; `injury-v1/` 360 rows.
+- **Narration batches**: `narration-planning/` 80 turns; `expression/` 120 pairs;
+  `continuity/` 64 turns with 73 links; `narration-teacher/sft-bulk.jsonl` 188 accepted
+  (scale run 207 train after action holdout).
+- **Scale result**: 207-row arm harbor 0.719/check 4-16 vs 53-row B 0.891/13-16; snow
+  0.899/5-8 vs 0.861/7-8. More same-world teacher text shifts style to paraphrase;
+  surface similarity alone is not quality.
+- Shared validator/schemas: `artifacts/goal/pipeline/`.
+
 ## Shared
 
-- Data registry: `artifacts/goal/data-registry/registry.json` (52 entries, sha256,
+- Data registry: `artifacts/goal/data-registry/registry.json` (66 entries, sha256,
   isolation checks). Re-run `registry.py` after any data edit.
 - Synthesis: `design/research/synthesis-2026-11-29-third-lane.md`.
 - Do not train on any `test-scenario` row; do not treat proposer/model labels as
