@@ -1,0 +1,34 @@
+{
+ "evidenceFiles": 186,
+ "rows": 1360,
+ "unique": 113,
+ "duplicateRatio": 0.9169,
+ "labelSource": {
+  "program": 46,
+  "model": 64,
+  "micro": 3
+ },
+ "split": {
+  "test-scenario": 19,
+  "train-run": 94
+ },
+ "targetIds": {
+  "fingel": 13,
+  "shen": 12,
+  "nono": 46,
+  "qin": 8,
+  "lu": 18,
+  "tomiyama": 6,
+  "tang": 2,
+  "su": 2,
+  "doctor": 4,
+  "caesar": 1,
+  "lin": 1,
+  "manstein": 2,
+  "zhou": 1
+ },
+ "sharedActionsModelProgram": 5,
+ "agreement": 5,
+ "agreementRate": 1.0,
+ "disagreements": []
+}

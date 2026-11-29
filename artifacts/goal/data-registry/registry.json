@@ -219,6 +219,17 @@
    "bytes": 66053,
    "sha256": "ffb952c195ce0cee0077b607eda773c01ae5d28c3d5f93c8f607496f9e3a451c",
    "note": "130 unique task supports, 122 cross_turn; verifier labels joined"
+  },
+  {
+   "name": "targets-corpus",
+   "path": "artifacts/goal/targets-corpus/targets-corpus.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "training/eval-view",
+   "rows": 113,
+   "bytes": 28067,
+   "sha256": "367f9a2ae68476e803f56833a73eaeadfc8ddc22f7becfcfb1f2d3d6b6dee307",
+   "note": "113 unique action->target rows; model/program labels; 19 test-scenario"
   }
  ],
  "checks": [
@@ -269,6 +280,10 @@
   {
    "check": "T13 test-scenario supports (must be excluded from training)",
    "result": "16/130"
+  },
+  {
+   "check": "T14 test-scenario target rows (must be excluded from training)",
+   "result": "19/113"
   }
  ]
 }

@@ -51,6 +51,8 @@ ENTRIES = [
      'training-view', '166 of the clean actions with structured.category'),
     ('task-cross-turn', 'artifacts/goal/task-cross-turn/task-cross-turn.jsonl', 'semantic', 'dragon',
      'training/eval-view', '130 unique task supports, 122 cross_turn; verifier labels joined'),
+    ('targets-corpus', 'artifacts/goal/targets-corpus/targets-corpus.jsonl', 'semantic', 'dragon',
+     'training/eval-view', '113 unique action->target rows; model/program labels; 19 test-scenario'),
 ]
 
 
@@ -114,6 +116,9 @@ def main():
     task_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/task-cross-turn/task-cross-turn.jsonl',
                                              encoding='utf8') if l.strip()]
     task_test = sum(1 for r in task_rows if r.get('split') == 'test-scenario')
+    target_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/targets-corpus/targets-corpus.jsonl',
+                                               encoding='utf8') if l.strip()]
+    target_test = sum(1 for r in target_rows if r.get('split') == 'test-scenario')
     checks = [
         {'check': 'real-semantic test ids in existence training data', 'result': f'{len(test_ids & ex_ids)}/{len(test_ids)}'},
         {'check': 'real-semantic train ids in existence data', 'result': f'{len(train_ids & ex_ids)}/{len(train_ids)}'},
@@ -127,6 +132,7 @@ def main():
         {'check': 'T12 real clean texts equal T04 hand realizations', 'result': f'{real_overlap}'},
         {'check': 'T07 pair claims equal mistport test claims', 'result': f'{pair_mistport}'},
         {'check': 'T13 test-scenario supports (must be excluded from training)', 'result': f'{task_test}/{len(task_rows)}'},
+        {'check': 'T14 test-scenario target rows (must be excluded from training)', 'result': f'{target_test}/{len(target_rows)}'},
     ]
     out = {'datasets': entries, 'checks': checks}
     (HERE / 'registry.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')

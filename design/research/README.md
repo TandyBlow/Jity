@@ -169,5 +169,6 @@ Artifacts     evidence files, manifests, commits
 | T11 | env_partial seed: 16 program-constructed mistport rows (6 partial); offline rule 0.938 / F1 0.952; model eval pending (memory guard) | seed ready |
 | T12 | Real action corpus: 8,946 rows -> 258 unique (97.1% duplicate), median 3 unique per evidence file; 251 clean / 166 structured | done |
 | T13 | Task cross-turn corpus: 130 unique, 122 cross_turn; 16 test-scenario excluded, 114 train-run; verifier yes 85 / no 9 / partial 4 / none 32 | done |
+| T14 | Action-to-target corpus: 1,360 rows -> 113 unique (91.7% dup); model 64/program 46; 19 test-scenario; 5 shared actions agree 5/5 | done |
 | synthesis 2026-11-29 third lane | T07 positive support contrastive; cross-world T02/T08; T03/T04 data quality; T06 registry; handoffs | done |
 | status 2026-11-29 | Goal completion checklist with evidence and open items | done |

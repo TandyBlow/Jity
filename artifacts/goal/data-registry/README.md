@@ -9,7 +9,7 @@ cd D:/others/Jity
 PYTHONUTF8=1 python -X utf8 artifacts/goal/data-registry/registry.py
 ```
 
-## Datasets (20)
+## Datasets (21)
 
 | name | rows | role | world |
 | --- | --- | --- | --- |
@@ -33,6 +33,7 @@ PYTHONUTF8=1 python -X utf8 artifacts/goal/data-registry/registry.py
 | real-actions-clean | 251 | eval/training view; 8,946 rows deduped to 258 unique | dragon |
 | real-actions-structured | 166 | training view; clean actions with a category | dragon |
 | task-cross-turn | 130 | training/eval view; 122 cross_turn, verifier labels joined | dragon |
+| targets-corpus | 113 | training/eval view; model/program labels, 19 test-scenario | dragon |
 
 `registry.json` carries the sha256 and byte size for each file.
 `scenario-tags.json` maps each semantic test scenario to the narration points
@@ -53,6 +54,7 @@ and input rows that reuse it.
 | T12 real clean texts equal T04 hand realizations | 0 |
 | T07 pair claims equal mistport test claims | 0 |
 | T13 test-scenario supports (exclude from training) | 16/130 |
+| T14 test-scenario target rows (exclude from training) | 19/113 |
 | semantic test scenarios also used by narration W1 gold points | **6/8** (sc02, sc03, sc05, sc06, sc07, sc08) |
 | semantic test scenarios appearing in narration input rows | **8/8** (6-16 rows each) |
 
