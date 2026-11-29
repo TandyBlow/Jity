@@ -301,3 +301,4 @@ G1 之后新增：
 - 职责验收矩阵（2026-11-29，S54）：逐项列正/负/边界/连续/页面证据；理智幅度、物品位置、开放解析为阻塞或失败；任务时间约束未实现；早交还 60 s 已测、产品默认待用户裁决（D-024）。S54。
 - T60 运行时理智基率（2026-11-29）：数据 Agent `sanity-runtime` 33 个真实 recalc 上下文（27 train-run/6 test），助手独立标注 update yes 1/33（−2，test-scenario），train-run 27/27 no-change；程序 identity 32/33 一致。S49 页面 4/13 yes 未获运行时支持；该集只作基率/校准/负例，正例仍来自 T56/压力回合。S49/S54 已更新。
 - 物品位置端口（2026-11-29，S55）：`SettlementOptions.itemEffectModel` 输入结算事实/扫描物品/合法容器，输出物品位置；基础位置阶段后合并，`readPositionChanges` 拒绝未注册容器，abstain/异常不改状态；单测 `tool→b` 生效、`nowhere` 拒绝；默认无模型，页面物品移动仍未通过。S51 更新。
+- 物品位置种子（2026-11-29）：从真实页面证据导出 5 个物品回合（携带/放置/拿起放回）到 `artifacts/goal/item-positions/runtime-inputs.jsonl`；observedAfter 是当前系统输出不是标签；数据 Agent 按事实/初始状态补真实位置。数据请求已更新。
