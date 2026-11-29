@@ -197,21 +197,53 @@ def run_family(family, cfg, train, test, device, length_control=False, ins_thres
                         out.append(ch)
                 preds.append(''.join(out))
     else:
-        ys = torch.zeros(len(train), MAX_TGT + 1, dtype=torch.long)
-        ym = torch.zeros(len(train), MAX_TGT + 1, dtype=torch.bool)
-        for i, r in enumerate(train):
-            tgt = [bos] + [vocab.get(c, 0) for c in r['tgt'][:MAX_TGT - 1]] + [eos]
-            ys[i, :len(tgt)] = torch.tensor(tgt)
-            ym[i, :len(tgt)] = True
+        points = sorted({r['point'] for r in train})
+        val_points = set(points[::7]) if len(points) >= 7 else set()
+        tr = [r for r in train if r['point'] not in val_points]
+        va = [r for r in train if r['point'] in val_points]
+
+        def encode(rows):
+            xs_ = torch.zeros(len(rows), MAX_SRC, dtype=torch.long)
+            xm_ = torch.zeros(len(rows), MAX_SRC, dtype=torch.bool)
+            ys_ = torch.zeros(len(rows), MAX_TGT + 1, dtype=torch.long)
+            ym_ = torch.zeros(len(rows), MAX_TGT + 1, dtype=torch.bool)
+            for i, r in enumerate(rows):
+                ids_ = [vocab.get(c, 0) for c in r['src'][:MAX_SRC]]
+                xs_[i, :len(ids_)] = torch.tensor(ids_)
+                xm_[i, :len(ids_)] = True
+                tgt_ = [bos] + [vocab.get(c, 0) for c in r['tgt'][:MAX_TGT - 1]] + [eos]
+                ys_[i, :len(tgt_)] = torch.tensor(tgt_)
+                ym_[i, :len(tgt_)] = True
+            return xs_.to(device), xm_.to(device), ys_.to(device), ym_.to(device)
+
+        xs, xm, ys, ym = encode(tr)
+        vx, vm, vy, vym = encode(va) if va else (None, None, None, None)
         net = Seq2Seq(size, cfg).to(device)
         opt = torch.optim.AdamW(net.parameters(), lr=cfg.get('lr', 3e-3), weight_decay=0.01)
-        xs, xm, ys, ym = xs.to(device), xm.to(device), ys.to(device), ym.to(device)
-        for _ in range(cfg['epochs']):
-            mask = torch.triu(torch.ones(MAX_TGT, MAX_TGT, device=device), diagonal=1).bool()
+        mask = torch.triu(torch.ones(MAX_TGT, MAX_TGT, device=device), diagonal=1).bool()
+        best, best_state, patience = float('inf'), None, 0
+        for epoch in range(cfg['epochs']):
+            net.train()
             memory = net.encode(xs, xm)
             logits = net(memory, xm, ys[:, :-1], mask)
             loss = F.cross_entropy(logits[ym[:, 1:]], ys[:, 1:][ym[:, 1:]])
             opt.zero_grad(); loss.backward(); opt.step()
+            if va and epoch % 10 == 0:
+                net.eval()
+                with torch.no_grad():
+                    vmemory = net.encode(vx, vm)
+                    vlogits = net(vmemory, vm, vy[:, :-1], mask)
+                    vloss = F.cross_entropy(vlogits[vym[:, 1:]], vy[:, 1:][vym[:, 1:]])
+                if float(vloss) < best - 1e-4:
+                    best = float(vloss)
+                    best_state = {k: v.clone() for k, v in net.state_dict().items()}
+                    patience = 0
+                else:
+                    patience += 1
+                    if patience >= 3:
+                        break
+        if best_state:
+            net.load_state_dict(best_state)
         net.eval()
         preds = []
         with torch.no_grad():
@@ -223,13 +255,20 @@ def run_family(family, cfg, train, test, device, length_control=False, ins_thres
                 m[0, :len(ids)] = True
                 memory = net.encode(x, m)
                 hist = torch.tensor([[bos]], device=device)
-                out = []
+                out, seen = [], {}
                 for _ in range(MAX_TGT):
                     h = net.dec(net.emb_t(hist) + net.pos_t[:, :hist.size(1)], memory,
                                 memory_key_padding_mask=~m)
-                    tok = int(net.out(h[:, -1]).argmax(-1)[0])
+                    logits = net.out(h[:, -1])
+                    history = hist[0].tolist()
+                    if len(history) >= 2:
+                        for banned in seen.get((history[-2], history[-1]), ()):
+                            logits[0, banned] = -1e9
+                    tok = int(logits.argmax(-1)[0])
                     if tok == eos:
                         break
+                    if len(history) >= 2:
+                        seen.setdefault((history[-2], history[-1]), []).append(tok)
                     out.append(tok)
                     hist = torch.cat([hist, torch.tensor([[tok]], device=device)], dim=1)
                 preds.append(''.join(inv.get(t, '') for t in out))
