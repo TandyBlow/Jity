@@ -1,0 +1,197 @@
+<title>叙事样本盲评</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap">
+<style>
+  /* Ink review sheet: slate-paper ground, teal accent, serif for prose. */
+  :root {
+    --bg: #f3f4f1;
+    --surface: #ffffff;
+    --surface-2: #e9ece7;
+    --fg: #1c2320;
+    --muted: #5c6862;
+    --line: #ccd4cd;
+    --accent: #2f6f68;
+    --accent-soft: #dcebe8;
+    --warn: #8a5a2b;
+    --radius: 10px;
+    --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141816;
+      --surface: #1c211e;
+      --surface-2: #232a26;
+      --fg: #e6e9e5;
+      --muted: #9aa79f;
+      --line: #34403a;
+      --accent: #7fb7ae;
+      --accent-soft: #243732;
+      --warn: #d0a06a;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141816;
+    --surface: #1c211e;
+    --surface-2: #232a26;
+    --fg: #e6e9e5;
+    --muted: #9aa79f;
+    --line: #34403a;
+    --accent: #7fb7ae;
+    --accent-soft: #243732;
+    --warn: #d0a06a;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    line-height: 1.65;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width: 860px; margin: 0 auto; padding-block: 28px 96px; }
+  header { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+  h1 { margin: 0 0 6px; font-family: var(--serif); font-size: 28px; letter-spacing: .02em; text-wrap: balance; }
+  .lead { margin: 0; color: var(--muted); max-width: 58ch; }
+  .progress-box { min-width: 190px; }
+  .progress-label { font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; }
+  .bar { height: 6px; background: var(--surface-2); border-radius: 99px; margin-top: 6px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s ease; }
+  .howto { margin: 18px 0 8px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); font-size: 14px; color: var(--muted); }
+  .howto strong { color: var(--fg); font-weight: 600; }
+  .cards { display: grid; gap: 18px; margin-top: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: 12px; }
+  .facts { margin: 12px 0; padding: 10px 12px; background: var(--surface-2); border-radius: 8px; font-size: 13px; color: var(--muted); max-height: 150px; overflow: auto; }
+  .prose { font-family: var(--serif); font-size: 17px; line-height: 1.9; margin: 12px 0 16px; }
+  fieldset { border: 0; padding: 0; margin: 12px 0 0; }
+  legend { font-size: 13px; color: var(--muted); padding: 0; margin-bottom: 6px; }
+  .scale { display: flex; flex-wrap: wrap; gap: 6px; }
+  .scale label { position: relative; }
+  .scale input { position: absolute; opacity: 0; inset: 0; }
+  .scale span { display: inline-flex; min-width: 38px; justify-content: center; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; }
+  .scale input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .scale input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .comment { width: 100%; margin-top: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font: inherit; font-size: 14px; min-height: 44px; resize: vertical; }
+  .actions { position: sticky; bottom: 0; margin-top: 24px; padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to top, var(--bg) 70%, transparent); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  button.primary { border: 0; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; }
+  button.primary:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+  .hint { color: var(--muted); font-size: 13px; }
+  .out { width: 100%; min-height: 120px; margin-top: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; }
+  .name { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); font: inherit; font-size: 14px; width: 180px; }
+  @media (max-width: 620px) {
+    h1 { font-size: 24px; }
+    .card { padding: 14px; }
+    .progress-box { width: 100%; }
+  }
+</style>
+<main>
+  <header>
+    <div>
+      <h1>叙事样本盲评</h1>
+      <p class="lead">12 条河口救援场景的叙事样本，来自三种来源。每条上方是结算事实，下方是正文。请只看正文本身，按两个维度打分。</p>
+    </div>
+    <div class="progress-box">
+      <div class="progress-label"><span>已评</span><span id="count">0 / 12</span></div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+  </header>
+
+  <p class="howto"><strong>怎么评：</strong>「忠实」= 正文是否覆盖事实、有没有编造；「自然」= 读起来像中文小说、句子是否顺。1 最差，5 最好。评完点底部<strong>复制结果</strong>，把 JSON 贴回对话即可。评分只存本机草稿，不会自动上传。</p>
+
+  <div class="cards" id="cards"></div>
+
+  <div class="actions">
+    <input class="name" id="rater" placeholder="你的称呼（可选）" aria-label="评分人称呼">
+    <button class="primary" id="copy">复制结果</button>
+    <span class="hint" id="hint">还没评完也可以复制，未评项会留空。</span>
+  </div>
+  <textarea class="out" id="out" readonly hidden aria-label="评分结果 JSON"></textarea>
+</main>
+<script>
+const DATA = [
+  {"id":"synth-harbor-t016","action":"换电池","outcome":"达到目的","src":"t","facts":"玩家这回合让老鲁做的事：老鲁换电池。这一回合的结算结果：老鲁：换电池。（达到目的）时间到了22:10，过去1分钟。老鲁现在在泵房，鞋底全是泥。备用电池就在泵房边上，交接时清点过一遍。林鸥也在泵房，外套披在肩上，时不时看一眼河面。柴油机的震动传进门框，墙角的管道在响。","text":"老鲁换电池，鞋底全是泥。备用电池就在泵房边上，交接时清点过一遍。林鸥也在泵房，外套披在肩上，时不时看一眼河面。柴油机的震动传进门框，墙角的管道在响。"},
+  {"id":"synth-harbor-t076","action":"包扎伤口","outcome":"达到目的","src":"m","facts":"玩家这回合让阿澈做的事：阿澈包扎伤口。这一回合的结算结果：阿澈：包扎伤口。（达到目的）时间到了22:10，过去1分钟。阿澈现在在值班室，鞋底全是泥。药箱就在值班室边上，已经用上，放在手边。林鸥也在值班室，肩上搭着毛巾，正低头拧手电。窗玻璃上全是水雾，桌上的对讲机亮着红灯。","text":"阿澈在值班室给伤员的伤口包扎好，药箱已经用上，就放在手边。林鸥肩上搭着毛巾，正低头拧手电。窗玻璃上全是水雾，桌上的对讲机亮着红灯。"},
+  {"id":"synth-harbor-t003","action":"堆沙袋","outcome":"只完成一部分","src":"t","facts":"玩家这回合让阿澈做的事：阿澈堆沙袋，缺口只堵住一半。这一回合的结算结果：阿澈：堆沙袋，缺口只堵住一半。（只完成一部分）时间到了22:10，过去1分钟。阿澈现在在闸门，雨衣还在滴水。沙袋就在闸门边上，旁边散着几颗生锈的螺丝。周砚也在闸门，戴着手套，手指被水泡得发白。闸门导轨上缠着水草，水面没过警示线。","text":"雨势未歇，阿澈堆沙袋，缺口只堵住一半，只完成了一部分。他站在闸门边，雨衣还在滴水，沙袋就搁在闸门边上，旁边散着几颗生锈的螺丝。周砚也在闸门，戴着手套，手指被水泡得发白，正查看闸门。闸门导轨上缠着水草，水面已没过警示线，风声里传来细微的吱呀声，仿佛在提醒什么。"},
+  {"id":"synth-harbor-t081","action":"搜索仓库","outcome":"没有成功","src":"m","facts":"玩家这回合让周砚做的事：周砚搜索仓库，只翻到半箱受潮的沙袋。这一回合的结算结果：周砚：搜索仓库，只翻到半箱受潮的沙袋。（没有成功）时间到了22:10，过去1分钟。周砚现在在仓库，雨衣还在滴水。沙袋就在仓库边上，把手被摸得发亮。林鸥也在仓库，裤脚卷到膝盖，手里提着一只水桶。门轴被风吹得直响，货架上的箱子歪了一角。","text":"周砚在仓库里搜了一遍，只翻到半箱受潮的沙袋，没能找到能用的东西。他雨衣还在滴水，沙袋的把手被摸得发亮。林鸥裤脚卷到膝盖，提着一只水桶站在门口。门轴被风吹得直响，货架上的箱子歪了一角。"},
+  {"id":"synth-harbor-t150","action":"拉绳","outcome":"达到目的","src":"s","facts":"玩家这回合让阿澈做的事：阿澈拉绳。这一回合的结算结果：阿澈：拉绳。（达到目的）时间到了22:10，过去1分钟。阿澈现在在栈桥北端，袖口沾着机油。绳子就在栈桥北端边上，已经用上，放在手边。林鸥也在栈桥北端，肩上搭着毛巾，正低头拧手电。探照灯照着水面，浮标在浪里一沉一浮。","text":"阿澈拉绳，袖口沾着机油。绳子就在栈桥北端边上，已经用上，放在手边。林鸥也在栈桥北端，肩上搭着毛巾，正低头拧手电。探照灯照着水面，浮标在浪里一沉一浮。"},
+  {"id":"synth-harbor-t072","action":"递信号灯","outcome":"达到目的","src":"m","facts":"玩家这回合让阿澈做的事：阿澈递信号灯。这一回合的结算结果：阿澈：递信号灯。（达到目的）时间到了22:10，过去1分钟。阿澈现在在栈桥北端，鞋底全是泥。信号灯就在栈桥北端边上，交接时清点过一遍。林鸥也在栈桥北端，肩上搭着毛巾，正低头拧手电。探照灯照着水面，浮标在浪里一沉一浮。","text":"阿澈踩着泥水走到栈桥北端，把信号灯递到林鸥手里。灯在交接前清点过一遍，没有缺件。林鸥肩上搭着毛巾，正低头拧手电；探照灯照着水面，浮标在浪里一沉一浮。"},
+  {"id":"synth-harbor-t012","action":"换电池","outcome":"没有成功","src":"t","facts":"玩家这回合让林鸥做的事：林鸥换电池，接线柱已经锈死。这一回合的结算结果：林鸥：换电池，接线柱已经锈死。（没有成功）时间到了22:10，过去1分钟。林鸥现在在泵房，鞋底全是泥。备用电池就在泵房边上，把手被摸得发亮。老鲁也在泵房，肩上搭着毛巾，正低头拧手电。柴油机的震动传进门框，墙角的管道在响。","text":"林鸥换电池，接线柱已经锈死，却没有成功。他鞋底全是泥，站在泵房中央，喘着粗气。备用电池就在泵房边上，把手被摸得发亮，却仍无法使用。老鲁也在泵房，肩上搭着毛巾，正低头拧手电。柴油机的震动传进门框，墙角的管道在响，仿佛在回应着失败的尝试。"},
+  {"id":"synth-harbor-t023","action":"堆沙袋","outcome":"达到目的","src":"t","facts":"玩家这回合让林鸥做的事：林鸥堆沙袋。这一回合的结算结果：林鸥：堆沙袋。（达到目的）时间到了22:10，过去1分钟。林鸥现在在闸门，袖口沾着机油。沙袋就在闸门边上，挪到了不碍事的位置。老鲁也在闸门，戴着手套，手指被水泡得发白。闸门导轨上缠着水草，水面没过警示线。","text":"林鸥堆沙袋，袖口沾着机油。沙袋就在闸门边上，挪到了不碍事的位置。老鲁也在闸门，戴着手套，手指被水泡得发白。闸门导轨上缠着水草，水面没过警示线。"},
+  {"id":"synth-harbor-t120","action":"换电池","outcome":"达到目的","src":"s","facts":"玩家这回合让阿澈做的事：阿澈换电池。这一回合的结算结果：阿澈：换电池。（达到目的）时间到了22:10，过去1分钟。阿澈现在在泵房，雨衣还在滴水。备用电池就在泵房边上，已经用上，放在手边。周砚也在泵房，肩上搭着毛巾，正低头拧手电。柴油机的震动传进门框，墙角的管道在响。","text":"阿澈换电池，雨衣还在滴水。备用电池就在泵房边上，已经用上，放在手边。周砚也在泵房，肩上搭着毛巾，正低头拧手电。柴油机的震动传进门框，墙角的管道在响。"},
+  {"id":"synth-harbor-t200","action":"检查救生艇","outcome":"达到目的","src":"s","facts":"玩家这回合让老鲁做的事：老鲁检查救生艇。这一回合的结算结果：老鲁：检查救生艇。（达到目的）时间到了22:10，过去1分钟。老鲁现在在栈桥南端，雨衣还在滴水。水桶就在栈桥南端边上，交接时清点过一遍。周砚也在栈桥南端，肩上搭着毛巾，正低头拧手电。系缆桩上还挂着半截湿绳，绳头滴着水。","text":"老鲁检查救生艇，雨衣还在滴水。水桶就在栈桥南端边上，交接时清点过一遍。周砚也在栈桥南端，肩上搭着毛巾，正低头拧手电。系缆桩上还挂着半截湿绳，绳头滴着水。"},
+  {"id":"synth-harbor-t090","action":"架梯子","outcome":"没有成功","src":"s","facts":"玩家这回合让阿澈做的事：阿澈架梯子，梯脚陷进淤泥里。这一回合的结算结果：阿澈：架梯子，梯脚陷进淤泥里。（没有成功）时间到了22:10，过去1分钟。阿澈现在在栈桥南端，鞋底全是泥。梯子就在栈桥南端边上，旁边散着几颗生锈的螺丝。林鸥也在栈桥南端，肩上搭着毛巾，正低头拧手电。系缆桩上还挂着半截湿绳，绳头滴着水。","text":"阿澈架梯子，梯脚陷进淤泥里，却没有成功。阿澈现在在栈桥南端，鞋底全是泥，梯子就在栈桥南端边上，旁边散着几颗生锈的螺丝。林鸥也在栈桥南端，肩上搭着毛巾，正低头拧手电。系缆桩上还挂着半截湿绳，绳头滴着水。"},
+  {"id":"synth-harbor-t085","action":"拉绳","outcome":"只完成一部分","src":"m","facts":"玩家这回合让老鲁做的事：老鲁拉绳，对方抓住梯子却爬不上来。这一回合的结算结果：老鲁：拉绳，对方抓住梯子却爬不上来。（只完成一部分）时间到了22:10，过去1分钟。老鲁现在在栈桥北端，鞋底全是泥。绳子就在栈桥北端边上，旁边散着几颗生锈的螺丝。周砚也在栈桥北端，外套披在肩上，时不时看一眼河面。探照灯照着水面，浮标在浪里一沉一浮。","text":"老鲁在栈桥北端拉绳，对方抓住了梯子，却爬不上来，只完成了一部分。他鞋底全是泥，绳子旁边散着几颗生锈的螺丝。周砚外套披在肩上，看向河面。探照灯照着水面，浮标在浪里一沉一浮。"}
+];
+
+const KEY = 'jity-narration-review-v1';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+
+const cards = document.getElementById('cards');
+DATA.forEach((item, index) => {
+  const card = document.createElement('section');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="meta"><span class="tag">样本 ${index + 1}</span><span>${item.action} · ${item.outcome}</span></div>
+    <details class="facts"><summary>查看结算事实</summary>${item.facts}</details>
+    <p class="prose">${item.text}</p>
+    <fieldset><legend>忠实（事实覆盖 / 无编造）</legend>
+      <div class="scale" data-scale="faithful">${[1,2,3,4,5].map(n => `<label><input type="radio" name="f-${item.id}" value="${n}"><span>${n}</span></label>`).join('')}</div>
+    </fieldset>
+    <fieldset><legend>自然（像小说 / 句子顺）</legend>
+      <div class="scale" data-scale="natural">${[1,2,3,4,5].map(n => `<label><input type="radio" name="n-${item.id}" value="${n}"><span>${n}</span></label>`).join('')}</div>
+    </fieldset>
+    <input class="comment" placeholder="备注（可选）" aria-label="样本 ${index + 1} 备注">
+  `;
+  card.dataset.id = item.id;
+  cards.appendChild(card);
+  const prior = saved[item.id] || {};
+  if (prior.f) card.querySelector(`input[name="f-${item.id}"][value="${prior.f}"]`)?.setAttribute('checked', 'checked');
+  if (prior.n) card.querySelector(`input[name="n-${item.id}"][value="${prior.n}"]`)?.setAttribute('checked', 'checked');
+  const comment = card.querySelector('.comment');
+  if (prior.c) comment.value = prior.c;
+});
+
+function snapshot() {
+  return [...document.querySelectorAll('.card')].map(card => {
+    const id = card.dataset.id;
+    const f = card.querySelector('input[data-scale], input[name^="f-"]:checked');
+    const n = card.querySelector('input[name^="n-"]:checked');
+    return { id, faithful: f ? Number(f.value) : null, natural: n ? Number(n.value) : null, comment: card.querySelector('.comment').value.trim() };
+  });
+}
+function save() {
+  const state = {};
+  snapshot().forEach(r => { if (r.faithful || r.natural || r.comment) state[r.id] = { f: r.faithful, n: r.natural, c: r.comment }; });
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  const done = snapshot().filter(r => r.faithful && r.natural).length;
+  document.getElementById('count').textContent = `${done} / ${DATA.length}`;
+  document.getElementById('bar').style.width = `${(done / DATA.length) * 100}%`;
+}
+document.addEventListener('change', save);
+document.addEventListener('input', save);
+save();
+
+document.getElementById('copy').addEventListener('click', async () => {
+  const payload = { rater: document.getElementById('rater').value.trim(), ratings: snapshot() };
+  const text = JSON.stringify(payload, null, 2);
+  const out = document.getElementById('out');
+  out.hidden = false;
+  out.value = text;
+  try {
+    await navigator.clipboard.writeText(text);
+    document.getElementById('hint').textContent = '已复制。把这段 JSON 贴回对话即可。';
+  } catch (e) {
+    out.focus(); out.select();
+    document.getElementById('hint').textContent = '自动复制不可用，已选中文本，请手动复制。';
+  }
+});
+</script>
