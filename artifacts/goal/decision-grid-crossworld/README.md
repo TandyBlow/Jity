@@ -40,6 +40,14 @@ T49 in-distribution was 0.80/0.79; the conditions still carry signal (input
 alone collapses to always-accept), but cross-world transfer loses about a third
 of the accuracy.
 
+**World-diversity ablation** (`probe_diversity.py`): train on T49-train plus the
+other two new worlds, test the held-out world. space 0.525 / siege 0.475 /
+rig 0.350; mean **0.45** vs T49-only 0.458. Adding two new worlds does not
+improve the third for a linear head — the free-text condition representation,
+not the number of worlds, is the bottleneck. (This experiment consumes T68 for
+development; a future independent cross-world set is needed before a product
+claim.)
+
 ## Blind labeling
 
 12 rows (4 per world), fresh assistant, input+condition only: **9/12 agree**.

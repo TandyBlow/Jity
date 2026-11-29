@@ -1,0 +1,36 @@
+{
+ "t50Only": {
+  "t62Test": [
+   0.769,
+   13
+  ],
+  "t50Test": [
+   0.846,
+   13
+  ],
+  "trainPairs": 47
+ },
+ "t50PlusT62": {
+  "t62Test": [
+   0.692,
+   13
+  ],
+  "t50Test": [
+   0.846,
+   13
+  ],
+  "trainPairs": 64
+ },
+ "t62Only": {
+  "t62Test": [
+   0.385,
+   13
+  ],
+  "t50Test": [
+   0.538,
+   13
+  ],
+  "trainPairs": 17
+ },
+ "note": "pair accuracy = P(score_reject > score_accept); T62 train 17 pairs, T62 test 13 pairs; T50 train 47 pairs, T50 test 13 pairs."
+}

@@ -1,0 +1,20 @@
+{
+ "space": {
+  "trainRows": 175,
+  "testRows": 40,
+  "acc": 0.525,
+  "f1macro": 0.507
+ },
+ "siege": {
+  "trainRows": 175,
+  "testRows": 40,
+  "acc": 0.475,
+  "f1macro": 0.464
+ },
+ "rig": {
+  "trainRows": 175,
+  "testRows": 40,
+  "acc": 0.35,
+  "f1macro": 0.324
+ }
+}

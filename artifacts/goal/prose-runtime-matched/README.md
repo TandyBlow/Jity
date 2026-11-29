@@ -67,6 +67,11 @@ had accept in one split and reject in the other. T50 now carries `pairId` and
 splits 47/13 pairs (94/26 rows), 0 leaked. Any T50 experiment that used the
 stored `split` must be rerun; N91's fact-grouped 5-fold is unaffected.
 
+**Add-data ablation** (`probe_add.py`): T50-only → T62 test 0.769; T50 +
+T62-train (64 pairs) → 0.692; T62-only (17 pairs) → 0.385. At this size the
+runtime pairs add no gain to a linear reviewer and slightly hurt; they need more
+rows or a different representation, not just a place in the training mix.
+
 ## Boundaries
 
 One world, one build; defects are assistant-injected, not a sample of natural
