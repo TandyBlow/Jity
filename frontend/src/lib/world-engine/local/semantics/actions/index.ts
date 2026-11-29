@@ -324,16 +324,14 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
         ?? call.state.initial.items[id]?.name ?? call.state.initial.locations[id]?.name ?? id;
       const ranked = rankStructuredActions(rows, recentRows, nameOf, scene.actor.personality, scene.recentEvents);
       // S30b follow-up: keep the unselected candidates and their scores so the
-      // action-value data is not limited to the chosen action.
+      // action-value data is not limited to the chosen action. Compact format:
+      // verb/task/stage/location/object/target/delegated/score per row.
       if (ranked.length) {
-        const top = ranked.slice(0, 5).map(({ row, score, reasons }) => ({
-          id: row.id, verb: row.verb, category: row.category,
-          task: row.taskId ?? null, stage: row.planStage ?? null,
-          object: row.objectId ?? null, target: row.targetId ?? null,
-          location: row.locationId ?? null, delegated: row.delegated ?? false,
-          benefit: row.benefit ?? null, score: Math.round(score * 100) / 100, reasons,
-        }));
-        console.info(`[world-local space-candidates] ${scene.actorId} ${JSON.stringify(top)}`);
+        const summary = ranked.slice(0, 5).map(({ row, score }) => [
+          row.verb, row.taskId ?? '-', row.planStage ?? '-', row.locationId ?? '-',
+          row.objectId ?? '-', row.targetId ?? '-', row.delegated ? 'D' : '-', Math.round(score * 100) / 100,
+        ].join('/')).join('|');
+        console.info(`[world-local space-candidates] ${scene.actorId} n=${Math.min(5, ranked.length)} ${summary}`);
       }
       for (const entry of ranked) {
         const checked = checkActionText(entry.row.text, scene, call.state, checkOptions);

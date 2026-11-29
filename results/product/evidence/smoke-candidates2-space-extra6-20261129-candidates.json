@@ -1,0 +1,691 @@
+{
+  "decisions": 79,
+  "chosen": 79,
+  "avgCandidates": 5.0,
+  "uniqueVerbs": 12,
+  "verbs": [
+    [
+      "求助",
+      60
+    ],
+    [
+      "报告",
+      59
+    ],
+    [
+      "询问",
+      55
+    ],
+    [
+      "查看",
+      52
+    ],
+    [
+      "检查",
+      52
+    ],
+    [
+      "提醒",
+      46
+    ],
+    [
+      "走向",
+      27
+    ],
+    [
+      "等待",
+      14
+    ],
+    [
+      "确认",
+      10
+    ],
+    [
+      "放下",
+      10
+    ],
+    [
+      "委派",
+      8
+    ],
+    [
+      "守住",
+      2
+    ]
+  ],
+  "topTasks": [
+    [
+      "-",
+      98
+    ],
+    [
+      "task_fingel_camera",
+      30
+    ],
+    [
+      "task_qin_gear",
+      30
+    ],
+    [
+      "task_shen_account",
+      20
+    ],
+    [
+      "task_nono_lu",
+      17
+    ],
+    [
+      "task_doctor_rest",
+      15
+    ],
+    [
+      "task_manstein_clock",
+      15
+    ],
+    [
+      "task_su_lin",
+      14
+    ],
+    [
+      "task_tomiyama_refer",
+      14
+    ],
+    [
+      "task_chu_hatch",
+      13
+    ],
+    [
+      "task_fingel_help",
+      13
+    ],
+    [
+      "task_lin_call",
+      12
+    ]
+  ],
+  "scoreGapTop2": {
+    "mean": 1.05,
+    "zeroGap": 38,
+    "rows": 79
+  },
+  "perActor": {
+    "caesar": {
+      "turns": 6,
+      "topVerbs": [
+        [
+          "走向",
+          4
+        ],
+        [
+          "等待",
+          1
+        ],
+        [
+          "查看",
+          1
+        ]
+      ],
+      "topTasks": [
+        [
+          "task_caesar_bridge",
+          2
+        ],
+        [
+          "task_caesar_contact",
+          2
+        ],
+        [
+          "-",
+          2
+        ]
+      ],
+      "repeatedTop": [
+        "走向/task_caesar_bridge/-/-/bridge",
+        "走向/task_caesar_contact/-/-/lane"
+      ]
+    },
+    "chu": {
+      "turns": 6,
+      "topVerbs": [
+        [
+          "走向",
+          2
+        ],
+        [
+          "确认",
+          2
+        ],
+        [
+          "守住",
+          1
+        ],
+        [
+          "询问",
+          1
+        ]
+      ],
+      "topTasks": [
+        [
+          "task_chu_hatch",
+          3
+        ],
+        [
+          "task_chu_hold",
+          1
+        ],
+        [
+          "task_chu_lin",
+          1
+        ],
+        [
+          "task_chu_flag",
+          1
+        ]
+      ],
+      "repeatedTop": [
+        "确认/task_chu_hatch/-/-/tower"
+      ]
+    },
+    "doctor": {
+      "turns": 6,
+      "topVerbs": [
+        [
+          "走向",
+          3
+        ],
+        [
+          "检查",
+          1
+        ],
+        [
+          "确认",
+          1
+        ],
+        [
+          "委派",
+          1
+        ]
+      ],
+      "topTasks": [
+        [
+          "task_doctor_rest",
+          3
+        ],
+        [
+          "task_doctor_signal",
+          2
+        ],
+        [
+          "task_doctor_prepare",
+          1
+        ]
+      ],
+      "repeatedTop": [
+        "走向/task_doctor_rest/-/-/rest"
+      ]
+    },
+    "fingel": {
+      "turns": 10,
+      "topVerbs": [
+        [
+          "询问",
+          5
+        ],
+        [
+          "查看",
+          3
+        ],
+        [
+          "提醒",
+          1
+        ],
+        [
+          "报告",
+          1
+        ]
+      ],
+      "topTasks": [
+        [
+          "task_fingel_camera",
+          7
+        ],
+        [
+          "task_fingel_help",
+          3
+        ]
+      ],
+      "repeatedTop": [
+        "查看/task_fingel_camera/camera_battery/-/-",
+        "询问/task_fingel_help/-/qin/-",
+        "询问/task_fingel_camera/-/lu/-"
+      ]
+    },
+    "lin": {
+      "turns": 6,
+      "topVerbs": [
+        [
+          "走向",
+          2
+        ],
+        [
+          "询问",
+          2
+        ],
+        [
+          "提醒",
+          1
+        ],
+        [
+          "报告",
+          1
+        ]
+      ],
+      "topTasks": [
+        [
+          "task_lin_call",
+          4
+        ],
+        [
+          "task_lin_leave",
+          2
+        ]
+      ],
+      "repeatedTop": [
+        "走向/task_lin_leave/-/-/aid",
+        "询问/task_lin_call/-/su/-"
+      ]
+    },
+    "manstein": {
+      "turns": 5,
+      "topVerbs": [
+        [
+          "走向",
+          2
+        ],
+        [
+          "检查",
+          2
+        ],
+        [
+          "委派",
+          1
+        ]
+      ],
+      "topTasks": [
+        [
+          "task_manstein_injury",
+          4
+        ],
+        [
+          "task_manstein_clock",
+          1
+        ]
+      ],
+      "repeatedTop": [
+        "走向/task_manstein_injury/-/-/west_arcade"
+      ]
+    },
+    "nono": {
+      "turns": 6,
+      "topVerbs": [
+        [
+          "确认",
+          2
+        ],
+        [
+          "走向",
+          1
+        ],
+        [
+          "查看",
+          1
+        ],
+        [
+          "询问",
+          1
+        ],
+        [
+          "提醒",
+          1
+        ]
+      ],
+      "topTasks": [
+        [
+          "task_nono_lu",
+          4
+        ],
+        [
+          "task_nono_battery",
+          1
+        ],
+        [
+          "task_nono_signal",
+          1
+        ]
+      ],
+      "repeatedTop": [
+        "确认/task_nono_lu/-/-/tower"
+      ]
+    },
+    "qin": {
+      "turns": 8,
+      "topVerbs": [
+        [
+          "询问",
+          2
+        ],
+        [
+          "提醒",
+          2
+        ],
+        [
+          "报告",
+          2
+        ],
+        [
+          "求助",
+          2
+        ]
+      ],
+      "topTasks": [
+        [
+          "task_qin_gear",
+          8
+        ]
+      ],
+      "repeatedTop": [
+        "询问/task_qin_gear/-/fingel/-",
+        "提醒/task_qin_gear/-/fingel/-",
+        "报告/task_qin_gear/-/fingel/-",
+        "求助/task_qin_gear/-/fingel/-"
+      ]
+    },
+    "shen": {
+      "turns": 6,
+      "topVerbs": [
+        [
+          "走向",
+          2
+        ],
+        [
+          "确认",
+          2
+        ],
+        [
+          "询问",
+          1
+        ],
+        [
+          "提醒",
+          1
+        ]
+      ],
+      "topTasks": [
+        [
+          "task_shen_account",
+          4
+        ],
+        [
+          "task_shen_recover",
+          2
+        ]
+      ],
+      "repeatedTop": [
+        "走向/task_shen_account/-/-/yard",
+        "确认/task_shen_recover/-/-/rest"
+      ]
+    },
+    "su": {
+      "turns": 4,
+      "topVerbs": [
+        [
+          "走向",
+          1
+        ],
+        [
+          "确认",
+          1
+        ],
+        [
+          "询问",
+          1
+        ],
+        [
+          "提醒",
+          1
+        ]
+      ],
+      "topTasks": [
+        [
+          "task_su_lin",
+          4
+        ]
+      ],
+      "repeatedTop": []
+    },
+    "tang": {
+      "turns": 6,
+      "topVerbs": [
+        [
+          "检查",
+          4
+        ],
+        [
+          "等待",
+          1
+        ],
+        [
+          "查看",
+          1
+        ]
+      ],
+      "topTasks": [
+        [
+          "task_tang_ammo",
+          2
+        ],
+        [
+          "task_tang_fallback",
+          2
+        ],
+        [
+          "-",
+          2
+        ]
+      ],
+      "repeatedTop": [
+        "检查/task_tang_ammo/empty_magazine/-/-",
+        "检查/task_tang_fallback/flower_box/-/-"
+      ]
+    },
+    "tomiyama": {
+      "turns": 4,
+      "topVerbs": [
+        [
+          "询问",
+          1
+        ],
+        [
+          "提醒",
+          1
+        ],
+        [
+          "报告",
+          1
+        ],
+        [
+          "求助",
+          1
+        ]
+      ],
+      "topTasks": [
+        [
+          "task_tomiyama_refer",
+          4
+        ]
+      ],
+      "repeatedTop": []
+    },
+    "zhou": {
+      "turns": 6,
+      "topVerbs": [
+        [
+          "走向",
+          2
+        ],
+        [
+          "检查",
+          2
+        ],
+        [
+          "等待",
+          1
+        ],
+        [
+          "查看",
+          1
+        ]
+      ],
+      "topTasks": [
+        [
+          "task_zhou_retreat",
+          2
+        ],
+        [
+          "task_zhou_latch",
+          2
+        ],
+        [
+          "-",
+          2
+        ]
+      ],
+      "repeatedTop": [
+        "走向/task_zhou_retreat/-/-/top",
+        "检查/task_zhou_latch/white_flag/-/-"
+      ]
+    }
+  },
+  "chosenRows": [
+    {
+      "turn": 1,
+      "actor": "caesar",
+      "task": "task_caesar_bridge",
+      "verb": "走向"
+    },
+    {
+      "turn": 1,
+      "actor": "chu",
+      "task": "task_chu_hatch",
+      "verb": "走向"
+    },
+    {
+      "turn": 1,
+      "actor": "doctor",
+      "task": "task_doctor_rest",
+      "verb": "走向"
+    },
+    {
+      "turn": 1,
+      "actor": "fingel",
+      "task": "task_fingel_camera",
+      "verb": "查看"
+    },
+    {
+      "turn": 1,
+      "actor": "lin",
+      "task": "task_lin_leave",
+      "verb": "走向"
+    },
+    {
+      "turn": 1,
+      "actor": "manstein",
+      "task": "task_manstein_injury",
+      "verb": "走向"
+    },
+    {
+      "turn": 1,
+      "actor": "nono",
+      "task": "task_nono_lu",
+      "verb": "走向"
+    },
+    {
+      "turn": 1,
+      "actor": "qin",
+      "task": "task_qin_gear",
+      "verb": "询问"
+    },
+    {
+      "turn": 1,
+      "actor": "shen",
+      "task": "task_shen_account",
+      "verb": "走向"
+    },
+    {
+      "turn": 1,
+      "actor": "su",
+      "task": "task_su_lin",
+      "verb": "走向"
+    },
+    {
+      "turn": 1,
+      "actor": "tang",
+      "task": "task_tang_ammo",
+      "verb": "检查"
+    },
+    {
+      "turn": 1,
+      "actor": "tomiyama",
+      "task": "task_tomiyama_refer",
+      "verb": "询问"
+    },
+    {
+      "turn": 1,
+      "actor": "zhou",
+      "task": "task_zhou_retreat",
+      "verb": "走向"
+    },
+    {
+      "turn": 2,
+      "actor": "caesar",
+      "task": "task_caesar_contact",
+      "verb": "走向"
+    },
+    {
+      "turn": 2,
+      "actor": "chu",
+      "task": "task_chu_hatch",
+      "verb": "确认"
+    },
+    {
+      "turn": 2,
+      "actor": "doctor",
+      "task": "task_doctor_prepare",
+      "verb": "检查"
+    },
+    {
+      "turn": 2,
+      "actor": "fingel",
+      "task": "task_fingel_help",
+      "verb": "提醒"
+    },
+    {
+      "turn": 2,
+      "actor": "lin",
+      "task": "task_lin_call",
+      "verb": "询问"
+    },
+    {
+      "turn": 2,
+      "actor": "manstein",
+      "task": "task_manstein_injury",
+      "verb": "检查"
+    },
+    {
+      "turn": 2,
+      "actor": "nono",
+      "task": "task_nono_lu",
+      "verb": "确认"
+    }
+  ]
+}

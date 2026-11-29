@@ -64,6 +64,13 @@ if (risk >= 0.52) { score -= 4; reasons.push('value_veto'); }
 
 在 `semantics/actions/index.ts` 选择点（`rankStructuredActions` 返回后）每次机会记录 top-5 候选的完整结构字段与分数（id、verb、taskId、planStage、数值 benefit、delegated、object/target/location、score、reasons）到一行 `[world-local space-candidates]`；重跑 6 回合，算 v1 价值头的 argmax 与现规则 argmax 的翻转率。翻转 <2% 就放弃学习排序；翻转显著再开 ε=0.1 探索臂，让未选候选也拿到结算结果。这比继续调模型便宜，且直接回答「值不值得接」。
 
+## 候选记录实测（2026-11-29，`smoke-candidates2-space-extra6`）
+
+- top-5 记录已上线（紧凑行 `[world-local space-candidates]`）。79 次决策、平均 5.0 个候选、12 种动词；求助 60、报告 59、询问 55、查看 52、检查 52。
+- **38/79 次 top1 与 top2 同分**（平均差 1.05）：现规则在近一半机会上靠顺序决胜，价值头只需打破平局就可能改变选择。
+- 重复 top 签名：qin 4 次、fingel 3 次；13 名角色中 5 名有重复。
+- 下一步：在这 395 条候选上算 v1 价值头的 argmax 翻转率；翻转显著再开 ε 探索臂，用未选候选的真实结算补齐反事实。
+
 ## Artifacts
 
 `artifacts/goal/action-value-v1/build.py`、`train.py`、`action-value-v1.jsonl`、`audit.json`、`metrics.json`；证据仍来自 `results/product/evidence/smoke-space*-extra6-*.json`。训练全程约 1 分 28 秒，CPU，无浏览器。
