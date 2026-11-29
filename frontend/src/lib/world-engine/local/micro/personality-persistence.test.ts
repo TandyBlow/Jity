@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { InitialState, TimelinePoint } from '../../../types';
+import type { InitialState, TimelinePoint } from '../../types';
 import { applyPoint, buildInitialState } from '../state';
 
 interface Step { op: 'add' | 'remove'; id: string; text?: string; supersedes?: string[] }
