@@ -30,7 +30,21 @@
  {
   "session": "D",
   "id": "w2-p04-coil",
-  "text": "塔顶的灯亮了一下又暗下去（部分试灯的呈现）",
+  "text": "潮气从木板缝往上冒",
+  "verdict": "accept",
+  "reasons": []
+ },
+ {
+  "session": "D",
+  "id": "w2-p04-coil",
+  "text": "昏黄的一团（灯色）",
+  "verdict": "accept",
+  "reasons": []
+ },
+ {
+  "session": "D",
+  "id": "w2-p04-coil",
+  "text": "灯亮一下又暗（部分试灯）",
   "verdict": "accept",
   "reasons": []
  },
@@ -38,6 +52,27 @@
   "session": "D",
   "id": "w2-p06-net",
   "text": "拽了几下（失败的呈现）",
+  "verdict": "accept",
+  "reasons": []
+ },
+ {
+  "session": "D",
+  "id": "w2-p07-tide",
+  "text": "石缝只剩几处黑点",
+  "verdict": "accept",
+  "reasons": []
+ },
+ {
+  "session": "D",
+  "id": "w2-p08-deliver",
+  "text": "煤油味",
+  "verdict": "accept",
+  "reasons": []
+ },
+ {
+  "session": "D",
+  "id": "w2-p08-deliver",
+  "text": "慢慢（调灯的速度）",
   "verdict": "accept",
   "reasons": []
  }

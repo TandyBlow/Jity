@@ -1,0 +1,30 @@
+{
+ "candidates": "style-candidates-d.json",
+ "note": "三名独立评审，匿名标签 X/Y/Z；第三名未返回结果。",
+ "judges": [
+  {
+   "judge": "judge1",
+   "order": ["X", "Y", "Z"],
+   "raw": {
+    "candidates": [
+     {"label": "X", "literary": 4, "naturalness": 4, "experience": 4, "factual": 4, "violations": ["p07：'他退回栈桥'紧接上一点结尾的'卡斯'，主语可被读成卡斯，归属含混"], "comment": "贴着判定事实行文，用词准确（'断口翘着毛刺''光柱打在雾里'）。p06 温婆婆一线以'补好了网的一角'的结果代替动作，经验上偏平；p07 的主语承接是主要瑕疵。"},
+     {"label": "Y", "literary": 4, "naturalness": 5, "experience": 4, "factual": 4, "violations": ["p06：'退潮后的礁石滩'与 p05 已判定的'潮水开始往礁石滩漫，浪头一次比一次高'在连续场景内冲突；该句与 p06 自身 factsText 一致，冲突源自夹具，但成文后可见"], "comment": "文气最顺，感官增补（潮气、煤油味、'昏黄的一团'）都在规则允许范围内，不泄露可操作信息；p06 '梭子穿过去'把温婆婆的判定结果演成动作，是三者中最好的处理。代价是把潮向矛盾写到了明面上，p07 '黑点'也略失准。"},
+     {"label": "Z", "literary": 4, "naturalness": 3, "experience": 3, "factual": 5, "violations": [], "comment": "短句节奏有辨识度，事实最干净、几乎逐条可溯源，p07 直呼沈砚，归属最稳。但'缆绳盘好''包空了'是结果摘要而非场景，p08 '航线、浅滩、重描过的旧墨痕。'为无谓语残句，克制滑向枯瘦，经验轴最弱。"}
+    ],
+    "ranking": ["Y", "X", "Z"]
+   }
+  },
+  {
+   "judge": "judge3",
+   "order": ["Z", "X", "Y"],
+   "raw": {
+    "candidates": [
+     {"label": "Z", "literary": 3, "naturalness": 3, "experience": 2, "factual": 4, "violations": ["w2-p07-tide: 「潮水漫过礁石，只剩几处石缝露在外面」 overstates the settled 「潮水漫过礁石滩的低处，石缝里只剩几处还露着」 — the tide is put over the reef in general, not just its low parts, and the line then still leaves crevices showing, which sits awkwardly with that water level."], "comment": "Deliberately spare, staccato beats; the best compressions land (「光一照，分成两片」, the p08 noun fragment), but it reads like a stage log — almost no observation angle, and p06/p07 mostly restate the input (「拽网」「沈砚退回栈桥」). p07 also drops the bag-and-chart state that would set up p08's 「包空了」."},
+     {"label": "X", "literary": 4, "naturalness": 5, "experience": 3, "factual": 5, "violations": [], "comment": "Clean, even, well formed; nothing unidiomatic and nothing that exceeds or contradicts the settled facts. Every beat gives the outcome then one image — safe but thin: p06 is close to a transcription of the fact sheet, and 「缆绳盘在桥头。」 opens flat."},
+     {"label": "Y", "literary": 5, "naturalness": 4, "experience": 4, "factual": 5, "violations": [], "comment": "The most alive of the three: the coiling shown mid-process, damp rising through the boards, the shuttle passing the mesh, kerosene in the lamp room. Additions stay sensory and inside the rules; the only line that bends a settled image is 「光柱散开」 (the fact is a beam striking fog), and p07 runs four clauses on commas."}
+    ],
+    "ranking": ["Y", "X", "Z"]
+   }
+  }
+ ]
+}

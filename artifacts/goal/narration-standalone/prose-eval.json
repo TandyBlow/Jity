@@ -98,20 +98,20 @@
   {
    "session": "D",
    "id": "w2-p04-coil",
-   "inputRecall": 0.069,
-   "newCoverage": 0.5
+   "inputRecall": 0.037,
+   "newCoverage": 0.4
   },
   {
    "session": "D",
    "id": "w2-p05-rope",
    "inputRecall": 0.0,
-   "newCoverage": 0.653
+   "newCoverage": 0.625
   },
   {
    "session": "D",
    "id": "w2-p06-net",
-   "inputRecall": 0.052,
-   "newCoverage": 0.52
+   "inputRecall": 0.032,
+   "newCoverage": 0.467
   },
   {
    "session": "D",
@@ -122,8 +122,8 @@
   {
    "session": "D",
    "id": "w2-p08-deliver",
-   "inputRecall": 0.043,
-   "newCoverage": 0.651
+   "inputRecall": 0.038,
+   "newCoverage": 0.567
   }
  ]
 }
