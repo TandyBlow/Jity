@@ -1,0 +1,153 @@
+{
+ "train": 172,
+ "test": 37,
+ "trainSessions": [
+  "cap",
+  "g8",
+  "s01",
+  "s02",
+  "s03",
+  "s04",
+  "s05",
+  "s06",
+  "s07",
+  "s08",
+  "s09",
+  "s1",
+  "s11",
+  "s13",
+  "s15",
+  "s16",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "teacher-assistant",
+  "teacher-harbor"
+ ],
+ "testSessions": [
+  "c1",
+  "c2",
+  "n1",
+  "n2",
+  "w2"
+ ],
+ "runs": [
+  {
+   "size": "0.1M",
+   "params": 128897,
+   "full": {
+    "n": 37,
+    "unitP": 0.583,
+    "unitR": 0.694,
+    "unitF1": 0.634,
+    "exact": 0.081,
+    "jaccard": 0.494,
+    "keepAllF1": 0.487,
+    "perSource": {
+     "agent": {
+      "P": 0.722,
+      "R": 0.565
+     },
+     "runtime-silver": {
+      "P": 0.315,
+      "R": 0.548
+     },
+     "focus-silver": {
+      "P": 0.5,
+      "R": 0.667
+     },
+     "authored": {
+      "P": 0.765,
+      "R": 0.812
+     }
+    }
+   },
+   "noKind": {
+    "n": 37,
+    "unitP": 0.51,
+    "unitR": 0.612,
+    "unitF1": 0.556,
+    "exact": 0.054,
+    "jaccard": 0.419,
+    "keepAllF1": 0.487,
+    "perSource": {
+     "agent": {
+      "P": 0.7,
+      "R": 0.609
+     },
+     "runtime-silver": {
+      "P": 0.25,
+      "R": 0.387
+     },
+     "focus-silver": {
+      "P": 0.143,
+      "R": 0.333
+     },
+     "authored": {
+      "P": 0.671,
+      "R": 0.734
+     }
+    }
+   }
+  },
+  {
+   "size": "1M",
+   "params": 588289,
+   "full": {
+    "n": 37,
+    "unitP": 0.574,
+    "unitR": 0.736,
+    "unitF1": 0.645,
+    "exact": 0.054,
+    "jaccard": 0.501,
+    "keepAllF1": 0.487,
+    "perSource": {
+     "agent": {
+      "P": 0.696,
+      "R": 0.696
+     },
+     "runtime-silver": {
+      "P": 0.346,
+      "R": 0.581
+     },
+     "focus-silver": {
+      "P": 0.5,
+      "R": 1.0
+     },
+     "authored": {
+      "P": 0.703,
+      "R": 0.812
+     }
+    }
+   },
+   "noKind": {
+    "n": 37,
+    "unitP": 0.551,
+    "unitR": 0.669,
+    "unitF1": 0.604,
+    "exact": 0.0,
+    "jaccard": 0.443,
+    "keepAllF1": 0.487,
+    "perSource": {
+     "agent": {
+      "P": 0.667,
+      "R": 0.522
+     },
+     "runtime-silver": {
+      "P": 0.346,
+      "R": 0.581
+     },
+     "focus-silver": {
+      "P": 0.6,
+      "R": 1.0
+     },
+     "authored": {
+      "P": 0.667,
+      "R": 0.75
+     }
+    }
+   }
+  }
+ ]
+}
