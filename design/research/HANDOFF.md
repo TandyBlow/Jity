@@ -66,8 +66,13 @@ modified. Each item names the code, the evidence, and the acceptance check.
   near 103 then overfits.
 - **Selection probes**: char bag / structured linear lose to keep-all (turn F1 0.58/0.60
   vs 0.617); gradient boosting over structured+session features reaches unit F1 0.823 /
-  turn F1 0.805 in 5-fold session CV (every fold > keep-all). Labels are learnable;
-  architecture matters.
+  turn F1 0.805 in 5-fold session CV (every fold > keep-all). N91 1M tagger: unit F1
+  0.645 vs keep-all 0.487; authored 0.765/0.812, runtime-silver 0.315/0.548. Labels are
+  usable, but 93% of units are clauses and cannot map to runtime facts.
+- **N91 adoption/limits**: planning order head tau 0.398 < display 0.673 (paused);
+  expression style LoRA works but fabricates facts; T50-only LoRA 0.817 but runtime
+  matched pairs 0.505, T46 addition hurts. N91 asks for more runtime turns, cross-turn
+  context, and names beyond the first sentence.
 - **Psyche deltas**: update probe 0.767 vs 0.600. Added 50 negative rows (now 72 zero /
   30 positive / 39 small-neg / 29 large-neg); interval macro-F1 stays 0.43 (LR 0.567 acc,
   GBM 0.483). Negative-bin blind agreement 16/20; exact magnitude remains unreliable.
