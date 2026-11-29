@@ -176,6 +176,9 @@ export interface ActionHandlerOptions {
   protagonistConditions?: import('../../micro/protagonist').ProtagonistConditions;
   /** S32: hand the verdict to the narration snapshot (read-only material). */
   onProtagonistDecision?: (verdict: import('../../micro/protagonist').ProtagonistVerdict) => void;
+  /** S47 experiment port: model-generated NPC action proposals, in model order.
+   * When present, the program ranker is the recorded template control. */
+  behaviorGenerator?: BehaviorGenerator;
   /** W1 experiment arm: NPC actions come from structured candidates ranked by
    * task relevance and recent-action novelty, instead of fixed templates. */
   actionSpace?: boolean;
@@ -264,6 +267,32 @@ export interface ActionCallInput {
   advance?: { inputText?: string | null; intentStatus?: string } | null;
   workingState?: unknown;
 }
+
+/** S47: one model-proposed NPC action. Ids must resolve to the scene; the
+ * engine drops proposals with unknown ids and checks the text structurally. */
+export interface BehaviorProposal {
+  text: string;
+  verb?: string;
+  category?: import('./structure').ActionCategory;
+  targetId?: Id;
+  objectId?: Id;
+  locationId?: Id;
+  taskId?: Id;
+  planStage?: import('../../micro/action-space').ActionPlanStage;
+}
+
+export type BehaviorGenerator = (input: {
+  actorId: Id;
+  actorName: string;
+  personality: string[];
+  sanity: number;
+  tasks: Array<{ id: Id; goal: string; status: string }>;
+  visible: Array<{ id: Id; name: string }>;
+  items: Array<{ id: Id; name: string }>;
+  held: Array<{ id: Id; name: string }>;
+  recentEvents: string[];
+  history: string[];
+}) => Promise<BehaviorProposal[] | null> | BehaviorProposal[] | null;
 
 export interface TargetsCallInput {
   sourceId?: Id;

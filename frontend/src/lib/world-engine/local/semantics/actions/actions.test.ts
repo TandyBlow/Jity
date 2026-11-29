@@ -843,6 +843,42 @@ describe('structured action-space arm (W1)', () => {
     expect(chosen[0]?.text).toBeTruthy();
   });
 
+  it('uses the model behavior proposals before templates', async () => {
+    const state = buildTestWorld();
+    const engine = new ScriptedEngine([]);
+    const chosen: string[] = [];
+    await createActionHandlers({
+      engine,
+      options: {
+        actionSpace: true,
+        behaviorGenerator: () => [
+          { text: '阿宁查看木箱。', verb: '查看', category: 'observe', objectId: 'crate' },
+          { text: '阿宁走向书房。', verb: '走向', category: 'move', locationId: 'study' },
+        ],
+        onActionChosen: (entry) => chosen.push(entry.text),
+      },
+    }).action('ally', actInput(state, 'ally', null));
+    expect(chosen[0]).toBe('阿宁查看木箱。');
+  });
+
+  it('drops a proposal with an unknown object id and takes the next valid one', async () => {
+    const state = buildTestWorld();
+    const engine = new ScriptedEngine([]);
+    const chosen: string[] = [];
+    await createActionHandlers({
+      engine,
+      options: {
+        actionSpace: true,
+        behaviorGenerator: () => [
+          { text: '阿宁查看幽灵。', verb: '查看', category: 'observe', objectId: 'ghost' },
+          { text: '阿宁查看木箱。', verb: '查看', category: 'observe', objectId: 'crate' },
+        ],
+        onActionChosen: (entry) => chosen.push(entry.text),
+      },
+    }).action('ally', actInput(state, 'ally', null));
+    expect(chosen[0]).toBe('阿宁查看木箱。');
+  });
+
   it('explores a non-top candidate when the epsilon arm is on', async () => {
     const state = buildTestWorld();
     const engine = new ScriptedEngine([]);

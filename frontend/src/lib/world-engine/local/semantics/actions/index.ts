@@ -345,7 +345,47 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
       const rows = structuredActionCandidates(scene, call.state, recentRows.map((row) => row.text));
       const nameOf = (id: string): string => call.state.initial.characters[id]?.name
         ?? call.state.initial.items[id]?.name ?? call.state.initial.locations[id]?.name ?? id;
-      const ranked = rankStructuredActions(rows, recentRows, nameOf, scene.actor.personality, scene.recentEvents);
+      let ranked = rankStructuredActions(rows, recentRows, nameOf, scene.actor.personality, scene.recentEvents);
+      // S47: when a model proposer is present its ordered proposals replace the
+      // template candidates; templates remain the recorded control fallback.
+      if (options.behaviorGenerator) {
+        const generated = await options.behaviorGenerator({
+          actorId: scene.actorId, actorName: scene.actorName,
+          personality: scene.actor.personality, sanity: scene.actor.sanity,
+          tasks: scene.actor.tasks.map((task) => ({ id: task.id, goal: task.goal, status: task.status })),
+          visible: scene.visible.map((row) => ({ id: row.id, name: row.name })),
+          items: scene.items.map((row) => ({ id: row.id, name: row.name })),
+          held: scene.actor.held.map((row) => ({ id: row.id, name: row.name })),
+          recentEvents: [...scene.recentEvents], history: recentRows.map((row) => row.text),
+        });
+        const valid = (generated ?? []).slice(0, 6).filter((proposal) => {
+          if (!proposal.text.trim()) return false;
+          if (proposal.targetId && !scene.visible.some((row) => row.id === proposal.targetId)
+            && !scene.absent.some((row) => row.id === proposal.targetId)) return false;
+          if (proposal.objectId && !call.state.items[proposal.objectId]
+            && !scene.actor.held.some((row) => row.id === proposal.objectId)
+            && !scene.items.some((row) => row.id === proposal.objectId)) return false;
+          if (proposal.locationId && !call.state.locations[proposal.locationId]) return false;
+          return true;
+        });
+        if (valid.length) {
+          ranked = valid.map((proposal, index) => {
+            const task = proposal.taskId ? scene.actor.tasks.find((row) => row.id === proposal.taskId) : undefined;
+            const row: import('../../micro/action-space').StructuredAction = {
+              id: `gen${index + 1}`, text: proposal.text.trim(), verb: proposal.verb ?? '行动',
+              category: proposal.category ?? 'other', taskId: task?.id ?? null, taskGoal: task?.goal ?? null,
+              ...(proposal.targetId ? { targetId: proposal.targetId } : {}),
+              ...(proposal.objectId ? { objectId: proposal.objectId } : {}),
+              ...(proposal.locationId ? { locationId: proposal.locationId } : {}),
+              ...(proposal.planStage ? { planStage: proposal.planStage } : {}),
+            };
+            return { row, score: 100 - index, reasons: ['model'] };
+          });
+          console.info(`[world-local behavior-model] ${scene.actorId} n=${valid.length}`);
+        } else {
+          console.info('[world-local behavior-model] fallback to templates');
+        }
+      }
       // S30b follow-up: keep the unselected candidates and their scores so the
       // action-value data is not limited to the chosen action. Compact format:
       // verb/task/stage/location/object/target/delegated/score per row.

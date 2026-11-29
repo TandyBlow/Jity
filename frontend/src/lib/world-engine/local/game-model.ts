@@ -91,6 +91,7 @@ export interface GameModelOptions {
   actionSpace?: boolean;
   exploreEpsilon?: number;
   exploreRandom?: () => number;
+  behaviorGenerator?: import('./semantics/actions/types').BehaviorGenerator;
   actionHistory?: import('./semantics/actions').ActionHandlerOptions['actionHistory'];
   /** Experimental: the player's input is an intent the protagonist may adjust,
    * hesitate on or refuse. Default off keeps the frozen-command control arm. */
@@ -340,6 +341,7 @@ export class LocalGameModel implements WorldModelPort {
       structuredActions: this.options.structuredActions,
       actionParser: this.options.actionParser,
       actionSpace: this.options.actionSpace,
+      behaviorGenerator: this.options.behaviorGenerator,
       exploreEpsilon: this.options.exploreEpsilon,
       exploreRandom: this.options.exploreRandom,
       protagonistAutonomy: this.options.protagonistAutonomy,
