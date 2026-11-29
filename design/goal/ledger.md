@@ -314,3 +314,4 @@ G1 之后新增：
 - 请求表落地（2026-11-29）：action-value 盲结局表 120 行（无标签/outcome）与 parse 自然改写请求 180 行（四切片各 45，无标签）写入 artifacts；数据 Agent 可独立标注。路径见 data-request-semantic-runtime-v1。
 - S49 否决口径（2026-11-29）：T60 上 yes 作为使能器不可用（24/33，无阈值）；但 `no→0` 的否决口径 9/9 正确、recall 9/32、无误否决，S49 门可作 opt-in 否决臂，默认仍 S37；下一步提高否决 recall 并补运行时正例。
 - T63 解析基线（2026-11-29）：50 行真实输入/81 谓词 vs 程序 47 动作；compound 0/22、9 move 无 destination、28 target 无 target、3 无解析、11 other-only；结构检查 0 问题；程序只作基线，解析仍无模型。数据复制到语义工作树 `artifacts/goal/open-action-real/`。
+- 请求表构建器（2026-11-29）：action-value `build_blind_sheet.py`（120 行，16 run/13 actor，40/40/40，无未 join 行）、parse `build_data_request.py`（180 行，四切片各 45，context+requiredFields，无标签）与 `parse-transfer-status.json` 提交；README 记录抽样/盲标协议。数据 Agent 可直接标注。

@@ -1,0 +1,124 @@
+{
+  "generated": "2026-11-29",
+  "scope": "open action parsing (S43) baseline status; no training run in this pass",
+  "annotation_sets": {
+    "v1_real": {
+      "path": "artifacts/goal/parse-v1/parse-annotations.v1.jsonl",
+      "rows": 50,
+      "condition_positive": 0,
+      "negation_positive": 1,
+      "intent_change_positive": 0,
+      "sequence_ge2": 34,
+      "location_change_non_none": 11,
+      "interactor_non_empty": 15,
+      "request_non_empty": 6,
+      "reference_labels": 0,
+      "implicit_goal_labels": 0
+    },
+    "v2_conditional": {
+      "path": "artifacts/goal/parse-v1/parse-annotations.v2-conditional.jsonl",
+      "rows": 24,
+      "strata": {"condition": 8, "intent_change": 8, "implicit_goal": 8},
+      "condition_positive": 8,
+      "negation_positive": 2,
+      "intent_change": {"switch": 5, "abandon": 3, "none": 16},
+      "sequence_ge2": 24,
+      "reference_labels": 0,
+      "implicit_goal_labels": 0
+    },
+    "combined": {
+      "rows": 74,
+      "condition_positive": 8,
+      "negation_positive": 3,
+      "intent_change_positive": 8,
+      "sequence_ge2": 58,
+      "reference_labels": 0,
+      "implicit_goal_labels": 0,
+      "category_labels": 0,
+      "depends_on_labels": 0,
+      "destination_id_labels": 0,
+      "negated_object_id_labels": 0
+    }
+  },
+  "target_schema": {
+    "path": "artifacts/goal/open-semantics-adapt/action-structure.schema.json",
+    "required_per_subaction": ["text", "category"],
+    "optional_per_subaction": ["id", "targetIds", "itemIds", "destination", "dependsOn", "condition", "negatedObjects", "reference", "intentChange", "implicitGoal"],
+    "id_bearing_fields_absent_from_annotation_sets": ["targetIds", "itemIds", "destination.entityId", "destination.containerId", "condition.placeId", "negatedObjects", "reference.antecedentId"]
+  },
+  "transfer": {
+    "train": {
+      "path": "artifacts/goal/open-semantics/rows.jsonl",
+      "rows": 60,
+      "note": "template rows; 12 positives per flag"
+    },
+    "tfidf": {
+      "provenance": "recomputed in this pass from train_cross.py; matches stored report exactly",
+      "v2": {
+        "negation": {"accuracy": 0.875, "positives": 2, "predicted": 1},
+        "condition": {"accuracy": 0.75, "positives": 8, "predicted": 2},
+        "reference": {"skipped": true},
+        "compound": {"accuracy": 0.042, "positives": 24, "predicted": 1}
+      },
+      "v1": {
+        "negation": {"accuracy": 1.0, "positives": 1, "predicted": 1},
+        "condition": {"accuracy": 1.0, "positives": 0, "predicted": 0},
+        "reference": {"skipped": true},
+        "compound": {"accuracy": 0.38, "positives": 34, "predicted": 3}
+      }
+    },
+    "minirbt": {
+      "provenance": "stored report-minirbt.json; not re-run in this pass (no torch load under memory cap)",
+      "v2": {
+        "negation": {"accuracy": 0.917, "positives": 2, "predicted": 0},
+        "condition": {"accuracy": 0.75, "positives": 8, "predicted": 2},
+        "reference": {"skipped": true},
+        "compound": {"accuracy": 0.0, "positives": 24, "predicted": 0}
+      },
+      "v1": {
+        "negation": {"accuracy": 0.98, "positives": 1, "predicted": 0},
+        "condition": {"accuracy": 1.0, "positives": 0, "predicted": 0},
+        "reference": {"accuracy": 0.98, "positives": 0, "predicted": 1},
+        "compound": {"accuracy": 0.34, "positives": 34, "predicted": 1}
+      }
+    },
+    "majority_baseline": {
+      "v2": {"negation": 0.917, "condition": 0.667, "reference": 1.0, "compound": 1.0},
+      "v1": {"negation": 0.98, "condition": 1.0, "reference": 1.0, "compound": 0.68}
+    },
+    "program_control": {
+      "provenance": "stored report.json; control arm only, not a product path",
+      "v2": {
+        "negation": {"accuracy": 0.875, "positives": 2, "predicted": 5},
+        "condition": {"accuracy": 1.0, "positives": 8, "predicted": 8},
+        "reference": {"accuracy": 0.875, "positives": 0, "predicted": 3},
+        "compound": {"accuracy": 0.0, "positives": 24, "predicted": 0}
+      },
+      "v1": {
+        "negation": {"accuracy": 0.72, "positives": 1, "predicted": 15},
+        "condition": {"accuracy": 1.0, "positives": 0, "predicted": 0},
+        "reference": {"accuracy": 0.96, "positives": 0, "predicted": 2},
+        "compound": {"accuracy": 0.44, "positives": 34, "predicted": 6}
+      }
+    }
+  },
+  "parser_port": {
+    "code": "frontend/src/lib/world-engine/local/micro/action-parse.ts",
+    "call_site": "frontend/src/lib/world-engine/local/semantics/actions/index.ts (createActionHandlers, options.actionParser)",
+    "model_file": null,
+    "product_adapter": null,
+    "fallback": "buildActionStructure (program control)"
+  },
+  "s52_subtask_judge": {
+    "model": "frontend/public/micro/subtask-validity-int8.onnx",
+    "bytes": 10619768,
+    "train_rows": 92,
+    "test_rows": 28,
+    "heldout_acc_mean": 0.976,
+    "heldout_acc_sd": 0.017,
+    "int8_heldout_acc": 0.964,
+    "onnx_parity_rows": "28/28",
+    "wired_query": "?subtaskJudge=minirbt",
+    "note": "separate capability: validates subtask proposals; does not parse actions"
+  }
+}
