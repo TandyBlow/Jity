@@ -56,13 +56,12 @@ describe('program movement on the real world (S10 pre-flight)', () => {
     expect(info?.text).toContain('跨溪小桥');
   });
 
-  it('turns a real map info fact into a related program subgoal', async () => {
+  it('does not restate the map read as a program subgoal', async () => {
     const out = await createProgramSubtasks({
       state, ownerIds: ['lu'],
       facts: [{ id: 'f1', memberId: 'lu', text: '路明非翻看赛区路线图（达到目的）；信息=map:图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路。' }],
     });
-    expect(out?.subtasks.length).toBeGreaterThan(0);
-    expect(out?.subtasks[0]?.parentTaskId).toBe('task_lu_route');
+    expect(out?.subtasks).toEqual([]);
   });
 
   it('resolves the present NPC named in the extra ask-for-help input', () => {

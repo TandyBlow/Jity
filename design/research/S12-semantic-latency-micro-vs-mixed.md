@@ -33,9 +33,9 @@
 **权重与内存（桌面）**
 
 - 0.6B 语义 GGUF：`Qwen3-0.6B-Q4_K_M.gguf` 378.3 MB；micro-only 不请求它。
-- micro-only 实际使用的微型头（按端口推断）：`behavior-head`、`judge-heads`、`pair-scorer`、`task-heads`、`continuation-heads`，每个约 10.06 MB，合计约 50.3 MB；验收驱动已改为记录 `/micro/*.onnx` 请求，重跑后可给出确切清单。
-- 加载时间：ready 13.0 s（含 1.7B 首次加载）；刷新恢复 36.3 s（1.7B 重载）。
-- JS 堆：20 回合 124–236 MB，最高 236 MB（g8-t4），中途回落到 124–135 MB，未见单调增长；GPU/VRAM 未记录。
+- micro-only 实际加载的微型头（最终二十输入证据的 `network.microAssets`）：`task-heads`、`task-match`、`task-condition`、`movement-head`、`judge-heads`、`behavior-head`、`continuation-heads`、`pair-scorer`，每个约 10.03–10.07 MB，合计约 84 MB。
+- 加载时间：最终复跑 ready 49.6 s（冷启动含 1.7B）；刷新恢复 42.2 s（1.7B 重载）。早先 pj 轮 ready 13.0 s / 恢复 36.3 s（磁盘缓存已热）。
+- JS 堆：二十回合 124–236 MB，最高 236 MB（g8-t4），中途回落到 124–135 MB，未见单调增长；最终复跑 ready 时 171 MB。GPU/VRAM 未记录。
 
 **下一步**
 

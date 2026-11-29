@@ -33,6 +33,8 @@ node scripts/product-acceptance/accept-world-local.mjs \
 | 冻结八场景 | 8/8 COMPLETED、0 failures、16.5–37.8 s；仅 1.7B 请求，0.6B 0 次；位置与混合臂 0 差异；任务仅少严格标准下误判的 `lu_kit` | `smoke-micro-only-frozen8-20261129.json` |
 | 冻结二十输入（模型裁决） | 20/20、0 failures、18.6–43.3 s；刷新恢复 20→20、pageSaysRestored=true；仅 1.7B 请求；终态位置相同（第 18–19 回合跳过 1 条合法移动）；混合臂多出的 3 条 NPC 任务经复核为误判 | `smoke-micro-only-turns20-20261129.json` |
 | 冻结二十输入（程序裁决，默认） | 20/20、0 failures、17.9–33.2 s；刷新恢复 20→20；任务终态与模型臂 0 差异；goal-verifier ONNX 0 次 | `smoke-micro-only-pj-turns20-20261129.json` |
+| 最终二十输入（S10/S11 修复后） | 20/20、0 failures；位置与混合臂**全 20 回合 0 差异**；targets 非空 45（前 25）；`semanticBlock.requests=[]`；8 个微型头 | `smoke-micro-only-final-turns20-20261129.json` |
+| 额外六场景（S13） | 6/6、0 failures；x03 保留目标 nono；x04 不移动、x05 进 shed；产生 2 条复述型子任务（信息模板已移除） | `smoke-micro-only-final-extra6-20261129.json` |
 | 离线两回合 | 运行中，见 `smoke-micro-only-offline-20261129.json` | — |
 
 ## 端口与代码
@@ -49,8 +51,10 @@ node scripts/product-acceptance/accept-world-local.mjs \
 1. 任务裁决：micro-only 默认程序条件裁决（S08），冻结八场景任务集合与 10M 行为克隆臂完全一致；10M 模型只保留为 `taskStage=goal` 对照。严格多事实金标模型未训练。
 2. NPC 行动全部来自模板闭集；targets 弃权空目标；position 已有程序移动解析（S10），但「接近/方向」只能按离散地点粗判；appearance/personality/sanity 仍保守无变化。
 3. 台账随 head 保存；历史只读不回滚；若将来从历史分叉需要重建台账。
-4. 移动端未测；叙事仍 1.7B（S06 范围）；S10 的最终二十输入证据待重跑（系统按低内存终止了那次运行）。
+4. 移动端未测；叙事仍 1.7B（S06 范围）。
 5. 结构化事件适配器未接入任务/叙事，只读测试通过。
+6. 子任务：信息模板因复述读取动作已移除（S04 §8）；现有程序模板只在环境部分完成/部分移动时触发；有游戏价值的子任务生成待 S14 能力研究。
+7. 研究方向已转：micro-only 工程验证完成，后续以 NPC 行动生成、开放语义解析、世界状态与长期角色发展为主（S14）。
 
 ## 关键文档
 

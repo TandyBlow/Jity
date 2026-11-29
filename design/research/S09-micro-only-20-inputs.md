@@ -32,7 +32,7 @@
 
 证据 `smoke-micro-only-pj-turns20-20261129.json`：20/20 COMPLETED、0 failures；等待 17.9–33.2 s（全部 <60 s）；刷新恢复 20→20（`pageSaysRestored=true`，36.7 s）；模型请求只有 1.7B；任务终态与上面的模型臂完全一致（4 条 achieved，0 差异），goal-verifier ONNX 0 次。
 
-S10 已补「往/朝/向 + 地点 + 走」的程序移动解析（方向从句除外）；浏览器验证跑到第 7 回合、0 problems（第 1 回合移动生效）后被系统按低内存终止，最终二十输入证据待重跑。
+S10/S11 修复后已复跑（`smoke-micro-only-final-turns20-20261129.json`）：20/20、0 failures、位置与混合臂全 20 回合 0 差异、targets 非空 45 次、刷新恢复 20→20；`semanticBlock.requests=[]`、0.6B 0 次。详见 S08。
 
 ## 离线（2 回合）
 

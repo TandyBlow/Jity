@@ -73,5 +73,17 @@
 - 6.3 rule-named scene targets are kept when the scorer abstains (S11); pronoun/absent-name ranking still open.
 - 8.3 per-port abstain counts exist in `semanticCalls.issues`; no separate summary report.
 - 9.1 driver now records `semanticBlock` and fails when a 0.6B GGUF is requested or `__worldArm.semanticEngine !== 'absent'`; synthetic-request injection test still pending.
-- 9.2 frozen-8 and 20-input micro-only runs done; R-matrix 48/48/14/14/3/3 not re-verified in this branch.
-- 9.3 refresh restore and offline done; server-blocked and two-device fork not run.
+- 9.2 frozen-8 and 20-input micro-only runs done; final 20-input rerun after S10/S11 has 0 position diffs vs the hybrid arm; R-matrix 48/48/14/14/3/3 not re-verified in this branch.
+- 9.3 refresh restore and offline done; extra-6 free-interaction fixture run done (S13); server-blocked and two-device fork not run.
+- 3.x the info-derived "查看X上的内容" subtask restated the read the player had just performed (S13 run, task_21/task_42); template removed. Capability-based subtask generation moves to the capability phase.
+
+## Capability phase (2026-11-29 onward, S14)
+
+The micro-only engineering goal is verified (no 0.6B request, 8 heads, 20/20 + 6/6, 0 position diffs). Research focus moves from removing the 0.6B to making the game better with task-specific models. Completion rate and latency are constraints, not success metrics.
+
+- [ ] C1 NPC action generation: structured action candidates (verb/object/target/purpose) + legality check + scorer; baselines = current template set and 0.6B replay; metric = distinct actions per NPC, illegal rate, human value. Verify: offline replay on the 20-input states.
+- [ ] C2 Open semantic parsing: schema v0 (intent, intent change, cause, action, object, interactor, request, negation, condition, sequence, location change); dataset from real inputs + hard cases; shared encoder / multi-task heads vs program rules and 0.6B replay. Verify: field F1 and abstain report on a grouped held-out split.
+- [ ] C3 Settlement and world updates: positive/hard-negative sets for results, appearance, personality, sanity; restore legal changes with evidence; abstain = keep. Verify: legal-change recall and false-change rate, reported separately from turn completion.
+- [ ] C4 Tasks and long-horizon reasoning: multi-fact completion (platform P05), prerequisites, negation, counts, evidence expiry, restore; subtask value rating and redundancy check. Verify: strict P/R and skipped-legal rate; no redundant restatement tasks.
+- [ ] C5 Structured events: relations and provenance; consume internally for tasks/state before any narration interface. Verify: field coverage and provenance on real turns; WorldState unchanged.
+- [ ] C6 Models and experiments: shared encoder vs independent heads, 1e5–1e7 params, PyTorch/ONNX/browser parity, new-world/unseen-interaction tests. Verify: cost table and grouped splits; frozen fixtures excluded.

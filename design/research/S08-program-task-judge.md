@@ -38,6 +38,17 @@
 - 决策：micro-only 默认使用程序裁决（页面在 `semanticArm=micro-only` 时自动启用 `programJudge`）；10M 行为克隆模型在 micro-only 中不再加载，只保留为 `taskStage=goal` 对照臂。
 - 记录修正（2026-11-29）：`__worldArm.taskJudge` 之前只看 URL 参数，micro-only 实际用程序裁决却写成 `model`；已改为 `taskJudgeProgram || microOnly ? 'program' : 'model'`。此前证据的行为（无 goal ONNX 请求、source=program）不受影响，只是 arm 标签错误。
 
+## 最终复跑（2026-11-29，S10/S11 修复后）
+
+证据 `smoke-micro-only-final-turns20-20261129.json`：
+
+- 20/20 COMPLETED、0 failures；`semanticBlock={engine:'absent', requests:[]}`；gguf 请求只有 1.7B（初始+刷新各一次）；
+- 微型资产 8 个：task-heads、task-match、task-condition、movement、judge-heads、behavior-head、continuation-heads、pair-scorer；
+- 刷新恢复 20→20、`pageSaysRestored=true`（42.2 s）；ready 49.6 s（冷启动含 1.7B）；
+- 任务终态 4 条（世界文件初始已 achieved），0 新增；
+- **位置与混合臂全 20 回合 0 差异**：g8-t2/t3 `lu=shed`，g8-t4 回 `west_arcade`——S10 的程序移动在真实页面生效；
+- targets 非空 45 次（S11 规则保留前为 25），fallback 空目标 6 次（前为 27）。
+
 ## 二十输入结果（2026-11-29）
 
 证据 `smoke-micro-only-pj-turns20-20261129.json`（`?semanticArm=micro-only`，程序裁决默认）：
