@@ -1,0 +1,11 @@
+{
+ "path": "artifacts\\goal\\env-change\\rows-counterfactual.jsonl",
+ "rows": 120,
+ "ids": 120,
+ "bySplit": {
+  "test": 28,
+  "train": 92
+ },
+ "problems": [],
+ "problemCount": 0
+}

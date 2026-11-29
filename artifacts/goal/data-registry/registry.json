@@ -758,6 +758,17 @@
    "bytes": 56786,
    "sha256": "816119294561e1db9e6f0f01eb6c73def106de518246d4d582346bbbec3c6620",
    "note": "120 rows, 30 scenes x4 proposals; proposal-only probe 0.60 flags wording shortcut"
+  },
+  {
+   "name": "env-counterfactual-rows",
+   "path": "artifacts/goal/env-change/rows-counterfactual.jsonl",
+   "task": "semantic",
+   "world": "general-zh",
+   "split": "train 92 / test 28 (grouped by scene)",
+   "rows": 120,
+   "bytes": 61566,
+   "sha256": "f3d7608affb06d139b921fd99752a50dcda4f0416e42e092d3d94168d3a82547",
+   "note": "120 rows, 30 scenes; proposal/event each appear twice; proposal-only 0.429 removes shortcut"
   }
  ],
  "checks": [
@@ -976,6 +987,10 @@
   {
    "check": "T57 env-change rows / scenes / slices",
    "result": "120/30/4"
+  },
+  {
+   "check": "T57 counterfactual env rows / scenes / full",
+   "result": "120/30/59"
   }
  ]
 }

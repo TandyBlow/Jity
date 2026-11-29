@@ -150,6 +150,8 @@ ENTRIES = [
      'train 60 / test 60 (grouped by character)', '120 rows, 5 slices x24; update yes48/no72; blind update 30/30'),
     ('env-change-rows', 'artifacts/goal/env-change/rows.jsonl', 'semantic', 'general-zh',
      'train 80 / test 40 (grouped by scene)', '120 rows, 30 scenes x4 proposals; proposal-only probe 0.60 flags wording shortcut'),
+    ('env-counterfactual-rows', 'artifacts/goal/env-change/rows-counterfactual.jsonl', 'semantic', 'general-zh',
+     'train 92 / test 28 (grouped by scene)', '120 rows, 30 scenes; proposal/event each appear twice; proposal-only 0.429 removes shortcut'),
 ]
 
 
@@ -317,6 +319,8 @@ def main():
                                            encoding='utf8') if l.strip()]
     ev_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/env-change/rows.jsonl',
                                            encoding='utf8') if l.strip()]
+    ev2_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/env-change/rows-counterfactual.jsonl',
+                                            encoding='utf8') if l.strip()]
     n_eval = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/eval-samples.jsonl',
                                           encoding='utf8') if l.strip()]
     n_checked = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/teacher-checked.jsonl',
@@ -432,6 +436,9 @@ def main():
         {'check': 'T57 env-change rows / scenes / slices',
          'result': f'{len(ev_rows)}/{len({r["scene"] for r in ev_rows})}/'
                    f'{len({r["slice"] for r in ev_rows})}'},
+        {'check': 'T57 counterfactual env rows / scenes / full',
+         'result': f'{len(ev2_rows)}/{len({r["scene"] for r in ev2_rows})}/'
+                   f'{sum(1 for r in ev2_rows if r["judgment"]["expected"] == "full")}'},
     ]
     out = {'datasets': entries, 'checks': checks}
     (HERE / 'registry.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')

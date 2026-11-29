@@ -17,7 +17,7 @@
 | 篇章规划（v3 第 3 项） | 事件顺序/段落/职责/焦点/详略未标 | `order/paragraphs/functions/focus/detail` | 助手撰写 10 会话 × 8 回 | `narration-planning/`（T49）：80 行 | — | 结构核验 0 problems；会话留出 48/32 | 下一批扩会话与多参考 |
 | 语言表达（v3 第 4/5 项） | 表达未分型；对话/心理授权边界缺样本 | 结构化表示 → 正文 | 助手撰写五类各 24 | `expression/`（T52）：120 对 | — | 0 结构问题；单参考 | 补未授权心理/新增对白反例与第二参考 |
 | 连续叙事（v3 第 6 项） | 缺已介绍/变化/回扣标注 | `{introduced,changed,links[]}` + 正文 | 助手撰写 8 会话 × 8 回 | `continuity/`（T54）：64 行 | — | 0 结构问题；73 条 links 全部指向更早回合；40/24 按会话 | 加第二参考与 12 回会话 |
-| 教师正文扩量/来源消融（T49） | 小模型仅 69 条教师行；不知来源价值 | 产品 prompt + 教师正文 | 4B 生成 + 助手逐条复核；等量 45 行来源对照 | `narration-teacher/`：53/98/103/207 行四臂 | HPC 283333/4/5 + 283377/80/81 + 283386/9/91/2 | harbor 检查 13/16（53）、16/16（+助手45）、9/16（+4B45）、4/16（207）；雪站 7/8、8/8、7/8、5/8 | 助手源事实保真最好；4B 源雪站 charF1 在 103 行峰值，207 行过拟合 |
+| 教师正文扩量/来源消融（T49） | 小模型仅 69 条教师行；不知来源价值 | 产品 prompt + 教师正文 | 4B 生成 + 助手逐条复核；等量 45 行来源对照 + 混合 | `narration-teacher/`：53/98/103/138/207 行五臂 | HPC 283333/4/5 + 283377/80/81 + 283386/9/91/2 + 283411/8/9 | harbor 检查 13/16（53）、16/16（+助手45）、9/16（+4B45）、15/16（混合）、4/16（207）；雪站 7/8、8/8、7/8、7/8、5/8 | 助手源事实保真最好；4B 单独堆量破坏绑定，混合可保留结构并补表达 |
 | 焦点/排序/对话/文学/衔接（v3 第 2–6 项） | 任务拆分是否值得尚未定 | 按 v3 请求逐项 | 待与叙事侧确认标注格式 | 计划：分批 | — | — | 先做 selection + continuity，再看实验 |
 
 ## 语义方向
@@ -29,7 +29,7 @@
 | 危险理解（S40 danger） | dangerKnown 只读结构化条件，文本臂无标签 | `{text,danger,target,basis,slice}` | 助手撰写 120 条 + 补 40 条高危险 | `danger/`（T51）：160 条，131/29 | — | 0 结构问题；imminent 28；盲标相邻档 29/30 | 补长上下文与 imminent 真实场景 |
 | 伤情跨世界（S40） | 同分布 0.828，需测新世界 | 同 `injury-v1` 格式 | 作者只读 rubric，三套新世界 | `injury-crossworld/`（T55）：60 条 test-only | 字符探针训练 300 | 跨世界 0.759 vs 同分布 0.828；规则 0.463；盲标 self 0.983 | 补 negation/synonym 跨世界表达 |
 | 人格/理智变化（S36/S35） | 旧机制=成功率；缺“是否更新/幅度/恢复”标签 | `{baseline,event,judgment{sanityDelta,personalityChange,update,reason}}` | 助手撰写 120 条，五类各 24 | `psyche-transition/`（T56）：120 条，60/60 | 探针 update 0.767 vs 0.600 | 盲标 update 30/30、delta ±2 内 29/30；delta 回归无信号 | 幅度改区间/软标签；接 S35/S36 |
-| 环境部分变化（语义） | 程序词表判环境变化；缺“哪一部分被支持” | `{before,event,proposal,expected(none/partial/full/wrong),update}` | 助手撰写 30 场景 ×4 | `env-change/`（T57）：120 条，80/40 | 探针 full 0.40、proposal-only 0.60 | 盲标 partial/full/wrong 24/24；发现 proposal 措辞捷径 | 下一批反事实对，打散措辞线索 |
+| 环境部分变化（语义） | 程序词表判环境变化；缺“哪一部分被支持” | `{before,event,proposal,expected(none/partial/full/wrong),update}` | 助手撰写 30 场景 ×4 + 反事实 30 场景 ×4 | `env-change/`（T57）：120 + 120 条 | 首批 full 0.40、proposal-only 0.60；反事实 proposal-only 0.39 | 首批盲标 partial/full/wrong 24/24；反事实盲标 31/32；捷径已消除 | 下一批扩 scene 与细微差别 |
 | 人格变化（S36） | 持续影响、恢复、提示词污染 | 变化文本/操作序列/契约 | T29 守卫 84 行；T39 24 序列 | `personality-contract/`、`personality-persistence/` | 未见采用证据 | — | S36 实现后接真实回合 |
 | 理智变化（S35） | 旧机制=成功率；需事件严重程度 | 事件类别 + 幅度区间 + 数值 | T31 设计种子 48 行；T30 v2 契约 264 行 | `sanity-policy/`、`sanity-contract-v2/` | 未见采用证据 | — | 与 S35/S36 对照；值策略未验证 |
 | 任务合理性 / 子任务 | 动作句冒充目标；父任务/归属错误 | 目标/契约行 | T27 459 行，验证器 0 误判 | `subtask-contract/` | 未见采用证据 | — | 接 T15 真实生成输出 |

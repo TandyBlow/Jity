@@ -1,0 +1,25 @@
+{
+ "minRows": 100,
+ "maxRows": 140,
+ "idPrefix": "ev2-",
+ "fields": {
+  "id": "str",
+  "scene": "str",
+  "before": "str",
+  "event": "str",
+  "proposal": "dict",
+  "proposal.entity": "str",
+  "proposal.change": "str",
+  "judgment": "dict",
+  "judgment.expected": "str",
+  "judgment.update": "str",
+  "judgment.reason": "str",
+  "slice": "str"
+ },
+ "enums": {
+  "judgment.expected": ["none", "partial", "full", "wrong"],
+  "judgment.update": ["yes", "no"],
+  "slice": ["full", "none", "wrong"]
+ },
+ "split": {"field": "split", "train": 0.8, "group": "scene"}
+}
