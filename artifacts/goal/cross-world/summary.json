@@ -1,0 +1,303 @@
+{
+ "world": {
+  "id": "mistport-research",
+  "characters": 5,
+  "locations": 6,
+  "items": 6,
+  "points": 8
+ },
+ "goldCheck": {
+  "refs": 13,
+  "problems": 0,
+  "byRef": [
+   {
+    "id": "w2-p01-arrive",
+    "ref": "A",
+    "clauses": 6,
+    "omitted": 1,
+    "problems": []
+   },
+   {
+    "id": "w2-p02-ask",
+    "ref": "A",
+    "clauses": 6,
+    "omitted": 0,
+    "problems": []
+   },
+   {
+    "id": "w2-p03-take",
+    "ref": "A",
+    "clauses": 4,
+    "omitted": 0,
+    "problems": []
+   },
+   {
+    "id": "w2-p03-take",
+    "ref": "B",
+    "clauses": 3,
+    "omitted": 2,
+    "problems": []
+   },
+   {
+    "id": "w2-p04-coil",
+    "ref": "A",
+    "clauses": 3,
+    "omitted": 1,
+    "problems": []
+   },
+   {
+    "id": "w2-p05-rope",
+    "ref": "A",
+    "clauses": 4,
+    "omitted": 0,
+    "problems": []
+   },
+   {
+    "id": "w2-p06-net",
+    "ref": "A",
+    "clauses": 4,
+    "omitted": 1,
+    "problems": []
+   },
+   {
+    "id": "w2-p06-net",
+    "ref": "B",
+    "clauses": 3,
+    "omitted": 2,
+    "problems": []
+   },
+   {
+    "id": "w2-p07-tide",
+    "ref": "A",
+    "clauses": 6,
+    "omitted": 1,
+    "problems": []
+   },
+   {
+    "id": "w2-p08-deliver",
+    "ref": "A",
+    "clauses": 4,
+    "omitted": 0,
+    "problems": []
+   },
+   {
+    "id": "w2-p08-deliver",
+    "ref": "B",
+    "clauses": 4,
+    "omitted": 1,
+    "problems": []
+   },
+   {
+    "id": "w2-p01-arrive",
+    "ref": "B",
+    "clauses": 5,
+    "omitted": 1,
+    "problems": []
+   },
+   {
+    "id": "w2-p05-rope",
+    "ref": "B",
+    "clauses": 3,
+    "omitted": 0,
+    "problems": []
+   }
+  ]
+ },
+ "surfaceW2": {
+  "clauses": 37,
+  "arms": {
+   "src": {
+    "charSim": 0.844,
+    "median": 0.909,
+    "lenRatio": 1.01,
+    "exact": 4
+   },
+   "proj": {
+    "charSim": 0.845,
+    "median": 0.906,
+    "lenRatio": 0.99,
+    "exact": 4
+   },
+   "lex": {
+    "charSim": 0.745,
+    "median": 0.787,
+    "lenRatio": 1.02,
+    "exact": 0
+   }
+  },
+  "projectionSubset": {
+   "clauses": 4,
+   "src": 0.784,
+   "proj": 0.79
+  }
+ },
+ "surfaceW1": {
+  "clauses": 152,
+  "arms": {
+   "src": {
+    "charSim": 0.812,
+    "median": 0.833,
+    "lenRatio": 1.1,
+    "exact": 7
+   },
+   "proj": {
+    "charSim": 0.852,
+    "median": 0.857,
+    "lenRatio": 1.05,
+    "exact": 14
+   },
+   "lex": {
+    "charSim": 0.729,
+    "median": 0.759,
+    "lenRatio": 0.85,
+    "exact": 1
+   }
+  }
+ },
+ "lexicon": {
+  "delSpans": 56,
+  "insSpans": 58
+ },
+ "grouping": {
+  "w1": {
+   "pairs": 247,
+   "joinRate": 0.478,
+   "lopo": {
+    "acc": 0.964,
+    "f1": 0.963,
+    "pairs": 247,
+    "joinPred": 123
+   },
+   "byKind": {
+    "action->result": "5/5",
+    "fact->fact": "92/199",
+    "result->fact": "0/13",
+    "result->result": "21/30"
+   }
+  },
+  "w2": {
+   "pairs": 47,
+   "joinRate": 0.255,
+   "byKind": {
+    "action->result": "3/3",
+    "fact->fact": "7/33",
+    "result->fact": "1/8",
+    "result->result": "1/3"
+   },
+   "alwaysJoin": {
+    "acc": 0.255,
+    "f1": 0.407
+   },
+   "deployed": {
+    "acc": 0.574,
+    "f1": 0.412,
+    "auc": 0.557,
+    "joinPred": 22,
+    "joinP": 0.318,
+    "joinR": 0.583,
+    "topK": {
+     "acc": 0.66,
+     "f1": 0.333
+    }
+   },
+   "entityAware": {
+    "acc": 0.638,
+    "f1": 0.452,
+    "auc": 0.557,
+    "joinPred": 19,
+    "joinP": 0.368,
+    "joinR": 0.583,
+    "topK": {
+     "acc": 0.66,
+     "f1": 0.333
+    }
+   },
+   "structOnly": {
+    "acc": 0.66,
+    "f1": 0.429,
+    "auc": 0.65,
+    "joinPred": 16,
+    "joinP": 0.375,
+    "joinR": 0.5,
+    "topK": {
+     "acc": 0.702,
+     "f1": 0.417
+    }
+   },
+   "insample": {
+    "acc": 1.0,
+    "f1": 1.0
+   },
+   "lopo": {
+    "acc": 0.745,
+    "f1": 0.0,
+    "pairs": 47,
+    "joinPred": 0
+   }
+  }
+ },
+ "multiRef": [
+  {
+   "id": "w2-p01-arrive",
+   "clausesA": 6,
+   "clausesB": 5,
+   "verbatimA": 0.859,
+   "verbatimB": 0.848,
+   "projectedA": 0.859,
+   "projectedB": 0.848,
+   "commonPairs": 7,
+   "labelAgree": "5/7"
+  },
+  {
+   "id": "w2-p03-take",
+   "clausesA": 4,
+   "clausesB": 3,
+   "verbatimA": 0.831,
+   "verbatimB": 0.808,
+   "projectedA": 0.842,
+   "projectedB": 0.841,
+   "commonPairs": 3,
+   "labelAgree": "2/3"
+  },
+  {
+   "id": "w2-p05-rope",
+   "clausesA": 4,
+   "clausesB": 3,
+   "verbatimA": 0.892,
+   "verbatimB": 0.812,
+   "projectedA": 0.892,
+   "projectedB": 0.812,
+   "commonPairs": 5,
+   "labelAgree": "3/5"
+  },
+  {
+   "id": "w2-p06-net",
+   "clausesA": 4,
+   "clausesB": 3,
+   "verbatimA": 0.718,
+   "verbatimB": 0.805,
+   "projectedA": 0.718,
+   "projectedB": 0.805,
+   "commonPairs": 5,
+   "labelAgree": "4/5"
+  },
+  {
+   "id": "w2-p08-deliver",
+   "clausesA": 4,
+   "clausesB": 4,
+   "verbatimA": 0.912,
+   "verbatimB": 0.941,
+   "projectedA": 0.905,
+   "projectedB": 0.934,
+   "commonPairs": 6,
+   "labelAgree": "5/6"
+  }
+ ],
+ "multiRefSummary": {
+  "points": 5,
+  "commonPairs": 26,
+  "labelAgreement": 0.731,
+  "meanAbsVerbatimDelta": 0.046,
+  "maxAbsVerbatimDelta": 0.087
+ }
+}

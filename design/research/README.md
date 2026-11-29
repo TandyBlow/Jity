@@ -130,4 +130,5 @@ Artifacts     evidence files, manifests, commits
 | N49 | POV filter and bookkeeping removal: sc01 prose 594→317 chars, off-screen results dropped | done |
 | N50 | Planning gap: 61% of gold clauses merge 2-3 program sentences, order never changes, surface edit 16.7% | done |
 | N51 | Edit-op lexicon loses to verbatim copy (0.726/0.669 vs 0.812); the editor needs a contextual model | done |
+| N52 | Cross-world transfer: grouping AUC 0.56-0.65, projection covers 4/37 clauses, two references disagree on 27% of merges | done |
 | status 2026-11-29 | Goal completion checklist with evidence and open items | done |

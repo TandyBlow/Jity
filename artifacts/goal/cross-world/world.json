@@ -1,0 +1,43 @@
+{
+  "id": "mistport-research",
+  "note": "Research-only light world for cross-world evaluation. Hand-authored 2026-11-29; not a product world and not loaded by /world-local.",
+  "protagonistId": "shenyan",
+  "characters": {
+    "shenyan": {"name": "沈砚", "role": "外来测绘学徒，受雇校准灯塔灯位"},
+    "aria": {"name": "阿莉亚", "role": "灯塔守塔人，寡言，按潮时办事"},
+    "borin": {"name": "博林", "role": "仓库管事，与阿莉亚因旧账不合"},
+    "cass": {"name": "卡斯", "role": "码头帮工，温婆婆的孙子"},
+    "wen": {"name": "温婆婆", "role": "渔网修补匠，卡斯的祖母"}
+  },
+  "locations": {
+    "pier": {"name": "北码头", "parent": null},
+    "warehouse": {"name": "仓库", "parent": "pier"},
+    "jetty": {"name": "栈桥", "parent": "pier"},
+    "lighthouse": {"name": "灯塔", "parent": null},
+    "hut": {"name": "守塔人小屋", "parent": "lighthouse"},
+    "reef": {"name": "礁石滩", "parent": "lighthouse"}
+  },
+  "items": {
+    "chart": {"name": "海图", "initial": {"containerId": "cabinet"}},
+    "lantern": {"name": "风灯", "initial": {"containerId": "cabinet"}},
+    "rope": {"name": "缆绳", "initial": {"containerId": "jetty"}},
+    "oilcan": {"name": "油壶", "initial": {"containerId": "hut"}},
+    "net": {"name": "渔网", "initial": {"containerId": "reef"}},
+    "brasskey": {"name": "铜钥匙", "initial": {"containerId": "borin"}}
+  },
+  "containers": {
+    "cabinet": {"name": "木柜", "location": "warehouse", "note": "三层，海图与风灯在第二层"},
+    "toolbox": {"name": "工具箱", "location": "jetty", "note": "旧木槌与两截短绳"}
+  },
+  "tasks": [
+    {"id": "t-chart", "name": "把海图送到灯塔顶层", "form": "delivery"},
+    {"id": "t-rope", "name": "重新编接栈桥松脱的缆绳", "form": "repair"},
+    {"id": "t-net", "name": "把渔网从礁石间收回", "form": "retrieval"}
+  ],
+  "interactionNotes": [
+    "vertical space: lighthouse stairs above the reef, tide cuts the reef path",
+    "nested containers: cabinet in the warehouse, toolbox on the jetty",
+    "task forms: delivery, repair, retrieval; one NPC task (rope) runs without the player",
+    "relationships: employer (aria) vs warehouse keeper (borin) with an old dispute; family (cass/wen)"
+  ]
+}
