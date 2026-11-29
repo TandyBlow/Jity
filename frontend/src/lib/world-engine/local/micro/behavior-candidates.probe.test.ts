@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest';
 import type { WorldState } from '../../types';
 import { behaviorCandidates } from '../semantics/actions/candidates';
 import { buildScene } from '../semantics/actions';
-import { structuredActionCandidates } from './action-space';
+import { structuredActionCandidates, type StructuredAction } from './action-space';
+import { rankStructuredActions } from './action-policy';
 
 const evidence = resolve('../results/product/evidence/smoke-micro-only-final-turns20-20261129.json');
 
@@ -21,11 +22,15 @@ describe.skipIf(!existsSync(evidence))('NPC action candidate space (W1 probe)', 
     const data = JSON.parse(readFileSync(evidence, 'utf8')) as { turns?: TurnRow[] };
     const candidates = new Map<string, Set<string>>();
     const structured = new Map<string, Set<string>>();
+    const chosen = new Map<string, Set<string>>();
     const observed = new Map<string, Set<string>>();
     const recentByActor = new Map<string, string[]>();
+    const recentRows = new Map<string, StructuredAction[]>();
     for (const turn of data.turns ?? []) {
       const state = turn.snapshotAfterTurn?.transport?.state;
       if (!state) continue;
+      const nameOf = (id: string): string => state.initial.characters[id]?.name
+        ?? state.initial.items[id]?.name ?? state.initial.locations[id]?.name ?? id;
       for (const actorId of Object.keys(state.characters)) {
         const scene = buildScene(state, actorId);
         for (const row of behaviorCandidates(scene, state)) {
@@ -33,24 +38,35 @@ describe.skipIf(!existsSync(evidence))('NPC action candidate space (W1 probe)', 
           candidates.get(actorId)!.add(row.text);
         }
         const recent = (recentByActor.get(actorId) ?? []).slice(-3);
-        for (const row of structuredActionCandidates(scene, state, recent)) {
+        const rows = structuredActionCandidates(scene, state, recent);
+        for (const row of rows) {
           if (!structured.has(actorId)) structured.set(actorId, new Set());
           structured.get(actorId)!.add(row.text);
+        }
+        const ranked = rankStructuredActions(rows, recentRows.get(actorId) ?? [], nameOf);
+        const top = ranked[0]?.row;
+        if (top) {
+          if (!chosen.has(actorId)) chosen.set(actorId, new Set());
+          chosen.get(actorId)!.add(top.text);
+          const history = recentRows.get(actorId) ?? [];
+          history.push(top);
+          recentRows.set(actorId, history.slice(-3));
+          const texts = recentByActor.get(actorId) ?? [];
+          texts.push(top.text);
+          recentByActor.set(actorId, texts);
         }
       }
       for (const call of turn.product?.semanticCalls ?? []) {
         if (call.task !== 'action' || !call.key || !call.value?.text) continue;
         if (!observed.has(call.key)) observed.set(call.key, new Set());
         observed.get(call.key)!.add(call.value.text);
-        const list = recentByActor.get(call.key) ?? [];
-        list.push(call.value.text);
-        recentByActor.set(call.key, list);
       }
     }
     const rows = [...candidates.keys()].sort().map((actorId) => ({
       actorId,
       candidates: candidates.get(actorId)!.size,
       structured: structured.get(actorId)?.size ?? 0,
+      chosen: chosen.get(actorId)?.size ?? 0,
       observed: observed.get(actorId)?.size ?? 0,
     }));
     console.log(`[w1] ${JSON.stringify(rows)}`);
