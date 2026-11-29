@@ -1,6 +1,6 @@
 {
- "minRows": 56,
- "maxRows": 80,
+ "minRows": 120,
+ "maxRows": 140,
  "idPrefix": "te-",
  "fields": {
   "id": "str",
@@ -21,8 +21,21 @@
   "collaboration": "str"
  },
  "enums": {
-  "result": ["achieved", "partial", "failed", "blocked"],
-  "conditions[].state": ["satisfied", "open", "failed"]
+  "result": [
+   "achieved",
+   "partial",
+   "failed",
+   "blocked"
+  ],
+  "conditions[].state": [
+   "satisfied",
+   "open",
+   "failed"
+  ]
  },
- "split": {"field": "split", "train": 0.75, "group": "session"}
+ "split": {
+  "field": "split",
+  "train": 0.6,
+  "group": "session"
+ }
 }

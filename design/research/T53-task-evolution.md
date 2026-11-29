@@ -44,3 +44,11 @@
 
 `artifacts/goal/task-evolution/{rows.jsonl}`；schema
 `artifacts/goal/pipeline/schemas/task-evolution.json`。T53。
+
+## 2026-11-30 扩到 16 会话 / 128 行
+
+- 新增 8 个会话（s9 山难救援、s10 桥梁抢修、s11 洪水撤离、s12 合同谈判、s13 火灾调查、
+  s14 辩论决赛、s15 沙漠远征、s16 节庆物流），各 8 回，共 64 行；与原 64 行合并为 128 行。
+- 结果分布：achieved 54、partial 39、failed 21、blocked 14；16 个会话按 0.6 哈希切分
+  96 train / 32 test（12/4 会话），schema 140 上限内 0 问题。
+- 盲评 16 行（每会话 2 行）：14 接受、2 拒绝；修复后重验，1 接受（resultAlt blocked）、1 拒绝（resultAlt partial）。两次盲评对这两行的 result 标签不一致，按噪声行删除；最终 126 行（94/32），这两行的 result 不作金标。

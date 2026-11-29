@@ -731,11 +731,11 @@
    "path": "artifacts/goal/task-evolution/rows.jsonl",
    "task": "semantic",
    "world": "general-zh",
-   "split": "train 56 / test 8 (grouped by session)",
-   "rows": 64,
-   "bytes": 36075,
-   "sha256": "f5143db693515cfc32ef22645342c84996b90e812a75dcff8bffc6be96414564",
-   "note": "64 turns / 8 sessions; >=4 tasks per session; achieved/partial/failed/blocked"
+   "split": "train 94 / test 32 (grouped by session)",
+   "rows": 126,
+   "bytes": 77898,
+   "sha256": "c2ee1fca95cec9bf526e37f6e6f8df303cf9a454b00abae1ba1a0c6ead8a4122",
+   "note": "126 turns / 16 sessions; 53 achieved/39 partial/21 failed/13 blocked"
   },
   {
    "name": "continuity-rows",
@@ -1062,7 +1062,7 @@
   },
   {
    "check": "T53 task evolution sessions/rows/results",
-   "result": "8/64/4"
+   "result": "16/126/4"
   },
   {
    "check": "T54 continuity sessions/rows/links",

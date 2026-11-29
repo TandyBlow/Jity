@@ -55,7 +55,8 @@ modified. Each item names the code, the evidence, and the acceptance check.
 - **Review**: `prose-defects/` T46 is a structural baseline only; N89 shows no real-OOD
   transfer. `prose-complex/` T50 has 120 natural pairs (60/60, five error types ×12).
 - **Semantic batches**: `open-action/` 120 inputs/194 actions; `npc-value/` 100 sets/400
-  candidates; `decision-grid/` 24 scenarios × 5 conditions; `task-evolution/` 64 turns;
+  candidates; `decision-grid/` 24 scenarios × 5 conditions; `task-evolution/` 126 turns /
+  16 sessions (expansion 2026-11-30, 94/32 split, 2 contested rows dropped);
   `danger/` 160 rows (28 imminent); `injury-v1/` 360 rows; `injury-crossworld/` 60
   test-only (probe 0.759 vs 0.828 same-world; rule 0.463); `psyche-transition/` 120 rows
   (blind update 30/30, delta ±2 29/30; update probe 0.767 vs 0.600, delta regression no

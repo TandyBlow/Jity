@@ -145,7 +145,7 @@ ENTRIES = [
     ('expression-pairs', 'artifacts/goal/expression/rows.jsonl', 'narration', 'general-zh',
      'train 88 / test 25', '113 representation-to-prose pairs after blind removal of 7 unsupported targets'),
     ('task-evolution-rows', 'artifacts/goal/task-evolution/rows.jsonl', 'semantic', 'general-zh',
-     'train 56 / test 8 (grouped by session)', '64 turns / 8 sessions; >=4 tasks per session; achieved/partial/failed/blocked'),
+     'train 94 / test 32 (grouped by session)', '126 turns / 16 sessions; 53 achieved/39 partial/21 failed/13 blocked'),
     ('continuity-rows', 'artifacts/goal/continuity/rows.jsonl', 'narration', 'general-zh',
      'train 40 / test 24 (grouped by session)', '64 turns / 8 sessions; introduced/changed and 73 cross-turn links'),
     ('injury-crossworld-rows', 'artifacts/goal/injury-crossworld/rows.jsonl', 'semantic', 'crossworld-3',

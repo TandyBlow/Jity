@@ -1,0 +1,38 @@
+{
+ "rows": 126,
+ "sessions": 16,
+ "expansionRows": 62,
+ "split": {
+  "train": 94,
+  "test": 32
+ },
+ "blind": {
+  "sample": 16,
+  "accept": 14,
+  "reject": [
+   "te-s12-t05",
+   "te-s13-t01"
+  ],
+  "resultSame": 16
+ },
+ "fixReverify": {
+  "sample": 2,
+  "accept": 1,
+  "alt": [
+   {
+    "id": "te-s12-t05",
+    "resultAlt": "blocked"
+   },
+   {
+    "id": "te-s13-t01",
+    "resultAlt": "partial"
+   }
+  ]
+ },
+ "dropped": [
+  "te-s12-t05",
+  "te-s13-t01"
+ ],
+ "dropReason": "two blind reviewers disagreed on the result label (blocked/partial vs authored), so the rows are not gold",
+ "method": "fresh assistant; result/condition/subtask/plan/collaboration; default reject when uncertain"
+}
