@@ -141,7 +141,12 @@ def run_family(family, cfg, train, test, device, length_control=False):
             loss = loss + F.cross_entropy(ilogit[xm], il[xm])
             opt.zero_grad(); loss.backward(); opt.step()
         net.eval()
-        ratio = statistics.mean(len(r['tgt']) / max(1, len(r['src'])) for r in train)
+        xs = [len(r['src']) for r in train]
+        ys = [len(r['tgt']) for r in train]
+        mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+        denom = sum((x - mx) ** 2 for x in xs)
+        slope = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / denom if denom else 0.0
+        intercept = my - slope * mx
         preds = []
         with torch.no_grad():
             for r in test:
@@ -152,10 +157,12 @@ def run_family(family, cfg, train, test, device, length_control=False):
                 m[0, :len(ids)] = True
                 dlogit, ilogit = net(x, m)
                 dprob = dlogit[0, :len(ids)].sigmoid()
-                ip = ilogit[0, :len(ids)].argmax(-1).tolist()
-                insertions = [ins_list[tok - 1] if tok else '' for tok in ip]
+                probs = ilogit[0, :len(ids)].softmax(-1)
+                conf, ip = probs.max(-1)
+                insertions = [ins_list[tok - 1] if tok and float(conf[k]) >= 0.5 else ''
+                              for k, tok in enumerate(ip.tolist())]
                 if length_control:
-                    target = max(1, round(len(r['src']) * ratio))
+                    target = max(1, round(intercept + slope * len(r['src'])))
                     ins_len = sum(len(text) for text in insertions)
                     lo, hi = 0.0, 1.0
                     for _ in range(24):

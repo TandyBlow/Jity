@@ -13,8 +13,8 @@ def main():
         for turn in session['turns']:
             parts = []
             if turn['action']:
-                parts.append('行动：' + turn['action'].rstrip('。'))
-            parts.append('新增：' + '；'.join(turn['new']).rstrip('。'))
+                parts.append(turn['action'].rstrip('。'))
+            parts.append('；'.join(turn['new']).rstrip('。'))
             rows.append({'point': turn['id'], 'session': session['session'],
                          'src': '。'.join(parts) + '。', 'tgt': turn['prose']})
     out = HERE / 'focus-pairs.jsonl'
