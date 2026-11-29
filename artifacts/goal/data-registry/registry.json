@@ -782,6 +782,17 @@
    "note": "30 real-base pairs: 6 per defect type; min similarity 0.862; blind side 30/30, type 28/30"
   },
   {
+   "name": "open-action-real-rows",
+   "path": "artifacts/goal/open-action-real/rows.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "train 38 / test 12 (grouped by source file)",
+   "rows": 50,
+   "bytes": 34078,
+   "sha256": "76c1346b7df921adeca457f0fc477fe4df7968282dbd35df3bfb1891f4f57e26",
+   "note": "50 real train-run inputs; 81 independent actions; program baseline 47 actions, 22/22 compound rows <=1 action; blind 20/20"
+  },
+  {
    "name": "env-change-rows",
    "path": "artifacts/goal/env-change/rows.jsonl",
    "task": "semantic",
@@ -1051,6 +1062,10 @@
   {
    "check": "T62 runtime defect pairs / types / test rows",
    "result": "30/5/13"
+  },
+  {
+   "check": "T63 real open actions / actions / compound / program actions",
+   "result": "50/81/22/47"
   }
  ]
 }

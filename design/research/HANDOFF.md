@@ -17,6 +17,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Subtasks | `artifacts/goal/subtask-corpus/subtask-corpus.jsonl` + `subtask-contract/` | 50 action-like goals as hard negatives; 459-row program-verified contract set (65 valid / 394 invalid) for owner/parent/copy/echo guards. |
 | Protagonist intent | `artifacts/goal/intent-preservation/rows.jsonl` | 80 program rows (8 intents × 5 personas × kept/replaced); verb+object validator; encodes the S33 failure. |
 | Open semantics | `artifacts/goal/open-semantics/rows.jsonl` | 60 program sentence/parse rows: negation, compound, condition, reference; marker/order validator. |
+| Real-input open actions (T63) | `artifacts/goal/open-action-real/` | 50 real train-run inputs (290 unique) parsed independently (81 actions, 22 compound); program baseline 47 actions, 22/22 compound rows ≤1 action, 9 destination gaps, 28 target gaps; blind 20/20. |
 | Personality | `personality-corpus/` + `personality-contract/` + `personality-persistence/` | T29 84 guard rows (11 valid); T39 24 persistence/replace/remove/recovery sequences with a state-machine validator. |
 | Sanity | `sanity-teacher/` + `sanity-recalc/` + `sanity-contract-v2/` + `sanity-policy/` + `sanity-real-s35/` + `sanity-runtime/` | S35 allows independent sanity. Real old recalcs 257 (T21); 24 real S35 transitions, +1/-2 only (T34); teacher 20/33 (T22); probe 6.17 vs 9.50 (T24); v2 contract 66/198 (T30); 48-row design-range policy seed (T31, not validated); T60 runtime projection 33 real recalc contexts, independent 1/33 update (-2, test-scenario), training view 0 positives — baseline/calibration only. T25 legacy. |
 
@@ -71,6 +72,10 @@ modified. Each item names the code, the evidence, and the acceptance check.
   real accepted runtime prose, 6 per type; similarity mean 0.944 / min 0.862; blind side
   30/30, type 28/30 (negation/unsettled boundary). Pairs hold style constant by
   construction, unlike T50's authored style match.
+- **Real open actions** (T63): `open-action-real/` — 50 real train-run inputs (290 unique)
+  parsed independently: 81 actions, 22 compound, blind 20/20. Program baseline: 47 actions,
+  3 rows without a protagonist parse, 11 `other`-only, 22/22 compound rows with ≤1 action,
+  9 destination gaps, 28 target gaps.
 - **Scale/source result** (4B source = clean run 283264; 283263 file damaged):
   53 rows harbor 0.891/13-16, snow 0.861/7-8; +assistant45
   0.859/16-16, 0.940/8-8; +4B45 0.829/9-16, 0.913/7-8; mixed 138 0.854/15-16, 0.925/7-8;

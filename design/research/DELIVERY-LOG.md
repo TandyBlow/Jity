@@ -37,6 +37,7 @@
 | 理智变化（S35） | 旧机制=成功率；需事件严重程度 | 事件类别 + 幅度区间 + 数值 | T31 设计种子 48 行；T30 v2 契约 264 行 | `sanity-policy/`、`sanity-contract-v2/` | 未见采用证据 | — | 与 S35/S36 对照；值策略未验证 |
 | 任务合理性 / 子任务 | 动作句冒充目标；父任务/归属错误 | 目标/契约行 | T27 459 行，验证器 0 误判 | `subtask-contract/` | 未见采用证据 | — | 接 T15 真实生成输出 |
 | 开放行动解析（语义） | 行动理解易退化为关键词/正则 | 自然输入 + 完整 actions[]（复合/条件/否定/指代/隐含目标/意图） | 助手撰写，span 子串与 flag 机器校验 | `open-action/`（T49）：120 行/194 行动 | — | 0 结构问题；cancel=0、continue=3 是缺口 | 下一批补改口/取消与嵌套 |
+| 真实输入开放行动（语义优先项） | 程序解析在真实短句上丢复合/目标/目的地；缺真实输入回归集 | `open-action` 同格式 + `sourceTurn/sourceFile` | 290 条真实 train-run 输入按哈希取 50（31 文件）；两名助手只读文本独立解析；程序解析只作对照 | `open-action-real/`（T63）：50 条 / 81 动作 | 待 S48/S50 使用 | 程序 47 动作 vs 独立 81；3 行无主角解析；11 行 other-only；**22/22 复合行程序 ≤1 动作**；9 行 destination 空；28 行 targetIds 空；盲评 20/20 | 用独立解析做回归/错误分析；下一批扩条件/指代并单列复合拆分指标 |
 | NPC 行动价值（语义） | 缺同状态下多候选评分 | 3–4 候选 × 合理性/可执行/收益/风险 + 选择依据 | 助手按 rubric 撰写 | `npc-value/`（T49）：100 组/400 候选 | S50 排序器 15/21 留出组胜过模板顺序；浏览器臂 `behaviorRank=lr` | 实时投影是短模板、训练是长自述，0.714 不外推；排序质量未证 | 补真实回合候选 + reasonable=1 负例 |
 | 角色自主决策（语义） | 同输入不同人格/理智/任务/知识/经历缺条件矩阵 | 24 场景 × 5 条件 = 120，accept/adjust/hesitate/refuse/delay | 助手撰写；同场景同 input | `decision-grid/`（T49）：120 行 | S48 43k char LR：25 留出 20/25（0.800）、macro 0.793；浏览器臂 `protagonistModel=lr` | 替换 regex 试验臂；实时投影 OOD（无经历、理智只有数字），运行臂不证质量 | 补真实回合条件标注 + ≥40 场景独立集 |
 | 任务演化（语义） | 跨回合达成/子任务/多条件/协作/失败改计划缺数据 | `{conditions[],result,newSubtasks[],planChange,collaboration}` | 助手撰写 8 会话 × 8 回 | `task-evolution/`（T53）：64 行 | — | 0 结构问题；achieved 28/partial 18/failed 11/blocked 7；盲标 24/24 | 扩到 30 会话；补多角色并行子任务 |
@@ -125,4 +126,5 @@
 - 语义侧 S48/S49/S50 已采用 decision-grid / psyche-transition / npc-value；其余
   `support-hardneg`、`intent-preservation`、`npc-actions` 尚未见引用。
 - 下一步优先级：叙事=运行时回合/跨回合/带名字正文；语义=T56 eventType 接 S49 severity
-  （运行时投影 33 条已交付，训练视图无正例）、真实回合条件标注、NPC 负例。
+  （运行时投影 33 条已交付，训练视图无正例）、真实输入开放行动 50 条（T63）、真实回合
+  条件标注、NPC 负例。

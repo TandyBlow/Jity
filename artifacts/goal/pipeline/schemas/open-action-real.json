@@ -1,0 +1,40 @@
+{
+ "minRows": 45,
+ "maxRows": 55,
+ "idPrefix": "oar-",
+ "fields": {
+  "id": "str",
+  "text": "str",
+  "actions": "list",
+  "actions[].actor": "str",
+  "actions[].verb": "str",
+  "actions[].target": "str",
+  "actions[].item": "str",
+  "actions[].location": "str",
+  "actions[].conditions": "list",
+  "actions[].negated": "bool",
+  "actions[].hypothetical": "bool",
+  "actions[].reference": "str",
+  "actions[].implicitGoal": "str",
+  "actions[].intent": "str",
+  "actions[].span": "str",
+  "compound": "bool",
+  "sourceTurn": "str",
+  "sourceFile": "str",
+  "source": "str"
+ },
+ "enums": {
+  "actions[].intent": [
+   "new",
+   "change",
+   "continue",
+   "cancel"
+  ]
+ },
+ "uniqueText": "text",
+ "split": {
+  "field": "split",
+  "train": 0.8,
+  "group": "sourceFile"
+ }
+}

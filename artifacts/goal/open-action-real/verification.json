@@ -1,0 +1,7 @@
+{
+ "sample": 20,
+ "accept": 20,
+ "reject": 0,
+ "rejectIds": [],
+ "method": "20 rows by sha256(id); fresh assistant; span/order, predicate coverage, flags, intent, compound"
+}

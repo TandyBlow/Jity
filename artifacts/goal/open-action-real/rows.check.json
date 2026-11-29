@@ -1,0 +1,15 @@
+{
+ "rows": 50,
+ "actions": 81,
+ "compound": 22,
+ "intents": {
+  "new": 81,
+  "change": 0,
+  "continue": 0,
+  "cancel": 0
+ },
+ "negated": 1,
+ "conditional": 1,
+ "problemCount": 0,
+ "problems": []
+}
