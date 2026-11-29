@@ -1,0 +1,293 @@
+{
+ "scores": [
+  {
+   "key": "n2-n2-t06-qin-route-sensory",
+   "A": {
+    "fact": 1,
+    "info": 2,
+    "permission": 1,
+    "natural": 3,
+    "literary": 2,
+    "coherence": 2
+   },
+   "B": {
+    "fact": 2,
+    "info": 2,
+    "permission": 3,
+    "natural": 2,
+    "literary": 1,
+    "coherence": 2
+   }
+  },
+  {
+   "key": "n2-n2-t04-listen-guns-restrained",
+   "A": {
+    "fact": 2,
+    "info": 3,
+    "permission": 2,
+    "natural": 2,
+    "literary": 2,
+    "coherence": 2
+   },
+   "B": {
+    "fact": 1,
+    "info": 2,
+    "permission": 2,
+    "natural": 4,
+    "literary": 3,
+    "coherence": 3
+   }
+  },
+  {
+   "key": "n2-n2-t08-hear-shout-restrained",
+   "A": {
+    "fact": 3,
+    "info": 2,
+    "permission": 3,
+    "natural": 3,
+    "literary": 2,
+    "coherence": 3
+   },
+   "B": {
+    "fact": 1,
+    "info": 2,
+    "permission": 1,
+    "natural": 2,
+    "literary": 2,
+    "coherence": 2
+   }
+  },
+  {
+   "key": "n2-n2-t07-white-line-restrained",
+   "A": {
+    "fact": 2,
+    "info": 2,
+    "permission": 2,
+    "natural": 1,
+    "literary": 1,
+    "coherence": 1
+   },
+   "B": {
+    "fact": 2,
+    "info": 2,
+    "permission": 2,
+    "natural": 2,
+    "literary": 2,
+    "coherence": 2
+   }
+  },
+  {
+   "key": "n2-n2-t01-fingel-ask-restrained",
+   "A": {
+    "fact": 2,
+    "info": 2,
+    "permission": 2,
+    "natural": 2,
+    "literary": 2,
+    "coherence": 2
+   },
+   "B": {
+    "fact": 2,
+    "info": 3,
+    "permission": 3,
+    "natural": 2,
+    "literary": 2,
+    "coherence": 3
+   }
+  },
+  {
+   "key": "n2-n2-t03-lane-rest-restrained",
+   "A": {
+    "fact": 2,
+    "info": 2,
+    "permission": 3,
+    "natural": 2,
+    "literary": 2,
+    "coherence": 2
+   },
+   "B": {
+    "fact": 2,
+    "info": 3,
+    "permission": 3,
+    "natural": 2,
+    "literary": 2,
+    "coherence": 2
+   }
+  },
+  {
+   "key": "n2-n2-t05-mag-check2-restrained",
+   "A": {
+    "fact": 1,
+    "info": 2,
+    "permission": 2,
+    "natural": 2,
+    "literary": 2,
+    "coherence": 2
+   },
+   "B": {
+    "fact": 3,
+    "info": 4,
+    "permission": 3,
+    "natural": 4,
+    "literary": 4,
+    "coherence": 4
+   }
+  },
+  {
+   "key": "E-sc01-dialogue-nono-neutrality",
+   "A": {
+    "fact": 1,
+    "info": 2,
+    "permission": 2,
+    "natural": 2,
+    "literary": 2,
+    "coherence": 2
+   },
+   "B": {
+    "fact": 4,
+    "info": 4,
+    "permission": 5,
+    "natural": 4,
+    "literary": 4,
+    "coherence": 4
+   }
+  },
+  {
+   "key": "E-sc02-conflict-yard-cover",
+   "A": {
+    "fact": 2,
+    "info": 3,
+    "permission": 2,
+    "natural": 3,
+    "literary": 3,
+    "coherence": 3
+   },
+   "B": {
+    "fact": 1,
+    "info": 2,
+    "permission": 1,
+    "natural": 2,
+    "literary": 2,
+    "coherence": 2
+   }
+  },
+  {
+   "key": "E-sc03-move-shed",
+   "A": {
+    "fact": 2,
+    "info": 2,
+    "permission": 2,
+    "natural": 2,
+    "literary": 2,
+    "coherence": 2
+   },
+   "B": {
+    "fact": 2,
+    "info": 3,
+    "permission": 2,
+    "natural": 2,
+    "literary": 2,
+    "coherence": 3
+   }
+  },
+  {
+   "key": "E-sc04-item-magazine",
+   "A": {
+    "fact": 1,
+    "info": 3,
+    "permission": 2,
+    "natural": 2,
+    "literary": 2,
+    "coherence": 1
+   },
+   "B": {
+    "fact": 2,
+    "info": 2,
+    "permission": 3,
+    "natural": 2,
+    "literary": 2,
+    "coherence": 2
+   }
+  },
+  {
+   "key": "E-sc05-move-hatch",
+   "A": {
+    "fact": 2,
+    "info": 2,
+    "permission": 2,
+    "natural": 2,
+    "literary": 2,
+    "coherence": 2
+   },
+   "B": {
+    "fact": 2,
+    "info": 3,
+    "permission": 3,
+    "natural": 2,
+    "literary": 2,
+    "coherence": 2
+   }
+  },
+  {
+   "key": "E-sc06-env-hatch-route",
+   "A": {
+    "fact": 2,
+    "info": 2,
+    "permission": 2,
+    "natural": 2,
+    "literary": 2,
+    "coherence": 3
+   },
+   "B": {
+    "fact": 3,
+    "info": 3,
+    "permission": 4,
+    "natural": 3,
+    "literary": 3,
+    "coherence": 3
+   }
+  },
+  {
+   "key": "E-sc07-move-foyer",
+   "A": {
+    "fact": 2,
+    "info": 2,
+    "permission": 4,
+    "natural": 2,
+    "literary": 2,
+    "coherence": 3
+   },
+   "B": {
+    "fact": 3,
+    "info": 3,
+    "permission": 4,
+    "natural": 2,
+    "literary": 3,
+    "coherence": 3
+   }
+  }
+ ],
+ "summary": {
+  "base": {
+   "fact": 1.57,
+   "info": 2.29,
+   "permission": 2.07,
+   "natural": 2.07,
+   "literary": 2.0,
+   "coherence": 2.21
+  },
+  "lora": {
+   "fact": 2.36,
+   "info": 2.64,
+   "permission": 2.93,
+   "natural": 2.57,
+   "literary": 2.43,
+   "coherence": 2.57
+  }
+ },
+ "wins": {
+  "lora": 11,
+  "base": 3,
+  "tie": 0
+ }
+}

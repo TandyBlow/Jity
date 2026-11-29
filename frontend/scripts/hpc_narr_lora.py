@@ -76,7 +76,9 @@ def main():
     train = [row for row in load_rows(args.data) if row['split'] == 'train']
     if args.limit:
         train = train[:args.limit]
-    opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=args.lr)
+    opt = None
+    if args.epochs > 0:
+        opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=args.lr)
     step = 0
     for epoch in range(args.epochs):
         model.train()
@@ -94,10 +96,10 @@ def main():
                 opt.step(); opt.zero_grad()
             if step % 20 == 0:
                 print(json.dumps({'step': step, 'loss': round(float(loss) * args.grad_accum, 4)}), flush=True)
-    opt.step(); opt.zero_grad()
-    Path(args.out).mkdir(parents=True, exist_ok=True)
-    model.save_pretrained(args.out)
-    tok.save_pretrained(args.out)
+    if opt is not None:
+        opt.step(); opt.zero_grad()
+        model.save_pretrained(args.out)
+        tok.save_pretrained(args.out)
     if args.eval_split:
         rows = load_rows(args.data, args.eval_split)
         model.eval()

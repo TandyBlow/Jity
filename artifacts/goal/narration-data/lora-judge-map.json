@@ -1,0 +1,62 @@
+{
+ "n2-n2-t06-qin-route-sensory": {
+  "A": "base",
+  "B": "lora"
+ },
+ "n2-n2-t04-listen-guns-restrained": {
+  "A": "base",
+  "B": "lora"
+ },
+ "n2-n2-t08-hear-shout-restrained": {
+  "A": "lora",
+  "B": "base"
+ },
+ "n2-n2-t07-white-line-restrained": {
+  "A": "lora",
+  "B": "base"
+ },
+ "n2-n2-t01-fingel-ask-restrained": {
+  "A": "lora",
+  "B": "base"
+ },
+ "n2-n2-t03-lane-rest-restrained": {
+  "A": "base",
+  "B": "lora"
+ },
+ "n2-n2-t05-mag-check2-restrained": {
+  "A": "base",
+  "B": "lora"
+ },
+ "E-sc01-dialogue-nono-neutrality": {
+  "A": "base",
+  "B": "lora"
+ },
+ "E-sc02-conflict-yard-cover": {
+  "A": "lora",
+  "B": "base"
+ },
+ "E-sc03-move-shed": {
+  "A": "lora",
+  "B": "base"
+ },
+ "E-sc04-item-magazine": {
+  "A": "base",
+  "B": "lora"
+ },
+ "E-sc05-move-hatch": {
+  "A": "base",
+  "B": "lora"
+ },
+ "E-sc06-env-hatch-route": {
+  "A": "base",
+  "B": "lora"
+ },
+ "E-sc07-move-foyer": {
+  "A": "base",
+  "B": "lora"
+ },
+ "E-sc08-env-foyer-table": {
+  "A": "base",
+  "B": "lora"
+ }
+}

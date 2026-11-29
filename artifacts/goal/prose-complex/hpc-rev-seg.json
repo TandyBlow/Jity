@@ -1,0 +1,126 @@
+{
+ "rows": 120,
+ "model": "segmented",
+ "runs": [
+  {
+   "size": "0.1M",
+   "params": 152577,
+   "folds": [
+    {
+     "n": 24,
+     "acc": 0.5,
+     "rejectP": 0.5,
+     "rejectR": 0.5,
+     "rejectF1": 0.5,
+     "acceptR": 0.5
+    },
+    {
+     "n": 24,
+     "acc": 0.583,
+     "rejectP": 0.571,
+     "rejectR": 0.667,
+     "rejectF1": 0.615,
+     "acceptR": 0.5
+    },
+    {
+     "n": 24,
+     "acc": 0.708,
+     "rejectP": 0.778,
+     "rejectR": 0.583,
+     "rejectF1": 0.667,
+     "acceptR": 0.833
+    },
+    {
+     "n": 24,
+     "acc": 0.583,
+     "rejectP": 0.583,
+     "rejectR": 0.583,
+     "rejectF1": 0.583,
+     "acceptR": 0.583
+    },
+    {
+     "n": 24,
+     "acc": 0.583,
+     "rejectP": 0.562,
+     "rejectR": 0.75,
+     "rejectF1": 0.643,
+     "acceptR": 0.417
+    }
+   ],
+   "foldMean": {
+    "acc": 0.591,
+    "rejectP": 0.599,
+    "rejectR": 0.617,
+    "rejectF1": 0.602,
+    "acceptR": 0.567
+   },
+   "typeRecall": {
+    "causal": 0.5,
+    "unsettled_event": 0.75,
+    "knowledge_overreach": 0.5,
+    "attribution": 0.67,
+    "negation": 0.67
+   }
+  },
+  {
+   "size": "1M",
+   "params": 798049,
+   "folds": [
+    {
+     "n": 24,
+     "acc": 0.5,
+     "rejectP": 0.5,
+     "rejectR": 0.583,
+     "rejectF1": 0.538,
+     "acceptR": 0.417
+    },
+    {
+     "n": 24,
+     "acc": 0.667,
+     "rejectP": 0.667,
+     "rejectR": 0.667,
+     "rejectF1": 0.667,
+     "acceptR": 0.667
+    },
+    {
+     "n": 24,
+     "acc": 0.542,
+     "rejectP": 0.545,
+     "rejectR": 0.5,
+     "rejectF1": 0.522,
+     "acceptR": 0.583
+    },
+    {
+     "n": 24,
+     "acc": 0.5,
+     "rejectP": 0.5,
+     "rejectR": 0.417,
+     "rejectF1": 0.455,
+     "acceptR": 0.583
+    },
+    {
+     "n": 24,
+     "acc": 0.5,
+     "rejectP": 0.5,
+     "rejectR": 0.417,
+     "rejectF1": 0.455,
+     "acceptR": 0.583
+    }
+   ],
+   "foldMean": {
+    "acc": 0.542,
+    "rejectP": 0.542,
+    "rejectR": 0.517,
+    "rejectF1": 0.527,
+    "acceptR": 0.567
+   },
+   "typeRecall": {
+    "causal": 0.42,
+    "unsettled_event": 0.58,
+    "knowledge_overreach": 0.58,
+    "attribution": 0.5,
+    "negation": 0.5
+   }
+  }
+ ]
+}
