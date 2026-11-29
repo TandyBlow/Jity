@@ -1,4 +1,4 @@
-# Third-lane handoff index (2026-11-29)
+# Third-lane handoff index (2026-11-30)
 
 Everything below is ready to apply or evaluate; no product component was
 modified. Each item names the code, the evidence, and the acceptance check.
