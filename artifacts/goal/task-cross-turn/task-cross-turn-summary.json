@@ -28,6 +28,10 @@
   "no": 9,
   "partial": 4
  },
+ "split": {
+  "train-run": 114,
+  "test-scenario": 16
+ },
  "achievedUnique": 85,
  "goalMissingUnique": 8,
  "topRepeated": [

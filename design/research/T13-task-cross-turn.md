@@ -25,6 +25,8 @@
   32 条没有 verifier 判定（来自没有 verifier 的调用/构建），不能当负例。
 - 8 条 `basis` 是 `f2/f3/f9/f4` 形态而非标签，属 schema 变体，已保留并标记。
 - 44% 重复：同一支持跨运行重复出现；训练前按行键去重。
+- **隔离**：16/130 来自冻结场景 sc02/03/06（`split=test-scenario`），训练必须排除；
+  可用的是 114 条 train-run。
 
 **Interpretation.**
 - 跨回合证据不是缺数据，而是缺**干净的标签与去重**：122 条 cross_turn 支持 + 85 条
@@ -34,7 +36,7 @@
 - 交付：`task-cross-turn.jsonl`（130）给语义 lane；用于核验器训练/评价与跨回合保留审计。
 
 **Conditions.** 证据跨多个构建；`basis` schema 有变体；supports 是提议输出、不是金标；
-verifier 是程序/模型判定；8 个新任务没有静态目标。
+verifier 是程序/模型判定；8 个新任务没有静态目标；16 条来自冻结场景，训练须过滤。
 
 **Artifacts.** `artifacts/goal/task-cross-turn/{extract.py, task-cross-turn.jsonl,
 task-cross-turn-summary.json, README.md}`。T13。

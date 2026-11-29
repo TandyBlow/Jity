@@ -35,6 +35,9 @@ def walk_scopes(node, out, seen):
             walk_scopes(value, out, seen)
 
 
+TEST_MARK = re.compile(r'sc0[1-8]|independent-scenarios|decide-scenarios')
+
+
 def main():
     goals = goal_map()
     rows, files = [], 0
@@ -67,6 +70,8 @@ def main():
                         'basis': support.get('basis'), 'basisText': support.get('basisText'),
                         'conditions': support.get('conditions') or [],
                         'verified': verifier.get(key), 'achieved': key in achieved,
+                        'split': 'test-scenario' if TEST_MARK.search(
+                            Path(path).name + ' ' + str(turn.get('id'))) else 'train-run',
                     })
     unique = {}
     for row in rows:
@@ -75,6 +80,8 @@ def main():
                row.get('verified'), row.get('achieved'))
         if key in unique:
             unique[key]['count'] += 1
+            if row['split'] == 'test-scenario':
+                unique[key]['split'] = 'test-scenario'
         else:
             unique[key] = {**row, 'count': 1}
     values = list(unique.values())
@@ -90,6 +97,7 @@ def main():
         'characters': len({r['characterId'] for r in values}),
         'conditionKinds': dict(condition_kinds),
         'verified': dict(Counter(str(r.get('verified')) for r in values)),
+        'split': dict(Counter(r['split'] for r in values)),
         'achievedUnique': sum(1 for r in values if r.get('achieved')),
         'goalMissingUnique': sum(1 for r in values if not r['goal']),
         'topRepeated': [{'taskId': r['taskId'], 'basis': r['basis'], 'text': r['basisText'], 'count': r['count']}

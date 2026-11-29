@@ -216,8 +216,8 @@
    "world": "dragon",
    "split": "training/eval-view",
    "rows": 130,
-   "bytes": 63129,
-   "sha256": "3df5e361aa2cd279c0e6c8deeb935bf104b3728894c0526e5f2955f8882251b0",
+   "bytes": 66053,
+   "sha256": "ffb952c195ce0cee0077b607eda773c01ae5d28c3d5f93c8f607496f9e3a451c",
    "note": "130 unique task supports, 122 cross_turn; verifier labels joined"
   }
  ],
@@ -265,6 +265,10 @@
   {
    "check": "T07 pair claims equal mistport test claims",
    "result": "0"
+  },
+  {
+   "check": "T13 test-scenario supports (must be excluded from training)",
+   "result": "16/130"
   }
  ]
 }

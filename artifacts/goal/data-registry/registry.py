@@ -111,6 +111,9 @@ def main():
     mistport_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/support-hardneg/mistport-support.jsonl',
                                                  encoding='utf8') if l.strip()]
     pair_mistport = len({r['claim'] for r in pair_rows} & {r['claim'] for r in mistport_rows})
+    task_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/task-cross-turn/task-cross-turn.jsonl',
+                                             encoding='utf8') if l.strip()]
+    task_test = sum(1 for r in task_rows if r.get('split') == 'test-scenario')
     checks = [
         {'check': 'real-semantic test ids in existence training data', 'result': f'{len(test_ids & ex_ids)}/{len(test_ids)}'},
         {'check': 'real-semantic train ids in existence data', 'result': f'{len(train_ids & ex_ids)}/{len(train_ids)}'},
@@ -123,6 +126,7 @@ def main():
         {'check': 'T11 seed texts in existence training text', 'result': f'{seed_leak}'},
         {'check': 'T12 real clean texts equal T04 hand realizations', 'result': f'{real_overlap}'},
         {'check': 'T07 pair claims equal mistport test claims', 'result': f'{pair_mistport}'},
+        {'check': 'T13 test-scenario supports (must be excluded from training)', 'result': f'{task_test}/{len(task_rows)}'},
     ]
     out = {'datasets': entries, 'checks': checks}
     (HERE / 'registry.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')
