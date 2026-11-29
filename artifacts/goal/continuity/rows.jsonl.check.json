@@ -1,0 +1,11 @@
+{
+ "path": "artifacts\\goal\\continuity\\rows.jsonl",
+ "rows": 64,
+ "ids": 64,
+ "bySplit": {
+  "test": 24,
+  "train": 40
+ },
+ "problems": [],
+ "problemCount": 0
+}

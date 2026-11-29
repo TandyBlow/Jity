@@ -142,6 +142,8 @@ ENTRIES = [
      'train 94 / test 26', '120 representation-to-prose pairs; 24 each action/environment/dialogue/reaction/psych'),
     ('task-evolution-rows', 'artifacts/goal/task-evolution/rows.jsonl', 'semantic', 'general-zh',
      'train 56 / test 8 (grouped by session)', '64 turns / 8 sessions; >=4 tasks per session; achieved/partial/failed/blocked'),
+    ('continuity-rows', 'artifacts/goal/continuity/rows.jsonl', 'narration', 'general-zh',
+     'train 40 / test 24 (grouped by session)', '64 turns / 8 sessions; introduced/changed and 73 cross-turn links'),
 ]
 
 
@@ -301,6 +303,8 @@ def main():
                                            encoding='utf8') if l.strip()]
     te_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/task-evolution/rows.jsonl',
                                            encoding='utf8') if l.strip()]
+    cn_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/continuity/rows.jsonl',
+                                           encoding='utf8') if l.strip()]
     n_eval = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/eval-samples.jsonl',
                                           encoding='utf8') if l.strip()]
     n_checked = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/teacher-checked.jsonl',
@@ -405,6 +409,9 @@ def main():
         {'check': 'T53 task evolution sessions/rows/results',
          'result': f'{len({r["session"] for r in te_rows})}/{len(te_rows)}/'
                    f'{len({r["result"] for r in te_rows})}'},
+        {'check': 'T54 continuity sessions/rows/links',
+         'result': f'{len({r["session"] for r in cn_rows})}/{len(cn_rows)}/'
+                   f'{sum(len(r["links"]) for r in cn_rows)}'},
     ]
     out = {'datasets': entries, 'checks': checks}
     (HERE / 'registry.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')

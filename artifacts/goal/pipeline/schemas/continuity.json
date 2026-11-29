@@ -1,0 +1,21 @@
+{
+ "minRows": 56,
+ "maxRows": 80,
+ "idPrefix": "cn-",
+ "fields": {
+  "id": "str",
+  "session": "str",
+  "turn": "int",
+  "action": "str",
+  "facts": "list",
+  "prose": "str",
+  "introduced": "dict",
+  "changed": "dict",
+  "links": "list",
+  "links[].kind": "str",
+  "links[].fromTurn": "int",
+  "links[].toTurn": "int",
+  "links[].note": "str"
+ },
+ "split": {"field": "split", "train": 0.75, "group": "session"}
+}

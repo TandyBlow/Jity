@@ -714,6 +714,17 @@
    "bytes": 36075,
    "sha256": "f5143db693515cfc32ef22645342c84996b90e812a75dcff8bffc6be96414564",
    "note": "64 turns / 8 sessions; >=4 tasks per session; achieved/partial/failed/blocked"
+  },
+  {
+   "name": "continuity-rows",
+   "path": "artifacts/goal/continuity/rows.jsonl",
+   "task": "narration",
+   "world": "general-zh",
+   "split": "train 40 / test 24 (grouped by session)",
+   "rows": 64,
+   "bytes": 60062,
+   "sha256": "689e15d816a8c4ce70ca6eebcce84b39c7524fe666cef33e12b27c3d9a427df2",
+   "note": "64 turns / 8 sessions; introduced/changed and 73 cross-turn links"
   }
  ],
  "checks": [
@@ -916,6 +927,10 @@
   {
    "check": "T53 task evolution sessions/rows/results",
    "result": "8/64/4"
+  },
+  {
+   "check": "T54 continuity sessions/rows/links",
+   "result": "8/64/73"
   }
  ]
 }
