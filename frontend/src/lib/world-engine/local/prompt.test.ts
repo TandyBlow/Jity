@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { SHORT_STATE } from '../runtime/b3-short-samples';
 import type { InitialState } from '../types';
-import { instructNarrationInput } from './prompt';
+import { factVisibleToPov, instructNarrationInput } from './prompt';
 import { buildInitialState } from './state';
 
 describe('instruct narration input', () => {
@@ -26,5 +26,16 @@ describe('instruct narration input', () => {
     expect(prompt).toContain('每个人物的伤势、衣物和物品只属于本人');
     expect(prompt).toContain('主角只拿自己持有的物品');
     expect(prompt).toContain('只有结算结果里实际发生的动作才算发生');
+  });
+  it('hides a settled fact whose actor is in another room (S38)', () => {
+    const state = buildInitialState(structuredClone(SHORT_STATE.initial) as unknown as InitialState);
+    expect(factVisibleToPov(state, { actorId: 'person_a' }, 'person_c')).toBe(true);
+    const moved = {
+      ...state,
+      characters: { ...state.characters, person_a: { ...state.characters.person_a, position: { containerId: 'hall' } } },
+    };
+    expect(factVisibleToPov(moved, { actorId: 'person_a' }, 'person_c')).toBe(false);
+    expect(factVisibleToPov(moved, { actorId: 'person_a', targetId: 'person_c' }, 'person_c')).toBe(true);
+    expect(factVisibleToPov(moved, { actorId: 'person_c' }, 'person_c')).toBe(true);
   });
 });

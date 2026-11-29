@@ -19,7 +19,7 @@ import { createActionHandlers, type HandlerResult } from './semantics/actions';
 import { createNarrationRunner, type NarrationRunner } from './narration-candidates/selection';
 import { requireSettlementValue } from './semantics/settlement';
 import { createSettlementModelPort, type PortSubmission, type SettlementModelPort, type SettlementPortSummary } from './turn-execution';
-import { describeCharacter, describeDelta, describeItem, describeLocation, instructNarrationInput, legacyNarrationInput, locationName, roomName, roomOf, sameRoomItems, taskText, visibleCharacters, activeText } from './prompt';
+import { describeCharacter, describeDelta, describeItem, describeLocation, factVisibleToPov, instructNarrationInput, legacyNarrationInput, locationName, roomName, roomOf, sameRoomItems, taskText, visibleCharacters, activeText } from './prompt';
 import { destinationsMatchState } from './semantics/settlement/fact-destinations';
 
 /** One worked example for the instruct brief (evaluation arm). Names and
@@ -673,9 +673,15 @@ export class LocalGameModel implements WorldModelPort {
     // that still claims the dropped destination must not reach the narrator.
     const rawResultsText = snapshot?.resultsText ?? '';
     const rawFacts = snapshot?.facts ?? [];
-    const resultsText = rawResultsText.split('；').filter((text) => destinationsMatchState(after, text)).join('；');
-    const settledFacts = rawFacts.filter((fact) => destinationsMatchState(after, fact.text));
-    const stale = rawResultsText.split('；').filter((text) => !destinationsMatchState(after, text));
+    // The narrator sees only what the POV could know at the point end (S38):
+    // own facts, facts about the POV, and actors in the POV's room.
+    const povFacts = rawFacts.filter((fact) => factVisibleToPov(after, fact, view));
+    const hiddenFacts = rawFacts.length - povFacts.length;
+    if (hiddenFacts > 0) console.info(`[world-local pov] hiddenFacts=${hiddenFacts}`);
+    const povText = rawFacts.length ? povFacts.map((fact) => fact.text).join('；') : rawResultsText;
+    const resultsText = povText.split('；').filter((text) => destinationsMatchState(after, text)).join('；');
+    const settledFacts = povFacts.filter((fact) => destinationsMatchState(after, fact.text));
+    const stale = povText.split('；').filter((text) => !destinationsMatchState(after, text));
     if (stale.length) console.warn(`[world-local conflict] narration dropped ${stale.length} stale position fact(s)`);
 
     // Candidate path: one settled point in, the candidate's own beat text out.

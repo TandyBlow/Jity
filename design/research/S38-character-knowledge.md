@@ -103,8 +103,8 @@ export interface KnowledgeView {
 
 - 账本已落地：`micro/knowledge.ts` + 7 条测试（seed、移动双向见证、物品移动、任务归属、顺序无关、notes 边界、重放不改 start）。
 - 闸门 (a) 曾接线并试跑 space 臂 `smoke-knowledge-space-extra6-20261129.json`：6/6、0 失败，但 NPC 大量选择「找路/打听」（170 条 space 行），本点没有一次任务地点移动。原因是「没去过 = 不知道」把任务文本里已经告知的目的地也过滤了，属于用假设替代语义、并且削减了游戏能力。**已回退移动过滤**，保留账本与测试。
-- 闸门 (b) 委派目标、(c) POV 叙事尚未接线。教训：知识来源必须区分亲自经历、被告知、任务指派；把「未访问」当「不知道」不成立。
-- 下一步：实现 (c) POV 叙事过滤（有真实证据：6 回合 32 条别处事实进入 brief，2/6 正文用了别处事实），以及把 told/read 作为显式结构化事实，而不是从外貌文本猜。
+- 闸门 (b) 委派目标尚未接线；(c) POV 叙事已接线：`factVisibleToPov`（本人/目标/同室 actor）过滤快照事实，`resultsText` 只由 POV 事实重建；`hiddenFacts` 计数进 console。真页 `smoke-pov-extra6-20261129.json`：6/6 COMPLETED、0 failures、无空正文，6 回合共 12 条 hiddenFacts 记录；正文 117–194 字（此前 136–194），未做人工读评。
+- 下一步：把 told/read 作为显式结构化事实（委派送达、阅读、告知），供 (b) 委派目标与 POV 的 told 分支使用；不再从外貌文本猜知识。
 
-**Artifacts.** `micro/knowledge.ts`、`micro/knowledge.test.ts`、`smoke-knowledge-space-extra6-20261129.json`、本文件。
+**Artifacts.** `micro/knowledge.ts`、`micro/knowledge.test.ts`、`factVisibleToPov`、`smoke-knowledge-space-extra6-20261129.json`、`smoke-pov-extra6-20261129.json`、本文件。
 

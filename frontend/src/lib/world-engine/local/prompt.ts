@@ -29,6 +29,14 @@ export function roomOf(state: WorldState, entityId: Id): Id {
   return node;
 }
 
+/** S38: a settled fact is visible to the POV when it is the actor, the target,
+ * or an actor in the POV's end-of-point room. */
+export function factVisibleToPov(state: WorldState, fact: { actorId: Id; targetId?: Id }, view: Id): boolean {
+  if (fact.actorId === view || fact.targetId === view) return true;
+  if (!state.characters[fact.actorId]) return false;
+  return roomOf(state, fact.actorId) === roomOf(state, view);
+}
+
 export function roomName(state: WorldState, entityId: Id): string {
   return locationName(state, roomOf(state, entityId));
 }
