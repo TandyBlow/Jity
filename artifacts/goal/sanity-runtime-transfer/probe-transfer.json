@@ -1,0 +1,12 @@
+{
+ "train": 110,
+ "t56Test": 60,
+ "t60": 33,
+ "t56TrainYes": 74,
+ "t56TestYes": 24,
+ "t56TestAcc": 0.633,
+ "t60Acc": 0.03,
+ "t60MajorityAcc": 0.97,
+ "t60PredictedYes": 33,
+ "t60TrueYes": 1
+}
