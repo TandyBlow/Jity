@@ -353,6 +353,28 @@
    "note": "48 rows, 6 event categories with user-proposed delta ranges"
   },
   {
+   "name": "self-narration-harbor-train",
+   "path": "artifacts/goal/narration-teacher/self-train.jsonl",
+   "task": "narration",
+   "world": "harbor-synth",
+   "split": "train (self-generated; B adapter)",
+   "rows": 183,
+   "bytes": 68390,
+   "sha256": "e3410035104ea0162c22603a5736d8d373e6872784782714efde45dce3124d6f",
+   "note": "183 rows; 212/229 passed the free-text check"
+  },
+  {
+   "name": "self-narration-harbor-eval",
+   "path": "artifacts/goal/narration-teacher/self-eval.jsonl",
+   "task": "narration",
+   "world": "harbor-synth",
+   "split": "eval-only (self-generated)",
+   "rows": 29,
+   "bytes": 9942,
+   "sha256": "773ad726632bdaca0e30205dc34cbf7e025565770afd217f776881d3b8bcf86f",
+   "note": "29 rows; 3 actions held out"
+  },
+  {
    "name": "subtask-contract-rows",
    "path": "artifacts/goal/subtask-contract/rows.jsonl",
    "task": "semantic",
@@ -557,6 +579,10 @@
   {
    "check": "T31 sanity policy rows / categories",
    "result": "48/6"
+  },
+  {
+   "check": "T33 self narration kept / train+eval and action overlap",
+   "result": "212/183+29; 0"
   }
  ]
 }

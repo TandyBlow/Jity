@@ -1,0 +1,450 @@
+{
+ "full53": {
+  "params": 861755,
+  "evalCharF1": 0.357,
+  "checkPass": 0,
+  "copyCharF1": 0.693,
+  "meanChars": 220.0,
+  "detail": [
+   {
+    "id": "synth-harbor-t003",
+    "charF1": 0.395,
+    "chars": 220,
+    "problems": [
+     "invented_name:林鸥",
+     "invented_name:老鲁",
+     "low_grounding_sentence:林鸥也在仓库，肩上搭着毛巾，",
+     "low_grounding_sentence:门轴被风吹得直响，货架上的箱",
+     "low_grounding_sentence:门轴被风吹得直响，货架上的箱",
+     "low_grounding_sentence:门轴被风吹得直响，货架上的箱",
+     "result_unbound:阿澈:堆沙袋，缺口只堵住一半，"
+    ]
+   },
+   {
+    "id": "synth-harbor-t012",
+    "charF1": 0.457,
+    "chars": 220,
+    "problems": [
+     "result_unbound:林鸥:换电池，接线柱已经锈死，"
+    ]
+   },
+   {
+    "id": "synth-harbor-t016",
+    "charF1": 0.354,
+    "chars": 220,
+    "problems": [
+     "low_grounding_sentence:老鲁也在值班室，肩上搭着毛巾",
+     "low_grounding_sentence:老鲁也在值班室，肩上搭着毛巾",
+     "low_grounding_sentence:老鲁也在值班室，肩上搭着毛巾",
+     "low_grounding_sentence:老鲁也在值班室，肩上搭着毛巾",
+     "result_unbound:老鲁:换电池"
+    ]
+   },
+   {
+    "id": "synth-harbor-t019",
+    "charF1": 0.322,
+    "chars": 220,
+    "problems": [
+     "invented_name:周砚",
+     "low_grounding_sentence:阿澈包扎伤口，绷带不够长，只",
+     "low_grounding_sentence:药箱就在值班室边上，下面压着",
+     "low_grounding_sentence:周砚也在值班室，外套披在肩上",
+     "low_grounding_sentence:窗玻璃上全是水雾，桌上的对讲",
+     "low_grounding_sentence:系缆桩上还挂着半截湿绳，绳头",
+     "low_grounding_sentence:周砚也在值班室，外套披在肩上",
+     "low_grounding_sentence:窗玻璃上全是水雾，桌上的对讲",
+     "low_grounding_sentence:系缆桩上还挂着半截湿绳，绳头",
+     "result_unbound:阿澈:查看闸门，闸门卡在导轨里"
+    ]
+   },
+   {
+    "id": "synth-harbor-t023",
+    "charF1": 0.357,
+    "chars": 220,
+    "problems": [
+     "low_grounding_sentence:林鸥搜索仓库，只翻到半箱受潮",
+     "low_grounding_sentence:门轴被风吹得直响，货架上的箱",
+     "low_grounding_sentence:门轴被风吹得直响，货架上的箱",
+     "success_with_failure_cue:林鸥:堆沙袋"
+    ]
+   },
+   {
+    "id": "synth-harbor-t032",
+    "charF1": 0.285,
+    "chars": 220,
+    "problems": [
+     "invented_name:林鸥",
+     "low_grounding_sentence:扳手就在泵房边上，交接时清点",
+     "low_grounding_sentence:柴油机的震动传进门框，墙角的",
+     "low_grounding_sentence:林鸥也在泵房，外套披在肩上，",
+     "low_grounding_sentence:周砚启动备用泵，只完成了一部",
+     "low_grounding_sentence:周砚也在值班室，外套披在肩上",
+     "low_grounding_sentence:周砚启动备用泵，只完成了一部",
+     "result_unbound:周砚:查看闸门"
+    ]
+   },
+   {
+    "id": "synth-harbor-t037",
+    "charF1": 0.34,
+    "chars": 220,
+    "problems": [
+     "low_grounding_sentence:药箱就在值班室边上，下面压着",
+     "low_grounding_sentence:周砚也在值班室，外套披在肩上",
+     "low_grounding_sentence:窗玻璃上全是水雾，桌上的对讲",
+     "low_grounding_sentence:系缆桩上还挂着半截湿绳，绳头",
+     "low_grounding_sentence:周砚也在闸门，外套披在肩上，",
+     "low_grounding_sentence:窗玻璃上全是水雾，桌上的对讲",
+     "low_grounding_sentence:系缆桩上还挂着半截湿绳，绳头",
+     "result_unbound:阿澈:换电池，接线柱已经锈死，"
+    ]
+   },
+   {
+    "id": "synth-harbor-t039",
+    "charF1": 0.288,
+    "chars": 220,
+    "problems": [
+     "invented_name:林鸥",
+     "low_grounding_sentence:老鲁也在泵房，戴着手套，手指",
+     "low_grounding_sentence:柴油机的震动传进门框，墙角的",
+     "low_grounding_sentence:老鲁也在泵房，肩上搭着毛巾，",
+     "low_grounding_sentence:柴油机的震动传进门框，墙角的",
+     "low_grounding_sentence:老鲁也在泵房，肩上搭着毛巾，",
+     "low_grounding_sentence:柴油机的震动传进门框，墙角的",
+     "low_grounding_sentence:老鲁也在泵房，肩上搭着毛巾，",
+     "low_grounding_sentence:柴油机的震动传进门框，墙角的",
+     "low_grounding_sentence:老鲁也在泵房，肩上搭着毛巾，",
+     "result_unbound:老鲁:查看闸门，闸门卡在导轨里"
+    ]
+   },
+   {
+    "id": "synth-harbor-t040",
+    "charF1": 0.403,
+    "chars": 220,
+    "problems": [
+     "invented_name:老鲁",
+     "low_grounding_sentence:林鸥启动备用泵，只完成了一部",
+     "low_grounding_sentence:他头发被雨水压在额前，目光急",
+     "low_grounding_sentence:老鲁也在泵房，外套披在肩上，",
+     "low_grounding_sentence:老鲁也在泵房，外套披在肩上，",
+     "low_grounding_sentence:老鲁也在泵房，外套披在肩上，",
+     "low_grounding_sentence:老鲁也在泵房，外套披在肩上，",
+     "result_unbound:林鸥:换电池，接线柱已经锈死，"
+    ]
+   },
+   {
+    "id": "synth-harbor-t042",
+    "charF1": 0.4,
+    "chars": 220,
+    "problems": [
+     "invented_name:林鸥",
+     "low_grounding_sentence:老鲁也在值班室，肩上搭着毛巾",
+     "low_grounding_sentence:老鲁也在值班室，肩上搭着毛巾",
+     "low_grounding_sentence:老鲁也在值班室，肩上搭着毛巾",
+     "low_grounding_sentence:老鲁也在值班室，肩上搭着毛巾",
+     "result_unbound:老鲁:换电池"
+    ]
+   },
+   {
+    "id": "synth-harbor-t044",
+    "charF1": 0.306,
+    "chars": 220,
+    "problems": [
+     "invented_name:林鸥",
+     "low_grounding_sentence:周砚启动备用泵，头发被雨水压",
+     "low_grounding_sentence:林鸥也在泵房，外套披在肩上，",
+     "low_grounding_sentence:周砚启动备用泵，只完成了一部",
+     "low_grounding_sentence:周砚也在闸门，外套披在肩上，",
+     "low_grounding_sentence:周砚启动备用泵，只完成了一部",
+     "result_unbound:周砚:换电池"
+    ]
+   },
+   {
+    "id": "synth-harbor-t047",
+    "charF1": 0.328,
+    "chars": 220,
+    "problems": [
+     "invented_name:林鸥",
+     "invented_name:老鲁",
+     "low_grounding_sentence:周砚搜索仓库，只翻到半箱受潮",
+     "low_grounding_sentence:门轴被风吹得直响，货架上的箱",
+     "low_grounding_sentence:老鲁现在在仓库，雨衣还在滴水",
+     "low_grounding_sentence:门轴被风吹得直响，货架上的箱",
+     "low_grounding_sentence:老鲁现在在仓库，雨衣还在滴水",
+     "success_with_failure_cue:周砚:堆沙袋"
+    ]
+   },
+   {
+    "id": "synth-harbor-t056",
+    "charF1": 0.431,
+    "chars": 220,
+    "problems": [
+     "low_grounding_sentence:周砚包扎伤口，雨衣还在滴水",
+     "low_grounding_sentence:药箱被挪到值班室边上，不再碍",
+     "result_unbound:周砚:查看闸门，闸门卡在导轨里"
+    ]
+   },
+   {
+    "id": "synth-harbor-t058",
+    "charF1": 0.455,
+    "chars": 220,
+    "problems": [
+     "result_unbound:老鲁:换电池，接线柱已经锈死，"
+    ]
+   },
+   {
+    "id": "synth-harbor-t060",
+    "charF1": 0.24,
+    "chars": 220,
+    "problems": [
+     "low_grounding_sentence:老鲁也在泵房，肩上搭着毛巾，",
+     "low_grounding_sentence:柴油机的震动传进门框，墙角的",
+     "low_grounding_sentence:老鲁也在值班室，肩上搭着毛巾",
+     "low_grounding_sentence:柴油机的震动传进门框，墙角的",
+     "low_grounding_sentence:老鲁也在值班室，肩上搭着毛巾",
+     "low_grounding_sentence:柴油机的震动传进门框，墙角的",
+     "low_grounding_sentence:老鲁也在值班室，肩上搭着毛巾",
+     "low_grounding_sentence:柴油机的震动传进门框，墙角的",
+     "low_grounding_sentence:老鲁也在值班室，肩上搭着毛巾",
+     "result_unbound:老鲁:查看闸门"
+    ]
+   },
+   {
+    "id": "synth-harbor-t064",
+    "charF1": 0.356,
+    "chars": 220,
+    "problems": [
+     "invented_name:林鸥",
+     "low_grounding_sentence:林鸥也在仓库，裤脚卷到膝盖，",
+     "low_grounding_sentence:门轴被风吹得直响，货架上的箱",
+     "low_grounding_sentence:林鸥也在仓库，裤脚卷到膝盖，",
+     "low_grounding_sentence:门轴被风吹得直响，货架上的箱",
+     "result_unbound:周砚:堆沙袋，缺口只堵住一半，"
+    ]
+   }
+  ]
+ },
+ "half26": {
+  "params": 840580,
+  "evalCharF1": 0.363,
+  "checkPass": 0,
+  "copyCharF1": 0.693,
+  "meanChars": 220.0,
+  "detail": [
+   {
+    "id": "synth-harbor-t003",
+    "charF1": 0.43,
+    "chars": 220,
+    "problems": [
+     "low_grounding_sentence:阿澈呼喊同伴，风把声音压回河",
+     "low_grounding_sentence:他站在闸门边，袖口沾着机油，",
+     "result_unbound:阿澈:堆沙袋，缺口只堵住一半，"
+    ]
+   },
+   {
+    "id": "synth-harbor-t012",
+    "charF1": 0.309,
+    "chars": 220,
+    "problems": [
+     "low_grounding_sentence:门轴被风吹得直响，货架上的箱",
+     "low_grounding_sentence:探照灯照着水面，浮标在浪里一",
+     "low_grounding_sentence:探照灯照着水面，浮标在浪里一",
+     "low_grounding_sentence:探照灯照着水面，浮标在浪里一",
+     "low_grounding_sentence:探照灯照着水面，浮标在浪里一",
+     "low_grounding_sentence:探照灯照着水面，浮标在浪里一",
+     "low_grounding_sentence:探照灯照着水面，浮标在浪里一",
+     "low_grounding_sentence:探照灯照着水面，浮标在浪里一",
+     "low_grounding_sentence:探照灯照着水面，浮标在浪里一",
+     "result_unbound:林鸥:换电池，接线柱已经锈死，"
+    ]
+   },
+   {
+    "id": "synth-harbor-t016",
+    "charF1": 0.279,
+    "chars": 220,
+    "problems": [
+     "low_grounding_sentence:探照灯照着水面，浮标在浪里一",
+     "low_grounding_sentence:系缆桩上还挂着半截湿绳，绳头",
+     "low_grounding_sentence:探照灯照着水面，浮标在浪里一",
+     "low_grounding_sentence:系缆桩上还挂着半截湿绳，绳头",
+     "low_grounding_sentence:探照灯照着水面，浮标在浪里一",
+     "low_grounding_sentence:系缆桩上还挂着半截湿绳，绳头",
+     "result_unbound:老鲁:换电池"
+    ]
+   },
+   {
+    "id": "synth-harbor-t019",
+    "charF1": 0.41,
+    "chars": 220,
+    "problems": [
+     "invented_name:周砚",
+     "low_grounding_sentence:林鸥呼喊同伴，声音在潮湿的空",
+     "low_grounding_sentence:周砚也在闸门，外套披在肩上，",
+     "low_grounding_sentence:周砚也在闸门，外套披在肩上，",
+     "result_unbound:阿澈:查看闸门，闸门卡在导轨里"
+    ]
+   },
+   {
+    "id": "synth-harbor-t023",
+    "charF1": 0.316,
+    "chars": 220,
+    "problems": [
+     "invented_name:周砚",
+     "low_grounding_sentence:林鸥呼喊同伴，声音在潮湿的空",
+     "low_grounding_sentence:他站在闸门边，鞋底全是泥，喘",
+     "low_grounding_sentence:周砚也在闸门，外套披在肩上，",
+     "result_unbound:林鸥:堆沙袋"
+    ]
+   },
+   {
+    "id": "synth-harbor-t032",
+    "charF1": 0.346,
+    "chars": 220,
+    "problems": [
+     "invented_name:林鸥",
+     "low_grounding_sentence:林鸥呼喊同伴，声音在潮湿的空",
+     "low_grounding_sentence:他站在闸门边，鞋底全是泥，喘",
+     "result_unbound:周砚:查看闸门"
+    ]
+   },
+   {
+    "id": "synth-harbor-t037",
+    "charF1": 0.297,
+    "chars": 220,
+    "problems": [
+     "low_grounding_sentence:水桶被挪到栈桥南端边上，不再",
+     "low_grounding_sentence:周砚也在值班室，外套披在肩上",
+     "low_grounding_sentence:窗玻璃上全是水雾，桌上的对讲",
+     "low_grounding_sentence:药箱就在值班室边上，下面压着",
+     "low_grounding_sentence:周砚也在值班室，外套披在肩上",
+     "low_grounding_sentence:窗玻璃上全是水雾，桌上的对讲",
+     "low_grounding_sentence:药箱就在值班室边上，下面压着",
+     "low_grounding_sentence:周砚也在值班室，外套披在肩上",
+     "low_grounding_sentence:窗玻璃上全是水雾，桌上的对讲",
+     "low_grounding_sentence:药箱就在值班室边上，下面压着",
+     "result_unbound:阿澈:换电池，接线柱已经锈死，"
+    ]
+   },
+   {
+    "id": "synth-harbor-t039",
+    "charF1": 0.403,
+    "chars": 220,
+    "problems": [
+     "invented_name:林鸥",
+     "low_grounding_sentence:林鸥呼喊同伴，声音在潮湿的空",
+     "low_grounding_sentence:林鸥也在闸门，外套披在肩上，",
+     "result_unbound:老鲁:查看闸门，闸门卡在导轨里"
+    ]
+   },
+   {
+    "id": "synth-harbor-t040",
+    "charF1": 0.318,
+    "chars": 220,
+    "problems": [
+     "invented_name:老鲁",
+     "low_grounding_sentence:周砚也在栈桥南端，外套披在肩",
+     "low_grounding_sentence:窗玻璃上全是水雾，桌上的对讲",
+     "low_grounding_sentence:药箱就在值班室边上，下面压着",
+     "low_grounding_sentence:周砚也在栈桥南端，外套披在肩",
+     "low_grounding_sentence:窗玻璃上全是水雾，桌上的对讲",
+     "low_grounding_sentence:药箱就在值班室边上，下面压着",
+     "low_grounding_sentence:周砚也在栈桥南端，外套披在肩",
+     "low_grounding_sentence:窗玻璃上全是水雾",
+     "result_unbound:林鸥:换电池，接线柱已经锈死，"
+    ]
+   },
+   {
+    "id": "synth-harbor-t042",
+    "charF1": 0.414,
+    "chars": 220,
+    "problems": [
+     "invented_name:林鸥",
+     "low_grounding_sentence:老鲁呼喊同伴，风把声音压回河",
+     "low_grounding_sentence:林鸥也在泵房，戴着手套，手指",
+     "low_grounding_sentence:林鸥也在栈桥北端，裤脚卷到膝",
+     "low_grounding_sentence:探照灯照着水面，浮标在浪里一",
+     "low_grounding_sentence:系缆桩上还挂着半截湿绳，绳头",
+     "low_grounding_sentence:探照灯照着水面，浮标在浪里一",
+     "low_grounding_sentence:系缆桩上还挂着半截湿绳，绳头",
+     "result_unbound:老鲁:换电池"
+    ]
+   },
+   {
+    "id": "synth-harbor-t044",
+    "charF1": 0.194,
+    "chars": 220,
+    "problems": [
+     "invented_name:林鸥",
+     "invented_name:老鲁",
+     "low_grounding_sentence:林鸥也在栈桥北端，外套披在肩",
+     "low_grounding_sentence:窗玻璃上全是水雾，桌上的对讲",
+     "low_grounding_sentence:林鸥也在栈桥北端，外套披在肩",
+     "low_grounding_sentence:窗玻璃上全是水雾，桌上的对讲",
+     "low_grounding_sentence:林鸥也在栈桥北端，外套披在肩",
+     "low_grounding_sentence:窗玻璃上全是水雾，桌上的对讲",
+     "low_grounding_sentence:林鸥也在栈桥北端，外套披在肩",
+     "low_grounding_sentence:窗玻璃上全是水雾，桌上的对讲",
+     "result_unbound:周砚:换电池"
+    ]
+   },
+   {
+    "id": "synth-harbor-t047",
+    "charF1": 0.314,
+    "chars": 220,
+    "problems": [
+     "invented_name:林鸥",
+     "low_grounding_sentence:林鸥呼喊同伴，声音在潮湿的空",
+     "low_grounding_sentence:他站在闸门边，鞋底全是泥，喘",
+     "low_grounding_sentence:周砚也在闸门，外套披在肩上，",
+     "low_grounding_sentence:林鸥也在闸门，外套披在肩上，",
+     "result_unbound:周砚:堆沙袋"
+    ]
+   },
+   {
+    "id": "synth-harbor-t056",
+    "charF1": 0.515,
+    "chars": 220,
+    "problems": [
+     "invented_name:林鸥",
+     "low_grounding_sentence:林鸥呼喊同伴，声音在潮湿的空",
+     "result_unbound:周砚:查看闸门，闸门卡在导轨里"
+    ]
+   },
+   {
+    "id": "synth-harbor-t058",
+    "charF1": 0.439,
+    "chars": 220,
+    "problems": [
+     "invented_name:阿澈",
+     "low_grounding_sentence:林鸥也在栈桥南端，外套披在肩",
+     "low_grounding_sentence:系缆桩上半截湿绳依旧挂着，绳",
+     "low_grounding_sentence:药箱被挪到值班室边上，不再碍",
+     "low_grounding_sentence:阿澈也在值班室，外套披在肩上",
+     "low_grounding_sentence:系缆桩上半截湿绳依旧挂着，绳",
+     "low_grounding_sentence:药箱被挪到值班室边上，不再碍",
+     "result_unbound:老鲁:换电池，接线柱已经锈死，"
+    ]
+   },
+   {
+    "id": "synth-harbor-t060",
+    "charF1": 0.425,
+    "chars": 220,
+    "problems": [
+     "invented_name:周砚",
+     "low_grounding_sentence:林鸥呼喊同伴，声音在潮湿的空",
+     "result_unbound:老鲁:查看闸门"
+    ]
+   },
+   {
+    "id": "synth-harbor-t064",
+    "charF1": 0.406,
+    "chars": 220,
+    "problems": [
+     "invented_name:林鸥",
+     "low_grounding_sentence:林鸥呼喊同伴，声音在潮湿的空",
+     "low_grounding_sentence:他站在闸门边，鞋底全是泥，喘",
+     "result_unbound:周砚:堆沙袋，缺口只堵住一半，"
+    ]
+   }
+  ]
+ }
+}

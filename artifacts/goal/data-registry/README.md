@@ -9,7 +9,7 @@ cd D:/others/Jity
 PYTHONUTF8=1 python -X utf8 artifacts/goal/data-registry/registry.py
 ```
 
-## Datasets (40)
+## Datasets (42)
 
 | name | rows | role | world |
 | --- | --- | --- | --- |
@@ -45,6 +45,8 @@ PYTHONUTF8=1 python -X utf8 artifacts/goal/data-registry/registry.py
 | sanity-contract-rows | 264 | **legacy (S35)**; old pairing rule | dragon |
 | sanity-contract-v2-rows | 264 | train/eval (program-verified); 66 valid + 198 structural violations | dragon |
 | sanity-policy-rows | 48 | design seed (not validated); 6 event categories with ranges | dragon |
+| self-narration-harbor-train | 183 | **self-generated (B adapter)**; 212/229 passed checks; not gold | harbor-synth |
+| self-narration-harbor-eval | 29 | **eval-only (self-generated)**; 3 actions held out | harbor-synth |
 | subtask-contract-rows | 459 | train/eval (program-verified); 65 valid + 394 invalid | dragon |
 | personality-contract-rows | 84 | train/eval (program-verified); 11 valid + 73 invalid | dragon |
 | narration-expansion-batch1 | 6 | train/eval; 25 clauses, 0 N16 problems, delta style | dragon |
@@ -90,6 +92,7 @@ and input rows that reuse it.
 | T29 personality contract rows valid/invalid | 11/73 |
 | T30 sanity v2 rows valid/invalid | 66/198 |
 | T31 sanity policy rows / categories | 48/6 |
+| T33 self narration kept / train+eval and action overlap | 212/183+29; 0 |
 | semantic test scenarios also used by narration W1 gold points | **6/8** (sc02, sc03, sc05, sc06, sc07, sc08) |
 | semantic test scenarios appearing in narration input rows | **8/8** (6-16 rows each) |
 

@@ -48,6 +48,18 @@ teacher paragraph). Suggested ablation: add the 53 train-session pairs to the
 118 drill pairs, hold out the harbor eval pairs and the drill gold test; accept
 only if the drill test does not regress and the harbor eval improves.
 
+## Micro-model probe (T32)
+
+A 0.86M char seq2seq trained from scratch on the 53 teacher pairs scores 0.357
+charF1 on the held-out actions vs 0.693 for copy, with 0/16 check passes. The
+1.7B LoRA gain does not transfer to this micro scale.
+
+## Self-generated bulk (T33)
+
+The B adapter generated the 229 unattempted points; 212 (92.6%) passed the same
+free-text check. Split by action: 183 train / 29 eval. This is model-generated
+self-training data, not teacher data and not gold.
+
 ## A/B result (T26)
 
 Same base (Qwen3-1.7B), same LoRA recipe: A = 348-row base SFT, B = +53 harbor
@@ -77,6 +89,8 @@ grounding removed them.
 | `scale-pairs-harbor.jsonl` | 69 pairs in `narration-data` format (point/session/src/tgt/source) for cross-scene augmentation. |
 | `eval_product.py` | Baseline runner for the product GGUF (not yet completed). |
 | `gen/{A,B}-{harbor,mist,holdout}.jsonl` | Raw generated texts and scores for review (no cluster paths). |
+| `check_bulk.py` / `self-samples.jsonl` / `self-train.jsonl` / `self-eval.jsonl` / `self-rejected.jsonl` / `self-summary.json` | 212 self-generated samples (B adapter) that passed the free-text check; split 183/29; separate source. |
+| `micro_probe.py` / `micro-probe-summary.json` | 0.86M char seq2seq learnability probe (T32). |
 
 ## Boundaries
 

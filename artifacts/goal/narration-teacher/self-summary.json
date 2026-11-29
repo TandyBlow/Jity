@@ -1,0 +1,22 @@
+{
+ "attempted": 229,
+ "kept": 212,
+ "rejected": 17,
+ "passRate": 0.926,
+ "length": {
+  "mean": 92.1,
+  "min": 62,
+  "max": 159
+ },
+ "outcomes": {
+  "达到目的": 105,
+  "没有成功": 72,
+  "只完成一部分": 35
+ },
+ "failedTypes": {
+  "result_unbound": 11,
+  "length": 4,
+  "invented_number": 2,
+  "low_grounding_sentence": 1
+ }
+}
