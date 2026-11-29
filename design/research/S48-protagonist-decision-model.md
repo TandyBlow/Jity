@@ -50,3 +50,19 @@
 3. 更多场景的独立测试集（≥40 场景），按场景分组；不在现有 25 行上调参。
 
 **Artifacts.** `artifacts/goal/decision-model/{train_export.py,decision-grid-rows.jsonl,report.json}`、`frontend/public/micro/decision-grid-lr.json`、`micro/{decision-model.ts,decision-model.test.ts,decision-grid-test-fixture.json}`、`micro/protagonist.ts`、`semantics/actions/{index.ts,types.ts}`、`game-model.ts`、`app/world-local/page.tsx`。
+
+## 运行时五条件预注册（2026-11-29）
+
+在数据 Agent 标注之前，用导出的权重对 `artifacts/goal/protagonist-model/runtime-request.jsonl` 的 5 行打分（`predict_runtime_request.py`；请求 sha256 `9a1b63e9…`、权重 sha256 `a7bfc16a…`）：
+
+| 条件 | 预测 | top-two margin |
+| --- | --- | --- |
+| no_gear | hesitate | 0.0206 |
+| injured | hesitate | 0.0295 |
+| danger_known | hesitate | 0.0150 |
+| prove | hesitate | 0.0131 |
+| ready | hesitate | 0.0438 |
+
+- 五行全部 hesitate：模型在真实投影上**对条件不敏感**，不只是 margin 小。用户的「同一输入 × 不同条件」实验在运行时没有通过；分布内 20/25 不能外推。
+- 这五行仍由数据 Agent 独立标注；预注册结果先固定，标签回来后只比较，不据此调模型。
+- 修复顺序是输入表示/数据（理智与经历措辞、从证据逐字捕获 recentEvents/history），不是继续训练；页面 `protagonistModel=lr` 只作链路臂，不作条件证据。

@@ -13,7 +13,7 @@
 | 行动结算 | 角色移动/外貌；S46 env 端口 | 物品位置 **失败**：`map` 始终在 lane | 物品冲突仅 transport 单测 | 两回合携带/放置事实达到目的但状态不动 | `smoke-item-move`、S51 | **失败**：facts/结果模型不表达物品位置 |
 | 反应/自动推进/交还 | micro reaction/continuation 测试；页面 handback | no-progress 停止；取消 | 玩家重新获得交互 | 多回合 | `smoke-*-extra6` | **通过（micro 机制）** |
 | 知识/记忆 | S38 重放账本 7 条；POV 过滤 | 别处事实不进叙事 | 移动闸门回退记录 | POV 6/6 | `smoke-pov` | **实验 sidecar**，非产品知识库 |
-| 主角决策 | S48 决策模型 20/25；页面 hesitate | 未知 decision/adjust 无文本回退 | 条件矩阵；无风险输入 | 页面单回合 | `smoke-decision-lr` | **部分**：模型分布内；真实投影 OOD、margin 小 |
+| 主角决策 | S48 决策模型 20/25；页面 hesitate | 未知 decision/adjust 无文本回退 | 条件矩阵；无风险输入 | 页面单回合 | `smoke-decision-lr` | **部分**：模型分布内 20/25；真实投影五条件预注册全部 hesitate（margin 0.013–0.044），条件不敏感，运行时实验未通过 |
 
 ## 结论与下一轮顺序
 

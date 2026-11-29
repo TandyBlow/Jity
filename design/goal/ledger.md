@@ -306,3 +306,4 @@ G1 之后新增：
 - 知识视图访问器（2026-11-29，S57）：`LocalGameSession.knowledgeView(subjectId)` 从已提交点重放 S38 账本，按 headPointId+subject 缓存；只读，不参与 apply/merge/digest/叙事/持久化；单测初始房间/同室人物/物品/任务可见、hall 未知、快照不变。S38 的会话只读接入完成，闸门与 told 知识仍未接。
 - 主角运行时投影种子（2026-11-29）：protagonist-model 产出 7 行无标签请求（真实人格/理智/任务，七条件臂），供数据 Agent 独立标注；S48 来源改为以 sha256 54dccb5d 为身份（47138be5 的 blob 是 16e2784f，文件后被重生成）。数据请求已更新。
 - 主角请求替换（2026-11-29）：protagonist-model 以 5 行 `runtime-request.jsonl`（同输入 × no_gear/injured/danger/prove/ready，真实页面字段、无标签/分数）替换 7 行旧版；旧版保留在 `4d98f00e` 历史；README 记录盲标规则与来源哈希。
+- 主角运行时预注册（2026-11-29）：S48 权重对 5 行真实投影（no_gear/injured/danger/prove/ready）全部预测 hesitate，margin 0.013–0.044；模型对条件不敏感，运行时「同输入×条件」实验未通过。标签仍待数据 Agent 独立标注；修复顺序为输入表示/数据，不继续训练。产物 `runtime-request-predictions.json`。
