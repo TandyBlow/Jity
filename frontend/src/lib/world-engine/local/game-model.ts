@@ -107,6 +107,7 @@ export interface GameModelOptions {
   /** S44 experiment port: model-decided sanity delta; absent keeps the program
    * severity rule as the control. */
   sanityModel?: import('./semantics/settlement/types').SanityModel;
+  personalityModel?: import('./semantics/settlement/types').PersonalityModel;
   /** Experimental micro workflow: a rules+scorer targets port. When it returns
    * null or a rejected proposal, the existing LLM path runs and the reason is
    * recorded on the task evidence. Default off (undefined = LLM only). */
@@ -288,6 +289,7 @@ export class LocalGameModel implements WorldModelPort {
     this.settlement = createSettlementModelPort(semanticEngine, {
       microOnly: this.options.microOnly,
       sanityModel: this.options.sanityModel,
+      personalityModel: this.options.personalityModel,
       microResults: settledResults,
       microUpdates: this.options.microUpdates,
       microContinuation: this.options.microContinuation,

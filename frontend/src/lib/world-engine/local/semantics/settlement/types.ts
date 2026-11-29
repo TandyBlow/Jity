@@ -36,6 +36,24 @@ export interface SanityModelInput {
 export type SanityModel = (input: SanityModelInput) =>
   Promise<{ delta: number; reason?: string } | null> | { delta: number; reason?: string } | null;
 
+export interface PersonalityModelInput {
+  personality: string;
+  activeTraits: string[];
+  facts: string[];
+}
+
+export interface PersonalityModelChange {
+  op: 'add' | 'remove';
+  text?: string;
+  recordId?: string;
+  reason?: string;
+}
+
+/** S45: the personality-change decision is a model port. `changes: []` is a
+ * valid "no change"; null means no answer and triggers the program fallback. */
+export type PersonalityModel = (input: PersonalityModelInput) =>
+  Promise<{ changes: PersonalityModelChange[] } | null> | { changes: PersonalityModelChange[] } | null;
+
 export interface SettlementOptions {
   /** Strict micro-only arm (S06): no semantic LLM may be called; stages that
    * would fall back to the model return a recorded conservative result. */
@@ -43,6 +61,8 @@ export interface SettlementOptions {
   /** S44 experiment port: decide the actor's sanity delta from facts and
    * personality. Absent keeps the program severity rule as the control arm. */
   sanityModel?: SanityModel;
+  /** S45 experiment port: decide trait add/remove from facts and active traits. */
+  personalityModel?: PersonalityModel;
   continuation?: ContinuationPolicyOptions;
   maxTokens?: Partial<Record<SettlementTask, number>>;
   temperature?: number;

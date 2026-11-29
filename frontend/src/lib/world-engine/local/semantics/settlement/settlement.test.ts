@@ -1196,6 +1196,41 @@ describe('common-group results', () => {
     expect(sanity.changes.c?.sanitySet).toBe(state.characters.c.sanity + 1);
   });
 
+  it('micro-only personality uses the model port and falls back when it abstains', async () => {
+    const engine = new ScriptedEngine([]);
+    const state = world();
+    const care = { a: '甲扶起乙并包扎（达到目的）。' };
+    const modeled = await createSettlementHandlers({
+      engine,
+      options: { microOnly: true, personalityModel: () => ({ changes: [{ op: 'add', text: '愿意照护同伴' }] }) },
+    }).updates('model_personality#personality', {
+      groupId: 'model_personality', mode: 'group', stage: 'personality', priorStages: [], appliedDelta: {},
+      results: care, workingState: state,
+    } as unknown as Json);
+    expect((modeled.value as UpdatesCall).changes.a?.personalityChanges?.[0]?.text).toBe('愿意照护同伴');
+    const fallback = await createSettlementHandlers({
+      engine,
+      options: { microOnly: true, personalityModel: () => null },
+    }).updates('fallback_personality#personality', {
+      groupId: 'fallback_personality', mode: 'group', stage: 'personality', priorStages: [], appliedDelta: {},
+      results: care, workingState: state,
+    } as unknown as Json);
+    // The program ledger needs three points; one point alone changes nothing.
+    expect((fallback.value as UpdatesCall).changes).toEqual({});
+  });
+
+  it('micro-only personality rejects a model removal of an unknown record', async () => {
+    const engine = new ScriptedEngine([]);
+    const outcome = await createSettlementHandlers({
+      engine,
+      options: { microOnly: true, personalityModel: () => ({ changes: [{ op: 'remove', recordId: 'ghost' }] }) },
+    }).updates('bad_remove#personality', {
+      groupId: 'bad_remove', mode: 'group', stage: 'personality', priorStages: [], appliedDelta: {},
+      results: { a: '甲扶起乙并包扎（达到目的）。' }, workingState: world(),
+    } as unknown as Json);
+    expect((outcome.value as UpdatesCall).changes).toEqual({});
+  });
+
   // Each settlement point has its own clock; the personality ledger counts
   // points, not group stage calls.
   const atMinute = (state: WorldState, minute: number): WorldState => ({

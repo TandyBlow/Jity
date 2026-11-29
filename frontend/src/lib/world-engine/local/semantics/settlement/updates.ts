@@ -1606,7 +1606,14 @@ async function stageSubtasks(ctx: StageContext): Promise<StageOutcome> {
 
 async function stagePersonality(ctx: StageContext): Promise<StageOutcome> {
   const characters = roster(ctx.state);
-  if (ctx.options.microOnly) return programPersonality(ctx, characters);
+  if (ctx.options.microOnly) {
+    if (ctx.options.personalityModel) {
+      const modeled = await programPersonalityModel(ctx, characters);
+      if (modeled) return modeled;
+      console.info('[world-local personality] model fallback to program');
+    }
+    return programPersonality(ctx, characters);
+  }
   const triggerIds = ctx.newAchieved.size > 0 ? [...ctx.newAchieved] : [...ctx.recoveredAchieved];
   if (!triggerIds.length) {
     return {
@@ -1731,6 +1738,73 @@ function programPersonality(ctx: StageContext, characters: Id[]): StageOutcome {
   return {
     changes,
     detail: { scannedCharacterIds: characters, addedTraits: added, removedTraitRecordIds: removed, source: 'program_tendency' },
+    fallback: false,
+    calls: [],
+  };
+}
+
+/** S45: the model port decides trait add/remove; any missing or malformed
+ * answer returns null so the caller records the program fallback once. */
+async function programPersonalityModel(ctx: StageContext, characters: Id[]): Promise<StageOutcome | null> {
+  const model = ctx.options.personalityModel;
+  if (!model) return null;
+  const byActor = new Map<Id, string[]>();
+  for (const fact of resultFacts(ctx.results)) {
+    if (!ctx.state.characters[fact.memberId]) continue;
+    byActor.set(fact.memberId, [...(byActor.get(fact.memberId) ?? []), fact.text]);
+  }
+  const answers = new Map<Id, NonNullable<Awaited<ReturnType<typeof model>>>>();
+  for (const [actor, texts] of byActor) {
+    const activeTraits = activeRecords(ctx.state, 'personality', actor).filter((record) => record.active)
+      .map((record) => record.text ?? '').filter(Boolean);
+    let answer;
+    try {
+      answer = await model({ personality: personalityTextFor(ctx.state, actor), activeTraits, facts: texts });
+    } catch {
+      return null;
+    }
+    if (!answer || !Array.isArray(answer.changes)) return null;
+    answers.set(actor, answer);
+  }
+  const changes: Record<Id, Partial<EntityDelta>> = {};
+  const added: Record<Id, string[]> = {};
+  const removed: Record<Id, string[]> = {};
+  const rejected: Array<{ actor: Id; reason: string }> = [];
+  const used = activeChangeIds(ctx.state);
+  for (const [actor, answer] of answers) {
+    const active = activeRecords(ctx.state, 'personality', actor).filter((record) => record.active);
+    const activeById = new Map(active.map((record) => [record.id, record] as const));
+    const activeTexts = new Set(active.map((record) => record.text ?? '').filter(Boolean));
+    const list: Change[] = [];
+    for (const raw of answer.changes.slice(0, 4)) {
+      if (raw.op === 'add') {
+        const text = normalizeChangeText(raw.text ?? '');
+        if (!text || text.length < 2 || text.length > 24) { rejected.push({ actor, reason: 'text' }); continue; }
+        if (activeTexts.has(text) || list.some((change) => change.text === text)) continue;
+        const change: Change = { id: ctx.allocator.changeId('personality', actor, used), text, supersedes: [] };
+        used.add(change.id);
+        list.push(change);
+        added[actor] = [...(added[actor] ?? []), text];
+      } else if (raw.op === 'remove') {
+        const record = typeof raw.recordId === 'string' ? activeById.get(raw.recordId) : undefined;
+        if (!record) { rejected.push({ actor, reason: 'record' }); continue; }
+        const change: Change = { id: ctx.allocator.changeId('personality', actor, used), text: null, supersedes: [record.id] };
+        used.add(change.id);
+        list.push(change);
+        removed[actor] = [...(removed[actor] ?? []), record.id];
+      } else {
+        rejected.push({ actor, reason: 'op' });
+      }
+    }
+    if (list.length) changes[actor] = { personalityChanges: list };
+  }
+  return {
+    changes,
+    detail: {
+      scannedCharacterIds: characters, source: 'model_personality',
+      changedCharacterIds: Object.keys(changes).sort(), addedTraits: added,
+      removedTraitRecordIds: removed, rejected,
+    },
     fallback: false,
     calls: [],
   };
