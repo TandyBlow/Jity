@@ -21,7 +21,10 @@
   POV 过滤后按 `nearby` 裁剪；`extract_raw_pairs.py` 生成，供扩数据用。
 - `scripts/session-n{1,2}-10.json`：两条新 10 回合输入脚本；n1 已跑完 10/10。
 - `points.jsonl`：运行时格式样本（`facts` 为页面真实投影）；`extract_points.py` 抽取。
-- `eval-candidates.jsonl`：六维盲评输入（模型正文 vs Agent 正文）。
+- `eval-candidates.jsonl`：六维盲评输入（当前为三架构对照的 pipeline vs single）。
+- `accepted-runtime.jsonl` / `rejected-runtime.jsonl`：运行时样本；经 `apply_qa.py` 严格复核（33 接受）。
+- `focus-rows-runtime.jsonl`：选择任务对（facts → new），19 点。
+- `scripts/session-n{4,5,6,7}-08.json`：四个开发会话，扩充运行时语料（进行中）。
 - `hpc-scale-118-*.json`、`hpc-pointer-{98,118}-*.json`：118 对扫描与指针复制（N84）。
 - `hpc-holdE-*.json`、`hpc-ptrholdE-*.json`、`hpc-wl-*.json`、`hpc-lc-*.json`：
   会话留出 + 多参考、白名单、长度控制（N85）。
