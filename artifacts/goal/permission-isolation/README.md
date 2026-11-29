@@ -70,6 +70,13 @@ This covers a throwing narration engine at the session layer and the recovery
 sequence, but still uses a stub model and the memory/in-session store, not the
 real wllama stream or browser IndexedDB.
 
-Status: module-level + exception + offline page-shell + session recovery
-evidence recorded; real-model stream, browser IndexedDB write/restore, and
-two-device acceptance still open.
+## Progress sync and reconnect (2026-11-29)
+
+Ran `progress-sync` + `reconnect-chain` + `product-wiring` tests offline:
+**40 passed / 4 skipped** in 0.53 s (`progress-sync-2026-11-29.txt`). This covers
+lineage, branch/reconnect and sync queue behavior at the module level; the
+product-wiring suite was skipped and no two real browser pages were driven.
+
+Status: module-level + exception + offline page-shell + session recovery +
+sync/lineage evidence recorded; real-model stream, browser IndexedDB
+write/restore, and a true two-browser run still open.

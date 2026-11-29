@@ -1,0 +1,9 @@
+﻿
+ RUN  v5.0.1 D:/others/Jity/frontend
+
+
+ Test Files  2 passed | 1 skipped (3)
+      Tests  40 passed | 4 skipped (44)
+   Start at  19:36:40
+   Duration  526ms (transform 60%, import 30%, tests 10%, worker 1%)
+
