@@ -286,14 +286,23 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
       const rows = structuredActionCandidates(scene, call.state, recentRows.map((row) => row.text));
       const nameOf = (id: string): string => call.state.initial.characters[id]?.name
         ?? call.state.initial.items[id]?.name ?? call.state.initial.locations[id]?.name ?? id;
-      const ranked = rankStructuredActions(rows, recentRows, nameOf);
+      const ranked = rankStructuredActions(rows, recentRows, nameOf, scene.actor.personality, scene.recentEvents);
       for (const entry of ranked) {
         const checked = checkActionText(entry.row.text, scene, call.state, checkOptions);
         if (checked.issues.some((issue) => issue.severity === 'error')) continue;
         history?.push(scene.actorId, entry.row);
+        console.info(`[world-local space] ${scene.actorId} task=${entry.row.taskId ?? '-'}`
+          + ` verb=${entry.row.verb}${entry.row.objectId ? ` object=${entry.row.objectId}` : ''}`
+          + `${entry.row.targetId ? ` target=${entry.row.targetId}` : ''}`
+          + `${entry.row.locationId ? ` location=${entry.row.locationId}` : ''}`
+          + ` reasons=${entry.reasons.join('+') || 'base'}`);
         issues.push({
           code: 'space_action', severity: 'info',
-          message: `${scene.actorName}由结构化候选打分器选中（${entry.reasons.join('+') || 'base'}）`,
+          message: `${scene.actorName}由结构化候选打分器选中（${entry.reasons.join('+') || 'base'}）；`
+            + `task=${entry.row.taskId ?? '-'}；verb=${entry.row.verb}`
+            + `${entry.row.objectId ? `；object=${entry.row.objectId}` : ''}`
+            + `${entry.row.targetId ? `；target=${entry.row.targetId}` : ''}`
+            + `${entry.row.locationId ? `；location=${entry.row.locationId}` : ''}`,
         });
         return evidence('action', key, {
           kind: 'act', text: checked.value,

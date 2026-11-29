@@ -20,6 +20,7 @@ describe('structured action candidates (W1 prototype)', () => {
     expect(rows.some((row) => row.targetId === 'ally' && row.verb === '求助')).toBe(true);
     expect(rows.some((row) => row.category === 'assist' && row.objectId === 'torch')).toBe(true);
     expect(rows.find((row) => row.category === 'assist' && row.objectId === 'torch')?.text).toContain('手电');
+    expect(rows.some((row) => row.text.includes('处理手上的事'))).toBe(false);
   });
 
   it('keeps every referenced entity legal and texts unique', () => {

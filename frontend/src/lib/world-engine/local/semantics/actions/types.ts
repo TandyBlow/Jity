@@ -122,11 +122,14 @@ export interface ActionSpaceHistoryEntry {
   objectId?: Id;
   targetId?: Id;
   locationId?: Id;
+  /** Last settled outcome for this action; bad outcomes strengthen the novelty penalty. */
+  outcome?: string;
 }
 
 export interface ActionSpaceHistory {
   get(actorId: Id): ActionSpaceHistoryEntry[];
   push(actorId: Id, entry: ActionSpaceHistoryEntry): void;
+  recordOutcome?(actorId: Id, outcome: string): void;
 }
 
 export interface ActionHandlerOptions {

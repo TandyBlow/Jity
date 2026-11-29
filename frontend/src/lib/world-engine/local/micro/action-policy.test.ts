@@ -36,4 +36,22 @@ describe('structured action ranking (W1 prototype)', () => {
     const ranked = rankStructuredActions([row('a')], [row('x', { verb: '询问' })], nameOf);
     expect(ranked[0]?.reasons).toContain('new_verb');
   });
+
+  it('prefers a category that matches the actor personality', () => {
+    const ranked = rankStructuredActions(
+      [row('a', { category: 'observe' }), row('b', { category: 'move' })],
+      [], nameOf, ['谨慎，先确认路线再动手'],
+    );
+    expect(ranked[0]?.row.id).toBe('a');
+    expect(ranked[0]?.reasons).toContain('personality');
+  });
+
+  it('prefers a cautious response when recent events report danger', () => {
+    const ranked = rankStructuredActions(
+      [row('a', { category: 'guard' }), row('b', { category: 'move' })],
+      [], nameOf, [], ['远处传来枪声，有人受伤'],
+    );
+    expect(ranked[0]?.row.id).toBe('a');
+    expect(ranked[0]?.reasons).toContain('scene_danger');
+  });
 });

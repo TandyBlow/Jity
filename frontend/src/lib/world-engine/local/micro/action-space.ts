@@ -39,7 +39,16 @@ function personText(actor: string, person: string, verb: string, place: string):
   }
 }
 
-const PERSON_VERBS = ['询问', '提醒', '报告', '求助', '示意', '观察'] as const;
+function purposeText(actor: string, person: string, verb: string, topic: string): string {
+  switch (verb) {
+    case '询问': return `${actor}向${person}询问${topic}的情况。`;
+    case '提醒': return `${actor}提醒${person}注意${topic}。`;
+    case '报告': return `${actor}向${person}报告${topic}。`;
+    case '求助': return `${actor}请${person}帮忙处理${topic}。`;
+    default: return `${actor}和${person}核对${topic}。`;
+  }
+}
+
 const MAX_ACTIONS = 60;
 
 export function structuredActionCandidates(
@@ -68,9 +77,9 @@ export function structuredActionCandidates(
     push({ ...neutral, category: 'observe', verb: '查看', text: `${actorName}查看${scene.roomName}里的变化。` });
   }
 
-  // 每个可见人物 × 交互动词，不要求与当前任务相关（保留自主行为空间）。
+  // 无任务关联的交互动词：保留自主行为空间。
   for (const person of scene.visible) {
-    for (const verb of PERSON_VERBS) {
+    for (const verb of ['示意', '观察'] as const) {
       const category: ActionCategory = verb === '观察' ? 'observe' : 'communicate';
       push({ ...neutral, category, verb, text: personText(actorName, person.name, verb, scene.roomName), targetId: person.id });
     }
@@ -84,18 +93,27 @@ export function structuredActionCandidates(
       push({ ...neutral, category: 'assist', verb: '递给', text: `${actorName}把${core(item.name)}递给${person.name}。`, objectId: item.id, targetId: person.id });
     }
   }
-  // 任务相关的地点：不同房间可前往，同房间可守住。
+  // 任务相关的地点/物品/人物：文本直接携带任务目的（topic）。
   for (const task of pending) {
     const purpose = { taskId: task.id, taskGoal: task.goal };
     const location = matchLocation(state, task.goal);
-    if (!location) continue;
-    if (location.id !== scene.roomId) {
+    const itemId = matchItems(task.goal, items, actorName)[0];
+    const topic = location?.name
+      ?? (itemId ? core(items.find((row) => row.id === itemId)?.name ?? itemId) : null)
+      ?? task.goal.replace(/[，。；、]/gu, '').slice(0, 10);
+    if (location && location.id !== scene.roomId) {
       push({ ...purpose, category: 'move', verb: '走向', text: `${actorName}走向${location.name}。`, locationId: location.id });
-    } else {
+    } else if (location && location.id === scene.roomId) {
       push({ ...purpose, category: 'guard', verb: '守住', text: `${actorName}守住${location.name}。`, locationId: location.id });
     }
-    const itemId = matchItems(task.goal, items, actorName)[0];
-    if (itemId) push({ ...purpose, category: 'use', verb: '使用', text: `${actorName}用${core(items.find((row) => row.id === itemId)?.name ?? itemId)}处理手上的事。`, objectId: itemId });
+    if (itemId) {
+      push({ ...purpose, category: 'use', verb: '查看', text: `${actorName}把${core(items.find((row) => row.id === itemId)?.name ?? itemId)}拿在手里查看。`, objectId: itemId });
+    }
+    for (const person of scene.visible) {
+      for (const verb of ['询问', '提醒', '报告', '求助'] as const) {
+        push({ ...purpose, category: 'communicate', verb, text: purposeText(actorName, person.name, verb, topic), targetId: person.id });
+      }
+    }
   }
   return out;
 }

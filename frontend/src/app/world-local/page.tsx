@@ -647,13 +647,19 @@ export default function WorldLocalPage() {
   const [actionSpace] = useState(() => typeof window !== 'undefined'
     && new URLSearchParams(window.location.search).get('action') === 'space');
   const [actionHistory] = useState(() => {
-    const rows = new Map<string, Array<{ text: string; verb: string; objectId?: string; targetId?: string; locationId?: string }>>();
+    const rows = new Map<string, Array<{ text: string; verb: string; objectId?: string; targetId?: string; locationId?: string; outcome?: string }>>();
     return {
       get: (actorId: string) => rows.get(actorId) ?? [],
-      push: (actorId: string, entry: { text: string; verb: string; objectId?: string; targetId?: string; locationId?: string }) => {
+      push: (actorId: string, entry: { text: string; verb: string; objectId?: string; targetId?: string; locationId?: string; outcome?: string }) => {
         const list = rows.get(actorId) ?? [];
         list.push(entry);
         rows.set(actorId, list.slice(-3));
+      },
+      recordOutcome: (actorId: string, outcome: string) => {
+        const list = rows.get(actorId) ?? [];
+        const last = list[list.length - 1];
+        if (last) last.outcome = outcome;
+        rows.set(actorId, list);
       },
     };
   });
@@ -1076,7 +1082,7 @@ export default function WorldLocalPage() {
         const decider = extractionPort
           ? { extraction: extractionPort, existence: existencePort, minScore: 0.6, minMargin: 0.15, minExistence: 0.75 }
           : undefined;
-        const microResults = microEnabled
+        const microResultsBase = microEnabled
           ? createMicroResults({
             existence: semanticArm === 'rules' ? undefined : existencePort,
             decider: semanticArm === 'rules' ? undefined : decider,
@@ -1084,6 +1090,23 @@ export default function WorldLocalPage() {
             skipRules: semanticArm === 'classifier',
             onStats: (record) => recordMicro('results', record),
           })
+          : undefined;
+        // Feed settled outcomes back to the action-space history: a failed or
+        // blocked action strengthens the next-action novelty penalty.
+        const microResults = microResultsBase
+          ? async (request: Parameters<typeof microResultsBase>[0]) => {
+            const out = await microResultsBase(request);
+            if (out && actionSpace) {
+              for (const fact of out.facts) {
+                const member = fact.memberIds[0];
+                if (member && fact.outcome) {
+                  actionHistory.recordOutcome?.(member, fact.outcome);
+                  console.info(`[world-local space-outcome] ${member} ${fact.outcome}`);
+                }
+              }
+            }
+            return out;
+          }
           : undefined;
         const useModelPorts = microEnabled && semanticArm !== 'rules';
         const microUpdates = useModelPorts
