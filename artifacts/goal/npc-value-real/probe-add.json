@@ -1,0 +1,36 @@
+{
+ "baseOnly": {
+  "realTest": [
+   0.333,
+   9
+  ],
+  "baseTest": [
+   0.762,
+   21
+  ],
+  "trainSets": 79
+ },
+ "basePlusReal": {
+  "realTest": [
+   0.889,
+   9
+  ],
+  "baseTest": [
+   0.667,
+   21
+  ],
+  "trainSets": 110
+ },
+ "realOnly": {
+  "realTest": [
+   0.667,
+   9
+  ],
+  "baseTest": [
+   0.095,
+   21
+  ],
+  "trainSets": 31
+ },
+ "note": "top-1 choice accuracy; real train 31/test 9 sets; base train 79/test 21. Base states are long authored descriptions, real contexts are short runtime-style."
+}

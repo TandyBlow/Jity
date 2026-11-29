@@ -41,6 +41,21 @@ worst action. Agreement: best **16/20**, worst **20/20**. The four best-choice
 disagreements (`nvr-005`, `015`, `021`, `022`) are two-candidate cases where the
 author and the reviewer differ by preference, not by a prohibition.
 
+## Add-data probe
+
+`probe_add.py`: pointwise char LR, pick argmax candidate per set.
+
+| train | real-template test (9) | base test (21) |
+| --- | --- | --- |
+| base only (79 sets) | 0.333 | 0.762 |
+| base + real (110) | **0.889** | 0.667 |
+| real only (31) | 0.667 | 0.095 |
+
+Real-template data lifts real-template top-1 by +0.56 but costs base accuracy
+−0.10; the two distributions trade off rather than compose. This is the
+opposite of the T62/T68 add-data results (no gain), and supports mixing both
+sources with an explicit distribution target.
+
 ## Boundaries
 
 One world, one build; alternatives are authored, so the negative distribution is
