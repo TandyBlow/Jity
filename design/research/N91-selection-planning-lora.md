@@ -264,3 +264,11 @@ v3 保留为产品默认臂，v7 记为事实优先的对照臂。
 与 v3 合成 825 行；与 v7 同规模，用于隔离“新场景 + 更好文风”是否
 能同时保住事实与文学性。HPC 于 2026-11-29 23:5x 起对本机不可达
 （100% 丢包），v3+v7 合并与 v8 训练均排队等待网络恢复。
+
+**实验 20：v3 输出缺陷分类（46 条，单评委逐条标注）.**
+list_restatement 36、invent_action 14、resolve_unresolved 6、
+wrong_attribution 4、invent_dialogue 4；meta_marker / invent_object /
+wrong_number_colour / invent_psych 均为 0。
+最大缺陷不是“编造事实”，而是**把事实清单罗列出来**。下一轮数据的目标因此改为
+选择性：98 条运行时场景各写一条 85–100 字目标，只保留动作+结果+最多两个细节，
+故意省略约一半事实，用来教信息取舍而不是复述。
