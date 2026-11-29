@@ -7,8 +7,8 @@
 80–200 字正文；用与 4B 样本相同的 `check_freetext.py` 检查（结果绑定、成功/失败
 互斥、句级 grounding ≥0.2、人名/数字不越界、长度 60–500）。
 
-**Results.** 15/15 通过；首轮 t076 因“伤口”未出现被判结果未绑定，改写后通过。
-另生成产品格式的 `sft-batch1.jsonl`。
+**Results.** batch1（t072–t086）15/15 通过；首轮 t076 因“伤口”未出现被判结果未绑定，
+改写后通过。batch2（t087–t101）15/15 一次通过。合计 30 条，均生成产品格式 SFT 行。
 
 **Interpretation.**
 - 助手可以当教师，质量由同一程序检查约束；优势是不用本地大模型、不受内存守护影响，
@@ -17,10 +17,10 @@
   助手手写）做来源消融。
 - 下一步：每批 15–30 条，优先补未尝试点；把三来源混训做 A/B，观察留出收益。
 
-**Conditions.** 15 条、单场景、程序检查；未训练，未人工读评。
+**Conditions.** 30 条、单场景、程序检查；未训练，未人工读评。
 
 **Principle.** 教师不必是外部模型；任何能按事实写作的来源都应进入同一检查与同一来源
 标签，再用训练收益决定权重。
 
-**Artifacts.** `artifacts/goal/narration-teacher/me-teacher/{batch1.jsonl,
-sft-batch1.jsonl, README.md}`。T42。
+**Artifacts.** `artifacts/goal/narration-teacher/me-teacher/{batch1.jsonl, batch2.jsonl,
+sft-batch1.jsonl, sft-batch2.jsonl, README.md}`。T42。

@@ -441,6 +441,17 @@
    "note": "15 hand-written paragraphs; 15/15 pass the free-text check"
   },
   {
+   "name": "me-teacher-batch2",
+   "path": "artifacts/goal/narration-teacher/me-teacher/batch2.jsonl",
+   "task": "narration",
+   "world": "harbor-synth",
+   "split": "train/eval (assistant teacher)",
+   "rows": 15,
+   "bytes": 4125,
+   "sha256": "fd52d8c09f24fc7d47d43c8ba0cb2a35a2e318a2c9ac45d71ef1582be64f7f09",
+   "note": "15 more hand-written paragraphs; 15/15 pass"
+  },
+  {
    "name": "subtask-contract-rows",
    "path": "artifacts/goal/subtask-contract/rows.jsonl",
    "task": "semantic",
@@ -671,8 +682,8 @@
    "result": "496/3"
   },
   {
-   "check": "T42 assistant teacher rows",
-   "result": "15"
+   "check": "T42 assistant teacher rows (batch1+batch2)",
+   "result": "15+15"
   }
  ]
 }
