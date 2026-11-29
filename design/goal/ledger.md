@@ -271,7 +271,20 @@ G1 之后新增：
 - 移动模拟（2026-11-29）：`--cpu-throttle 4 --gpu-lite`、micro-only 两回合 COMPLETED、0 failures；首段 9.6/11.3 s，回合完成 82.0/83.6 s。300 s 门槛过，60 s 门槛仍未过；只作测量，不是验收通过。证据 `smoke-mobile-sim-20261129.json`。
 - 跨世界第二世界（2026-11-29）：新增静态世界 `mistport-research`（5 角色/4 地点/5 物品/7 任务），由 InitialTemplate 经 `buildInitialState` 生成，loader 同口径校验；页面 `?world=mistport-research` 选择，标题与存档 worldId 跟随。2 回合 COMPLETED、0 failures、刷新恢复 `overallRestored=true`；证据 `smoke-mistport2-20261129.json`。首跑暴露页标题 hydration mismatch，已改为挂载后设置。
 - 候选翻转筛查（2026-11-29，S30b）：79 次 space 决策里 60 次（75.9%）学习价值近似会改变规则 top-1，19 次同分；特征含身份、标签是结算分类器意见，不能当模型更好，但说明规则 top-1 不稳定，下一步开 ε=0.1 探索臂收集未选候选的真实结算。
-- 探索臂首跑（2026-11-29，S30b）：space 臂 + ε=0.1，6/6、0 失败；78 次决策 7 次探索，探索结果 completed 3/partial 2/blocked 1，规则 top 为 completed 18/partial 44/failed 3/blocked 1；未选候选开始获得真实结算标签，样本太小不作价值结论。证据 。
+- 探索臂首跑（2026-11-29，S30b）：space 臂 + ε=0.1，6/6、0 失败；78 次决策 7 次探索，探索结果 completed 3/partial 2/blocked 1，规则 top 为 completed 18/partial 44/failed 3/blocked 1；未选候选开始获得真实结算标签，样本太小不作价值结论。证据 smoke-explore-space-extra6-20261129.json。
 - 主角决定→叙事（2026-11-29，S32）：决定写入点快照，narration prompt 新增只读行；真页 autonomy+gear=0 输入「我直接冲进庭院」得到 hesitate，prompt 含决定行，1 回合 COMPLETED、0 失败。authorizedInnerState 待叙事 Agent 确认。证据 smoke-handoff-20261129.json。
 - 理智模型端口（2026-11-29，S44）：SettlementOptions.sanityModel 接入 micro-only 理智阶段（delta −25..25，0 合法；null/越界回退并记录）；教师 33 行 LOO 探针模型 MAE 5.92 vs 程序零基线 6.85、符号准确率 0.667 vs 0.424、相关 0.535——有信号但样本太小且缺事实原文，需独立数据。证据 artifacts/goal/sanity-model/report.json。
 - 人格模型端口（2026-11-29，S45）：SettlementOptions.personalityModel 决定 add/remove，校验文本 2–24 字与有效 recordId，非法条目单条拒绝；null/异常整阶段回退 S36 程序规则并记录；模型路径不推进 S36 计数账本，理智配对仍由 sanity 阶段完成。单测 3 条。
+
+## 5. R 状态更新（2026-11-29，micro-only 臂）
+
+- R01：第二世界 mistport 通过 loader 严格校验；未登记实体仍由 loader/transport 拒绝；解析端口不改变实体合法性。
+- R02：mistport 的位置/容器/同室可见通过；POV 过滤只让同室事实进入叙事。
+- R03：S36 人格记录带 sourcePointId/历史；T39 24 序列通过内核；外貌变化仍缺结构化通道（模型任务，S42）。
+- R04：mistport 刷新恢复 overallRestored=true；龙族离线/服务器关闭两回合恢复通过。
+- R05：同点两组移动同一物品的 transport 测试 first-wins + conflict 记录；template/space 候选空间无法产生该冲突（结构性不可达），页面触发缺失记录在案。
+- R09：六阶段顺序、人格配对、理智端口测试通过；人格/理智已改为模型端口，程序规则只是对照。
+- R11：POV 叙事 6/6、12 条别处事实被过滤；主角决定行进入 prompt。
+- R12：知识账本（S38）为实验 sidecar，不作为 R12 的产品知识库；产品叙事仍只读已提交状态/POV 投影。
+- R15：两个静态世界（龙族、mistport）均严格加载。
+- R16：离线 2/2、服务器关闭 2/2、两设备分叉 PASSED、跨世界 mistport 2/2+恢复；移动模拟 82.0/83.6 s，60 s 未过。
