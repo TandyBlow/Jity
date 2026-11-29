@@ -106,6 +106,18 @@ This covers a real wllama stream, a committed turn, browser IndexedDB write and
 reload restore with the save server blocked. Not covered: two real browsers /
 device fork, non-headless phone, and a forced exception during the real stream.
 
+## Two-browser partial (2026-11-29)
+
+Context A completed a real turn; its IndexedDB record was copied into a second
+browser context B, which reloaded offline and showed "已恢复本地存档" with the
+same 4 history points (revision 99). After an attempted divergent turn, B's
+record was revision 110 / digest `c6642b74…` while A stayed revision 102 /
+digest `978448d6…`. However both submit loops hit the 240 s harness timeout,
+so this is evidence of offline snapshot copy + restore and storage divergence,
+not a clean completed-turn fork. Raw record:
+`device-two-browser-2026-11-29.json`.
+
 Status: module-level + exception + offline page-shell + session recovery +
-sync/lineage + IndexedDB backend + real model turn/restore evidence recorded;
-a true two-browser fork and a real-stream exception still open.
+sync/lineage + IndexedDB backend + real model turn/restore + partial
+two-browser restore/divergence recorded; a clean two-browser completed-turn
+fork and a real-stream exception still open.
