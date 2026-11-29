@@ -1,0 +1,15 @@
+{
+ "rows": 48,
+ "categories": {
+  "normal_failure": 8,
+  "expected_danger": 8,
+  "sudden_severe_threat": 8,
+  "witness_major_death": 8,
+  "long_safe": 8,
+  "relieve_major_stress": 8
+ },
+ "deltaRange": [
+  -25,
+  10
+ ]
+}

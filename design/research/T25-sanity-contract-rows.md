@@ -32,3 +32,6 @@
 
 **Artifacts.** `artifacts/goal/sanity-contract/{build.py, rows.jsonl, check.py,
 summary.json, README.md}`。T25。
+
+**Correction（S35/T30，2026-11-29）.** S35 已允许理智独立变化；本集的
+`no_personality` 违规行降级为历史夹具。当前契约见 T30（只保留数值/归属/重复约束）。

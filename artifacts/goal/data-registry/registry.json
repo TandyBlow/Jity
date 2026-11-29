@@ -328,7 +328,29 @@
    "rows": 264,
    "bytes": 66462,
    "sha256": "07bf337184a3970eeb2fa32f3131990ac80542db36eae96d025494efb772e218",
-   "note": "264 rows: 33 valid + 231 single-rule violations; 0 label mismatches"
+   "note": "legacy under S35; 264 rows with the old pairing rule"
+  },
+  {
+   "name": "sanity-contract-v2-rows",
+   "path": "artifacts/goal/sanity-contract-v2/rows.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "train/eval (program-verified)",
+   "rows": 264,
+   "bytes": 42708,
+   "sha256": "4910dde06fdbb39f51103a2df1dc99e705fb69111ccc450993ef2ebb2a2cdba2",
+   "note": "S35 rule: 66 valid (incl. independent sanity) + 198 structural violations"
+  },
+  {
+   "name": "sanity-policy-rows",
+   "path": "artifacts/goal/sanity-policy/rows.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "design seed (not validated)",
+   "rows": 48,
+   "bytes": 11851,
+   "sha256": "de0ed9b428684538b82640924c6755ead0da2df77b8243c4fa7494484bb460f1",
+   "note": "48 rows, 6 event categories with user-proposed delta ranges"
   },
   {
    "name": "subtask-contract-rows",
@@ -527,6 +549,14 @@
   {
    "check": "T29 personality contract rows valid/invalid",
    "result": "11/73"
+  },
+  {
+   "check": "T30 sanity v2 rows valid/invalid",
+   "result": "66/198"
+  },
+  {
+   "check": "T31 sanity policy rows / categories",
+   "result": "48/6"
   }
  ]
 }

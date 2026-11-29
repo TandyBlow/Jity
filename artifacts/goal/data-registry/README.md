@@ -9,7 +9,7 @@ cd D:/others/Jity
 PYTHONUTF8=1 python -X utf8 artifacts/goal/data-registry/registry.py
 ```
 
-## Datasets (38)
+## Datasets (40)
 
 | name | rows | role | world |
 | --- | --- | --- | --- |
@@ -42,7 +42,9 @@ PYTHONUTF8=1 python -X utf8 artifacts/goal/data-registry/registry.py
 | sanity-teacher-train | 27 | **teacher-only** train view; 16/27 changed; test-scenario excluded | dragon |
 | narration-teacher-harbor-train | 53 | train (synthetic+teacher); strict free-text checks pass | harbor-synth |
 | narration-teacher-harbor-eval | 16 | **eval-only** (synthetic+teacher); 3 actions held out | harbor-synth |
-| sanity-contract-rows | 264 | train/eval (program-verified); 33 valid + 231 violations | dragon |
+| sanity-contract-rows | 264 | **legacy (S35)**; old pairing rule | dragon |
+| sanity-contract-v2-rows | 264 | train/eval (program-verified); 66 valid + 198 structural violations | dragon |
+| sanity-policy-rows | 48 | design seed (not validated); 6 event categories with ranges | dragon |
 | subtask-contract-rows | 459 | train/eval (program-verified); 65 valid + 394 invalid | dragon |
 | personality-contract-rows | 84 | train/eval (program-verified); 11 valid + 73 invalid | dragon |
 | narration-expansion-batch1 | 6 | train/eval; 25 clauses, 0 N16 problems, delta style | dragon |
@@ -86,6 +88,8 @@ and input rows that reuse it.
 | T25 sanity contract rows valid/invalid | 33/231 |
 | T27 subtask contract rows valid/invalid | 65/394 |
 | T29 personality contract rows valid/invalid | 11/73 |
+| T30 sanity v2 rows valid/invalid | 66/198 |
+| T31 sanity policy rows / categories | 48/6 |
 | semantic test scenarios also used by narration W1 gold points | **6/8** (sc02, sc03, sc05, sc06, sc07, sc08) |
 | semantic test scenarios appearing in narration input rows | **8/8** (6-16 rows each) |
 

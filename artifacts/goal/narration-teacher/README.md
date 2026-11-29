@@ -76,6 +76,7 @@ grounding removed them.
 | `build_sft.py` / `sft-teacher.jsonl` / `eval-prompts.jsonl` | Product-style SFT rows and held-out prompts. |
 | `scale-pairs-harbor.jsonl` | 69 pairs in `narration-data` format (point/session/src/tgt/source) for cross-scene augmentation. |
 | `eval_product.py` | Baseline runner for the product GGUF (not yet completed). |
+| `gen/{A,B}-{harbor,mist,holdout}.jsonl` | Raw generated texts and scores for review (no cluster paths). |
 
 ## Boundaries
 

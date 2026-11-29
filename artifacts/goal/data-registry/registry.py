@@ -71,7 +71,11 @@ ENTRIES = [
     ('narration-teacher-harbor-eval', 'artifacts/goal/narration-teacher/eval-samples.jsonl', 'narration',
      'harbor-synth', 'eval-only (synthetic+teacher)', '16 paragraphs; 堆沙袋/查看闸门/换电池 held out'),
     ('sanity-contract-rows', 'artifacts/goal/sanity-contract/rows.jsonl', 'semantic', 'dragon',
-     'train/eval (program-verified)', '264 rows: 33 valid + 231 single-rule violations; 0 label mismatches'),
+     'train/eval (program-verified)', 'legacy under S35; 264 rows with the old pairing rule'),
+    ('sanity-contract-v2-rows', 'artifacts/goal/sanity-contract-v2/rows.jsonl', 'semantic', 'dragon',
+     'train/eval (program-verified)', 'S35 rule: 66 valid (incl. independent sanity) + 198 structural violations'),
+    ('sanity-policy-rows', 'artifacts/goal/sanity-policy/rows.jsonl', 'semantic', 'dragon',
+     'design seed (not validated)', '48 rows, 6 event categories with user-proposed delta ranges'),
     ('subtask-contract-rows', 'artifacts/goal/subtask-contract/rows.jsonl', 'semantic', 'dragon',
      'train/eval (program-verified)', '459 rows: 65 valid + 6 real invalid + 388 mutations; 0 label mismatches'),
     ('personality-contract-rows', 'artifacts/goal/personality-contract/rows.jsonl', 'semantic', 'dragon',
@@ -188,6 +192,10 @@ def main():
                                            encoding='utf8') if l.strip()]
     pc_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/personality-contract/rows.jsonl',
                                            encoding='utf8') if l.strip()]
+    sc2_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/sanity-contract-v2/rows.jsonl',
+                                            encoding='utf8') if l.strip()]
+    sp_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/sanity-policy/rows.jsonl',
+                                           encoding='utf8') if l.strip()]
     n_eval = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/eval-samples.jsonl',
                                           encoding='utf8') if l.strip()]
     n_checked = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/teacher-checked.jsonl',
@@ -238,6 +246,10 @@ def main():
          'result': f'{sum(1 for r in st_rows if r["label"] == "valid")}/{sum(1 for r in st_rows if r["label"] == "invalid")}'},
         {'check': 'T29 personality contract rows valid/invalid',
          'result': f'{sum(1 for r in pc_rows if r["label"] == "valid")}/{sum(1 for r in pc_rows if r["label"] == "invalid")}'},
+        {'check': 'T30 sanity v2 rows valid/invalid',
+         'result': f'{sum(1 for r in sc2_rows if r["kind"] == "valid")}/{sum(1 for r in sc2_rows if r["kind"] != "valid")}'},
+        {'check': 'T31 sanity policy rows / categories',
+         'result': f'{len(sp_rows)}/{len({r["category"] for r in sp_rows})}'},
     ]
     out = {'datasets': entries, 'checks': checks}
     (HERE / 'registry.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')

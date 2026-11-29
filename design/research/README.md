@@ -192,6 +192,8 @@ Artifacts     evidence files, manifests, commits
 | T26 | Narration A/B on HPC: base 0.798 vs +teacher 0.803 on drill holdout; harbor 0.417 vs 0.891; check pass 0/16 vs 13/16 | done (positive) |
 | T28 | Cross-world A/B on mistport: charF1 0.531→0.819, coverage 0.765→0.933, invented 9.0→4.8, 8/8 points improve | done (positive) |
 | T29 | Personality contract rows: 84 rows (11 valid, 18 real invalid, 55 mutations), validator 0 mismatches; prompt-echo/knowledge/name/length guard | done |
+| T30 | Sanity contract v2 (S35): independent sanity allowed; 66 valid + 198 structural violations, validator 0 mismatches | done |
+| T31 | Sanity value-policy seed: 48 program events, 6 categories with user-proposed ranges (0 / 0..-2 / -3..-8 / -10..-25 / +1..+3 / +3..+10), validator 0 mismatches | design seed |
 | synthesis 2026-11-29 third lane | T07 positive support contrastive; cross-world T02/T08; T03/T04 data quality; T06 registry; handoffs | done |
 | handoff 2026-11-29 | Apply-ready handoff index: support pair patch, 8-char guard, projection fixtures, data list | ready |
 | status 2026-11-29 | Goal completion checklist with evidence and open items | done |

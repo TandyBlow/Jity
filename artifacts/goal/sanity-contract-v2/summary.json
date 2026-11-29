@@ -1,0 +1,13 @@
+{
+ "rows": 264,
+ "valid": 66,
+ "invalid": 198,
+ "kinds": {
+  "valid": 66,
+  "extra_owner": 33,
+  "missing_owner": 33,
+  "out_of_range": 66,
+  "non_integer": 33,
+  "duplicate_owner": 33
+ }
+}

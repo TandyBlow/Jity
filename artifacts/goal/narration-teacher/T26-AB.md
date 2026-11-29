@@ -53,4 +53,6 @@ improve. Details in `T28-AB-mistport.md`.
 | `t26-summary.json` | Sanitized summary (no cluster paths). |
 | `sft-teacher.jsonl` | 69 rows; train split 53 used in arm B. |
 
-Raw generations stay in `.local/narr-train/` (untracked, contain cluster paths).
+Raw generations are published (texts only) in `gen/{A,B}-{harbor,mist,holdout}.jsonl`.
+A same-round retrain of the A arm (348 rows, seed 0) is submitted so the two arms
+no longer differ by training round; its result will be added when it lands.

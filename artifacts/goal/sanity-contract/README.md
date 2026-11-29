@@ -33,3 +33,9 @@ product's `readSanityValues`); 0 mismatches.
 Single world, 33 source contexts, program mutations only; no model output here
 and no human rating. The validator covers the written contract, not the
 unwritten value policy.
+
+## Superseded in part (S35, 2026-11-29)
+
+The semantic lane's S35 removed the pairing rule; sanity may change without a
+personality change. The `no_personality` rows here are **legacy** and no longer
+violations. Use `sanity-contract-v2/` (T30) for the current contract.

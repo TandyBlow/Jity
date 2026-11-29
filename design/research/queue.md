@@ -26,7 +26,7 @@ Date: 2026-11-29.
 | Subtask generation corpus | done | T15: 71 unique; 63/71 action/command-like (88.7%), only 6 clean goal candidates, parents resolve 71/71; failure/guard data. |
 | Subtask contract set | done | T27: 65 valid + 6 real invalid + 388 mutations, validator 0 mismatches; owner/parent/copy/echo guard rows. |
 | Personality/sanity corpus | done (partial) | T16: 29 unique, 18 clean; 6 prompt echoes, 5 knowledge-like. T29: guard rules leave 11 valid of 29; 84-row program-verified contract set. |
-| Sanity channel | seed + probe + contract rows; real validation open | T21 real 257 recalcs all identity; T22 teacher 20/33 changed; T24 probe MAE 6.17 vs 9.50; T25 33 valid + 231 contract violations. Next: real stress runs (need the engine). |
+| Sanity channel | S35 independent + v2 contract + policy seed | T21 real 257 recalcs; T22 teacher 20/33; T24 probe 6.17 vs 9.50; T25 legacy; T30 v2 66 valid + 198 violations; T31 48 design-range rows. Next: implement the new policy and validate on S35/S33 runs. |
 | Narration training-data expansion | batch 1-4 done | T18: 13 new points + 3 second refs, 88 clauses, all checker 0; 6 duplicate clause texts to dedupe; truncated-result points flagged; next batch needs new scenes. |
 | Synthetic-scene narration training set | seed ready | T19: 4 program-constructed points/19 clauses in a new scene, 0 N16 problems; train-only; next: train with vs without, evaluate on mistport (test-only). |
 | Teacher narration at scale | batch 1+2 partial (69); A/B + cross-world positive | T23: 69 kept (53/16). T26: harbor 0.417→0.891, drill flat. T28: mistport 0.531→0.819, 8/8. Next: second seed, half-data dose-response, human rating. |
