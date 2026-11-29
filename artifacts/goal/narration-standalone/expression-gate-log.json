@@ -21,6 +21,27 @@
   "reasons": []
  },
  {
+  "session": "E",
+  "id": "sc06-env-hatch-route",
+  "text": "铁盖比看上去沉",
+  "verdict": "accept",
+  "reasons": []
+ },
+ {
+  "session": "E",
+  "id": "sc06-env-hatch-route",
+  "text": "盖沿没有碰出声",
+  "verdict": "accept",
+  "reasons": []
+ },
+ {
+  "session": "E",
+  "id": "sc08-env-foyer-table",
+  "text": "桌脚刮着地面",
+  "verdict": "accept",
+  "reasons": []
+ },
+ {
   "session": "C",
   "id": "w2-p01-arrive",
   "text": "风里带着盐味",

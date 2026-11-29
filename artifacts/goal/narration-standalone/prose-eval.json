@@ -78,6 +78,30 @@
    "oldInputRecall": 0.425
   },
   {
+   "session": "E",
+   "id": "sc05-move-hatch",
+   "inputRecall": 0.067,
+   "newCoverage": 0.632
+  },
+  {
+   "session": "E",
+   "id": "sc06-env-hatch-route",
+   "inputRecall": 0.196,
+   "newCoverage": 0.333
+  },
+  {
+   "session": "E",
+   "id": "sc07-move-foyer",
+   "inputRecall": 0.03,
+   "newCoverage": 0.667
+  },
+  {
+   "session": "E",
+   "id": "sc08-env-foyer-table",
+   "inputRecall": 0.196,
+   "newCoverage": 0.588
+  },
+  {
    "session": "C",
    "id": "w2-p01-arrive",
    "inputRecall": 0.079,

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE.parents[2] / 'design' / 'research' / 'review-19turns.md'
+OUT = HERE.parents[2] / 'design' / 'research' / 'review-turns.md'
 
 
 def load(name):
@@ -17,8 +17,9 @@ def main():
     gate = {}
     for row in load('expression-gate-log.json'):
         gate.setdefault(row['id'], []).append(row)
+    total = sum(len(session['turns']) for session in data['sessions'])
     lines = [
-        '# 十九回合审阅表（输入 → 正文）', '',
+        f'# {total} 回合审阅表（输入 → 正文）', '',
         '生成自 `focus-annotation.json`。评分时只看输入与正文，判断正文提供了什么新增体验；'
         '复述率与覆盖只作诊断。', '',
     ]
