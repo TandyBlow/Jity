@@ -1,0 +1,292 @@
+{
+ "device": "cuda",
+ "train": 30,
+ "test": 15,
+ "holdout": [
+  "E",
+  "n2"
+ ],
+ "runs": {
+  "5M": {
+   "single": {
+    "sim": 0.164,
+    "preds": [
+     {
+      "point": "sc01-dialogue-nono-neutrality",
+      "pred": "路明非举起一只手，从两个人中间走了过去。\n\n诺诺没有立没有动。",
+      "sim": 0.202
+     },
+     {
+      "point": "sc02-conflict-yard-cover",
+      "pred": "远处断断续续续地传来枪声，倒也听不出过去了多久。",
+      "sim": 0.061
+     },
+     {
+      "point": "sc03-move-shed",
+      "pred": "他站着，没有动。",
+      "sim": 0.053
+     },
+     {
+      "point": "sc04-item-magazine",
+      "pred": "远处断断续续续地传来枪声，倒也听不出过去了多久。",
+      "sim": 0.116
+     },
+     {
+      "point": "sc05-move-hatch",
+      "pred": "他沿器材棚外侧到了西回廊，在廊柱边停下。\n\n廊柱下坐着诺诺诺在巷子里。",
+      "sim": 0.131
+     },
+     {
+      "point": "sc06-env-hatch-route",
+      "pred": "路明非没有动。林亦舟正看着他。",
+      "sim": 0.116
+     },
+     {
+      "point": "sc07-move-foyer",
+      "pred": "他沿器材棚外侧到了西回廊，在廊柱边停下。身后没有人跟上的地上。\n\n廊柱下坐着红色识别带沾着灰，左脚踝在鞋帮上。",
+      "sim": 0.148
+     },
+     {
+      "point": "sc08-env-foyer-table",
+      "pred": "箱子在地面上蹭出一声闷响，只挪了一点。",
+      "sim": 0.213
+     },
+     {
+      "point": "n2-t01-fingel-ask",
+      "pred": "话问出去，没有人应。\n\n诺诺没有开口。她先看了看周围。",
+      "sim": 0.229
+     },
+     {
+      "point": "n2-t03-lane-rest",
+      "pred": "话问出去，没有人应。\n\n诺诺没有开口。她先看了看周围。",
+      "sim": 0.26
+     },
+     {
+      "point": "n2-t04-listen-guns",
+      "pred": "话问出去，没有人应。\n诺诺没有开口。她先看了看周围。",
+      "sim": 0.097
+     },
+     {
+      "point": "n2-t05-mag-check2",
+      "pred": "话问出去，没有人应。\n\n诺诺没有开口。她先看了看周围。",
+      "sim": 0.172
+     },
+     {
+      "point": "n2-t06-qin-route",
+      "pred": "话问出去，没有人应。\n\n诺诺没有开口。她先看了看周围。",
+      "sim": 0.324
+     },
+     {
+      "point": "n2-t07-white-line",
+      "pred": "话问出去，没有人应。\n\n诺诺没有开口。她先看了看周围。",
+      "sim": 0.176
+     },
+     {
+      "point": "n2-t08-hear-shout",
+      "pred": "话问出去，没有人应。\n\n诺诺没有开口。她先看了看周围。",
+      "sim": 0.154
+     }
+    ],
+    "params": 7440043,
+    "selP": null,
+    "selR": null,
+    "samples": [
+     {
+      "point": "sc01-dialogue-nono-neutrality",
+      "pred": "路明非举起一只手，从两个人中间走了过去。\n\n诺诺没有立没有动。"
+     },
+     {
+      "point": "sc02-conflict-yard-cover",
+      "pred": "远处断断续续续地传来枪声，倒也听不出过去了多久。"
+     }
+    ]
+   },
+   "pipeline": {
+    "sim": 0.197,
+    "preds": [
+     {
+      "point": "sc01-dialogue-nono-neutrality",
+      "pred": "话问出去，没有人应。领用台后面没有动静。\n\n诺诺没有开口。",
+      "sim": 0.256
+     },
+     {
+      "point": "sc02-conflict-yard-cover",
+      "pred": "海图卷在一只布袋里，图角已经磨毛，礁石航线上留着，石航道细缝，石！”",
+      "sim": 0.086
+     },
+     {
+      "point": "sc03-move-shed",
+      "pred": "栈桥的木板被潮气浸得发黑，系缆桩松了半寸。缆绳在桩上磨断一股，断口翘着，断股，一截新绳子压在膝盖下，一股重新绳绕进去。\n\n\n潮水漫上礁石滩，浪头，浪了一层。",
+      "sim": 0.123
+     },
+     {
+      "point": "sc04-item-magazine",
+      "pred": "黄黑绳已经放下，过了它就是演习区。器材棚的门开着。\n\n诺诺在巷子里，左臂缠着红色识别带，短枪枪口朝下。",
+      "sim": 0.188
+     },
+     {
+      "point": "sc05-move-hatch",
+      "pred": "他沿器材棚外侧到了西回廊，在廊柱边停下。\n\n廊柱下。",
+      "sim": 0.121
+     },
+     {
+      "point": "sc06-env-hatch-route",
+      "pred": "护目镜挂在胸前，镜片没有裂纹。",
+      "sim": 0.145
+     },
+     {
+      "point": "sc07-move-foyer",
+      "pred": "他沿器材棚外侧到了西回廊，在廊柱边停下。\n\n廊柱下坐着林亦舟。",
+      "sim": 0.108
+     },
+     {
+      "point": "sc08-env-foyer-table",
+      "pred": "缆绳一圈圈压在桥头，潮气从木板缝里往上冒。卡斯蹲在膝盖下，看着渔网的木板。\n\n潮头摊在巷子里往在巷口压在巷在巷下。",
+      "sim": 0.143
+     },
+     {
+      "point": "n2-t01-fingel-ask",
+      "pred": "路明非还站在服务巷里，没有往巷口迈步。\n\n诺诺在巷子里，短枪的枪口压着地面。",
+      "sim": 0.306
+     },
+     {
+      "point": "n2-t03-lane-rest",
+      "pred": "路明非没有上楼，仍停在西侧服务巷里。\n\n他没有动。",
+      "sim": 0.387
+     },
+     {
+      "point": "n2-t04-listen-guns",
+      "pred": "路明非没有上楼，仍停在西侧服务巷里。\n\n他没有动。",
+      "sim": 0.155
+     },
+     {
+      "point": "n2-t05-mag-check2",
+      "pred": "路明非还站在服务巷里，没有往巷口迈步。\n\n诺诺在巷子里，短枪的枪口压着地面。",
+      "sim": 0.22
+     },
+     {
+      "point": "n2-t06-qin-route",
+      "pred": "话问出去，没有人应。领用台后面没有动静。\n\n诺诺没有开口。",
+      "sim": 0.265
+     },
+     {
+      "point": "n2-t07-white-line",
+      "pred": "路明非没有动。林亦舟正看着他。\n\n他也看回去。",
+      "sim": 0.212
+     },
+     {
+      "point": "n2-t08-hear-shout",
+      "pred": "路明非没有上楼，仍停在西侧服务巷里。\n\n他没有动。",
+      "sim": 0.235
+     }
+    ],
+    "params": 14880407,
+    "selP": 0.67,
+    "selR": 0.479,
+    "samples": [
+     {
+      "point": "sc01-dialogue-nono-neutrality",
+      "pred": "话问出去，没有人应。领用台后面没有动静。\n\n诺诺没有开口。"
+     },
+     {
+      "point": "sc02-conflict-yard-cover",
+      "pred": "海图卷在一只布袋里，图角已经磨毛，礁石航线上留着，石航道细缝，石！”"
+     }
+    ]
+   },
+   "multi": {
+    "sim": 0.186,
+    "preds": [
+     {
+      "point": "sc01-dialogue-nono-neutrality",
+      "pred": "没有人回答。林亦舟先看了看周围。",
+      "sim": 0.369
+     },
+     {
+      "point": "sc02-conflict-yard-cover",
+      "pred": "林亦舟还坐在廊柱下。他背后没有阻拦。\n\n\n往钟楼去。",
+      "sim": 0.101
+     },
+     {
+      "point": "sc03-move-shed",
+      "pred": "楼梯口那边有响动，路明非听见了。\n\n他等着诺诺没有动。",
+      "sim": 0.1
+     },
+     {
+      "point": "sc04-item-magazine",
+      "pred": "箱子在地面上蹭出一声闷响，只挪了一盏旧墨痕被重新描过去，袖口迈步。",
+      "sim": 0.121
+     },
+     {
+      "point": "sc05-move-hatch",
+      "pred": "黄黑绳已经放下，过了它就是演习区。器材棚的门开着。\n\n\n廊柱下。蓝色识别带沾着。",
+      "sim": 0.143
+     },
+     {
+      "point": "sc06-env-hatch-route",
+      "pred": "箱子在地面上蹭出一声闷响，只挪了一点。",
+      "sim": 0.135
+     },
+     {
+      "point": "sc07-move-foyer",
+      "pred": "路明非举起一只手，从两个人中间走了过去。林亦舟没有立刻动。",
+      "sim": 0.121
+     },
+     {
+      "point": "sc08-env-foyer-table",
+      "pred": "栈桥的木板被潮气浸得发黑，系缆桩松了半寸。缆绳在桩上磨断一股，断口翘着毛刺。卡斯把绳子压在膝盖下，一截新绳绕进去，断股重新编紧。\n\n\n潮水漫上礁石滩，浪头一层。",
+      "sim": 0.119
+     },
+     {
+      "point": "n2-t01-fingel-ask",
+      "pred": "视线从巷口出去，朝庭院方向去。到巷子尽头，停在低墙上。墙头以上，空着。\n\n再往前看，没有能穿过去的地方。对面的动静留在墙那边，没浅滩上。",
+      "sim": 0.209
+     },
+     {
+      "point": "n2-t03-lane-rest",
+      "pred": "楼梯口那边有响动，路明非听见了。\n\n他等着诺诺先动。",
+      "sim": 0.213
+     },
+     {
+      "point": "n2-t04-listen-guns",
+      "pred": "护目镜到了林亦舟手里。他撑开镜带，先套到自己头上。\n路明非空着手，站在原地。",
+      "sim": 0.186
+     },
+     {
+      "point": "n2-t05-mag-check2",
+      "pred": "路明非没有上楼，仍停在西侧服务巷里。\n\n他没有动。",
+      "sim": 0.228
+     },
+     {
+      "point": "n2-t06-qin-route",
+      "pred": "话问出去，没有人应。领用台后面没有动静。\n\n诺没有开口。她先看了看周围。她还是没有出声。",
+      "sim": 0.344
+     },
+     {
+      "point": "n2-t07-white-line",
+      "pred": "视线从巷口出去，朝庭院方向去。到巷子尽头，停在低墙上。墙头以上，空着。\n\n再往前看，没有能穿过去的地方。对面的动静留在墙那边，没浅滩上。",
+      "sim": 0.165
+     },
+     {
+      "point": "n2-t08-hear-shout",
+      "pred": "路明非没有上楼，仍停在西侧服务巷里。\n\n他没有动。",
+      "sim": 0.235
+     }
+    ],
+    "params": 7440364,
+    "selP": null,
+    "selR": null,
+    "samples": [
+     {
+      "point": "sc01-dialogue-nono-neutrality",
+      "pred": "没有人回答。林亦舟先看了看周围。"
+     },
+     {
+      "point": "sc02-conflict-yard-cover",
+      "pred": "林亦舟还坐在廊柱下。他背后没有阻拦。\n\n\n往钟楼去。"
+     }
+    ]
+   }
+  }
+ }
+}

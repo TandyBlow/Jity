@@ -280,6 +280,9 @@ def run_arch(size, cfg, train, test, device):
             preds.append(pred)
             refs.append(max(difflib.SequenceMatcher(None, pred, tgt).ratio() for tgt in row['targets']))
         results[arm] = {'sim': round(statistics.mean(refs), 3),
+                        'preds': [{'point': row['point'], 'pred': pred,
+                                   'sim': round(sim, 3)}
+                                  for row, pred, sim in zip(test, preds, refs)],
                         'params': sum(p.numel() for p in (net if isinstance(net, nn.Module) else net[0]).parameters())
                         + (sum(p.numel() for p in net[1].parameters()) if isinstance(net, tuple) else 0),
                         'selP': round(statistics.mean(p_scores), 3) if p_scores else None,
