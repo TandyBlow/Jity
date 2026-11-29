@@ -23,14 +23,19 @@ rule out a prompt mismatch.
 | instruct + length + checklist (C) | 58 / 115 / 268 | 1/18 | 1/18 | fact 17, result 12 |
 | result-only rewrite (D) | 9 / 50 / 91 | 2/18 | **5/18** | fact 13, result 9, permission 4 |
 | result-only + length (E) | 24 / 50 / 69 | 0/18 | **6/18** | fact 12, result 4, permission 3 |
+| result-only + state assembly (G) | 85 / 92 / 112 | **14/18** | **5/18** | fact 13, result 3, permission 0 |
 
 - Feeding only the settlement results (D/E) is the fact lever: acceptance rises
   from 1/18 to **5–6/18**, and permission failures drop. The cost is length:
   outputs shrink to a median ~50 and the length instruction does not expand
   them (E 0/18 in range).
 - Length is fixable on the full input (B) but not on the result-only input; the
-  two prompt fixes do not compose. A two-stage pipeline (fact-safe rewrite,
-  then a separate length/state step) or training is needed.
+  two prompt fixes do not compose.
+- **Pipeline prototype** (`assemble_length.py`): take the result-only core and
+  append state sentences copied from src until ≥85 characters. Fact acceptance
+  stays **5/18** while **14/18** now land in 85–100 and permission failures drop
+  to 0. The appended sentences are copied from src (list-like style), so the next
+  step is a model-driven second stage or new-scene training.
 - No invented 2+ digit numbers in either run.
 - Example (legacy, `ns-market-001`): 「绕过夜市街口…两盏红绿灯…把名字贴到门上」 —
   unrelated to the market scene and invents events; the settlement result is not
@@ -57,5 +62,6 @@ only as a smoke test and is not counted here.
 | `prompts-C.jsonl` / `v3-C-outputs.jsonl` / `judge-C-out.jsonl` | length + checklist arm |
 | `prompts-D.jsonl` / `v3-D-outputs.jsonl` / `judge-D-out.jsonl` | result-only rewrite arm |
 | `prompts-E.jsonl` / `v3-E-outputs.jsonl` / `judge-E-out.jsonl` | result-only + length arm |
+| `assemble_length.py` / `v3-G-outputs.jsonl` / `judge-G-out.jsonl` | two-stage pipeline arm |
 
 Source data: `artifacts/goal/new-scene-narration/` (T66).

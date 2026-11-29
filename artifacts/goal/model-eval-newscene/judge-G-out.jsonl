@@ -1,0 +1,18 @@
+{"id": "ns-sea-008", "verdict": "reject", "types": ["fact"], "reasons": ["买货对话为加戏"]}
+{"id": "ns-sea-012", "verdict": "reject", "types": ["fact"], "reasons": ["记号解读为杜撰"]}
+{"id": "ns-sea-009", "verdict": "reject", "types": ["fact", "result"], "reasons": ["红线加戏；失败改写"]}
+{"id": "ns-sea-001", "verdict": "reject", "types": ["fact"], "reasons": ["下午四点为杜撰"]}
+{"id": "ns-sea-014", "verdict": "reject", "types": ["fact"], "reasons": ["收进舱里为杜撰"]}
+{"id": "ns-sea-015", "verdict": "reject", "types": ["fact"], "reasons": ["父亲纸条为杜撰"]}
+{"id": "ns-station-005", "verdict": "reject", "types": ["fact"], "reasons": ["多转一圈为杜撰"]}
+{"id": "ns-station-009", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-station-014", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-station-003", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-station-008", "verdict": "reject", "types": ["fact"], "reasons": ["编造平台通道"]}
+{"id": "ns-station-011", "verdict": "reject", "types": ["fact"], "reasons": ["摇头写成点头"]}
+{"id": "ns-market-006", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-market-004", "verdict": "reject", "types": ["fact", "result"], "reasons": ["编造父亲", "否认推箱"]}
+{"id": "ns-market-005", "verdict": "accept", "types": [], "reasons": []}
+{"id": "ns-market-015", "verdict": "reject", "types": ["fact"], "reasons": ["编造木板"]}
+{"id": "ns-market-014", "verdict": "reject", "types": ["fact", "result"], "reasons": ["编造未同行", "漏阿顺打滑"]}
+{"id": "ns-market-007", "verdict": "reject", "types": ["fact"], "reasons": ["编造合盖", "撬开程度矛盾"]}
