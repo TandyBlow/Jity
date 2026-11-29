@@ -40,6 +40,14 @@ free-text check before it is kept.
 guard after 11 samples; those 11 passed and are merged. 229 prepared points have
 no teacher text. Do not restart the server/batch without the user asking.
 
+## Cross-scene augmentation (for narration-data)
+
+`scale-pairs-harbor.jsonl` converts the 69 kept samples to the narration-data
+pair schema (`src` = player line + settlement results + facts, `tgt` = the
+teacher paragraph). Suggested ablation: add the 53 train-session pairs to the
+118 drill pairs, hold out the harbor eval pairs and the drill gold test; accept
+only if the drill test does not regress and the harbor eval improves.
+
 ## A/B result (T26)
 
 Same base (Qwen3-1.7B), same LoRA recipe: A = 348-row base SFT, B = +53 harbor
@@ -66,6 +74,7 @@ grounding removed them.
 | `rejected.jsonl` | 2 rejected samples and reasons. |
 | `summarize.py` / `summary.json` | Split and stats. |
 | `build_sft.py` / `sft-teacher.jsonl` / `eval-prompts.jsonl` | Product-style SFT rows and held-out prompts. |
+| `scale-pairs-harbor.jsonl` | 69 pairs in `narration-data` format (point/session/src/tgt/source) for cross-scene augmentation. |
 | `eval_product.py` | Baseline runner for the product GGUF (not yet completed). |
 
 ## Boundaries
