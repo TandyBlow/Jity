@@ -15,7 +15,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Targets | `artifacts/goal/targets-corpus/targets-corpus.jsonl` | 94 train-run rows; model/program labels; exclude 19 test-scenario rows. |
 | Subtasks | `artifacts/goal/subtask-corpus/subtask-corpus.jsonl` | 50 action-like goals as hard negatives; 21 candidate positives need parent checks. |
 | Personality | `artifacts/goal/personality-corpus/personality-corpus.jsonl` + `GUARD.md` | 18 clean of 29; apply the rejection guard and fixtures; fix the prompt echo. |
-| Sanity | `artifacts/goal/sanity-teacher/` + `sanity-recalc/events.jsonl` | Real: 257 recalcs, 33 unique, all identity (T21). Teacher seed: 33 prompts, 20 changed, 27 train + 6 eval; teacher-only, not gold (T22). Validate by training and running the 10 stress turns. |
+| Sanity | `artifacts/goal/sanity-teacher/` + `sanity-recalc/events.jsonl` | Real: 257 recalcs, all identity (T21). Teacher seed: 20/33 changed, 27 train + 6 eval (T22); probe MAE 6.17 vs identity 9.50 (T24). Teacher-only; validate with the 10 stress turns. |
 
 ## For the narration lane
 
