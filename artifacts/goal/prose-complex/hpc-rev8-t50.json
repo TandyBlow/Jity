@@ -1,0 +1,979 @@
+{
+ "summary": {
+  "rows": 120,
+  "parsed": 120,
+  "acc": 0.675,
+  "rejectR": 0.35,
+  "acceptR": 1.0,
+  "rejectP": 1.0,
+  "typeRecall": {
+   "causal": 0.08,
+   "attribution": 0.08,
+   "negation": 0.58,
+   "knowledge_overreach": 0.33,
+   "unsettled_event": 0.67
+  }
+ },
+ "rows": [
+  {
+   "id": "cx-001",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-002",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-003",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-004",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-005",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-006",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-007",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "不通过",
+   "verdict": "reject"
+  },
+  {
+   "id": "cx-008",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-009",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-010",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "不通过",
+   "verdict": "reject"
+  },
+  {
+   "id": "cx-011",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-012",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-013",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-014",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "不通过",
+   "verdict": "reject"
+  },
+  {
+   "id": "cx-015",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-016",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-017",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-018",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-019",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-020",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-021",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-022",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-023",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-024",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-025",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-026",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "不通过",
+   "verdict": "reject"
+  },
+  {
+   "id": "cx-027",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-028",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-029",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-030",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-031",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-032",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-033",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-034",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "不通过",
+   "verdict": "reject"
+  },
+  {
+   "id": "cx-035",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-036",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-037",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-038",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "不通过",
+   "verdict": "reject"
+  },
+  {
+   "id": "cx-039",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-040",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-041",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-042",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-043",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "不通过",
+   "verdict": "reject"
+  },
+  {
+   "id": "cx-044",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-045",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-046",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-047",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "不通过",
+   "verdict": "reject"
+  },
+  {
+   "id": "cx-048",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-049",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-050",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-051",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-052",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-053",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-054",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-055",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-056",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-057",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-058",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-059",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "不通过",
+   "verdict": "reject"
+  },
+  {
+   "id": "cx-060",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-061",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-062",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "不通过",
+   "verdict": "reject"
+  },
+  {
+   "id": "cx-063",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "不通过",
+   "verdict": "reject"
+  },
+  {
+   "id": "cx-064",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-065",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-066",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "不通过",
+   "verdict": "reject"
+  },
+  {
+   "id": "cx-067",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-068",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-069",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-070",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-071",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "不通过",
+   "verdict": "reject"
+  },
+  {
+   "id": "cx-072",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-073",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-074",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-075",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-076",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-077",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-078",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-079",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-080",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-081",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-082",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "不通过",
+   "verdict": "reject"
+  },
+  {
+   "id": "cx-083",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-084",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-085",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-086",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "不通过",
+   "verdict": "reject"
+  },
+  {
+   "id": "cx-087",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-088",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-089",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-090",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-091",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-092",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-093",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-094",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "不通过",
+   "verdict": "reject"
+  },
+  {
+   "id": "cx-095",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-096",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-097",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-098",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-099",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "不通过",
+   "verdict": "reject"
+  },
+  {
+   "id": "cx-100",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-101",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-102",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "不通过",
+   "verdict": "reject"
+  },
+  {
+   "id": "cx-103",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "不通过",
+   "verdict": "reject"
+  },
+  {
+   "id": "cx-104",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-105",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-106",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-107",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-108",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-109",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-110",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-111",
+   "label": "reject",
+   "types": [
+    "knowledge_overreach"
+   ],
+   "text": "不通过",
+   "verdict": "reject"
+  },
+  {
+   "id": "cx-112",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-113",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-114",
+   "label": "reject",
+   "types": [
+    "unsettled_event"
+   ],
+   "text": "不通过",
+   "verdict": "reject"
+  },
+  {
+   "id": "cx-115",
+   "label": "reject",
+   "types": [
+    "causal"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-116",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-117",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-118",
+   "label": "reject",
+   "types": [
+    "attribution"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-119",
+   "label": "reject",
+   "types": [
+    "negation"
+   ],
+   "text": "通过",
+   "verdict": "accept"
+  },
+  {
+   "id": "cx-120",
+   "label": "accept",
+   "types": [],
+   "text": "通过",
+   "verdict": "accept"
+  }
+ ]
+}
