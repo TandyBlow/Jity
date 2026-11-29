@@ -2,7 +2,7 @@
 
 **Question.** 当前程序解析在真实输入上覆盖了解析 schema 的多少字段？哪些字段只能靠语言模型？
 
-**语料.** `artifacts/goal/semantic-micro/real-inputs.v1.jsonl`：从 `results/**`、`artifacts/**` 与验收夹具里提取的 **1104 条去重真实输入**（34 条属于冻结夹具，已标 `frozen:true`，只用于覆盖统计，不得进训练）。每条记录 `{id,text,frozen,sources}`。
+**语料.** `artifacts/goal/semantic-micro/real-inputs.v1.jsonl`：从 `results/**`、`artifacts/**` 与验收夹具里提取并去重的 **394 条第一人称玩家输入**（只保留以「我」开头、非提示词/非叙述文本；33 条属于冻结夹具，已标 `frozen:true`，只用于覆盖统计，不得进训练）。每条记录 `{id,text,frozen,sources}`。
 
 **schema v0**
 
@@ -22,25 +22,25 @@
 
 示例（用户给的句子）「我本来想进去找诺诺，但看到门被锁上了，于是请芬格尔帮我看看有没有其他入口」：intent=进入房间找诺诺；intentChange=abandon；cause=门被锁上；action=请求协助；interactor=芬格尔；request=寻找其他入口；locationChange=未发生。
 
-**程序基线覆盖（1104 条，`parse-coverage.probe.test.ts`）**
+**程序基线覆盖（394 条，`parse-coverage.probe.test.ts`）**
 
 | 字段 | 覆盖率 | 说明 |
 |---|---|---|
-| action | 76.5% | `category != other` |
-| object | 49.2% | 命中注册物品 |
-| interactor | 28.0% | 命中在场人物 |
-| sequence | 4.2% | 子动作拆分 |
-| locationChange | 11.0% | 解析出去向 |
-| negation | 21.1% | 仅是关键词检测，未解析作用域 |
-| condition | 0.5% | 若/如果/在…前/等…再 |
+| action | 81.5% | `category != other` |
+| object | 75.9% | 命中注册物品 |
+| interactor | 12.4% | 命中在场人物 |
+| sequence | 11.7% | 子动作拆分 |
+| locationChange | 30.7% | 解析出去向 |
+| negation | 17.3% | 仅是关键词检测，未解析作用域 |
+| condition | 1.0% | 若/如果/在…前/等…再 |
 | cause | 0% | 未实现 |
-| request | 1.3% | 请/让/帮 |
-| intentChange | 4.5% | 本来/改为/放弃等关键词 |
+| request | 2.5% | 请/让/帮 |
+| intentChange | 0% | 本来/改为/放弃等关键词 |
 
 **结论**
 
 1. 程序解析只覆盖了「动作/对象/交互对象」的一部分；条件、原因、请求、意图变化、顺序基本为零。继续堆正则的边际收益很低，且每加一条都在制造新的误伤（S10/S11 已出现「有没有人」「有没有备用电池」被当成否定）。
-2. 语料足够支撑第一版解析模型：1104 条真实输入，冻结夹具已标记，可按场景/来源分组切分。下一步是分层抽样 50 条（否定/条件/复合/代词/请求/意图变化各占一定比例）做人工标注，训练共享编码器 + 多任务/跨度头，对比程序基线与 0.6B replay。
+2. 语料足够支撑第一版解析模型：394 条第一人称真实输入，冻结夹具已标记，可按场景/来源分组切分。下一步是分层抽样 50 条（否定/条件/复合/代词/请求/意图变化各占一定比例）做人工标注，训练共享编码器 + 多任务/跨度头，对比程序基线与 0.6B replay。
 
 **注意**
 
