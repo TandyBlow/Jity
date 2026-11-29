@@ -11,7 +11,8 @@
 | 叙事数据扩量（N83–N87） | 微模型（0.1M–30M）在 118 条上打不过复制 | `scale-pairs` 格式：`src`/`tgt`/`point`/`session`/`source` | 4B 教师 + 程序构造 + 自由文本检查 | `narration-teacher/scale-pairs-harbor.jsonl`（69 行，T23） | N87 合并 194 行；`--holdout harbor` 零样本、`--holdout E` 训练含 69 行 | harbor 测试 tagger 10M 0.535 < 复制 0.681；E 留出 0.201–0.428 < 0.452；教师行进入训练未帮助；MAX_SRC/TGT 改动混淆归因 | 教师=事实保真臂、运行时=表达臂分开训练；主评价改六维盲评 |
 | 独立测试集（cfa2c8be 请求 sealed） | 旧 161/51 集被反复使用，不能当泛化评价 | 8 点、8 新动作、单参考；产品 prompt + target | 双写手互不可见 + 合并查重（maxSpan 10）+ 自由文本检查 | `independent-test/`（T45） | A2/B/S1/C/M 零样本 8 点 | 0.446 / 0.861 / 0.849 / 0.891 / 0.738；失败类型：A2 长度+绑定，M 长度+改写偏离，4B 个别绑定 | 由数据线运行评价、只回聚合与失败类型；不把逐条样本交给实现方调参 |
 | 事实选择 / 排序 / 篇章规划 | 选择召回被运行时目标措辞卡住（bb559533） | 待定：建议 `facts[]` + `selected[]` + `order[]` + `voice` | 现有 N16 子句标注 + 教师/助手正文 | 计划：`planning-corpus` | — | — | 与叙事 Agent 确认格式后建 |
-| 错误正文审查（v3 第 7 项） | 缺 (facts, prose) 审查对；200+ 对、50+ 困难负例 | `{facts[], prose, label, types[], violated[]}` | 已核验正文注入单缺陷 + 检查器逐行复核；真实臂输出另注 | `prose-defects/`（T46）：714 受控 + 112 真实 | 未见采用证据 | 受控 114 accept/600 reject，困难负例 164；真实 60/52，长度与绑定为主 | 等叙事侧 review 头接入；雪站/n3 输出不入训练 |
+| 错误正文审查（v3 第 7 项） | 缺 (facts, prose) 审查对；200+ 对、50+ 困难负例 | `{facts[], prose, label, types[], violated[]}` | 受控行由结构检查器标；真实行检查器多标签 | `prose-defects/`（T46）：714 受控 + 112 真实 | N89 `hpc_narr_review.py`：714 条 5 折 + 112 真实 OOD | 0.1M 受控 acc 0.691/rejectF1 0.784；真实 OOD acc 0.643、rejectR 0.288、acceptR 0.95；1M 全判拒塌缩 | 受控句式偏差不可迁移；需真实复杂错误 → T50 |
+| 复杂错误审查（T50） | 自然因果/归属/否定/知识越权/未结算错误 | 同 T46 格式，助手撰写错误正文 | 助手撰写，不用程序注入 | 计划已启动 | — | 目标 60 accept + 60 reject（五类各 12） | 交付后先按类型评 rejectR/acceptR |
 | 事实/事件选择（v3 第 1 项） | 选择 P 0.63/R 0.47；运行时目标 15% 词不在 facts，上限 0.84 | 每单位 `keep/drop` + `new`，8+ 回/会话 | 217 回合：56 助手撰写 + 161 独立标注；程序银标只作对照 | `narration-selection/`（T48/T49）：217 回合/35 会话 | 未见采用证据 | 独立标注 keep 893（覆盖率银标 1174），更严；结构 0 problems | 等叙事侧接选择头；银标只测基线 |
 | 篇章规划（v3 第 3 项） | 事件顺序/段落/职责/焦点/详略未标 | `order/paragraphs/functions/focus/detail` | 助手撰写 10 会话 × 8 回 | `narration-planning/`（T49）：80 行 | — | 结构核验 0 problems；会话留出 48/32 | 下一批扩会话与多参考 |
 | 教师正文扩量（T49） | 小模型仅 69 条教师行，规模不足 | 产品 prompt + 教师正文 | 4B 生成 + 助手逐条事实复核 | `narration-teacher/`：229 复核/188 accept；`sft-scale` 207 行 | HPC 283333 训练中 | — | 留出 3 动作；待 harbor/雪站评价 |
@@ -30,6 +31,27 @@
 | NPC 行动价值（语义） | 缺同状态下多候选评分 | 3–4 候选 × 合理性/可执行/收益/风险 + 选择依据 | 助手按 rubric 撰写 | `npc-value/`（T49）：100 组/400 候选 | — | 0 结构问题；无 1 分负例 | 补负例 + 双人盲评一致性 |
 | 角色自主决策（语义） | 同输入不同人格/理智/任务/知识/经历缺条件矩阵 | 24 场景 × 5 条件 = 120，accept/adjust/hesitate/refuse/delay | 助手撰写；同场景同 input | `decision-grid/`（T49）：120 行 | — | 每场景恰五种 decision；95/25 按场景切分 | 接 S31c/S40 条件输入做对照 |
 | Support 对比训练（T07–T10） | info 模型低于规则，env 高于规则 | 匹配 claim/facts 对 | 真实结算 + 检查 | `support-hardneg/` | 未见采用证据 | T07 env 0.532→0.705；info 0.663→0.782 < 规则 0.871 | 语义 Agent 若采用需先过规则基线 |
+
+## 标签来源与规则边界（2026-11-29 架构约束后）
+
+| 数据 | 标签来源 | 允许角色 |
+| --- | --- | --- |
+| `prose-defects` 受控行 | `check_freetext` 程序检查器 | 结构基线/对照，不是开放语义金标 |
+| `prose-defects` 真实行 | 同一检查器多标签 | 真实负例参照；N89 显示 1M 不可迁移 |
+| `narration-selection` | 56 authored + 161 assistant-independent | 训练/开发；`rows-silver` 只作对照 |
+| `injury-v1` | 助手撰写 + 盲标复核 | 训练/开发；规则只作基线 |
+| `open-action` / `npc-value` / `decision-grid` / `narration-planning` | 助手撰写 | 训练/开发 |
+| `narration-teacher` 4B 行 | 4B 生成 + 助手逐条复核 | 训练；通过 188/229 |
+| `subtask-contract` / `personality-contract` / `sanity-contract-v2` | 程序结构验证 | 结构约束/对照；不作开放语义金标 |
+| `npc-actions` | 程序解析 + 记录错误 | 硬负例/行为记录；不是金标 |
+| `support-hardneg` | 结算事实 + 程序匹配 | 对照/训练视图；需注明 |
+| `check_freetext` / `check_natural` / `sanity` 规则 | 程序规则 | 只作基线、回归夹具、对照臂 |
+
+新增数据必须在 README 写明 `labelSource`；程序标签不得冒充开放语义答案。
+
+全局违规清单与替换计划：`design/research/rule-boundary-audit.md`（2026-11-29）。数据侧
+整改：选择 217 回合全部改为独立标注（`rows.jsonl` 0 coverage-silver）；T46 标注为结构
+基线；T50 自然复杂错误审查数据生产中。
 
 ## 未采用与原因（2026-11-29 核查）
 

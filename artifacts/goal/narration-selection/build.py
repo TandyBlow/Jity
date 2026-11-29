@@ -99,17 +99,23 @@ def main():
     rows = [r for r in rows if r['selected']]
     (HERE / 'rows-silver.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows),
                                             encoding='utf8')
+    def canon(value):
+        for suffix in ('-restrained', '-sensory', '-dialogue'):
+            if value.endswith(suffix):
+                return value[:-len(suffix)]
+        return value
+
     labels = {}
     for path in sorted((ROOT / '.local/selection-relabel').glob('out-*.jsonl')):
         for line in open(path, encoding='utf8'):
             if line.strip():
                 rec = json.loads(line)
-                labels[rec['id']] = rec
+                labels[canon(rec['id'])] = rec
     for row in rows:
         if row['source'] == 'authored':
             row['labelSource'] = 'authored'
             continue
-        rec = labels.get(row['id']) or labels.get(row['turn'])
+        rec = labels.get(canon(row['id'])) or labels.get(canon(row['turn']))
         if rec:
             row['selected'] = rec['selected']
             row['new'] = rec['new']
