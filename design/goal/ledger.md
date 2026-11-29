@@ -268,4 +268,5 @@ G1 之后新增：
 - 离线验收（2026-11-29）：micro-only 两回合、`--offline`、COMPLETED、0 failures、两回合均有正文（156/136 字）；页面加载后断网仍可结算与本地保存。证据 `smoke-offline-micro-20261129.json`。R16 离线项。
 - 两设备分叉（2026-11-29）：micro-only 臂 + standalone progress service（8000，sqlite），`two-device-fork.mjs` PASSED、failures=0；B2 恢复 `restored=true` 并显示 A 分支正文，保留本地分叉。证据 `two-device-20261129.json`。R16 两设备项。
 - 服务器关闭（2026-11-29）：停止 progress service 8000，网络仍在；micro-only 两回合 COMPLETED、0 failures、正文 140/193 字，游戏与本地保存不依赖保存服务。证据 `smoke-server-blocked-micro-20261129.json`。R16 服务器关闭项。
+- 移动模拟（2026-11-29）：`--cpu-throttle 4 --gpu-lite`、micro-only 两回合 COMPLETED、0 failures；首段 9.6/11.3 s，回合完成 82.0/83.6 s。300 s 门槛过，60 s 门槛仍未过；只作测量，不是验收通过。证据 `smoke-mobile-sim-20261129.json`。
 
