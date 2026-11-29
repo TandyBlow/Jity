@@ -166,7 +166,7 @@ Artifacts     evidence files, manifests, commits
 | T01 | Entity-renaming probe: env head name-robust (0.955/0.962, 1.9% flips); info flips 3.4-11.5%; renaming augmentation loses to a same-size duplication control | done |
 | T03 | Action goal-copy audit: 61/124 accepted NPC actions copy >=8 goal chars; the current guard passes 17 of them (5 unique) | done |
 | T04 | Structured-action realization seed: 13 structures, 39 hand realizations and 31 template texts, all guard-clean; the recorded baseline fails the 8-char guard in 12/13 | pilot |
-| T05 | World-1 second reference: 19/31 merge labels agree (0.613), verbatim score moves 0.014; combined with T02 38/57 | done |
+| T05 | World-1 second references: T05 19/31 (0.613) + T18 batch2 26/42 (0.619); same-world 45/73, with T02 64/99 | done |
 | T06 | Data registry: 14 datasets hashed; semantic test 0/8 in training; 6/8 test scenarios also used by narration W1 | done |
 | T07 | Matched-pair contrastive support: info 0.663->0.782 (below rule 0.871), env 0.532->0.705 (above rule 0.509); fixed holdout 5/10 -> 9/10 | done |
 | T08 | Cross-world support on mistport: rule 1.000, baseline 0.500, contrastive 0.667; the model fails a lexically solvable set | done (negative) |

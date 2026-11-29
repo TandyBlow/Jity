@@ -37,5 +37,21 @@
 **Principle.** 当任务是作者选择时，单参考是一个样本，不是目标；度量应报告“另一份合理
 参考能把多少标签翻掉”，而不是只报对单一 gold 的分数。
 
+**Batch2 第二参考审计（2026-11-29）.** 用同一方法对 T18 batch2 的 3 个第二参考
+（`s08-joint-move:2`、`g8-t2-move-shed:0`、`s09-confront:1`）复核：
+
+| point | 句数 A/B | merge 数 A/B | 共同对 | 标签一致 | 逐字 A/B | 全文相似 |
+| --- | --- | --- | --- | --- | --- | --- |
+| s08-joint-move:2 | 8/9 | 4/3 | 12 | 9/12 | 0.812/0.846 | 0.718 |
+| g8-t2-move-shed:0 | 7/8 | 9/7 | 15 | 7/15 | 0.810/0.829 | 0.866 |
+| s09-confront:1 | 8/11 | 7/4 | 15 | 10/15 | 0.830/0.881 | 0.922 |
+| 合计 | — | — | **42** | **26/42 = 0.619** | 差值均值 0.035，最大 0.051 | 0.72–0.92 |
+
+- 0.619 与 T05 的 0.613 同带：batch2 参考是独立的第二写法，不是 gold 的复制；
+  `g8-t2-move-shed:0` 分歧最大（7/15），gold 把更多片段并成一句（merge 9 vs 7）。
+- 逐字差 0.035（T05 是 0.014）：batch2 改动更大，但仍全部通过 N16 检查（0 problems）。
+- T05+batch2 同世界 45/73 = 0.616；加 T02 共 64/99 = 0.646。分组任务继续报多参考带。
+
 **Artifacts.** `artifacts/goal/multi-reference/{w1_refs_b.json, multi_reference_eval.py,
-summary.json, README.md}`；与 T02 合计。T05。
+eval_batch2.py, summary.json, summary-batch2.json, README.md}`；与 T02、T18 batch2
+合计。T05。

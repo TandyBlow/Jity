@@ -23,7 +23,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | --- | --- | --- |
 | Cross-world set | `artifacts/goal/cross-world/` | Test-only mistport; run `cross_world_eval.py`; do not train on it. |
 | Projection regressions | `artifacts/goal/cross-world/PROJECTION_FIXTURES.json` | Container-drop and multi-entity cases for `fact-projection.ts`. |
-| Multi-reference protocol | `artifacts/goal/multi-reference/` | Report the second-reference band beside every grouping arm (38/57 agree). |
+| Multi-reference protocol | `artifacts/goal/multi-reference/` | Report the second-reference band beside every grouping arm (64/99 agree; same-world 45/73). |
 | Narration expansion | `artifacts/goal/narration-expansion/batch{1,2,3,4}.json` | 13 new points + 3 second refs, 88 clauses, 0 N16 problems; avoid the truncated `:1` points; dedupe 6 repeated clauses. |
 | Scenario tags | `artifacts/goal/data-registry/scenario-tags.json` | Keep sc01-08 semantic test-only; proposed policy included. |
 

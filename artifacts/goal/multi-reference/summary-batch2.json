@@ -1,0 +1,52 @@
+{
+ "points": 3,
+ "bCheckProblems": [],
+ "commonPairs": 42,
+ "labelAgreement": 0.619,
+ "meanAbsVerbatimDelta": 0.035,
+ "maxAbsVerbatimDelta": 0.051,
+ "detail": [
+  {
+   "id": "09-turns20-pi:s08-joint-move:2",
+   "clausesA": 8,
+   "clausesB": 9,
+   "joinsA": 4,
+   "joinsB": 3,
+   "commonPairs": 12,
+   "labelAgree": "9/12",
+   "verbatimA": 0.812,
+   "verbatimB": 0.846,
+   "fullTextRatio": 0.718
+  },
+  {
+   "id": "09-turns20-pi:g8-t2-move-shed:0",
+   "clausesA": 7,
+   "clausesB": 8,
+   "joinsA": 9,
+   "joinsB": 7,
+   "commonPairs": 15,
+   "labelAgree": "7/15",
+   "verbatimA": 0.81,
+   "verbatimB": 0.829,
+   "fullTextRatio": 0.866
+  },
+  {
+   "id": "09-turns20-pi:s09-confront:1",
+   "clausesA": 8,
+   "clausesB": 11,
+   "joinsA": 7,
+   "joinsB": 4,
+   "commonPairs": 15,
+   "labelAgree": "10/15",
+   "verbatimA": 0.83,
+   "verbatimB": 0.881,
+   "fullTextRatio": 0.922
+  }
+ ],
+ "combined": {
+  "points": 6,
+  "commonPairs": 73,
+  "labelAgreement": 0.616,
+  "agreePairs": 45
+ }
+}

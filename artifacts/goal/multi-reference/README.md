@@ -8,12 +8,19 @@ grouping and order, then checked with the N16 checker (0 problems).
 | --- | --- |
 | `w1_refs_b.json` | The three B references, each clause citing source fragments. |
 | `multi_reference_eval.py` | Label agreement on common adjacent pairs, verbatim source-to-gold similarity for A/B, full-text ratio. |
-| `summary.json` | Last run. |
+| `summary.json` | Last run on `w1_refs_b.json`. |
+| `eval_batch2.py` | Same method against the T18 batch2 second references (3 gold points). |
+| `summary-batch2.json` | Batch2 run plus the T05+batch2 band. |
 
 Result: 19/31 common merge decisions agree (0.613); verbatim similarity moves
-by 0.014 on average (max 0.02); full-text ratio 0.84-0.97. Grouping labels are
-authorial; surface scores are stable. Combined with T02 (19/26): 38/57 = 0.667
-agreement across the two sets.
+by 0.014 on average (max 0.02); full-text ratio 0.84-0.97.
+
+T18 batch2 second references (3 points): 26/42 agree (0.619); verbatim delta
+0.035 mean, 0.051 max; full-text ratio 0.72-0.92. T05+batch2 same-world band:
+45/73 = 0.616. With T02 (19/26): 64/99 = 0.646.
+
+Grouping labels are authorial across independent references; surface scores are
+stable. Report the band beside every grouping arm.
 
 Boundaries: B was deliberately varied; this is a demonstration set, not an
 unbiased second-annotator sample. Three points, one world, single annotator.
