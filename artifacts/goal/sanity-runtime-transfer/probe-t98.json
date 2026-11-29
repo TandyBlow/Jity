@@ -1,0 +1,44 @@
+{
+ "t95": {
+  "train": 176,
+  "t61bHeldout": {
+   "n": 20,
+   "trueYes": 0,
+   "predYes": 15,
+   "acc": 0.25
+  },
+  "t60Test": {
+   "n": 6,
+   "trueYes": 1,
+   "predYes": 1,
+   "acc": 1.0
+  },
+  "t56Test": {
+   "n": 60,
+   "trueYes": 24,
+   "predYes": 46,
+   "acc": 0.633
+  }
+ },
+ "plusT61a": {
+  "train": 196,
+  "t61bHeldout": {
+   "n": 20,
+   "trueYes": 0,
+   "predYes": 1,
+   "acc": 0.95
+  },
+  "t60Test": {
+   "n": 6,
+   "trueYes": 1,
+   "predYes": 0,
+   "acc": 0.833
+  },
+  "t56Test": {
+   "n": 60,
+   "trueYes": 24,
+   "predYes": 45,
+   "acc": 0.65
+  }
+ }
+}

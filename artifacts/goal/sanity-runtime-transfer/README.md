@@ -102,10 +102,29 @@ Train with positives set 1 (rp1, 20), test on an independently authored set 2
   runtime distribution is untested, and T64 still gets 60/60 yes.
 - Package retrained with both sets (176 rows, 39 positives).
 
+## Real negatives trade detection (T98)
+
+Label T61's 40 real actions (two assistants, 40/40 no-update), train on half,
+test on the other half.
+
+| arm | T61b held out (20, all no) | T60 test (6; 1 yes) | T56 |
+| --- | --- | --- | --- |
+| T95 | 15/20 yes, acc 0.25 | 1/6 yes, acc 1.0 | 0.633 |
+| + T61a real negatives | **1/20 yes, acc 0.95** | **0/6 yes, acc 0.833** | 0.650 |
+
+- Real negatives fix the T61 over-fire but silence the only T60 positive: no
+  operating point separates them in this feature space.
+- Do not ship either gate. Priority: real runtime positives > better
+  representation > more negatives. T61's 40/40 no-update also confirms runtime
+  sanity updates are rare.
+
 ## Artifacts
 
 `artifacts/goal/sanity-runtime-transfer/{probe_transfer.py, probe-transfer.json,
 probe_eventtype.py, probe-eventtype.json, probe_mixed.py, probe-mixed.json,
-probe_runtime_pos.py, probe-runtime-pos.json, runtime-pos.jsonl,
-runtime-pos-verify.jsonl}`. T86–T88, T94.
+probe_runtime_pos.py, probe-runtime-pos.json, probe_runtime_pos2.py,
+probe-runtime-pos2.json, probe_t61.py, probe-t61.json, probe_t98.py,
+probe-t98.json, runtime-pos.jsonl, runtime-pos-verify.jsonl, runtime-pos-2.jsonl,
+runtime-pos-2-verify.jsonl, t98-label-1.jsonl, t98-label-2.jsonl,
+t98-label-out-1.jsonl, t98-label-out-2.jsonl}`. T86–T88, T94–T98.
 
