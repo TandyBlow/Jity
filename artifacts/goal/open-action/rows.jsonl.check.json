@@ -1,0 +1,11 @@
+{
+ "path": "artifacts\\goal\\open-action\\rows.jsonl",
+ "rows": 120,
+ "ids": 120,
+ "bySplit": {
+  "train": 97,
+  "test": 23
+ },
+ "problems": [],
+ "problemCount": 0
+}

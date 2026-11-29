@@ -1,0 +1,33 @@
+{
+ "minRows": 80,
+ "maxRows": 160,
+ "idPrefix": "np-",
+ "fields": {
+  "id": "str",
+  "session": "str",
+  "turn": "int",
+  "action": "str",
+  "units": "list",
+  "units[].id": "str",
+  "units[].kind": "str",
+  "units[].text": "str",
+  "selected": "list",
+  "order": "list",
+  "paragraphs": "list",
+  "functions": "list",
+  "functions[].id": "str",
+  "functions[].function": "str",
+  "focus": "dict",
+  "focus.type": "str",
+  "focus.target": "str",
+  "detail": "list",
+  "detail[].id": "str",
+  "detail[].level": "str"
+ },
+ "enums": {
+  "units[].kind": ["action", "result", "time", "place", "presence", "item", "environment", "task"],
+  "functions[].function": ["action", "reaction", "discovery", "closure"],
+  "detail[].level": ["brief", "normal", "detailed"]
+ },
+ "split": {"field": "split", "train": 0.8, "group": "session"}
+}

@@ -1,0 +1,11 @@
+{
+ "path": "artifacts\\goal\\npc-value\\rows.jsonl",
+ "rows": 100,
+ "ids": 100,
+ "bySplit": {
+  "train": 79,
+  "test": 21
+ },
+ "problems": [],
+ "problemCount": 0
+}

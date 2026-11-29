@@ -1,0 +1,23 @@
+{
+ "minRows": 100,
+ "maxRows": 200,
+ "idPrefix": "dg-",
+ "fields": {
+  "id": "str",
+  "scenario": "str",
+  "input": "str",
+  "condition": "dict",
+  "condition.personality": "str",
+  "condition.sanity": "str",
+  "condition.tasks": "str",
+  "condition.knowledge": "str",
+  "condition.experience": "str",
+  "decision": "str",
+  "reason": "str",
+  "affectedGoal": "str"
+ },
+ "enums": {
+  "decision": ["accept", "adjust", "hesitate", "refuse", "delay"]
+ },
+ "split": {"field": "split", "train": 0.8, "group": "scenario"}
+}

@@ -1,0 +1,20 @@
+{
+ "minRows": 100,
+ "maxRows": 140,
+ "idPrefix": "cx-",
+ "fields": {
+  "id": "str",
+  "facts": "list",
+  "facts[].id": "str",
+  "facts[].text": "str",
+  "prose": "str",
+  "label": "str",
+  "types": "list",
+  "violated": "list",
+  "explanation": "str"
+ },
+ "enums": {
+  "label": ["accept", "reject"]
+ },
+ "split": {"field": "split", "train": 0.8, "group": "id"}
+}

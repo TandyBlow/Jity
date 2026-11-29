@@ -1,0 +1,18 @@
+{
+ "rows": 291,
+ "uniqueTurns": 217,
+ "points": 217,
+ "bySource": {
+  "agent": 86,
+  "runtime-silver": 23,
+  "focus-silver": 12,
+  "teacher-harbor": 69,
+  "teacher-assistant": 45,
+  "authored": 56
+ },
+ "sessions": 35,
+ "units": 1997,
+ "selected": 893,
+ "problems": [],
+ "problemCount": 0
+}

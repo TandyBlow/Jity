@@ -1,0 +1,19 @@
+{
+ "teacherRows": 229,
+ "reviewed": 229,
+ "accepted": 188,
+ "rejected": 41,
+ "verdicts": {
+  "accept": 188,
+  "reject": 41
+ },
+ "minChars": 72,
+ "maxChars": 220,
+ "scaleTrain": 207,
+ "scaleBulk": 154,
+ "heldOutActions": [
+  "堆沙袋",
+  "换电池",
+  "查看闸门"
+ ]
+}

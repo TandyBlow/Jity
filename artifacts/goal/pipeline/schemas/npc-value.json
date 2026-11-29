@@ -1,0 +1,28 @@
+{
+ "minRows": 80,
+ "maxRows": 150,
+ "idPrefix": "nv-",
+ "fields": {
+  "id": "str",
+  "world": "str",
+  "state": "str",
+  "actor": "str",
+  "goal": "str",
+  "candidates": "list",
+  "candidates[].action": "str",
+  "candidates[].reasonable": "int",
+  "candidates[].executable": "int",
+  "candidates[].taskGain": "int",
+  "candidates[].risk": "int",
+  "candidates[].reason": "str",
+  "choice": "str",
+  "choiceReason": "str"
+ },
+ "ranges": {
+  "candidates[].reasonable": [1, 5],
+  "candidates[].executable": [1, 5],
+  "candidates[].taskGain": [1, 5],
+  "candidates[].risk": [1, 5]
+ },
+ "split": {"field": "split", "train": 0.8, "group": "id"}
+}

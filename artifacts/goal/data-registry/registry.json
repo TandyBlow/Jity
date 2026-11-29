@@ -604,6 +604,72 @@
    "bytes": 120358,
    "sha256": "17523a537a6db9df55527d50f3110195d390de3784c8a3d43d27a280a5e3b5d9",
    "note": "360 rows, 6 capability slices; blind self agreement 0.986"
+  },
+  {
+   "name": "selection-turns",
+   "path": "artifacts/goal/narration-selection/turns.jsonl",
+   "task": "narration",
+   "world": "harbor-synth+real",
+   "split": "train/dev (independent labels)",
+   "rows": 217,
+   "bytes": 306992,
+   "sha256": "4dda95870e54c52f6baf05f7954946b2bb0679c84ca6285b698b9b0b519bdf6c",
+   "note": "217 turns / 35 sessions: 56 authored + 161 assistant-independent"
+  },
+  {
+   "name": "open-action-rows",
+   "path": "artifacts/goal/open-action/rows.jsonl",
+   "task": "semantic",
+   "world": "general-zh",
+   "split": "train 97 / test 23",
+   "rows": 120,
+   "bytes": 64673,
+   "sha256": "8d56db8a2f9bb2c52c928d7195906342d09199f3c79d1b51bac09e0e2448757a",
+   "note": "120 inputs / 194 actions; compound 40; span-checked"
+  },
+  {
+   "name": "npc-value-sets",
+   "path": "artifacts/goal/npc-value/rows.jsonl",
+   "task": "semantic",
+   "world": "general-zh",
+   "split": "train 79 / test 21",
+   "rows": 100,
+   "bytes": 111917,
+   "sha256": "456ff0be7380cd90158219ab2bd4310ee51daf0e8d40d116ccae5e3ad7ade01f",
+   "note": "100 states / 400 candidates; 1-5 ratings and choice"
+  },
+  {
+   "name": "decision-grid-rows",
+   "path": "artifacts/goal/decision-grid/rows.jsonl",
+   "task": "semantic",
+   "world": "general-zh",
+   "split": "train 95 / test 25 (grouped by scenario)",
+   "rows": 120,
+   "bytes": 63847,
+   "sha256": "54dccb5dd6aaabdaef67cc7594124d39e594c44c349851cc12fd8c4db7f7ca08",
+   "note": "24 scenarios x 5 conditions; all five decisions per scenario"
+  },
+  {
+   "name": "narration-planning-rows",
+   "path": "artifacts/goal/narration-planning/rows.jsonl",
+   "task": "narration",
+   "world": "general-zh",
+   "split": "train 48 / test 32 (grouped by session)",
+   "rows": 80,
+   "bytes": 89480,
+   "sha256": "2a395bb1a106020b788866e6b9d8892affd7c8db32dcb7f7179468d198f630e4",
+   "note": "80 turns / 10 sessions; order/paragraph/function checked"
+  },
+  {
+   "name": "teacher-bulk-sft",
+   "path": "artifacts/goal/narration-teacher/sft-bulk.jsonl",
+   "task": "narration",
+   "world": "harbor-synth",
+   "split": "train (bulk teacher, 3 actions held out)",
+   "rows": 188,
+   "bytes": 273621,
+   "sha256": "32d37d544a6fb142a5155dec6e210734b2a87f197736c3a7598cdb2c7639c1a1",
+   "note": "188 of 229 reviewed rows accepted; 154 after action holdout"
   }
  ],
  "checks": [
@@ -766,6 +832,30 @@
   {
    "check": "T47 injury rows train/test and blind self agreement",
    "result": "300/60; 0.986"
+  },
+  {
+   "check": "T48 selection turns/sessions and label sources",
+   "result": "217/35; 161 independent"
+  },
+  {
+   "check": "T49 open actions rows/actions and compound",
+   "result": "120/194; 40"
+  },
+  {
+   "check": "T49 NPC value states/candidates",
+   "result": "100/400"
+  },
+  {
+   "check": "T49 decision grid scenarios/rows/decisions",
+   "result": "24/120/5"
+  },
+  {
+   "check": "T49 planning sessions/rows",
+   "result": "10/80"
+  },
+  {
+   "check": "T49 bulk teacher accepted rows (after action holdout)",
+   "result": "188"
   }
  ]
 }

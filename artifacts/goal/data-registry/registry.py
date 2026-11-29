@@ -122,6 +122,18 @@ ENTRIES = [
      'dev/eval (real arm outputs)', '112 pairs: 60 accept + 52 reject; A2/A/B/S1/C/H/M on harbor'),
     ('injury-v1-rows', 'artifacts/goal/injury-v1/injury-v1.jsonl', 'semantic', 'general-zh',
      'train 300 / test 60 (10 per slice)', '360 rows, 6 capability slices; blind self agreement 0.986'),
+    ('selection-turns', 'artifacts/goal/narration-selection/turns.jsonl', 'narration', 'harbor-synth+real',
+     'train/dev (independent labels)', '217 turns / 35 sessions: 56 authored + 161 assistant-independent'),
+    ('open-action-rows', 'artifacts/goal/open-action/rows.jsonl', 'semantic', 'general-zh',
+     'train 97 / test 23', '120 inputs / 194 actions; compound 40; span-checked'),
+    ('npc-value-sets', 'artifacts/goal/npc-value/rows.jsonl', 'semantic', 'general-zh',
+     'train 79 / test 21', '100 states / 400 candidates; 1-5 ratings and choice'),
+    ('decision-grid-rows', 'artifacts/goal/decision-grid/rows.jsonl', 'semantic', 'general-zh',
+     'train 95 / test 25 (grouped by scenario)', '24 scenarios x 5 conditions; all five decisions per scenario'),
+    ('narration-planning-rows', 'artifacts/goal/narration-planning/rows.jsonl', 'narration', 'general-zh',
+     'train 48 / test 32 (grouped by session)', '80 turns / 10 sessions; order/paragraph/function checked'),
+    ('teacher-bulk-sft', 'artifacts/goal/narration-teacher/sft-bulk.jsonl', 'narration', 'harbor-synth',
+     'train (bulk teacher; scale run holds out 3 actions)', '188 of 229 reviewed rows accepted; 154 used after action holdout'),
 ]
 
 
@@ -261,6 +273,18 @@ def main():
     inj_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/injury-v1/injury-v1.jsonl',
                                            encoding='utf8') if l.strip()]
     inj_agree = json.loads((ROOT / 'artifacts/goal/injury-v1/verify/agreement.json').read_text(encoding='utf8'))
+    sel_turns = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-selection/turns.jsonl',
+                                             encoding='utf8') if l.strip()]
+    oa_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/open-action/rows.jsonl',
+                                           encoding='utf8') if l.strip()]
+    nv_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/npc-value/rows.jsonl',
+                                           encoding='utf8') if l.strip()]
+    dg_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/decision-grid/rows.jsonl',
+                                           encoding='utf8') if l.strip()]
+    np_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-planning/rows.jsonl',
+                                           encoding='utf8') if l.strip()]
+    bulk_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/sft-bulk.jsonl',
+                                             encoding='utf8') if l.strip()]
     n_eval = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/eval-samples.jsonl',
                                           encoding='utf8') if l.strip()]
     n_checked = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/teacher-checked.jsonl',
@@ -339,6 +363,21 @@ def main():
         {'check': 'T47 injury rows train/test and blind self agreement',
          'result': f'{sum(1 for r in inj_rows if r["split"] == "train")}/{sum(1 for r in inj_rows if r["split"] == "test")}; '
                    f'{inj_agree["agreement"]["self_injured"]}'},
+        {'check': 'T48 selection turns/sessions and label sources',
+         'result': f'{len(sel_turns)}/{len({r["session"] for r in sel_turns})}; '
+                   f'{sum(1 for r in sel_turns if r["labelSource"] == "assistant-independent")} independent'},
+        {'check': 'T49 open actions rows/actions and compound',
+         'result': f'{len(oa_rows)}/{sum(len(r["actions"]) for r in oa_rows)}; '
+                   f'{sum(1 for r in oa_rows if r["compound"])}'},
+        {'check': 'T49 NPC value states/candidates',
+         'result': f'{len(nv_rows)}/{sum(len(r["candidates"]) for r in nv_rows)}'},
+        {'check': 'T49 decision grid scenarios/rows/decisions',
+         'result': f'{len({r["scenario"] for r in dg_rows})}/{len(dg_rows)}/'
+                   f'{len({r["decision"] for r in dg_rows})}'},
+        {'check': 'T49 planning sessions/rows',
+         'result': f'{len({r["session"] for r in np_rows})}/{len(np_rows)}'},
+        {'check': 'T49 bulk teacher accepted rows (after action holdout)',
+         'result': f'{len(bulk_rows)}'},
     ]
     out = {'datasets': entries, 'checks': checks}
     (HERE / 'registry.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')
