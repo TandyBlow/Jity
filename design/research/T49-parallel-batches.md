@@ -20,7 +20,7 @@
 | 开放行动 | 120 行 / 194 行动 | assistant-authored | 97/23 | 0 problems；span 子串、compound 一致 |
 | NPC 价值 | 100 组 / 400 候选 | assistant-authored | 79/21 | 0 problems；choice 在候选内 |
 | 决策矩阵 | 24 场景 × 5 = 120 | assistant-authored | 95/25（按场景） | 0 problems；每场景五种 decision |
-| 篇章规划 | 10 会话 × 8 = 80 | assistant-authored | 48/32（按会话） | 0 problems；order/段落/职责一致 |
+| 篇章规划 | 30 会话 × 8 = 240 | assistant-authored | 184/56（按会话） | 0 problems；order/段落/职责一致 |
 | 教师扩量 | 229 条复核，188 accept | 4B 生成 + 助手独立复核 | 207 训练（留出 3 动作） | 41 reject（新事件/归属/矛盾等） |
 
 - 选择重标：早期按二字重合反推的银标（1174 个 keep）只留 `rows-silver.jsonl` 作对照；

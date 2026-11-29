@@ -1,6 +1,6 @@
 {
  "minRows": 80,
- "maxRows": 160,
+ "maxRows": 300,
  "idPrefix": "np-",
  "fields": {
   "id": "str",
@@ -25,9 +25,31 @@
   "detail[].level": "str"
  },
  "enums": {
-  "units[].kind": ["action", "result", "time", "place", "presence", "item", "environment", "task"],
-  "functions[].function": ["action", "reaction", "discovery", "closure"],
-  "detail[].level": ["brief", "normal", "detailed"]
+  "units[].kind": [
+   "action",
+   "result",
+   "time",
+   "place",
+   "presence",
+   "item",
+   "environment",
+   "task"
+  ],
+  "functions[].function": [
+   "action",
+   "reaction",
+   "discovery",
+   "closure"
+  ],
+  "detail[].level": [
+   "brief",
+   "normal",
+   "detailed"
+  ]
  },
- "split": {"field": "split", "train": 0.8, "group": "session"}
+ "split": {
+  "field": "split",
+  "train": 0.8,
+  "group": "session"
+ }
 }

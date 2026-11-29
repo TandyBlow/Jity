@@ -1,0 +1,11 @@
+{
+ "path": "artifacts\\goal\\narration-planning\\rows-extra.jsonl",
+ "rows": 160,
+ "ids": 160,
+ "bySplit": {
+  "train": 136,
+  "test": 24
+ },
+ "problems": [],
+ "problemCount": 0
+}

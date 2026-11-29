@@ -131,7 +131,7 @@ ENTRIES = [
     ('decision-grid-rows', 'artifacts/goal/decision-grid/rows.jsonl', 'semantic', 'general-zh',
      'train 95 / test 25 (grouped by scenario)', '24 scenarios x 5 conditions; all five decisions per scenario'),
     ('narration-planning-rows', 'artifacts/goal/narration-planning/rows.jsonl', 'narration', 'general-zh',
-     'train 48 / test 32 (grouped by session)', '80 turns / 10 sessions; order/paragraph/function checked'),
+     'train 184 / test 56 (grouped by session)', '240 turns / 30 sessions; order/paragraph/function checked'),
     ('teacher-bulk-sft', 'artifacts/goal/narration-teacher/sft-bulk.jsonl', 'narration', 'harbor-synth',
      'train (bulk teacher; scale run holds out 3 actions)', '188 of 229 reviewed rows accepted; 154 used after action holdout'),
     ('prose-complex-rows', 'artifacts/goal/prose-complex/rows.jsonl', 'narration', 'general-zh',

@@ -654,11 +654,11 @@
    "path": "artifacts/goal/narration-planning/rows.jsonl",
    "task": "narration",
    "world": "general-zh",
-   "split": "train 48 / test 32 (grouped by session)",
-   "rows": 80,
-   "bytes": 89480,
-   "sha256": "2a395bb1a106020b788866e6b9d8892affd7c8db32dcb7f7179468d198f630e4",
-   "note": "80 turns / 10 sessions; order/paragraph/function checked"
+   "split": "train 184 / test 56 (grouped by session)",
+   "rows": 240,
+   "bytes": 309666,
+   "sha256": "a84cd3572a8e07cd337610b2b73b689660c58174fd635c3a44441e394d83a585",
+   "note": "240 turns / 30 sessions; order/paragraph/function checked"
   },
   {
    "name": "teacher-bulk-sft",
@@ -961,7 +961,7 @@
   },
   {
    "check": "T49 planning sessions/rows",
-   "result": "10/80"
+   "result": "30/240"
   },
   {
    "check": "T49 bulk teacher accepted rows (after action holdout)",
