@@ -733,8 +733,8 @@
    "world": "general-zh",
    "split": "train/dev (assistant parses, independently audited)",
    "rows": 40,
-   "bytes": 24059,
-   "sha256": "648c876af09fb6185bc0ba62935c0a593c55998e4ee44c06cd6aa12927ada200",
+   "bytes": 24019,
+   "sha256": "694a2bab9236705798e09d76723676c35397e11fdfca2664bfdc334d0f95172b",
    "note": "40 inputs / 70 actions: conditions 25, reference 19, negated 11, hypothetical 16; compound 29; audit 29/40 first, 40/40 after fixes"
   },
   {
