@@ -1,0 +1,177 @@
+[
+ {
+  "jid": "jRT-001",
+  "arm": "RT",
+  "row": "nr-n1-t02-mag-check"
+ },
+ {
+  "jid": "jRT-002",
+  "arm": "RT",
+  "row": "nr-n1-t03-lane-look"
+ },
+ {
+  "jid": "jRT-003",
+  "arm": "RT",
+  "row": "nr-n1-t05-lin-ask-hurt"
+ },
+ {
+  "jid": "jRT-004",
+  "arm": "RT",
+  "row": "nr-n1-t06-goggle-give"
+ },
+ {
+  "jid": "jRT-005",
+  "arm": "RT",
+  "row": "nr-n2-t02-fingel-photo"
+ },
+ {
+  "jid": "jRT-006",
+  "arm": "RT",
+  "row": "nr-n2-t03-lane-rest"
+ },
+ {
+  "jid": "jRT-007",
+  "arm": "RT",
+  "row": "nr-n2-t04-listen-guns"
+ },
+ {
+  "jid": "jRT-008",
+  "arm": "RT",
+  "row": "nr-n2-t05-mag-check2"
+ },
+ {
+  "jid": "jRT-009",
+  "arm": "RT",
+  "row": "nr-n2-t06-qin-route"
+ },
+ {
+  "jid": "jRT-010",
+  "arm": "RT",
+  "row": "nr-n2-t07-white-line"
+ },
+ {
+  "jid": "jRT-011",
+  "arm": "RT",
+  "row": "nr-n2-t08-hear-shout"
+ },
+ {
+  "jid": "jRT-012",
+  "arm": "RT",
+  "row": "nr-n4-t02-pool-cover"
+ },
+ {
+  "jid": "jRT-013",
+  "arm": "RT",
+  "row": "nr-n4-t03-call-tang"
+ },
+ {
+  "jid": "jRT-014",
+  "arm": "RT",
+  "row": "nr-n4-t04-tang-answer"
+ },
+ {
+  "jid": "jRT-015",
+  "arm": "RT",
+  "row": "nr-n4-t05-bench-search"
+ },
+ {
+  "jid": "jRT-016",
+  "arm": "RT",
+  "row": "nr-n4-t06-to-corridor"
+ },
+ {
+  "jid": "jRT-017",
+  "arm": "RT",
+  "row": "nr-n4-t07-corridor-lin"
+ },
+ {
+  "jid": "jRT-018",
+  "arm": "RT",
+  "row": "nr-n4-t08-lin-reply"
+ },
+ {
+  "jid": "jRT-019",
+  "arm": "RT",
+  "row": "nr-n5-t02-cage-lock"
+ },
+ {
+  "jid": "jRT-020",
+  "arm": "RT",
+  "row": "nr-n5-t03-ask-qin-key"
+ },
+ {
+  "jid": "jRT-021",
+  "arm": "RT",
+  "row": "nr-n5-t04-qin-reply"
+ },
+ {
+  "jid": "jRT-022",
+  "arm": "RT",
+  "row": "nr-n5-t05-ammo-count"
+ },
+ {
+  "jid": "jRT-023",
+  "arm": "RT",
+  "row": "nr-n5-t06-take-one"
+ },
+ {
+  "jid": "jRT-024",
+  "arm": "RT",
+  "row": "nr-n5-t07-fingel-photo2"
+ },
+ {
+  "jid": "jRT-025",
+  "arm": "RT",
+  "row": "nr-n5-t08-look-photo"
+ },
+ {
+  "jid": "jRT-026",
+  "arm": "RT",
+  "row": "nr-n6-t02-lift-cover"
+ },
+ {
+  "jid": "jRT-027",
+  "arm": "RT",
+  "row": "nr-n6-t03-climb-down"
+ },
+ {
+  "jid": "jRT-028",
+  "arm": "RT",
+  "row": "nr-n6-t06-foyer-exit"
+ },
+ {
+  "jid": "jRT-029",
+  "arm": "RT",
+  "row": "nr-n6-t07-iron-door"
+ },
+ {
+  "jid": "jRT-030",
+  "arm": "RT",
+  "row": "nr-n6-t08-table-pull"
+ },
+ {
+  "jid": "jRT-031",
+  "arm": "RT",
+  "row": "nr-n7-t02-roadblock-look"
+ },
+ {
+  "jid": "jRT-032",
+  "arm": "RT",
+  "row": "nr-n7-t05-check-gear"
+ },
+ {
+  "jid": "jRT-033",
+  "arm": "RT",
+  "row": "nr-n7-t06-wait-lane"
+ },
+ {
+  "jid": "jRT-034",
+  "arm": "RT",
+  "row": "nr-n7-t07-lane-move"
+ },
+ {
+  "jid": "jRT-035",
+  "arm": "RT",
+  "row": "nr-n7-t08-shed-again"
+ }
+]

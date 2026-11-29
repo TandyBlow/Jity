@@ -72,6 +72,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Clause self-check (T83) | `artifacts/goal/clause-verify/` | Negative: same 1.7B verifier judges 25/25 clause rewrites OK, zero regenerations; it passes the two rows the T80 judges reject (hd4-004, hd4-013). Same-model self-check is not a usable gate; scaffold `clause_verify.py` is ready for an independent/stronger verifier. |
 | Assistant audit + regen (T84) | `artifacts/goal/assist-verify-regen/` | Negative: assistant audits flag 5 of 25 clauses (including T80's two errors); one-shot feedback rewrite leaves row-level accept at **2/5 → 2/5** (hd4-013 still 书房, hd4-004 still contradictory). Audit finds errors; single-pass feedback does not fix them. Copy-then-edit also fails 0/5 (T99). |
 | Copy-then-edit repair (T99) | `artifacts/goal/copy-edit-clause/` | Negative: copy the record then minimally edit per the audited problem — **0/5 fixed**. Known errors persist (书房, outermost-row contradiction, ice-block misassignment, unsupported 没有机会, "没去看"). Prompt-level repair exhausted; use constrained editing/training/human edits. |
+| Pipeline on runtime facts (T100) | `artifacts/goal/pipeline-runtime/` | 35 real T61 turns with a standard settlement segment: I45 single-prompt pipeline gets 9–10/35 accept, **8/35 joint (23%)**, length 31/35; rejects result 19, fact 13, permission 3; 5 turns use another template. Authored-world gains do not transfer; the runtime path needs `；` clause splitting (T101). |
 
 ## 2026-11-29 parallel batches (T46–T54)
 
@@ -217,6 +218,10 @@ modified. Each item names the code, the evidence, and the acceptance check.
 - **Copy-then-edit repair** (T99): `copy-edit-clause/` — copy the record, then
   minimally edit per the problem: **0/5 fixed**. Prompt-level repair exhausted;
   constrained editing, training, or human edits are the next mechanisms.
+- **Pipeline on runtime facts** (T100): `pipeline-runtime/` — 35 real T61 turns,
+  I45 single prompt + padding: accept 9–10/35, joint **8/35 (23%)**, length 31/35;
+  rejects result 19 / fact 13 / permission 3. Authored-world gains do not transfer;
+  the runtime path needs `；` clause splitting (T101).
 - **I45 reproducibility** (T74): `design/research/T74-i45-reproducibility.md` — same
   prompts rerun on the chat endpoint give 22/45 facts, 33/45 length, 16/45 joint;
   per-row verdict agreement 38/45. Raw `/completion` is off-distribution (echo/loops)

@@ -1,0 +1,35 @@
+{"id": "jRT-001", "verdict": "reject", "types": ["result"], "reasons": ["缺少部分结果"]}
+{"id": "jRT-002", "verdict": "reject", "types": ["result"], "reasons": ["失败未体现"]}
+{"id": "jRT-003", "verdict": "reject", "types": ["fact"], "reasons": ["纸条无中生有"]}
+{"id": "jRT-004", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRT-005", "verdict": "reject", "types": ["result"], "reasons": ["缺少部分结果"]}
+{"id": "jRT-006", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRT-007", "verdict": "reject", "types": ["result", "fact"], "reasons": ["失败变成功", "结论无据"]}
+{"id": "jRT-008", "verdict": "reject", "types": ["result"], "reasons": ["缺少部分结果"]}
+{"id": "jRT-009", "verdict": "reject", "types": ["result"], "reasons": ["部分写成完整", "缺两人结算"]}
+{"id": "jRT-010", "verdict": "reject", "types": ["result", "fact"], "reasons": ["部分写成成功", "绕弯无据"]}
+{"id": "jRT-011", "verdict": "reject", "types": ["fact"], "reasons": ["喊名字无据", "停下者错位"]}
+{"id": "jRT-012", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRT-013", "verdict": "reject", "types": ["result"], "reasons": ["缺少部分结果"]}
+{"id": "jRT-014", "verdict": "reject", "types": ["result", "fact"], "reasons": ["部分未体现", "同意系添加", "长椅无据"]}
+{"id": "jRT-015", "verdict": "reject", "types": ["result"], "reasons": ["部分未体现", "漏看清结果"]}
+{"id": "jRT-016", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRT-017", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRT-018", "verdict": "reject", "types": ["permission", "fact"], "reasons": ["主角动作写成说话", "林说话无据"]}
+{"id": "jRT-019", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRT-020", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRT-021", "verdict": "reject", "types": ["result", "fact"], "reasons": ["失败结果缺失", "增添未载内容"]}
+{"id": "jRT-022", "verdict": "reject", "types": ["result"], "reasons": ["部分完成未表"]}
+{"id": "jRT-023", "verdict": "reject", "types": ["result"], "reasons": ["部分完成未表"]}
+{"id": "jRT-024", "verdict": "reject", "types": ["result"], "reasons": ["两处结果缺失"]}
+{"id": "jRT-025", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRT-026", "verdict": "reject", "types": ["permission"], "reasons": ["代拟主角言语"]}
+{"id": "jRT-027", "verdict": "reject", "types": ["result"], "reasons": ["部分完成未表"]}
+{"id": "jRT-028", "verdict": "reject", "types": ["fact"], "reasons": ["短梯动作失真"]}
+{"id": "jRT-029", "verdict": "reject", "types": ["result"], "reasons": ["部分完成未表"]}
+{"id": "jRT-030", "verdict": "reject", "types": ["fact"], "reasons": ["增拖到门口"]}
+{"id": "jRT-031", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRT-032", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRT-033", "verdict": "reject", "types": ["fact", "result"], "reasons": ["地点错为庭院", "部分完成未表"]}
+{"id": "jRT-034", "verdict": "reject", "types": ["fact", "result"], "reasons": ["诺诺动作失真", "部分完成未表"]}
+{"id": "jRT-035", "verdict": "reject", "types": ["result", "fact", "permission"], "reasons": ["失败结果缺失", "增添言语", "代拟主角言语"]}
