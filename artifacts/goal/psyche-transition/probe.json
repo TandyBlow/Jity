@@ -1,0 +1,20 @@
+{
+ "rows": {
+  "train": 60,
+  "test": 60
+ },
+ "update": {
+  "majority": "no",
+  "majorityAcc": 0.6,
+  "modelAcc": 0.767,
+  "modelF1": 0.708,
+  "pred": {
+   "no": 36,
+   "yes": 24
+  }
+ },
+ "delta": {
+  "meanAbsError": 1.84,
+  "meanBaselineMAE": 1.74
+ }
+}

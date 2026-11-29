@@ -1,0 +1,37 @@
+{
+ "rows": {
+  "train": 80,
+  "test": 40
+ },
+ "majority": {
+  "label": "none",
+  "acc": 0.25
+ },
+ "full": {
+  "acc": 0.4,
+  "f1macro": 0.373,
+  "pred": {
+   "none": 11,
+   "wrong": 5,
+   "partial": 19,
+   "full": 5
+  }
+ },
+ "beforeEvent": {
+  "acc": 0.25,
+  "f1macro": 0.1,
+  "pred": {
+   "full": 40
+  }
+ },
+ "proposal": {
+  "acc": 0.6,
+  "f1macro": 0.605,
+  "pred": {
+   "full": 9,
+   "none": 9,
+   "partial": 17,
+   "wrong": 5
+  }
+ }
+}

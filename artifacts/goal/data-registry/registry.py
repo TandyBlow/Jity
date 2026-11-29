@@ -148,6 +148,8 @@ ENTRIES = [
      'test-only; never train', '60 rows, 10 per slice, three new worlds; blind self agreement 0.983'),
     ('psyche-transition-rows', 'artifacts/goal/psyche-transition/rows.jsonl', 'semantic', 'general-zh',
      'train 60 / test 60 (grouped by character)', '120 rows, 5 slices x24; update yes48/no72; blind update 30/30'),
+    ('env-change-rows', 'artifacts/goal/env-change/rows.jsonl', 'semantic', 'general-zh',
+     'train 80 / test 40 (grouped by scene)', '120 rows, 30 scenes x4 proposals; proposal-only probe 0.60 flags wording shortcut'),
 ]
 
 
@@ -313,6 +315,8 @@ def main():
                                            encoding='utf8') if l.strip()]
     ps_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/psyche-transition/rows.jsonl',
                                            encoding='utf8') if l.strip()]
+    ev_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/env-change/rows.jsonl',
+                                           encoding='utf8') if l.strip()]
     n_eval = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/eval-samples.jsonl',
                                           encoding='utf8') if l.strip()]
     n_checked = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/teacher-checked.jsonl',
@@ -425,6 +429,9 @@ def main():
         {'check': 'T56 psyche rows / slices / updates',
          'result': f'{len(ps_rows)}/{len({r["slice"] for r in ps_rows})}/'
                    f'{sum(1 for r in ps_rows if r["judgment"]["update"] == "yes")}'},
+        {'check': 'T57 env-change rows / scenes / slices',
+         'result': f'{len(ev_rows)}/{len({r["scene"] for r in ev_rows})}/'
+                   f'{len({r["slice"] for r in ev_rows})}'},
     ]
     out = {'datasets': entries, 'checks': checks}
     (HERE / 'registry.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')

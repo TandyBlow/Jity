@@ -63,6 +63,16 @@ N89 已把程序正文改为 control-only（`allowProgramNarration` 默认 false
 | `npc-actions` / `support-hardneg` | 程序解析/匹配 | 硬负例/对照，不作金标 |
 | `check_freetext` / `check_natural` / `sanity` 规则 | 程序 | 仅基线、夹具、对照臂 |
 
+## 三·五、违规 → 数据 → 验证映射
+
+| 违规组件 | 替换所需数据 | 已有数据 | 验证 |
+| --- | --- | --- | --- |
+| 移动正则/地名覆盖、action structure、targets | 开放行动、目标、目的地 | `open-action/` 120；`targets-corpus`（旧，控制） | 字段 exact/F1、否定/条件切片 |
+| 结算位置/外观/环境/信息/结果 | 结构化 delta 与证据 | `env-change/` 120；`injury-v1/`、`danger/`；T46/T50 审查 | 每阶段 exact、程序改写数=0 |
+| NPC 候选/反应/任务进展 | 同状态多候选、决策条件矩阵、任务演化 | `npc-value/` 100；`decision-grid/` 120；`task-evolution/` 64 | 人工 choice/合理性、条件敏感性 |
+| 人格/理智 | 是否更新、幅度、恢复 | `psyche-transition/` 120；`injury-v1/` 360 | update 一致、区间 P/R |
+| 叙事选择/规划/表达/审查 | 单位选择、规划、分型表达、复杂错误 | `narration-selection/` 217；`narration-planning/` 80；`expression/` 113；`continuity/` 64；`prose-complex/` 120 | 选择 P/R、order 一致、分类型 rejectR |
+
 ## 四、分阶段替换
 
 **阶段 0（已完成/进行中）**：本清单；N89 程序正文 control-only；数据侧独立重标选择；

@@ -1,0 +1,11 @@
+{
+ "path": "artifacts\\goal\\env-change\\rows.jsonl",
+ "rows": 120,
+ "ids": 120,
+ "bySplit": {
+  "test": 40,
+  "train": 80
+ },
+ "problems": [],
+ "problemCount": 0
+}

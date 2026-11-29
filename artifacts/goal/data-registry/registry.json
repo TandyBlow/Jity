@@ -747,6 +747,17 @@
    "bytes": 57945,
    "sha256": "f88af830df4dd44a61e3759a94adad0ae61492d76bcb2682272a13d2e7c8bf90",
    "note": "120 rows, 5 slices x24; update yes48/no72; blind update 30/30"
+  },
+  {
+   "name": "env-change-rows",
+   "path": "artifacts/goal/env-change/rows.jsonl",
+   "task": "semantic",
+   "world": "general-zh",
+   "split": "train 80 / test 40 (grouped by scene)",
+   "rows": 120,
+   "bytes": 56786,
+   "sha256": "816119294561e1db9e6f0f01eb6c73def106de518246d4d582346bbbec3c6620",
+   "note": "120 rows, 30 scenes x4 proposals; proposal-only probe 0.60 flags wording shortcut"
   }
  ],
  "checks": [
@@ -961,6 +972,10 @@
   {
    "check": "T56 psyche rows / slices / updates",
    "result": "120/5/48"
+  },
+  {
+   "check": "T57 env-change rows / scenes / slices",
+   "result": "120/30/4"
   }
  ]
 }
