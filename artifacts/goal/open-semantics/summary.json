@@ -1,0 +1,10 @@
+{
+ "rows": 60,
+ "types": {
+  "simple": 12,
+  "negation": 12,
+  "compound": 12,
+  "conditional": 12,
+  "reference": 12
+ }
+}

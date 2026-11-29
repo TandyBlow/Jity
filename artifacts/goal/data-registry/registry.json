@@ -397,6 +397,17 @@
    "note": "80 rows: 40 intent-preserved + 40 replaced (8 intents x 5 personas)"
   },
   {
+   "name": "open-semantics-rows",
+   "path": "artifacts/goal/open-semantics/rows.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "train/eval (program-verified)",
+   "rows": 60,
+   "bytes": 13884,
+   "sha256": "8ac1ea851c01f9eedbcb9ec7b6e6905012e64f0ebfd0c2c1b073ce9b93c4f6af",
+   "note": "60 rows: 12 each of simple/negation/compound/conditional/reference"
+  },
+  {
    "name": "subtask-contract-rows",
    "path": "artifacts/goal/subtask-contract/rows.jsonl",
    "task": "semantic",
@@ -613,6 +624,10 @@
   {
    "check": "T35 intent preservation rows preserved/replaced",
    "result": "40/40"
+  },
+  {
+   "check": "T38 open semantics rows / types",
+   "result": "60/5"
   }
  ]
 }

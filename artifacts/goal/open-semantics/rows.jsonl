@@ -1,0 +1,60 @@
+{"id": "open-001-simple", "type": "simple", "surface": "沈砚把药箱推到门口。", "parse": {"acts": [{"verb": "推", "object": "药箱", "place": "门口"}]}}
+{"id": "open-002-negation", "type": "negation", "surface": "沈砚不碰药箱，只把救生圈放到门口。", "parse": {"acts": [{"verb": "放", "object": "救生圈", "place": "门口"}], "negation": {"verb": "碰", "object": "药箱"}}}
+{"id": "open-003-compound", "type": "compound", "surface": "沈砚先把药箱拖到门口，再去仓库拿救生圈。", "parse": {"acts": [{"verb": "拖", "object": "药箱", "place": "门口"}, {"verb": "拿", "object": "救生圈", "place": "仓库"}]}}
+{"id": "open-004-conditional", "type": "conditional", "surface": "如果门口的门锁着，沈砚就砸开药箱。", "parse": {"condition": {"place": "门口", "state": "锁着"}, "acts": [{"verb": "砸开", "object": "药箱"}]}}
+{"id": "open-005-reference", "type": "reference", "surface": "沈砚看见药箱，把它推到门口。", "parse": {"acts": [{"verb": "推", "object": "药箱", "place": "门口"}], "reference": {"pronoun": "它", "antecedent": "药箱"}}}
+{"id": "open-006-simple", "type": "simple", "surface": "林鸥把沙袋推到栈桥。", "parse": {"acts": [{"verb": "推", "object": "沙袋", "place": "栈桥"}]}}
+{"id": "open-007-negation", "type": "negation", "surface": "林鸥不碰沙袋，只把绳子放到栈桥。", "parse": {"acts": [{"verb": "放", "object": "绳子", "place": "栈桥"}], "negation": {"verb": "碰", "object": "沙袋"}}}
+{"id": "open-008-compound", "type": "compound", "surface": "林鸥先把沙袋拖到栈桥，再去闸门拿绳子。", "parse": {"acts": [{"verb": "拖", "object": "沙袋", "place": "栈桥"}, {"verb": "拿", "object": "绳子", "place": "闸门"}]}}
+{"id": "open-009-conditional", "type": "conditional", "surface": "如果栈桥的门锁着，林鸥就砸开沙袋。", "parse": {"condition": {"place": "栈桥", "state": "锁着"}, "acts": [{"verb": "砸开", "object": "沙袋"}]}}
+{"id": "open-010-reference", "type": "reference", "surface": "林鸥看见沙袋，把它推到栈桥。", "parse": {"acts": [{"verb": "推", "object": "沙袋", "place": "栈桥"}], "reference": {"pronoun": "它", "antecedent": "沙袋"}}}
+{"id": "open-011-simple", "type": "simple", "surface": "老鲁把救生圈推到泵房。", "parse": {"acts": [{"verb": "推", "object": "救生圈", "place": "泵房"}]}}
+{"id": "open-012-negation", "type": "negation", "surface": "老鲁不碰救生圈，只把信号灯放到泵房。", "parse": {"acts": [{"verb": "放", "object": "信号灯", "place": "泵房"}], "negation": {"verb": "碰", "object": "救生圈"}}}
+{"id": "open-013-compound", "type": "compound", "surface": "老鲁先把救生圈拖到泵房，再去值班室拿信号灯。", "parse": {"acts": [{"verb": "拖", "object": "救生圈", "place": "泵房"}, {"verb": "拿", "object": "信号灯", "place": "值班室"}]}}
+{"id": "open-014-conditional", "type": "conditional", "surface": "如果泵房的门锁着，老鲁就砸开救生圈。", "parse": {"condition": {"place": "泵房", "state": "锁着"}, "acts": [{"verb": "砸开", "object": "救生圈"}]}}
+{"id": "open-015-reference", "type": "reference", "surface": "老鲁看见救生圈，把它推到泵房。", "parse": {"acts": [{"verb": "推", "object": "救生圈", "place": "泵房"}], "reference": {"pronoun": "它", "antecedent": "救生圈"}}}
+{"id": "open-016-simple", "type": "simple", "surface": "阿澈把绳子推到仓库。", "parse": {"acts": [{"verb": "推", "object": "绳子", "place": "仓库"}]}}
+{"id": "open-017-negation", "type": "negation", "surface": "阿澈不碰绳子，只把扳手放到仓库。", "parse": {"acts": [{"verb": "放", "object": "扳手", "place": "仓库"}], "negation": {"verb": "碰", "object": "绳子"}}}
+{"id": "open-018-compound", "type": "compound", "surface": "阿澈先把绳子拖到仓库，再去门口拿扳手。", "parse": {"acts": [{"verb": "拖", "object": "绳子", "place": "仓库"}, {"verb": "拿", "object": "扳手", "place": "门口"}]}}
+{"id": "open-019-conditional", "type": "conditional", "surface": "如果仓库的门锁着，阿澈就砸开绳子。", "parse": {"condition": {"place": "仓库", "state": "锁着"}, "acts": [{"verb": "砸开", "object": "绳子"}]}}
+{"id": "open-020-reference", "type": "reference", "surface": "阿澈看见绳子，把它推到仓库。", "parse": {"acts": [{"verb": "推", "object": "绳子", "place": "仓库"}], "reference": {"pronoun": "它", "antecedent": "绳子"}}}
+{"id": "open-021-simple", "type": "simple", "surface": "周砚把信号灯推到闸门。", "parse": {"acts": [{"verb": "推", "object": "信号灯", "place": "闸门"}]}}
+{"id": "open-022-negation", "type": "negation", "surface": "周砚不碰信号灯，只把药箱放到闸门。", "parse": {"acts": [{"verb": "放", "object": "药箱", "place": "闸门"}], "negation": {"verb": "碰", "object": "信号灯"}}}
+{"id": "open-023-compound", "type": "compound", "surface": "周砚先把信号灯拖到闸门，再去栈桥拿药箱。", "parse": {"acts": [{"verb": "拖", "object": "信号灯", "place": "闸门"}, {"verb": "拿", "object": "药箱", "place": "栈桥"}]}}
+{"id": "open-024-conditional", "type": "conditional", "surface": "如果闸门的门锁着，周砚就砸开信号灯。", "parse": {"condition": {"place": "闸门", "state": "锁着"}, "acts": [{"verb": "砸开", "object": "信号灯"}]}}
+{"id": "open-025-reference", "type": "reference", "surface": "周砚看见信号灯，把它推到闸门。", "parse": {"acts": [{"verb": "推", "object": "信号灯", "place": "闸门"}], "reference": {"pronoun": "它", "antecedent": "信号灯"}}}
+{"id": "open-026-simple", "type": "simple", "surface": "卡斯把扳手推到值班室。", "parse": {"acts": [{"verb": "推", "object": "扳手", "place": "值班室"}]}}
+{"id": "open-027-negation", "type": "negation", "surface": "卡斯不碰扳手，只把沙袋放到值班室。", "parse": {"acts": [{"verb": "放", "object": "沙袋", "place": "值班室"}], "negation": {"verb": "碰", "object": "扳手"}}}
+{"id": "open-028-compound", "type": "compound", "surface": "卡斯先把扳手拖到值班室，再去泵房拿沙袋。", "parse": {"acts": [{"verb": "拖", "object": "扳手", "place": "值班室"}, {"verb": "拿", "object": "沙袋", "place": "泵房"}]}}
+{"id": "open-029-conditional", "type": "conditional", "surface": "如果值班室的门锁着，卡斯就砸开扳手。", "parse": {"condition": {"place": "值班室", "state": "锁着"}, "acts": [{"verb": "砸开", "object": "扳手"}]}}
+{"id": "open-030-reference", "type": "reference", "surface": "卡斯看见扳手，把它推到值班室。", "parse": {"acts": [{"verb": "推", "object": "扳手", "place": "值班室"}], "reference": {"pronoun": "它", "antecedent": "扳手"}}}
+{"id": "open-031-simple", "type": "simple", "surface": "沈砚把药箱推到门口。", "parse": {"acts": [{"verb": "推", "object": "药箱", "place": "门口"}]}}
+{"id": "open-032-negation", "type": "negation", "surface": "沈砚不碰药箱，只把救生圈放到门口。", "parse": {"acts": [{"verb": "放", "object": "救生圈", "place": "门口"}], "negation": {"verb": "碰", "object": "药箱"}}}
+{"id": "open-033-compound", "type": "compound", "surface": "沈砚先把药箱拖到门口，再去仓库拿救生圈。", "parse": {"acts": [{"verb": "拖", "object": "药箱", "place": "门口"}, {"verb": "拿", "object": "救生圈", "place": "仓库"}]}}
+{"id": "open-034-conditional", "type": "conditional", "surface": "如果门口的门锁着，沈砚就砸开药箱。", "parse": {"condition": {"place": "门口", "state": "锁着"}, "acts": [{"verb": "砸开", "object": "药箱"}]}}
+{"id": "open-035-reference", "type": "reference", "surface": "沈砚看见药箱，把它推到门口。", "parse": {"acts": [{"verb": "推", "object": "药箱", "place": "门口"}], "reference": {"pronoun": "它", "antecedent": "药箱"}}}
+{"id": "open-036-simple", "type": "simple", "surface": "林鸥把沙袋推到栈桥。", "parse": {"acts": [{"verb": "推", "object": "沙袋", "place": "栈桥"}]}}
+{"id": "open-037-negation", "type": "negation", "surface": "林鸥不碰沙袋，只把绳子放到栈桥。", "parse": {"acts": [{"verb": "放", "object": "绳子", "place": "栈桥"}], "negation": {"verb": "碰", "object": "沙袋"}}}
+{"id": "open-038-compound", "type": "compound", "surface": "林鸥先把沙袋拖到栈桥，再去闸门拿绳子。", "parse": {"acts": [{"verb": "拖", "object": "沙袋", "place": "栈桥"}, {"verb": "拿", "object": "绳子", "place": "闸门"}]}}
+{"id": "open-039-conditional", "type": "conditional", "surface": "如果栈桥的门锁着，林鸥就砸开沙袋。", "parse": {"condition": {"place": "栈桥", "state": "锁着"}, "acts": [{"verb": "砸开", "object": "沙袋"}]}}
+{"id": "open-040-reference", "type": "reference", "surface": "林鸥看见沙袋，把它推到栈桥。", "parse": {"acts": [{"verb": "推", "object": "沙袋", "place": "栈桥"}], "reference": {"pronoun": "它", "antecedent": "沙袋"}}}
+{"id": "open-041-simple", "type": "simple", "surface": "老鲁把救生圈推到泵房。", "parse": {"acts": [{"verb": "推", "object": "救生圈", "place": "泵房"}]}}
+{"id": "open-042-negation", "type": "negation", "surface": "老鲁不碰救生圈，只把信号灯放到泵房。", "parse": {"acts": [{"verb": "放", "object": "信号灯", "place": "泵房"}], "negation": {"verb": "碰", "object": "救生圈"}}}
+{"id": "open-043-compound", "type": "compound", "surface": "老鲁先把救生圈拖到泵房，再去值班室拿信号灯。", "parse": {"acts": [{"verb": "拖", "object": "救生圈", "place": "泵房"}, {"verb": "拿", "object": "信号灯", "place": "值班室"}]}}
+{"id": "open-044-conditional", "type": "conditional", "surface": "如果泵房的门锁着，老鲁就砸开救生圈。", "parse": {"condition": {"place": "泵房", "state": "锁着"}, "acts": [{"verb": "砸开", "object": "救生圈"}]}}
+{"id": "open-045-reference", "type": "reference", "surface": "老鲁看见救生圈，把它推到泵房。", "parse": {"acts": [{"verb": "推", "object": "救生圈", "place": "泵房"}], "reference": {"pronoun": "它", "antecedent": "救生圈"}}}
+{"id": "open-046-simple", "type": "simple", "surface": "阿澈把绳子推到仓库。", "parse": {"acts": [{"verb": "推", "object": "绳子", "place": "仓库"}]}}
+{"id": "open-047-negation", "type": "negation", "surface": "阿澈不碰绳子，只把扳手放到仓库。", "parse": {"acts": [{"verb": "放", "object": "扳手", "place": "仓库"}], "negation": {"verb": "碰", "object": "绳子"}}}
+{"id": "open-048-compound", "type": "compound", "surface": "阿澈先把绳子拖到仓库，再去门口拿扳手。", "parse": {"acts": [{"verb": "拖", "object": "绳子", "place": "仓库"}, {"verb": "拿", "object": "扳手", "place": "门口"}]}}
+{"id": "open-049-conditional", "type": "conditional", "surface": "如果仓库的门锁着，阿澈就砸开绳子。", "parse": {"condition": {"place": "仓库", "state": "锁着"}, "acts": [{"verb": "砸开", "object": "绳子"}]}}
+{"id": "open-050-reference", "type": "reference", "surface": "阿澈看见绳子，把它推到仓库。", "parse": {"acts": [{"verb": "推", "object": "绳子", "place": "仓库"}], "reference": {"pronoun": "它", "antecedent": "绳子"}}}
+{"id": "open-051-simple", "type": "simple", "surface": "周砚把信号灯推到闸门。", "parse": {"acts": [{"verb": "推", "object": "信号灯", "place": "闸门"}]}}
+{"id": "open-052-negation", "type": "negation", "surface": "周砚不碰信号灯，只把药箱放到闸门。", "parse": {"acts": [{"verb": "放", "object": "药箱", "place": "闸门"}], "negation": {"verb": "碰", "object": "信号灯"}}}
+{"id": "open-053-compound", "type": "compound", "surface": "周砚先把信号灯拖到闸门，再去栈桥拿药箱。", "parse": {"acts": [{"verb": "拖", "object": "信号灯", "place": "闸门"}, {"verb": "拿", "object": "药箱", "place": "栈桥"}]}}
+{"id": "open-054-conditional", "type": "conditional", "surface": "如果闸门的门锁着，周砚就砸开信号灯。", "parse": {"condition": {"place": "闸门", "state": "锁着"}, "acts": [{"verb": "砸开", "object": "信号灯"}]}}
+{"id": "open-055-reference", "type": "reference", "surface": "周砚看见信号灯，把它推到闸门。", "parse": {"acts": [{"verb": "推", "object": "信号灯", "place": "闸门"}], "reference": {"pronoun": "它", "antecedent": "信号灯"}}}
+{"id": "open-056-simple", "type": "simple", "surface": "卡斯把扳手推到值班室。", "parse": {"acts": [{"verb": "推", "object": "扳手", "place": "值班室"}]}}
+{"id": "open-057-negation", "type": "negation", "surface": "卡斯不碰扳手，只把沙袋放到值班室。", "parse": {"acts": [{"verb": "放", "object": "沙袋", "place": "值班室"}], "negation": {"verb": "碰", "object": "扳手"}}}
+{"id": "open-058-compound", "type": "compound", "surface": "卡斯先把扳手拖到值班室，再去泵房拿沙袋。", "parse": {"acts": [{"verb": "拖", "object": "扳手", "place": "值班室"}, {"verb": "拿", "object": "沙袋", "place": "泵房"}]}}
+{"id": "open-059-conditional", "type": "conditional", "surface": "如果值班室的门锁着，卡斯就砸开扳手。", "parse": {"condition": {"place": "值班室", "state": "锁着"}, "acts": [{"verb": "砸开", "object": "扳手"}]}}
+{"id": "open-060-reference", "type": "reference", "surface": "卡斯看见扳手，把它推到值班室。", "parse": {"acts": [{"verb": "推", "object": "扳手", "place": "值班室"}], "reference": {"pronoun": "它", "antecedent": "扳手"}}}
