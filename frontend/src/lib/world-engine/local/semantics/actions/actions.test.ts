@@ -276,6 +276,26 @@ describe('action: autonomous, named and failed judgement', () => {
     expect(result.issues.some((issue) => issue.message.includes('主角自主决定：hesitate'))).toBe(true);
   });
 
+  it('lets a model ranker choose among the legal template actions (S50)', async () => {
+    const state = buildTestWorld();
+    const engine = new ScriptedEngine([]);
+    let candidates: Array<{ id: string; text: string }> = [];
+    const handlers = createActionHandlers({
+      engine,
+      options: {
+        behaviorRanker: (input) => {
+          candidates = input.candidates;
+          return { order: [...input.candidates].reverse().map((row) => row.id) };
+        },
+      },
+    });
+    const result = await handlers.action('ally', actInput(state, 'ally', null));
+    expect(candidates.length).toBeGreaterThan(1);
+    expect(result.value).toEqual({ kind: 'act', text: candidates[candidates.length - 1].text });
+    expect(result.source).toBe('micro');
+    expect(engine.prompts).toHaveLength(0);
+  });
+
   it('never lets the model write the protagonist after the command was consumed', async () => {
     const state = buildTestWorld();
     const engine = new ScriptedEngine(['{"kind":"act","text":"路明非顺着箱盖的缝隙又顶了一下。"}']);

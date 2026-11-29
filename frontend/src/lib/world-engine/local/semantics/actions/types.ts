@@ -182,6 +182,8 @@ export interface ActionHandlerOptions {
   /** S47 experiment port: model-generated NPC action proposals, in model order.
    * When present, the program ranker is the recorded template control. */
   behaviorGenerator?: BehaviorGenerator;
+  /** S50 experiment port: model order over the legal template candidates. */
+  behaviorRanker?: BehaviorRanker;
   /** W1 experiment arm: NPC actions come from structured candidates ranked by
    * task relevance and recent-action novelty, instead of fixed templates. */
   actionSpace?: boolean;
@@ -296,6 +298,27 @@ export type BehaviorGenerator = (input: {
   recentEvents: string[];
   history: string[];
 }) => Promise<BehaviorProposal[] | null> | BehaviorProposal[] | null;
+
+/** S50: a model orders the legal template candidates the program enumerated.
+ * Only ids from the provided set are accepted; missing ids keep their relative
+ * template order. */
+export interface BehaviorRankerInput {
+  actorId: Id;
+  actorName: string;
+  personality: string[];
+  sanity: number;
+  tasks: Array<{ id: Id; goal: string; status: string }>;
+  visible: Array<{ id: Id; name: string }>;
+  items: Array<{ id: Id; name: string }>;
+  held: Array<{ id: Id; name: string }>;
+  recentEvents: string[];
+  worldId: string;
+  roomName: string;
+  candidates: Array<{ id: string; text: string; category: string; taskGoal: string | null }>;
+}
+
+export type BehaviorRanker = (input: BehaviorRankerInput) =>
+  Promise<{ order: string[] } | null> | { order: string[] } | null;
 
 export interface TargetsCallInput {
   sourceId?: Id;

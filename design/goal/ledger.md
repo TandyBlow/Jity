@@ -293,3 +293,5 @@ G1 之后新增：
 - 理智探针补充（2026-11-29，S44）：加入回合行动文本后 MAE 6.18（人格+任务 5.92、零基线 6.85）、符号 0.667 持平；T22 教师提示无结算事实，该批标签不能训练事实→理智模型，改用 T56 psyche-transition。`report-with-input.json`。
 - 主角决策模型（2026-11-29，S48）：数据 Agent 决策网格 120 行（24 场景 × 5 条件，助手标注，场景分组 95/25）；char 1–3 gram TF-IDF + 多项逻辑回归 43,150 参数；留出 25 行 acc 0.800 / macro-F1 0.793（多数类 0.20），TS 打分与 Python 25/25 一致。浏览器臂 `?protagonistModel=lr`：模型决定 hesitate、`source=model`、提示行与正文一致；1 回合 COMPLETED、0 失败。真实状态投影分布外、margin 小，只作链路证据。证据 `smoke-decision-lr-20261129.json`；S48。
 - 理智更新门（2026-11-29，S49）：T56 `psyche-transition` 170 行（110/60 按角色留出）；update 多数类 0.600、char LR 0.633、MiniRBT 3 seed 0.761±0.016（no precision 0.89 / recall 0.67）；五类严重度不可用（char 0.733/0.567，MiniRBT 0.700/0.521）。端口新增 `update:'yes'|'no'`；页面臂 `?sanityUpdate=minirbt` 两回合每回合 13 次门调用、0 失败、提交状态无 sanity 变化（程序未见事件），只作链路证据。S49。
+- NPC 候选排序（2026-11-29，S50）：`npc-value` 100 组/400 候选（79/21）；char TF-IDF LR 留出 top-1 15/21=0.714（随机 0.25）；端口只排序程序合法模板候选，首条执行，abstain 回退模板顺序；页面臂 `?behaviorRank=lr` 两回合每回合 12 名 NPC 排序、刷新恢复通过；真实投影分布外、分数近零，只作链路证据。S50。
+- 物品冲突复查（2026-11-29）：复合拿起/放回 1 回合、0 失败，事实无 `去向=`、无 map 位置增量、无冲突日志；合并层 first-wins 与单测仍在，缺口在 facts 层不表达物品移动。证据 `smoke-conflict-20261129.json`。

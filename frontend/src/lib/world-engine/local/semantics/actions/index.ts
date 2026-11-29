@@ -524,6 +524,46 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
         // A judge failure falls through to the next arm.
       }
     }
+    // S50: a model orders the legal template candidates; the template order is
+    // the control fallback when the port abstains or fails.
+    if (options.behaviorRanker) {
+      try {
+        const rows = behaviorCandidates(scene, call.state)
+          .filter((row) => !checkActionText(row.text, scene, call.state, checkOptions).issues
+            .some((issue) => issue.severity === 'error'));
+        if (rows.length) {
+          const answer = await options.behaviorRanker({
+            actorId: scene.actorId, actorName: scene.actorName,
+            personality: scene.actor.personality, sanity: scene.actor.sanity,
+            tasks: scene.actor.tasks.map((task) => ({ id: task.id, goal: task.goal, status: task.status })),
+            visible: scene.visible.map((row) => ({ id: row.id, name: row.name })),
+            items: scene.items.map((row) => ({ id: row.id, name: row.name })),
+            held: scene.actor.held.map((row) => ({ id: row.id, name: row.name })),
+            recentEvents: [...scene.recentEvents],
+            worldId: call.state.worldId, roomName: scene.roomName,
+            candidates: rows.map((row) => ({ id: row.id, text: row.text, category: row.category, taskGoal: row.taskGoal })),
+          });
+          const order = answer?.order ?? [];
+          if (order.length) {
+            const rank = new Map(order.map((id, index) => [id, index]));
+            const sorted = [...rows].sort((left, right) =>
+              (rank.get(left.id) ?? Number.MAX_SAFE_INTEGER) - (rank.get(right.id) ?? Number.MAX_SAFE_INTEGER));
+            const chosen = checkActionText(sorted[0].text, scene, call.state, checkOptions);
+            console.info(`[world-local behavior-ranker] ${scene.actorId} top=${sorted[0].id} model=${order[0] ?? '-'}`);
+            issues.push({ code: 'template_action', severity: 'info', message: `${scene.actorName}由候选排序模型选中行动` });
+            return evidence('action', key, {
+              kind: 'act', text: chosen.value,
+              ...(options.structuredActions
+                ? { structured: asJson(await structureFor(chosen.value)) }
+                : {}),
+            }, 'micro', started, issues, [], '');
+          }
+          console.info('[world-local behavior-ranker] abstain');
+        }
+      } catch {
+        console.info('[world-local behavior-ranker] error fallback');
+      }
+    }
     if (options.behavior) {
       try {
         const pending = scene.actor.tasks.filter((task) => task.status === 'pending');

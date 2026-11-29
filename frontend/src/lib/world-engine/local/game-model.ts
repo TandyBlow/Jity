@@ -92,6 +92,8 @@ export interface GameModelOptions {
   exploreEpsilon?: number;
   exploreRandom?: () => number;
   behaviorGenerator?: import('./semantics/actions/types').BehaviorGenerator;
+  /** S50 experiment port: model order over legal template candidates. */
+  behaviorRanker?: import('./semantics/actions/types').BehaviorRanker;
   actionHistory?: import('./semantics/actions').ActionHandlerOptions['actionHistory'];
   /** Experimental: the player's input is an intent the protagonist may adjust,
    * hesitate on or refuse. Default off keeps the frozen-command control arm. */
@@ -345,6 +347,7 @@ export class LocalGameModel implements WorldModelPort {
       actionParser: this.options.actionParser,
       actionSpace: this.options.actionSpace,
       behaviorGenerator: this.options.behaviorGenerator,
+      behaviorRanker: this.options.behaviorRanker,
       exploreEpsilon: this.options.exploreEpsilon,
       exploreRandom: this.options.exploreRandom,
       protagonistAutonomy: this.options.protagonistAutonomy,
