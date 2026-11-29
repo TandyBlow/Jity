@@ -9,7 +9,7 @@ cd D:/others/Jity
 PYTHONUTF8=1 python -X utf8 artifacts/goal/data-registry/registry.py
 ```
 
-## Datasets (43)
+## Datasets (44)
 
 | name | rows | role | world |
 | --- | --- | --- | --- |
@@ -48,6 +48,7 @@ PYTHONUTF8=1 python -X utf8 artifacts/goal/data-registry/registry.py
 | self-narration-harbor-train | 183 | **self-generated (B adapter)**; 212/229 passed checks; not gold | harbor-synth |
 | self-narration-harbor-eval | 29 | **eval-only (self-generated)**; 3 actions held out | harbor-synth |
 | sanity-real-s35 | 24 | baseline (rule-generated, not gold); +1/-2 only | dragon |
+| intent-preservation-rows | 80 | train/eval (program-verified); 40 preserved + 40 replaced | dragon |
 | subtask-contract-rows | 459 | train/eval (program-verified); 65 valid + 394 invalid | dragon |
 | personality-contract-rows | 84 | train/eval (program-verified); 11 valid + 73 invalid | dragon |
 | narration-expansion-batch1 | 6 | train/eval; 25 clauses, 0 N16 problems, delta style | dragon |
@@ -95,6 +96,7 @@ and input rows that reuse it.
 | T31 sanity policy rows / categories | 48/6 |
 | T33 self narration kept / train+eval and action overlap | 212/183+29; 0 |
 | T34 real sanity transitions / deltas | 24; [-2, 1] |
+| T35 intent preservation rows preserved/replaced | 40/40 |
 | semantic test scenarios also used by narration W1 gold points | **6/8** (sc02, sc03, sc05, sc06, sc07, sc08) |
 | semantic test scenarios appearing in narration input rows | **8/8** (6-16 rows each) |
 

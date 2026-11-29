@@ -197,6 +197,7 @@ Artifacts     evidence files, manifests, commits
 | T32 | Micro-model probe: 0.86M char seq2seq on 53/26 teacher pairs scores 0.357/0.363 vs copy 0.693, 0/16 check pass; the 1.7B gain does not transfer to this micro scale | done (negative) |
 | T33 | Self-generated bulk: B adapter on 229 points yields 212 passes (92.6%), split 183/29; separate source, not teacher/gold | batch done |
 | T34 | S35 real sanity changes: 6 turns, 24 transitions, +1×10 / -2×14 only; rule-generated baseline, not gold | done |
+| T35 | Protagonist intent-preservation rows: 80 program rows (8 intents × 5 personas × kept/replaced), validator 0 mismatches; encodes the S33 failure | done |
 | synthesis 2026-11-29 third lane | T07 positive support contrastive; cross-world T02/T08; T03/T04 data quality; T06 registry; handoffs | done |
 | handoff 2026-11-29 | Apply-ready handoff index: support pair patch, 8-char guard, projection fixtures, data list | ready |
 | status 2026-11-29 | Goal completion checklist with evidence and open items | done |

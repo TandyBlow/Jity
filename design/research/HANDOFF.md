@@ -14,6 +14,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Task cross-turn | `artifacts/goal/task-cross-turn/task-cross-turn.jsonl` | 114 train-run supports with verifier labels; exclude 16 test-scenario rows. |
 | Targets | `artifacts/goal/targets-corpus/targets-corpus.jsonl` | 94 train-run rows; model/program labels; exclude 19 test-scenario rows. |
 | Subtasks | `artifacts/goal/subtask-corpus/subtask-corpus.jsonl` + `subtask-contract/` | 50 action-like goals as hard negatives; 459-row program-verified contract set (65 valid / 394 invalid) for owner/parent/copy/echo guards. |
+| Protagonist intent | `artifacts/goal/intent-preservation/rows.jsonl` | 80 program rows (8 intents × 5 personas × kept/replaced); verb+object validator; encodes the S33 failure. |
 | Personality | `artifacts/goal/personality-corpus/personality-corpus.jsonl` + `personality-contract/` | 18 clean of 29 by T16 flags; T29 guard rules leave 11 valid and yield 84 program-verified rows for prompt-echo/knowledge/name/length guards. |
 | Sanity | `sanity-teacher/` + `sanity-recalc/` + `sanity-contract-v2/` + `sanity-policy/` + `sanity-real-s35/` | S35 allows independent sanity. Real old recalcs 257 (T21); 24 real S35 transitions, +1/-2 only (T34); teacher 20/33 (T22); probe 6.17 vs 9.50 (T24); v2 contract 66/198 (T30); 48-row design-range policy seed (T31, not validated). T25 legacy. |
 
@@ -31,7 +32,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 
 ## Shared
 
-- Data registry: `artifacts/goal/data-registry/registry.json` (43 entries, sha256,
+- Data registry: `artifacts/goal/data-registry/registry.json` (44 entries, sha256,
   isolation checks). Re-run `registry.py` after any data edit.
 - Synthesis: `design/research/synthesis-2026-11-29-third-lane.md`.
 - Do not train on any `test-scenario` row; do not treat proposer/model labels as

@@ -386,6 +386,17 @@
    "note": "24 real page sanity transitions; +1/-2 only (S35 rule)"
   },
   {
+   "name": "intent-preservation-rows",
+   "path": "artifacts/goal/intent-preservation/rows.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "train/eval (program-verified)",
+   "rows": 80,
+   "bytes": 18542,
+   "sha256": "7d80dd251e734a6c22463e3838fa4a34986ad29b75e00332194cd42833a6abe4",
+   "note": "80 rows: 40 intent-preserved + 40 replaced (8 intents x 5 personas)"
+  },
+  {
    "name": "subtask-contract-rows",
    "path": "artifacts/goal/subtask-contract/rows.jsonl",
    "task": "semantic",
@@ -598,6 +609,10 @@
   {
    "check": "T34 real sanity transitions / deltas",
    "result": "24; [-2, 1]"
+  },
+  {
+   "check": "T35 intent preservation rows preserved/replaced",
+   "result": "40/40"
   }
  ]
 }

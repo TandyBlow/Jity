@@ -82,6 +82,8 @@ ENTRIES = [
      'harbor-synth', 'eval-only (self-generated)', '29 rows; 3 actions held out'),
     ('sanity-real-s35', 'artifacts/goal/sanity-real-s35/transitions.jsonl', 'semantic', 'dragon',
      'baseline (rule-generated, not gold)', '24 real page sanity transitions; +1/-2 only (S35 rule)'),
+    ('intent-preservation-rows', 'artifacts/goal/intent-preservation/rows.jsonl', 'semantic', 'dragon',
+     'train/eval (program-verified)', '80 rows: 40 intent-preserved + 40 replaced (8 intents x 5 personas)'),
     ('subtask-contract-rows', 'artifacts/goal/subtask-contract/rows.jsonl', 'semantic', 'dragon',
      'train/eval (program-verified)', '459 rows: 65 valid + 6 real invalid + 388 mutations; 0 label mismatches'),
     ('personality-contract-rows', 'artifacts/goal/personality-contract/rows.jsonl', 'semantic', 'dragon',
@@ -212,6 +214,8 @@ def main():
     sf_eval_actions = {n_points[r['pointId']]['action'] for r in sf_eval if r['pointId'] in n_points}
     s35_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/sanity-real-s35/transitions.jsonl',
                                             encoding='utf8') if l.strip()]
+    ip_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/intent-preservation/rows.jsonl',
+                                           encoding='utf8') if l.strip()]
     n_eval = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/eval-samples.jsonl',
                                           encoding='utf8') if l.strip()]
     n_checked = [json.loads(l) for l in open(ROOT / 'artifacts/goal/narration-teacher/teacher-checked.jsonl',
@@ -270,6 +274,8 @@ def main():
          'result': f'{len(sf_rows)}/{len(sf_train)}+{len(sf_eval)}; {len(sf_train_actions & sf_eval_actions)}'},
         {'check': 'T34 real sanity transitions / deltas',
          'result': f'{len(s35_rows)}; {sorted({r["delta"] for r in s35_rows})}'},
+        {'check': 'T35 intent preservation rows preserved/replaced',
+         'result': f'{sum(1 for r in ip_rows if r["label"] == "preserved")}/{sum(1 for r in ip_rows if r["label"] == "replaced")}'},
     ]
     out = {'datasets': entries, 'checks': checks}
     (HERE / 'registry.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')
