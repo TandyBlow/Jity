@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { WorldState } from '../../../types';
-import type { ActionScene } from './scene';
+import { buildTestWorld, withPosition } from './fixtures';
+import { buildScene, type ActionScene } from './scene';
 import { buildActionStructure, matchItems } from './structure';
 
 const state = {
@@ -116,6 +117,16 @@ describe('action structure', () => {
   it('does not pick a target from a negated action', () => {
     const s = buildActionStructure('路明非没有把休息区饮水杯递给诺诺。', scene, state, 2);
     expect(s.targetIds).toEqual([]);
+  });
+  it('does not transfer an item held by another character', () => {
+    const world = withPosition(buildTestWorld(), 'torch', { containerId: 'ally' });
+    const heroScene = buildScene(world, 'hero');
+    const s = buildActionStructure('路明非把手电递给阿宁。', heroScene, world, 2);
+    expect(s.destination).toBeNull();
+    const held = withPosition(buildTestWorld(), 'torch', { containerId: 'hero' });
+    const heldScene = buildScene(held, 'hero');
+    expect(buildActionStructure('路明非把手电递给阿宁。', heldScene, held, 2).destination)
+      .toEqual({ entityId: 'torch', containerId: 'ally', slotId: null });
   });
 });
 

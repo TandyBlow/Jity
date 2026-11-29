@@ -146,7 +146,10 @@ function fieldsFor(text: string, scene: ActionScene, state: WorldState, maxTarge
   if (transfer) {
     const item = matchItems(transfer[1], items, owner)[0];
     const person = visible.find((character) => character.name === transfer[2].trim())?.id;
-    if (item && person) destination = { entityId: item, containerId: person, slotId: null };
+    const holder = item ? state.items?.[item]?.position?.containerId : null;
+    // 物品在别人手里时，文本不能把它转走（S26）。
+    const foreign = Boolean(holder && state.characters?.[holder] && holder !== scene.actorId);
+    if (item && person && !foreign) destination = { entityId: item, containerId: person, slotId: null };
   }
   if (!destination) {
     const placement = /(?:塞进|放进|放到|放在|装进|插进|收进)(.+?)(?:[。；，,！？]|$)/u.exec(text);

@@ -95,16 +95,11 @@ export function structuredActionCandidates(
       push({ ...neutral, category, verb, text: personText(actorName, person.name, verb, scene.roomName), targetId: person.id });
     }
   }
-  // 每件可达物品：查看/检查不改变位置；只有持有的物品才能放下或递给别人，
-  // 避免同一回合两个 NPC 把同一件物品移向不同位置（position_invalid）。
+  // 每件可达物品只做查看/检查：W1 臂不移动物品。物品转移需要点级冲突去重，
+  // 否则同点两组移动同一物品会让 kernel 抛 position_invalid（S26）。
   for (const item of items) {
     push({ ...neutral, category: 'observe', verb: '查看', text: `${actorName}查看${core(item.name)}。`, objectId: item.id });
     push({ ...neutral, category: 'observe', verb: '检查', text: `${actorName}检查${core(item.name)}的状态。`, objectId: item.id });
-    if (!heldIds.has(item.id)) continue;
-    push({ ...neutral, category: 'use', verb: '放下', text: `${actorName}放下${core(item.name)}。`, objectId: item.id });
-    for (const person of scene.visible) {
-      push({ ...neutral, category: 'assist', verb: '递给', text: `${actorName}把${core(item.name)}递给${person.name}。`, objectId: item.id, targetId: person.id });
-    }
   }
   // 任务相关的地点/物品/人物：文本直接携带任务目的（topic）。
   for (const task of pending) {

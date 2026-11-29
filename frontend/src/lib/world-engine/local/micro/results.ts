@@ -74,6 +74,8 @@ export function programTransferAllowed(input: {
   const targetItem = input.state.initial.items[input.destination.containerId];
   if (!item || (!targetCharacter && !targetItem)) return false;
   if (item.position.containerId === input.destination.containerId) return false;
+  // An item held by another character is not takeable from the room.
+  if (input.state.characters[item.position.containerId] && item.position.containerId !== input.memberId) return false;
   const heldByActor = item.position.containerId === input.memberId;
   const sourceRoom = roomOf(input.state, item.position.containerId);
   const actorRoom = roomOf(input.state, input.memberId);
@@ -117,7 +119,11 @@ export function destinationHint(action: string, state: MicroResultsRequest['stat
   if (transfer) {
     const item = byName(transfer[1]);
     const person = byName(transfer[2]);
-    if (item && person && state.initial.items[item]) return `${item}:${person}`;
+    if (item && person && state.initial.items[item]) {
+      const holder = state.items?.[item]?.position?.containerId;
+      // 物品在别人手里时，文本不能凭空把它转走。
+      if (!holder || !state.characters?.[holder] || holder === memberId) return `${item}:${person}`;
+    }
   }
   const walk = /(?:走进|走入|走到|走向|进入|来到|回到|退回|退到|跑到|冲向|赶到|爬上|走下)([^。；，,！？]+)/u.exec(action);
   if (walk) {

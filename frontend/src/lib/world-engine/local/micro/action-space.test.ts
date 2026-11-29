@@ -15,12 +15,17 @@ describe('structured action candidates (W1 prototype)', () => {
     const world = state();
     const rows = structuredActionCandidates(buildScene(world, 'hero'), world);
     const categories = new Set(rows.map((row) => row.category));
-    expect(categories).toEqual(new Set(['observe', 'use', 'communicate', 'assist', 'wait']));
+    expect(categories).toEqual(new Set(['observe', 'use', 'communicate', 'wait']));
     expect(rows.some((row) => row.objectId === 'torch')).toBe(true);
     expect(rows.some((row) => row.targetId === 'ally' && row.verb === '求助')).toBe(true);
-    expect(rows.some((row) => row.category === 'assist' && row.objectId === 'torch')).toBe(true);
-    expect(rows.find((row) => row.category === 'assist' && row.objectId === 'torch')?.text).toContain('手电');
     expect(rows.some((row) => row.text.includes('处理手上的事'))).toBe(false);
+  });
+
+  it('never proposes moving an item: no 递给 or 放下 (S26)', () => {
+    const world = state();
+    const rows = structuredActionCandidates(buildScene(world, 'hero'), world);
+    expect(rows.some((row) => row.verb === '递给' || row.verb === '放下')).toBe(false);
+    expect(rows.some((row) => row.category === 'assist')).toBe(false);
   });
 
   it('keeps every referenced entity legal and texts unique', () => {

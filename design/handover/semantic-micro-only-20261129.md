@@ -51,7 +51,7 @@ node scripts/product-acceptance/accept-world-local.mjs \
 ## 已知缺口
 
 1. 任务裁决：micro-only 默认程序条件裁决（S08），冻结八场景任务集合与 10M 行为克隆臂完全一致；10M 模型只保留为 `taskStage=goal` 对照。严格多事实金标模型未训练。
-2. NPC 行动全部来自模板闭集；targets 弃权空目标；position 已有程序移动解析（S10），但「接近/方向」只能按离散地点粗判；appearance/personality/sanity 仍保守无变化。
+2. NPC 行动全部来自模板闭集；targets 弃权空目标；position 已有程序移动解析（S10），但「接近/方向」只能按离散地点粗判；appearance/personality/sanity 仍保守无变化。space 臂不移动物品；点级「接力」冲突（同点 A→B 再 B→C）仍待内核层去重修复（S26）。
 3. 台账随 head 保存；历史只读不回滚；若将来从历史分叉需要重建台账。
 4. 移动端未测；叙事仍 1.7B（S06 范围）。
 5. 结构化事件适配器未接入任务/叙事，只读测试通过。

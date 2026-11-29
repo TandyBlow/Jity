@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildTestWorld, withPosition } from '../semantics/actions/fixtures';
-import { factContradictsPresence, programTransferAllowed } from './results';
+import { destinationHint, factContradictsPresence, programTransferAllowed } from './results';
 
 describe('micro results transfer guard', () => {
   it('confirms putting a held item into an item container in the room', () => {
@@ -33,6 +33,20 @@ describe('micro results transfer guard', () => {
       text: '我把手电递给阿宁。', category: 'assist',
       destination: { entityId: 'torch', containerId: 'ally' }, memberId: 'hero', state,
     })).toBe(false);
+  });
+
+  it('does not confirm taking an item held by another character in the room', () => {
+    const state = withPosition(buildTestWorld(), 'torch', { containerId: 'ally' });
+    expect(programTransferAllowed({
+      text: '我把手电递给阿宁。', category: 'assist',
+      destination: { entityId: 'torch', containerId: 'ally' }, memberId: 'hero', state,
+    })).toBe(false);
+  });
+
+  it('does not hint a transfer of an item held by another character', () => {
+    const state = withPosition(buildTestWorld(), 'torch', { containerId: 'ally' });
+    expect(destinationHint('路明非把手电递给阿宁。', state, 'hero')).toBeNull();
+    expect(destinationHint('路明非把手电递给阿宁。', buildTestWorld(), 'hero')).toBe('torch:ally');
   });
 
   it('does not confirm an obstructed transfer', () => {
