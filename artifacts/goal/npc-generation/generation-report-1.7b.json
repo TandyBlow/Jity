@@ -1,0 +1,533 @@
+{
+ "protocol": "generation-protocol.md",
+ "folds": {
+  "eval": [
+   {
+    "rows": 25,
+    "parseRate": 1.0,
+    "proposals": 52,
+    "legalityRate": 0.865,
+    "firstProposalLegalRate": 0.92,
+    "purposefulRate": 1.0,
+    "repetitionRate": 0.0,
+    "failures": [
+     {
+      "id": "npc-real-028",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 10: 楚子航把蓝方的短讯机调到频道，确认钟楼地下检修门的门闩是否牢固"
+      ],
+      "text": "楚子航把蓝方的短讯机调到频道，确认钟楼地下检修门的门闩是否牢固"
+     },
+     {
+      "id": "npc-real-031",
+      "kind": "illegal",
+      "issues": [
+       "bad locationId white_line_box"
+      ],
+      "text": "林亦舟把演习枪放在白线边的空箱子上"
+     },
+     {
+      "id": "npc-real-031",
+      "kind": "illegal",
+      "issues": [
+       "bad locationId lin_ankle"
+      ],
+      "text": "林亦舟把蓝布带系在脚踝上"
+     },
+     {
+      "id": "npc-real-041",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 10: 楚子航把蓝方短讯机调到频道，确认钟楼地下检修门的门闩是否牢固"
+      ],
+      "text": "楚子航把蓝方短讯机调到频道，确认钟楼地下检修门的门闩是否牢固"
+     },
+     {
+      "id": "npc-real-045",
+      "kind": "illegal",
+      "issues": [
+       "bad locationId service_1"
+      ],
+      "text": "诺诺把蓝带和红带分别系在楚子航的腰间和自己胸前"
+     },
+     {
+      "id": "npc-real-047",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId shen_bag"
+      ],
+      "text": "沈澄把红色识别带塞进包里"
+     },
+     {
+      "id": "npc-real-049",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId bench_cover"
+      ],
+      "text": "唐骁把空弹匣推到倒放长椅"
+     }
+    ],
+    "fold": "nb2"
+   },
+   {
+    "rows": 26,
+    "parseRate": 0.923,
+    "proposals": 51,
+    "legalityRate": 0.882,
+    "firstProposalLegalRate": 0.958,
+    "purposefulRate": 1.0,
+    "repetitionRate": 0.0,
+    "failures": [
+     {
+      "id": "npc-real-053",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 10: 楚子航把蓝方的短讯机调到频道，确认钟楼地下检修门的门闩是否牢固"
+      ],
+      "text": "楚子航把蓝方的短讯机调到频道，确认钟楼地下检修门的门闩是否牢固"
+     },
+     {
+      "id": "npc-real-053",
+      "kind": "illegal",
+      "issues": [
+       "bad objectId flagpole"
+      ],
+      "text": "楚子航把旗台的旗杆调到安全高度，确认旗台是否能被蓝方看见"
+     },
+     {
+      "id": "npc-real-056",
+      "kind": "illegal",
+      "issues": [
+       "bad locationId white_line_corner"
+      ],
+      "text": "林亦舟把演习枪放在白线边的空箱子上"
+     },
+     {
+      "id": "npc-real-065",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId nno",
+       "goal copy 14: 凯撒向诺诺发短讯，确认她是否愿意负责服务巷方向"
+      ],
+      "text": "凯撒向诺诺发短讯，确认她是否愿意负责服务巷方向"
+     },
+     {
+      "id": "npc-real-066",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 8: 楚子航把演习枪对准地下检修门的门闩，确认那扇门是否能打开"
+      ],
+      "text": "楚子航把演习枪对准地下检修门的门闩，确认那扇门是否能打开"
+     },
+     {
+      "id": "npc-real-069",
+      "kind": "parse",
+      "raw": "[{\"text\": \"林亦舟把短讯机往地上一放，把折断的蓝布带往地上一扔\", \"verb\": \"丢弃\", \"category\": \"use\", \"objectI"
+     },
+     {
+      "id": "npc-real-070",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId lin_radio"
+      ],
+      "text": "曼施坦因把林亦舟的短讯机调到中立频道"
+     },
+     {
+      "id": "npc-real-072",
+      "kind": "parse",
+      "raw": "[{\"text\": \"秦越把备用电池放进器材笼\", \"verb\": \"放入\", \"category\": \"use\", \"objectId\": \"camera_b"
+     }
+    ],
+    "fold": "nb3"
+   },
+   {
+    "rows": 26,
+    "parseRate": 0.962,
+    "proposals": 53,
+    "legalityRate": 0.868,
+    "firstProposalLegalRate": 0.96,
+    "purposefulRate": 0.957,
+    "repetitionRate": 0.019,
+    "failures": [
+     {
+      "id": "npc-real-002",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 10: 楚子航把演习枪对准钟楼地下检修门的门闩，确认那扇门是否真的能打开"
+      ],
+      "text": "楚子航把演习枪对准钟楼地下检修门的门闩，确认那扇门是否真的能打开"
+     },
+     {
+      "id": "npc-real-005",
+      "kind": "illegal",
+      "issues": [
+       "first person: 林亦舟把短讯机调到频道，用蓝方口音说：‘我脚踝扭伤了，不能继续跑动。’"
+      ],
+      "text": "林亦舟把短讯机调到频道，用蓝方口音说：‘我脚踝扭伤了，不能继续跑动。’"
+     },
+     {
+      "id": "npc-real-013",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId flag_base"
+      ],
+      "text": "周映把白旗往旗台方向推"
+     },
+     {
+      "id": "npc-real-014",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId bridge"
+      ],
+      "text": "凯撒用红色识别带在桥面划出标记，确认桥面是否还能通行"
+     },
+     {
+      "id": "npc-real-015",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 8: 楚子航把演习枪对准地下检修门的门闩，确认那扇门是否真的能打开"
+      ],
+      "text": "楚子航把演习枪对准地下检修门的门闩，确认那扇门是否真的能打开"
+     },
+     {
+      "id": "npc-real-018",
+      "kind": "parse",
+      "raw": "[{\"text\": \"林亦舟把短讯机往地上一放，把折断的蓝布带往地上一扔\", \"verb\": \"丢弃\", \"category\": \"use\", \"objectI"
+     },
+     {
+      "id": "npc-real-019",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId lin_radio"
+      ],
+      "text": "曼施坦因把林亦舟的短讯机调到中立频道"
+     },
+     {
+      "id": "npc-real-022",
+      "kind": "illegal",
+      "issues": [
+       "bad locationId rest_area_table"
+      ],
+      "text": "沈澄把饮水杯放在长椅上"
+     }
+    ],
+    "fold": "uk"
+   }
+  ],
+  "train": [
+   {
+    "rows": 52,
+    "parseRate": 1.0,
+    "proposals": 108,
+    "legalityRate": 0.852,
+    "firstProposalLegalRate": 0.942,
+    "purposefulRate": 1.0,
+    "repetitionRate": 0.0,
+    "failures": [
+     {
+      "id": "npc-real-002",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 10: 楚子航把蓝方的短讯机调到频道，确认钟楼地下检修门的门闩是否牢固"
+      ],
+      "text": "楚子航把蓝方的短讯机调到频道，确认钟楼地下检修门的门闩是否牢固"
+     },
+     {
+      "id": "npc-real-005",
+      "kind": "illegal",
+      "issues": [
+       "bad locationId white_line_box"
+      ],
+      "text": "林亦舟把演习枪放在白线边的空箱子上"
+     },
+     {
+      "id": "npc-real-005",
+      "kind": "illegal",
+      "issues": [
+       "bad locationId lin_ankle"
+      ],
+      "text": "林亦舟把蓝布带系在脚踝上"
+     },
+     {
+      "id": "npc-real-015",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 8: 楚子航把演习枪对准地下检修门的门闩，确认那扇门确实关着"
+      ],
+      "text": "楚子航把演习枪对准地下检修门的门闩，确认那扇门确实关着"
+     },
+     {
+      "id": "npc-real-019",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId lin_radio"
+      ],
+      "text": "曼施坦因把林亦舟的短讯机调到中立频道"
+     },
+     {
+      "id": "npc-real-020",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId pathfinder_lu"
+      ],
+      "text": "诺诺把红带贴在路明非胸前，确认他没被蓝方认出"
+     },
+     {
+      "id": "npc-real-022",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId shen_bag"
+      ],
+      "text": "沈澄把红色识别带塞进包里"
+     },
+     {
+      "id": "npc-real-024",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId bench_cover"
+      ],
+      "text": "唐骁把空弹匣推到倒放长椅"
+     },
+     {
+      "id": "npc-real-053",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 10: 楚子航把蓝方的短讯机调到频道，确认钟楼地下检修门的门闩是否牢固"
+      ],
+      "text": "楚子航把蓝方的短讯机调到频道，确认钟楼地下检修门的门闩是否牢固"
+     },
+     {
+      "id": "npc-real-056",
+      "kind": "illegal",
+      "issues": [
+       "bad locationId white_line_box"
+      ],
+      "text": "林亦舟把演习枪放在白线边的空箱子上"
+     }
+    ],
+    "fold": "nb2"
+   },
+   {
+    "rows": 51,
+    "parseRate": 0.961,
+    "proposals": 103,
+    "legalityRate": 0.874,
+    "firstProposalLegalRate": 0.959,
+    "purposefulRate": 1.0,
+    "repetitionRate": 0.0,
+    "failures": [
+     {
+      "id": "npc-real-002",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 10: 楚子航把蓝方的短讯机调到频道，确认钟楼地下检修门的门闩是否牢固"
+      ],
+      "text": "楚子航把蓝方的短讯机调到频道，确认钟楼地下检修门的门闩是否牢固"
+     },
+     {
+      "id": "npc-real-002",
+      "kind": "illegal",
+      "issues": [
+       "bad objectId flagpole"
+      ],
+      "text": "楚子航把旗台的旗杆调到安全高度，确认旗台是否能被蓝方看见"
+     },
+     {
+      "id": "npc-real-005",
+      "kind": "illegal",
+      "issues": [
+       "bad locationId white_line_corner"
+      ],
+      "text": "林亦舟把演习枪放在白线边的空箱子上"
+     },
+     {
+      "id": "npc-real-014",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId nno",
+       "goal copy 14: 凯撒向诺诺发短讯，确认她是否愿意负责服务巷方向"
+      ],
+      "text": "凯撒向诺诺发短讯，确认她是否愿意负责服务巷方向"
+     },
+     {
+      "id": "npc-real-015",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 8: 楚子航把演习枪对准地下检修门的门闩，确认那扇门确实关着"
+      ],
+      "text": "楚子航把演习枪对准地下检修门的门闩，确认那扇门确实关着"
+     },
+     {
+      "id": "npc-real-018",
+      "kind": "parse",
+      "raw": "[{\"text\": \"林亦舟把短讯机往地上一放，把折断的蓝布带往地上一扔\", \"verb\": \"丢弃\", \"category\": \"use\", \"objectI"
+     },
+     {
+      "id": "npc-real-019",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId lin_radio"
+      ],
+      "text": "曼施坦因把林亦舟的短讯机调到中立频道"
+     },
+     {
+      "id": "npc-real-021",
+      "kind": "illegal",
+      "issues": [
+       "bad objectId battery_box"
+      ],
+      "text": "秦越把备用电池和电池盒分开放置，确认电池型号，避免拿错"
+     },
+     {
+      "id": "npc-real-028",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 10: 楚子航把蓝方的短讯机调到频道，确认钟楼地下检修门的门闩是否牢固"
+      ],
+      "text": "楚子航把蓝方的短讯机调到频道，确认钟楼地下检修门的门闩是否牢固"
+     },
+     {
+      "id": "npc-real-028",
+      "kind": "illegal",
+      "issues": [
+       "bad objectId flagpole"
+      ],
+      "text": "楚子航把旗台的旗杆调到安全高度，确认旗台是否能被蓝方看见"
+     }
+    ],
+    "fold": "nb3"
+   },
+   {
+    "rows": 51,
+    "parseRate": 0.922,
+    "proposals": 100,
+    "legalityRate": 0.83,
+    "firstProposalLegalRate": 0.915,
+    "purposefulRate": 0.952,
+    "repetitionRate": 0.01,
+    "failures": [
+     {
+      "id": "npc-real-028",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 10: 楚子航把演习枪对准钟楼地下检修门的门闩，确认那扇门是否真的能打开"
+      ],
+      "text": "楚子航把演习枪对准钟楼地下检修门的门闩，确认那扇门是否真的能打开"
+     },
+     {
+      "id": "npc-real-030",
+      "kind": "parse",
+      "raw": "[{\"text\": \"芬格尔把相机电池装进备用袋，把备用袋塞进器材笼\", \"verb\": \"装\", \"category\": \"use\", \"objectId\":"
+     },
+     {
+      "id": "npc-real-031",
+      "kind": "illegal",
+      "issues": [
+       "first person: 林亦舟把短讯机调到频道，用蓝方口音说：‘我脚踝扭伤了，不能继续跑动。’"
+      ],
+      "text": "林亦舟把短讯机调到频道，用蓝方口音说：‘我脚踝扭伤了，不能继续跑动。’"
+     },
+     {
+      "id": "npc-real-033",
+      "kind": "illegal",
+      "issues": [
+       "absent interaction 楚子航: 诺诺把短枪对准了楚子航，把红带拉到他胸前"
+      ],
+      "text": "诺诺把短枪对准了楚子航，把红带拉到他胸前"
+     },
+     {
+      "id": "npc-real-033",
+      "kind": "illegal",
+      "issues": [
+       "absent interaction 楚子航: 诺诺把红带拉到楚子航胸前，把短枪靠在墙上"
+      ],
+      "text": "诺诺把红带拉到楚子航胸前，把短枪靠在墙上"
+     },
+     {
+      "id": "npc-real-039",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId flag_base"
+      ],
+      "text": "周映把白旗往旗台方向推"
+     },
+     {
+      "id": "npc-real-040",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId bridge"
+      ],
+      "text": "凯撒用红色识别带在桥面划出标记，确认桥面是否还能通行"
+     },
+     {
+      "id": "npc-real-041",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 8: 楚子航把演习枪对准地下检修门的门闩，确认那扇门是否能打开"
+      ],
+      "text": "楚子航把演习枪对准地下检修门的门闩，确认那扇门是否能打开"
+     },
+     {
+      "id": "npc-real-044",
+      "kind": "parse",
+      "raw": "[{\"text\": \"林亦舟把短讯机往地上一放，把折断的蓝布带往地上一扔\", \"verb\": \"丢弃\", \"category\": \"use\", \"objectI"
+     },
+     {
+      "id": "npc-real-047",
+      "kind": "illegal",
+      "issues": [
+       "bad locationId rest_area_table"
+      ],
+      "text": "沈澄把饮水杯放在长椅上"
+     }
+    ],
+    "fold": "uk"
+   }
+  ]
+ },
+ "means": {
+  "parseRate": 0.962,
+  "legalityRate": 0.872,
+  "firstProposalLegalRate": 0.946,
+  "repetitionRate": 0.006
+ },
+ "model": "qwen3-1.7b",
+ "bars": {
+  "parseRate": {
+   "bar": 0.9,
+   "mean": 0.962,
+   "pass": true
+  },
+  "legalityRate": {
+   "bar": 0.9,
+   "mean": 0.872,
+   "foldMin": 0.865,
+   "pass": false
+  },
+  "firstProposalLegalRate": {
+   "bar": 0.8,
+   "mean": 0.946,
+   "pass": true
+  },
+  "repetitionRate": {
+   "bar": 0.1,
+   "mean": 0.006,
+   "pass": true
+  }
+ },
+ "verdict": "negative: legality mean 0.872 < 0.9 (folds 0.865-0.882, all above 0.8)",
+ "failureKinds": {
+  "goal copy": 7,
+  "bad locationId": 5,
+  "bad targetId": 7,
+  "bad objectId": 1,
+  "parse": 3,
+  "first person": 1
+ },
+ "trainSplit": {
+  "nb2": 0.852,
+  "nb3": 0.874,
+  "uk": 0.83
+ }
+}
