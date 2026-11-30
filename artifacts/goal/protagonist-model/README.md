@@ -263,3 +263,10 @@ numpy 多项 LR（800 epochs、L2 1e-4）；request-40 三个运行时投影变�
 - 修正后 80 与 100 行 CV 相同（adjust 差 0.023≈1 行），**不采纳 100 行扩容**。
 - 公开模型按修正后的 80 行重训（进行中），替换后再跑测试。
 - 主角线仍是「格式可学」的弱正结果（0.75 vs 多数类 0.65），不是强能力。
+
+## 修正标签模型替换（2026-12-01）
+
+- 修正后的 80 行全量训练（HPC 285053）：818 词、55.9 KB、sha `332dfde0…`、train 0.787；
+  五条件方向不变（no_gear/injured/danger=adjust、prove/ready=accept，danger 边际很薄）。
+- 已替换 `frontend/public/micro/runtime-decision-lr.json`；受影响 17 项与全量 vitest 通过。
+  100 行数据保留但未被采用；实验臂权重现在与修正标签一致。

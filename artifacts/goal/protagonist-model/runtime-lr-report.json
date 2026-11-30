@@ -1,10 +1,11 @@
 {
- "trainAccuracy": 0.863,
+ "trainAccuracy": 0.787,
  "terms": 818,
  "labels": {
-  "adjust": 28,
-  "accept": 52
+  "adjust": 24,
+  "accept": 52,
+  "refuse": 4
  },
- "bytes": 55896,
- "sha256": "49fd21b6e9c2cbfefe26c095e4bcd83f0797783169b3954dca15deae8ac53019"
+ "bytes": 55911,
+ "sha256": "332dfde0f5e0a8c0b7abb172c5ce79a964ccb9847cefbd5bc3b4bb54f76736d4"
 }
