@@ -897,8 +897,8 @@ async function stagePosition(ctx: StageContext): Promise<StageOutcome> {
   const scanned = Array.isArray(outcome.detail.scannedEntityIds)
     ? (outcome.detail.scannedEntityIds as Id[]) : [];
   const items = scanned.filter((id) => ctx.state.items[id]);
-  console.info(`[world-local item-effect] model=${model ? 'yes' : 'no'} scanned=${scanned.length} items=${items.join(',') || '-'}`);
   if (!model || !ctx.results) return outcome;
+  console.info(`[world-local item-effect] scanned=${scanned.length} items=${items.join(',') || '-'}`);
   if (!items.length) return outcome;
   // Only items the settled facts actually name can change here; the rest of
   // the room's items are noise the small model answered with no-op rows.
