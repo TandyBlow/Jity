@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Leave-one-session-out proposal ranker (MiniRBT pair, BCE).
+"""Leave-one-session-out proposal matching ranker (MiniRBT pair, BCE), task v2.
 
-Positives: the row's own proposals; negatives: 8 proposals from other actors in
-the same session. Metrics per held-out session: AUC, top-1-is-positive vs random,
-first-proposal-top-1. Pre-registered bar: AUC >= 0.7 and top-1 >= random + 0.15.
+Pair = (projection text, proposal text) with label. Positives pair a row's own
+proposal with its own projection; hard negatives pair the same proposal with
+another actor's projection; easy negatives pair another actor's proposal with
+this projection. Metrics per held-out session: AUC, top-1 positive, first
+proposal top-1. Bar: AUC >= 0.7 and top-1 >= random + 0.15.
 """
 import json
 import os
@@ -21,7 +23,7 @@ HERE = ROOT / 'artifacts/goal/npc-generation'
 SNAP = ROOT / 'artifacts/benchmark/minirbt-h256-snapshot'
 EPOCHS = 10
 SEED = 20261201
-MAXLEN = 192
+MAXLEN = 256
 
 
 class Ranker(nn.Module):
@@ -46,8 +48,7 @@ def session_of(row):
     return 'uk'
 
 
-def projection(row):
-    inp = row['input']
+def projection_of(inp):
     def names(entries):
         return ','.join(entry.get('name') or entry.get('id', '') for entry in entries)
     events = '；'.join(inp.get('recentEvents') or [])
@@ -58,8 +59,8 @@ def projection(row):
             f"持有={names(inp.get('held') or [])} 事件={events}")
 
 
-def pair_text(row, proposal):
-    return projection(row), f"{proposal.get('verb', '')} {proposal['text']}"
+def prop_text(proposal):
+    return f"{proposal.get('verb', '')} {proposal['text']}"
 
 
 def build_folds(rows):
@@ -69,21 +70,27 @@ def build_folds(rows):
     for held in sessions:
         train, test = [], []
         for row in rows:
-            candidates = [(row, p, 1.0) for p in row['proposals']]
+            group = row['id']
+            pairs = [{'a': projection_of(row['input']), 'b': prop_text(p), 'y': 1.0,
+                      'group': group, 'first': p is row['proposals'][0]} for p in row['proposals']]
             pool = [other for other in rows if other is not row and session_of(other) == session_of(row)
                     and other['input']['actorId'] != row['input']['actorId']]
             rng.shuffle(pool)
-            negatives = [(other, p, 0.0) for other in pool for p in other['proposals']][:8]
-            group = candidates + negatives
-            (test if session_of(row) == held else train).extend(group)
+            if pool:
+                wrong = projection_of(pool[0]['input'])
+                pairs += [{'a': wrong, 'b': prop_text(p), 'y': 0.0, 'group': group, 'first': False}
+                          for p in row['proposals']]
+                pairs += [{'a': projection_of(row['input']), 'b': prop_text(p), 'y': 0.0,
+                           'group': group, 'first': False}
+                          for other in pool[:3] for p in other['proposals']][:6]
+            (test if session_of(row) == held else train).extend(pairs)
         folds[held] = (train, test)
     return folds
 
 
 def encode(tok, pairs):
-    a = [p[0] for p in pairs]
-    b = [p[1] for p in pairs]
-    return tok(a, b, padding=True, truncation=True, max_length=MAXLEN, return_tensors='pt')
+    return tok([p['a'] for p in pairs], [p['b'] for p in pairs], padding=True,
+               truncation=True, max_length=MAXLEN, return_tensors='pt')
 
 
 def train(tok, pairs):
@@ -96,8 +103,8 @@ def train(tok, pairs):
         random.shuffle(pairs)
         for start in range(0, len(pairs), 8):
             chunk = pairs[start:start + 8]
-            enc = encode(tok, [pair_text(r, p) for r, p, _ in chunk])
-            labels = torch.tensor([label for _, _, label in chunk])
+            enc = encode(tok, chunk)
+            labels = torch.tensor([p['y'] for p in chunk])
             loss = bce(model(enc['input_ids'], enc['attention_mask']), labels)
             opt.zero_grad()
             loss.backward()
@@ -117,27 +124,32 @@ def main():
     rows = [json.loads(l) for l in (HERE / 'runtime-proposals.jsonl').read_text(encoding='utf-8').splitlines() if l.strip()]
     tok = BertTokenizerFast.from_pretrained(SNAP)
     folds = build_folds(rows)
-    report = {'rows': len(rows), 'sessions': sorted(folds), 'folds': {}}
+    report = {'rows': len(rows), 'task': 'v2 hard-negative matching', 'sessions': sorted(folds), 'folds': {}}
     for held, (train_pairs, test_pairs) in folds.items():
         model = train(tok, train_pairs)
-        scores = {}
+        scored = []
         with torch.no_grad():
             for i in range(0, len(test_pairs), 16):
                 chunk = test_pairs[i:i + 16]
-                enc = encode(tok, [pair_text(r, p) for r, p, _ in chunk])
+                enc = encode(tok, chunk)
                 out = model(enc['input_ids'], enc['attention_mask']).sigmoid().tolist()
-                for (row, proposal, label), score in zip(chunk, out):
-                    scores.setdefault(row['id'], []).append((score, label, proposal['text'], row['proposals'][0]['text'] == proposal['text']))
-        pos = [s for row_scores in scores.values() for s, label, _, _ in row_scores if label == 1.0]
-        neg = [s for row_scores in scores.values() for s, label, _, _ in row_scores if label == 0.0]
-        random_top1 = np.mean([sum(1 for _, label, _, _ in v if label == 1.0) / len(v) for v in scores.values()])
-        top1 = np.mean([1.0 if max(v)[1] == 1.0 else 0.0 for v in scores.values()])
-        first_top1 = np.mean([1.0 if max(v, key=lambda t: t[0])[3] else 0.0 for v in scores.values()])
-        report['folds'][held] = {'testRows': len(scores), 'auc': round(auc(pos, neg), 3),
+                for pair, score in zip(chunk, out):
+                    scored.append((pair['group'], pair['y'], pair['first'], score))
+        groups = {}
+        for group, y, first, score in scored:
+            groups.setdefault(group, []).append((score, y, first))
+        pos = [score for _, y, _, score in scored if y == 1.0]
+        neg = [score for _, y, _, score in scored if y == 0.0]
+        random_top1 = np.mean([sum(1 for _, y, _ in v if y == 1.0) / len(v) for v in groups.values()])
+        best = [max(v, key=lambda t: (t[0], t[2])) for v in groups.values()]
+        top1 = np.mean([1.0 if b[1] == 1.0 else 0.0 for b in best])
+        first_top1 = np.mean([1.0 if b[2] else 0.0 for b in best])
+        report['folds'][held] = {'testRows': len(groups), 'positives': len(pos), 'negatives': len(neg),
+                                 'auc': round(auc(pos, neg), 3),
                                  'top1': round(float(top1), 3), 'randomTop1': round(float(random_top1), 3),
                                  'firstProposalTop1': round(float(first_top1), 3)}
         print(json.dumps({held: report['folds'][held]}, ensure_ascii=False), flush=True)
-    (HERE / 'ranking-report.json').write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
+    (HERE / 'ranking-report-v2.json').write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
     print(json.dumps(report, ensure_ascii=False, indent=1))
 
 
