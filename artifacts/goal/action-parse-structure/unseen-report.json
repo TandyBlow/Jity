@@ -1,0 +1,199 @@
+{
+ "rows": 10,
+ "spans": 20,
+ "countAccuracy": 0.7,
+ "spanExact": 0.35,
+ "spanTol1": 0.45,
+ "detail": [
+  {
+   "id": "un-01",
+   "count": 1,
+   "predCount": 1,
+   "pairs": [
+    {
+     "gold": "我要让诺诺把她的枪给我",
+     "pred": "我要让诺诺把她的枪给我",
+     "exact": true,
+     "tol1": true
+    }
+   ]
+  },
+  {
+   "id": "un-02",
+   "count": 1,
+   "predCount": 1,
+   "pairs": [
+    {
+     "gold": "我跳起来大喊我是裁判",
+     "pred": "我跳起来大喊我是裁判",
+     "exact": true,
+     "tol1": true
+    }
+   ]
+  },
+  {
+   "id": "un-03",
+   "count": 3,
+   "predCount": 2,
+   "pairs": [
+    {
+     "gold": "我先关上器材棚的门",
+     "pred": "我先关上器材棚的门",
+     "exact": true,
+     "tol1": true
+    },
+    {
+     "gold": "把门闩插上",
+     "pred": "，最后用背心卡住门缝",
+     "exact": false,
+     "tol1": false
+    },
+    {
+     "gold": "用背心卡住门缝",
+     "pred": "我先关上器材棚的门，再把门闩插上",
+     "exact": false,
+     "tol1": false
+    }
+   ]
+  },
+  {
+   "id": "un-04",
+   "count": 2,
+   "predCount": 1,
+   "pairs": [
+    {
+     "gold": "我就躲到柜子后面",
+     "pred": "如果门被推开，我就躲到柜子后面",
+     "exact": false,
+     "tol1": false
+    },
+    {
+     "gold": "继续翻找",
+     "pred": "",
+     "exact": false,
+     "tol1": false
+    }
+   ]
+  },
+  {
+   "id": "un-05",
+   "count": 2,
+   "predCount": 2,
+   "pairs": [
+    {
+     "gold": "我试着用绳子把两只箱子绑在一起",
+     "pred": "我试着用绳子把两只箱子绑在一起",
+     "exact": true,
+     "tol1": true
+    },
+    {
+     "gold": "拖着走",
+     "pred": "，然后拖着走",
+     "exact": false,
+     "tol1": false
+    }
+   ]
+  },
+  {
+   "id": "un-06",
+   "count": 2,
+   "predCount": 2,
+   "pairs": [
+    {
+     "gold": "我原本要去钟楼",
+     "pred": "我原本要去钟楼",
+     "exact": true,
+     "tol1": true
+    },
+    {
+     "gold": "决定先去器材棚",
+     "pred": "，走到一半决定先去器材棚",
+     "exact": false,
+     "tol1": false
+    }
+   ]
+  },
+  {
+   "id": "un-07",
+   "count": 2,
+   "predCount": 2,
+   "pairs": [
+    {
+     "gold": "我又不想进去了",
+     "pred": "",
+     "exact": false,
+     "tol1": false
+    },
+    {
+     "gold": "转身去服务巷",
+     "pred": "，转身去服务巷",
+     "exact": false,
+     "tol1": true
+    }
+   ]
+  },
+  {
+   "id": "un-08",
+   "count": 2,
+   "predCount": 2,
+   "pairs": [
+    {
+     "gold": "我去找林亦舟",
+     "pred": "我去找林亦舟",
+     "exact": true,
+     "tol1": true
+    },
+    {
+     "gold": "问他愿不愿意和我一起进器材棚看看",
+     "pred": "，问他愿不愿意和我一起进器材棚看看",
+     "exact": false,
+     "tol1": true
+    }
+   ]
+  },
+  {
+   "id": "un-09",
+   "count": 2,
+   "predCount": 2,
+   "pairs": [
+    {
+     "gold": "进门后我先看四周",
+     "pred": "进门后我先看四周",
+     "exact": true,
+     "tol1": true
+    },
+    {
+     "gold": "让林亦舟检查靠墙的柜子",
+     "pred": "，再让林亦舟检查靠墙的柜子",
+     "exact": false,
+     "tol1": false
+    }
+   ]
+  },
+  {
+   "id": "un-10",
+   "count": 3,
+   "predCount": 2,
+   "pairs": [
+    {
+     "gold": "我把护目镜摘下来",
+     "pred": "我把护目镜摘下来递给林亦舟",
+     "exact": false,
+     "tol1": false
+    },
+    {
+     "gold": "递给林亦舟",
+     "pred": "，让他先戴上",
+     "exact": false,
+     "tol1": false
+    },
+    {
+     "gold": "让他先戴上",
+     "pred": "",
+     "exact": false,
+     "tol1": false
+    }
+   ]
+  }
+ ]
+}
