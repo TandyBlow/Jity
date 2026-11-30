@@ -1145,6 +1145,61 @@
    "note": "16 rows: 12 blocked, 1 partial, 3 counterexamples; assistant labels"
   },
   {
+   "name": "action-parse-structure",
+   "path": "artifacts/goal/action-parse-structure/rows.jsonl",
+   "task": "semantic",
+   "world": "dragon+authored",
+   "split": "train 38 / dev 40 / test 12 (frozen)",
+   "rows": 90,
+   "bytes": 40051,
+   "sha256": "f49e9e4dd10e4000b185bb977e72d0de4d2105ca2b202d16295168796a10163d",
+   "note": "S64 span/BIO parse rows; T63+T81; see BENCH.md"
+  },
+  {
+   "name": "action-parse-t111",
+   "path": "artifacts/goal/action-parse-structure/t111-train.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "train 12 / talk-dev 5",
+   "rows": 17,
+   "bytes": 6601,
+   "sha256": "185a9b923ff7111e0856468875a19579c311ff6004a51c7c431f56e72e7e4f1f",
+   "note": "T111-style rows, session-held-out talk"
+  },
+  {
+   "name": "action-parse-t111b",
+   "path": "artifacts/goal/action-parse-structure/t111-train2.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "train 11 / plan-dev 3",
+   "rows": 14,
+   "bytes": 5600,
+   "sha256": "159babb497c78f57d82d547f90c4e1a035a83a412c88eebfe37898b775c0f46d",
+   "note": "batch2 item actions + plan held-out"
+  },
+  {
+   "name": "action-parse-questions",
+   "path": "artifacts/goal/action-parse-structure/t111-train3.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "train 6",
+   "rows": 6,
+   "bytes": 1962,
+   "sha256": "0723b150bad31080f5f663317c01a26aa41c516b53ee7c1455a10a83e4bd9dbf",
+   "note": "single-action question negatives"
+  },
+  {
+   "name": "action-parse-unseen",
+   "path": "artifacts/goal/action-parse-structure/unseen-test.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "test-only",
+   "rows": 10,
+   "bytes": 2376,
+   "sha256": "e22a891a9798f875456ce767b85f5a794593df90acc9300c25162858c0daa10b",
+   "note": "10 T111 inputs hand-annotated; never train"
+  },
+  {
    "name": "results-sft-seed",
    "path": "artifacts/goal/results-sft/records.jsonl",
    "task": "semantic",
