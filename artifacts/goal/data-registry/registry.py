@@ -221,6 +221,8 @@ ENTRIES = [
      'pairs align to rows', '1140 (item, container) pairs / 57 positive; pair/gate/pointer probes only'),
     ('unknown-objects-rows', 'artifacts/goal/unknown-objects/rows.jsonl', 'semantic', 'dragon+tower',
      'seed (task definition)', '16 rows: 12 blocked, 1 partial, 3 counterexamples; assistant labels'),
+    ('results-sft-seed', 'artifacts/goal/results-sft/records.jsonl', 'semantic', 'dragon',
+     'seed (real prompts + corrected targets)', '3 records: 1 unknown-object correction, 2 positive examples'),
     ('semantic-micro-bench', 'artifacts/goal/semantic-micro/bench-v1.jsonl', 'semantic', 'dragon',
      'eval-only', '120-row goal-task benchmark inputs with verdicts'),
     ('semantic-micro-real-inputs', 'artifacts/goal/semantic-micro/real-inputs.v1.jsonl', 'semantic', 'dragon',

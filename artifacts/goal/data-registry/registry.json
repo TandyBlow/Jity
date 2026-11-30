@@ -1145,6 +1145,17 @@
    "note": "16 rows: 12 blocked, 1 partial, 3 counterexamples; assistant labels"
   },
   {
+   "name": "results-sft-seed",
+   "path": "artifacts/goal/results-sft/records.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "seed (real prompts + corrected targets)",
+   "rows": 3,
+   "bytes": 23448,
+   "sha256": "00e3ede7b5064d6f20e0f4f87df3cfc6d686d6e2adcc015452fdcbd8958829d0",
+   "note": "3 records: 1 unknown-object correction, 2 positive examples"
+  },
+  {
    "name": "semantic-micro-bench",
    "path": "artifacts/goal/semantic-micro/bench-v1.jsonl",
    "task": "semantic",

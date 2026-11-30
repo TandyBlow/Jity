@@ -1,0 +1,17 @@
+[
+  {
+    "id": "rec-01-unknown-kit",
+    "purpose": "unknown-object results prompt",
+    "input": "我把领用台上的急救包塞进胸袋。"
+  },
+  {
+    "id": "rec-02-hand-goggles",
+    "purpose": "registered handoff results prompt",
+    "input": "我从器材笼里取出备用护目镜，递给芬格尔。"
+  },
+  {
+    "id": "rec-03-place-map",
+    "purpose": "registered item placement results prompt",
+    "input": "我把赛区路线图摊在领用台的台面上，用弹匣压住边角。"
+  }
+]
