@@ -1244,6 +1244,17 @@
    "note": "11 blocked records: lu action line substituted; target authored"
   },
   {
+   "name": "npc-generation-seed",
+   "path": "artifacts/goal/npc-generation/rows.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "seed (task definition)",
+   "rows": 15,
+   "bytes": 34088,
+   "sha256": "8e1b0535702d3b8d8b5dba8422c75fc65be6aef63f23f0e8401f64d87ba7f6cd",
+   "note": "15 rows / 40 ordered proposals; S47 input shape; authored labels"
+  },
+  {
    "name": "prose-review-bench",
    "path": "artifacts/goal/prose-review-bench/rows.jsonl",
    "task": "narration",

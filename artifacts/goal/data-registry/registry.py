@@ -239,6 +239,8 @@ ENTRIES = [
      'seed (real prompts + corrected targets)', '3 records: 1 unknown-object correction, 2 positive examples'),
     ('results-sft-dragon', 'artifacts/goal/results-sft/records-dragon.jsonl', 'semantic', 'dragon',
      'train (derived from one real prompt)', '11 blocked records: lu action line substituted; target authored'),
+    ('npc-generation-seed', 'artifacts/goal/npc-generation/rows.jsonl', 'semantic', 'dragon',
+     'seed (task definition)', '15 rows / 40 ordered proposals; S47 input shape; authored labels'),
     ('prose-review-bench', 'artifacts/goal/prose-review-bench/rows.jsonl', 'narration', 'dragon',
      'T62 split + E1v3 test-only', '135 sentence rows; supported/defect review benchmark'),
     ('semantic-micro-bench', 'artifacts/goal/semantic-micro/bench-v1.jsonl', 'semantic', 'dragon',
