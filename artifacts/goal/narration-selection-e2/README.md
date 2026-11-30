@@ -23,3 +23,16 @@
 - 28 回合样本小，push-01/02 两回合的结算缺玩家行动结果、smoke-05 含
   被阻止动作（action_exists=no），已按 note 字段记录。
 - 选择器通过后，下一步才接实现器受限生成（E3）。
+
+## 首轮 CV 结果（本地 CPU，12 epochs；`selector-report.json`）
+
+431 片段（must 68 / forbidden 39 / optional 324），6 折会话留一：
+
+- 总体：must 召回 **0.882**、must 精确率 0.811、**forbidden 被预测为 must 的比例 0.000**。
+- 各折：abn 1.0/1.0；ops 0.923/0.923；plan 召回 1.0 / 精确率 **0.409**（过度把 optional 选成 must）；
+  push 1.0/1.0；smoke 召回 **0.5**（漏一半）；talk 0.929/1.0。
+- 对照"全 optional"基线 0.67–0.84：选择器在 must 上明显超过基线，且从不把意图/元数据
+  当 must（安全方向）；弱点在 plan 的过度选择与 smoke 的漏选。
+
+下一步：同名训练改由 HPC GPU 运行（用户指令：训练任务提交 HPC），结果写
+`selector-report-hpc.json`；再针对 plan/smoke 错误扩标注或加候选约束。

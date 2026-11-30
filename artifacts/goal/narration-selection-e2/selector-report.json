@@ -1,0 +1,63 @@
+{
+ "segments": 431,
+ "labelCounts": {
+  "forbidden": 39,
+  "must": 68,
+  "optional": 324
+ },
+ "folds": {
+  "abn": {
+   "rows": 72,
+   "mustRecall": 1.0,
+   "mustPrecision": 1.0,
+   "forbiddenAssertedRate": 0.0,
+   "allLabelAccuracy": 0.986,
+   "majorityOptional": 0.75
+  },
+  "ops": {
+   "rows": 74,
+   "mustRecall": 0.923,
+   "mustPrecision": 0.923,
+   "forbiddenAssertedRate": 0.0,
+   "allLabelAccuracy": 0.973,
+   "majorityOptional": 0.757
+  },
+  "plan": {
+   "rows": 85,
+   "mustRecall": 1.0,
+   "mustPrecision": 0.409,
+   "forbiddenAssertedRate": 0.0,
+   "allLabelAccuracy": 0.835,
+   "majorityOptional": 0.835
+  },
+  "push": {
+   "rows": 72,
+   "mustRecall": 1.0,
+   "mustPrecision": 1.0,
+   "forbiddenAssertedRate": 0.0,
+   "allLabelAccuracy": 1.0,
+   "majorityOptional": 0.764
+  },
+  "smoke": {
+   "rows": 49,
+   "mustRecall": 0.5,
+   "mustPrecision": 1.0,
+   "forbiddenAssertedRate": 0.0,
+   "allLabelAccuracy": 0.878,
+   "majorityOptional": 0.673
+  },
+  "talk": {
+   "rows": 79,
+   "mustRecall": 0.929,
+   "mustPrecision": 1.0,
+   "forbiddenAssertedRate": 0.0,
+   "allLabelAccuracy": 0.987,
+   "majorityOptional": 0.696
+  }
+ },
+ "overall": {
+  "mustRecall": 0.882,
+  "mustPrecision": 0.811,
+  "forbiddenAssertedRate": 0.0
+ }
+}

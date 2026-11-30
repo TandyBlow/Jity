@@ -19,7 +19,7 @@ from transformers import BertModel, BertTokenizerFast
 ROOT = Path(os.environ.get('JITY_ROOT', 'D:/others/Jity'))
 HERE = ROOT / 'artifacts/goal/narration-selection-e2'
 SNAP = ROOT / 'artifacts/benchmark/minirbt-h256-snapshot'
-EPOCHS = 25
+EPOCHS = 12
 SEED = 20261130
 LABELS = ['must', 'optional', 'forbidden']
 
@@ -128,6 +128,7 @@ def main():
         totals['fb'] += fp_forbidden
         totals['ft'] += forbidden_total
         totals['n'] += len(test_rows)
+        (HERE / 'selector-report.json').write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
     report['overall'] = {
         'mustRecall': round(totals['tp'] / (totals['tp'] + totals['fn']), 3) if totals['tp'] + totals['fn'] else None,
         'mustPrecision': round(totals['tp'] / (totals['tp'] + totals['fp']), 3) if totals['tp'] + totals['fp'] else None,
