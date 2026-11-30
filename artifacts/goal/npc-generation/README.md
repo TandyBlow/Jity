@@ -88,3 +88,8 @@ legality 1.0、taskLink 0.8、purposeful 0.775、repetition 0.0（上界自检�
 - `author_real.py` + `runtime-proposals.jsonl`：前 6 条真实输入（caesar/chu/doctor/
   fingel/lin/manstein）共 15 条有序提案，全部通过现有校验（id、目标照抄、不在场互动、
   问句边界）。样板确立后按同样口径补其余 20 条。
+
+## 真实输入提案（批次 2，2026-12-01）
+
+- 补齐第一回合全部 13 个 NPC：`runtime-proposals.jsonl` 现含 13 行 / 29 提案，
+  全部通过校验（含两条目标照抄的返修）。第二回合（npc-real-014..026）留待下一批。
