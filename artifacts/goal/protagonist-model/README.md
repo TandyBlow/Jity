@@ -270,3 +270,9 @@ numpy 多项 LR（800 epochs、L2 1e-4）；request-40 三个运行时投影变�
   五条件方向不变（no_gear/injured/danger=adjust、prove/ready=accept，danger 边际很薄）。
 - 已替换 `frontend/public/micro/runtime-decision-lr.json`；受影响 17 项与全量 vitest 通过。
   100 行数据保留但未被采用；实验臂权重现在与修正标签一致。
+
+## adjust 扩标注批次 2（2026-12-01）
+
+- `adjust-extra.jsonl`：18 条新改写动作（10 个未用过的真实输入 × no_gear/injured 条件），
+  全部为保留原意图的第三人称动作。种子合计 27 + 18 = **45 条**（目标 ~200）。
+- 继续按相同口径扩到 200 条后再启动生成器训练（协议 `adjust-generator-protocol.md`）。

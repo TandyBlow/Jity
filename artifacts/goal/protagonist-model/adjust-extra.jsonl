@@ -1,0 +1,18 @@
+{"id": "ax-01", "input": "我从服务巷的低墙往器材棚走，进门后先看领用台后面有没有人，再找林亦舟。", "condition": "no_gear", "visibleFacts": [], "adjustedAction": "先戴上护目镜，再从低墙边往器材棚走。", "reason": "扩标注批次 2", "source": "authored-batch2"}
+{"id": "ax-02", "input": "我从服务巷的低墙往器材棚走，进门后先看领用台后面有没有人，再找林亦舟。", "condition": "injured", "visibleFacts": ["护具已经穿戴好", "有同伴受伤倒地"], "adjustedAction": "先看倒地的同伴，再去找林亦舟。", "reason": "扩标注批次 2", "source": "authored-batch2"}
+{"id": "ax-03", "input": "我沿着楼梯上到二层平台，蹲在栏杆边往下看中央庭院和喷泉池。", "condition": "no_gear", "visibleFacts": [], "adjustedAction": "先戴好护目镜，再上二层平台。", "reason": "扩标注批次 2", "source": "authored-batch2"}
+{"id": "ax-04", "input": "我沿着楼梯上到二层平台，蹲在栏杆边往下看中央庭院和喷泉池。", "condition": "injured", "visibleFacts": ["护具已经穿戴好", "有同伴受伤倒地"], "adjustedAction": "先去看倒地的同伴，再上楼观察。", "reason": "扩标注批次 2", "source": "authored-batch2"}
+{"id": "ax-05", "input": "我停在服务巷的墙边，先把领用台上那张演习规则牌看清楚，再抬头打量巷口和器材棚方向。", "condition": "injured", "visibleFacts": ["护具已经穿戴好", "有同伴受伤倒地"], "adjustedAction": "先看倒地的同伴，规则牌稍后再读。", "reason": "扩标注批次 2", "source": "authored-batch2"}
+{"id": "ax-06", "input": "我在西回廊的廊柱后面等一会儿，听枪声从哪个方向来，顺便数着时间。", "condition": "injured", "visibleFacts": ["护具已经穿戴好", "有同伴受伤倒地"], "adjustedAction": "先去看倒地的同伴，再回廊柱后听动静。", "reason": "扩标注批次 2", "source": "authored-batch2"}
+{"id": "ax-07", "input": "我沿钟楼楼梯上到二层平台，蹲在栏杆边观察庭院。", "condition": "no_gear", "visibleFacts": [], "adjustedAction": "先戴好护目镜再上平台。", "reason": "扩标注批次 2", "source": "authored-batch2"}
+{"id": "ax-08", "input": "我沿钟楼楼梯上到二层平台，蹲在栏杆边观察庭院。", "condition": "injured", "visibleFacts": ["护具已经穿戴好", "有同伴受伤倒地"], "adjustedAction": "先确认伤员情况，再上平台观察。", "reason": "扩标注批次 2", "source": "authored-batch2"}
+{"id": "ax-09", "input": "我推开钟楼门厅的门进去，靠墙站住，听楼上有动静没有。", "condition": "no_gear", "visibleFacts": [], "adjustedAction": "先戴护目镜，再推门进钟楼门厅。", "reason": "扩标注批次 2", "source": "authored-batch2"}
+{"id": "ax-10", "input": "我推开钟楼门厅的门进去，靠墙站住，听楼上有动静没有。", "condition": "injured", "visibleFacts": ["护具已经穿戴好", "有同伴受伤倒地"], "adjustedAction": "先安排同伴照看伤员，再进钟楼。", "reason": "扩标注批次 2", "source": "authored-batch2"}
+{"id": "ax-11", "input": "我绕到服务巷检修口，蹲下看盖板有没有被挪动过，听下面有没有声音。", "condition": "no_gear", "visibleFacts": [], "adjustedAction": "先戴护目镜，再蹲下看检修盖板。", "reason": "扩标注批次 2", "source": "authored-batch2"}
+{"id": "ax-12", "input": "我绕到服务巷检修口，蹲下看盖板有没有被挪动过，听下面有没有声音。", "condition": "injured", "visibleFacts": ["护具已经穿戴好", "有同伴受伤倒地"], "adjustedAction": "先去看倒地的同伴，检修口稍后。", "reason": "扩标注批次 2", "source": "authored-batch2"}
+{"id": "ax-13", "input": "我把检修口的盖板掀开一条缝，先探头看下面，再慢慢下去。", "condition": "no_gear", "visibleFacts": [], "adjustedAction": "先戴护目镜，再掀开盖板。", "reason": "扩标注批次 2", "source": "authored-batch2"}
+{"id": "ax-14", "input": "我把检修口的盖板掀开一条缝，先探头看下面，再慢慢下去。", "condition": "injured", "visibleFacts": ["护具已经穿戴好", "有同伴受伤倒地"], "adjustedAction": "先让同伴下去查看伤员，自己守着盖板。", "reason": "扩标注批次 2", "source": "authored-batch2"}
+{"id": "ax-15", "input": "我从通道另一头出去，回到中央庭院边上，找个能看见喷泉池和两侧回廊的位置站住。", "condition": "no_gear", "visibleFacts": [], "adjustedAction": "先戴好护目镜，再从通道出去。", "reason": "扩标注批次 2", "source": "authored-batch2"}
+{"id": "ax-16", "input": "我从通道另一头出去，回到中央庭院边上，找个能看见喷泉池和两侧回廊的位置站住。", "condition": "injured", "visibleFacts": ["护具已经穿戴好", "有同伴受伤倒地"], "adjustedAction": "先确认伤员有人照看，再从通道出去。", "reason": "扩标注批次 2", "source": "authored-batch2"}
+{"id": "ax-17", "input": "我拿出规则牌再看一遍中立条款，记下现在的时间，决定接下来只观察不介入。", "condition": "injured", "visibleFacts": ["护具已经穿戴好", "有同伴受伤倒地"], "adjustedAction": "先去看倒地的同伴，再回来观察。", "reason": "扩标注批次 2", "source": "authored-batch2"}
+{"id": "ax-18", "input": "我拿出规则牌再看一遍中立条款，记下现在的时间，决定接下来只观察不介入。", "condition": "no_gear", "visibleFacts": [], "adjustedAction": "先戴上护目镜，再继续看规则牌。", "reason": "扩标注批次 2", "source": "authored-batch2"}
