@@ -104,10 +104,13 @@ optional 误选为 must 2、forbidden 误选 0。
   - 不加前缀：must 60/80——选择器依赖 brief 的句式线索，端口必须按 brief 风格渲染事实。
 - optional 未命中的 80 条中，51 条「屋里有…」物品描写、23 条「胸袋…」：constrained
   skeleton 不携带视角房间物品描写——**材料覆盖缺口，不是选择器输入错配**。
-- 结论（门槛：条件性通过）：must 传输可靠（按 brief 渲染 80/80）；optional 0.753，
-  缺口集中在 skeleton 物品覆盖；forbidden 材料在运行时事实中不存在。端口接线前置：
-  ①事实渲染器（结果句 + 标记分离 + 前缀）；②skeleton 物品覆盖补齐（同室物品与描写）。
-  两项都不需要重新训练选择器。
+- **修复（2026-12-01）**：`projectConstrainedScene` 的房间物品选择从「容器=房间」改为
+  `roomOf`（持有物解析到持有者所在房间），与 brief 的 `sameRoomItems` 对齐。重测：
+  optional LCS≥8 **0.753 → 0.981**（324 条仅 6 未命中），Jaccard≥0.5 0.41 → 0.568；
+  narration-candidates 57 项测试与全量 vitest 1661 通过。
+- 结论（门槛通过）：must 传输可靠（按 brief 渲染 80/80）；optional 0.981；forbidden
+  材料在运行时事实中不存在。端口接线仍需选择器侧的事实渲染器（结果句前缀 + 标记分离），
+  属端口实现本身；不需重训选择器，也不改默认产品路径。
 - 工具：`gap-probe.test.ts`（`GAP_PROBE=1` 才运行）、`prepare_gap_inputs.py`、
   `measure_gap.py`、`run_selector_on_runtime.py`；报告 `representation-gap-report.json`、
   `selector-runtime-probe.json`。
