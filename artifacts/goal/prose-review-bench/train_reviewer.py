@@ -43,6 +43,15 @@ def load_rows():
     for line in (HERE / 'rows.jsonl').read_text(encoding='utf-8').splitlines():
         if line.strip():
             rows.append(json.loads(line))
+    extra = HERE / 'extra-real-v3.jsonl'
+    if extra.exists():
+        for line in extra.read_text(encoding='utf-8').splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            rows.append({'id': row['id'], 'source': 'E1v3-extra', 'split': 'train',
+                         'facts': row['facts'], 'sentence': row['sentence'],
+                         'label': row['label'], 'type': row['type']})
     return rows
 
 
@@ -127,11 +136,12 @@ def metrics(rows, preds):
 def main():
     rows = load_rows()
     tok = BertTokenizerFast.from_pretrained(SNAP)
-    train_rows = [r for r in rows if r['source'] == 'T62' and r['split'] == 'train']
+    train_rows = [r for r in rows if r['split'] == 'train' and r['source'] in ('T62', 'E1v3-extra')]
     groups = {
         'T62_train': [r for r in rows if r['source'] == 'T62' and r['split'] == 'train'],
         'T62_test': [r for r in rows if r['source'] == 'T62' and r['split'] == 'test'],
         'E1v3_testonly': [r for r in rows if r['source'] == 'E1v3'],
+        'E1v3_extra_train': [r for r in rows if r['source'] == 'E1v3-extra'],
     }
     report = {'trainRows': len(train_rows), 'arms': {}, 'baselines': {'random_balancedAcc': 0.5, 'acceptAll': {'defectRecall': 0.0, 'supportedAccept': 1.0}}}
     for arm in ('joint', 'clause-max'):
