@@ -289,3 +289,13 @@ numpy 多项 LR（800 epochs、L2 1e-4）；request-40 三个运行时投影变�
   批次 5（ax-49..ax-58，10 条）：request 集剩余 3 输入 + turns20 剩余 5 输入 × 条件。
 - 种子合计 27 + 58 = **85 条**（目标 ~200）。真实输入池已用尽（36+18 个不同输入），
   继续扩需新捕获会话或复用输入补新条件。
+
+## adjust 数据达到 201 条（2026-12-01）
+
+- 从 `results/product/evidence/` 与 `.local` 证据再收 54 个第一人称真实输入
+  （page-play / parallel-local-game / 场景验收），批次 6–12（ax-59..ax-174）按同口径
+  扩标注，含 no_gear/injured/danger_known/prove 四条件。
+- 合计 **201 条 / 126 个不同输入**；结构化检查全过（id 唯一、无「我」、≤80 字、
+  facts 与条件一致、动作非空）。
+- 条件分布：injured 106 / no_gear 48 / danger_known 29 / prove 18（ready 无 adjust，
+  符合标注规则）。数据门槛达到，下一步 HPC 训练（`adjust-generator-protocol.md`）。
