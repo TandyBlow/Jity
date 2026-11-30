@@ -28,6 +28,17 @@ describe('instruct narration input', () => {
     expect(prompt).toContain('只有结算结果里实际发生的动作才算发生');
   });
 
+  it('keeps a long settled change inside the room-item description', () => {
+    const state = buildInitialState(structuredClone(SHORT_STATE.initial) as unknown as InitialState);
+    const change = '盒盖已经被彻底翻开，里面的东西看得一清二楚，旁边的封条也撕开了，盒底的编号还留在原处';
+    state.items.box.appearanceChanges = [{
+      id: 'change_box_open', text: change, supersedes: [],
+      sourcePointId: 'point_x', sourceSequence: 1, active: true,
+    }];
+    const { brief } = instructNarrationInput(null, {}, state, 'person_c', '我把盒子打开。', '');
+    expect(brief).toContain(change);
+  });
+
   it('drops settlement bookkeeping ids from the brief', () => {
     const state = buildInitialState(structuredClone(SHORT_STATE.initial) as unknown as InitialState);
     const { brief } = instructNarrationInput(

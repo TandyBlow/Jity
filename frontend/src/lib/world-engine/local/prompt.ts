@@ -260,7 +260,8 @@ export function instructNarrationInput(before: WorldState | null, delta: { timeA
   for (const id of props) {
     const item = after.initial.items[id];
     if (!item) continue;
-    const looks = [item.initialAppearance, ...activeText(after.items[id]?.appearanceChanges ?? [])].map(squash).filter(Boolean).join('，').slice(0, 40);
+    // Keep active changes inside the slice; 40 cut sc08's "已被拖开" to "已".
+    const looks = [item.initialAppearance, ...activeText(after.items[id]?.appearanceChanges ?? [])].map(squash).filter(Boolean).join('，').slice(0, 80);
     sentences.push(`屋里有${item.name}${looks ? `，${looks}` : ''}。`);
   }
   const others = visibleCharacters(after, view).filter((id) => id !== view);
