@@ -137,6 +137,16 @@ talk-dev 0.33、T63 test 0.867，全面不如纯 BIO（0.60/0.60、0.50、1.0）
 数据驱动的修正（同一头部、只加真实句式负例），不是规则或调参；BIO 同步重训后
 边界数字见 `bio-report-v2.json` 更新。
 
+## 重训后的最新数字（29 条 T111 训练行；`bio-report-v2.json` / `compose-report.json`）
+
+- BIO：talk-dev count 1.0 / span ±1 **1.0**（旧 0.667）；T63 test 1.0/1.0；
+  plan-dev 0.667/0.5；unseen run-count 0.4、span ±1 **0.65**。
+- 组合（BIO 片段 + count 分类器 top-k）：talk 1.0/1.0、test 1.0/1.0、
+  plan 1.0/0.5、unseen **0.6/0.65**、dev 0.8/0.583。
+- 口径结论：**动作数用独立分类器**（unseen 0.8），**边界用 BIO**（unseen 0.65）；
+  组合保留 top-k 会被可用 run 数封顶（0.6），产品组合应让 count 决定"期望数量"、
+  BIO 负责"给出候选"，数量不足时如实报错而不是切分。
+
 ## 下一步
 
 1. 标注 T111 风格的训练行（40–60 条，按会话留出），重训同一指针头。
