@@ -1266,6 +1266,17 @@
    "note": "same input x 5 conditions in real page fields; assistant labels + eval report"
   },
   {
+   "name": "protagonist-request-40",
+   "path": "artifacts/goal/protagonist-model/request-40.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "dev set (40 rows, labeled 2026-11-30)",
+   "rows": 40,
+   "bytes": 115343,
+   "sha256": "1bcd2aa9714d8195600b43daa6be8c203a8b17585df93a614ae66008da5f77a1",
+   "note": "8 real inputs x 5 conditions; runtime fields; assistant labels; LR 0/40"
+  },
+  {
    "name": "npc-generation-seed",
    "path": "artifacts/goal/npc-generation/rows.jsonl",
    "task": "semantic",

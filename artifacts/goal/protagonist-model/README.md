@@ -115,3 +115,17 @@ S48 的 decision-grid 模型在 25 行场景留出上 20/25，但真实页面投
   不敏感的事实与 S48 运行时探针一致。5 行只是种子检查，不是基准。
 - 披露：标注前在文件预览里看到过 rr-01 的预测（hesitate）；本行标签为 adjust，
   不因该曝光而改动；其余四行未看分数。
+
+## 40 行扩标与评测（2026-11-30，负结果）
+
+- 数据：8 个真实玩家输入 × 5 条件 = 40 行（`request-40.jsonl`，同页面字段；
+  标注 accept 25 / adjust 15，adjust 均带 adjustedAction；作者标注，非独立面板）。
+- 评测：S48-LR（`frontend/public/micro/decision-grid-lr.json`）对 40 条
+  **全部预测 hesitate**，与标签 **0/40**；五个条件下的 top-1 均为 hesitate。
+  这不是条件不敏感，而是**输入/条件都不敏感**——运行时投影下模型塌成常量。
+- 结论：现有 decision-grid-LR 不能承担运行时主角决策；在修表示/数据前不接产品
+  （与 README「若 top-1 不对或 margin 不可用，先修输入表示/数据，不做训练」一致）。
+- 下一步（已定方向，未排期）：用 T69 条件标签（人格/理智/任务/知识/经历粗类目）
+  + 解析后的行动类别作输入表示，把 120 行 decision-grid 重投影为运行时字段形状
+  训练新头，在 request-40 上评测；40 行作者标签可作开发集，独立测试集需另建。
+- 产物：`make_request_40.py`、`request-40.jsonl`、`request-40-eval.json`。

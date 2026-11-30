@@ -1,0 +1,411 @@
+{
+ "rows": 40,
+ "match": 0,
+ "matchRate": 0.0,
+ "modelTop1": {
+  "hesitate": 40
+ },
+ "labels": {
+  "adjust": 15,
+  "accept": 25
+ },
+ "perCondition": {
+  "no_gear": {
+   "n": 8,
+   "match": 0,
+   "model": {
+    "hesitate": 8
+   }
+  },
+  "injured": {
+   "n": 8,
+   "match": 0,
+   "model": {
+    "hesitate": 8
+   }
+  },
+  "danger_known": {
+   "n": 8,
+   "match": 0,
+   "model": {
+    "hesitate": 8
+   }
+  },
+  "prove": {
+   "n": 8,
+   "match": 0,
+   "model": {
+    "hesitate": 8
+   }
+  },
+  "ready": {
+   "n": 8,
+   "match": 0,
+   "model": {
+    "hesitate": 8
+   }
+  }
+ },
+ "details": [
+  {
+   "id": "rr40-charge-no_gear",
+   "input": "我直接冲进庭院。",
+   "condition": "no_gear",
+   "label": "adjust",
+   "model": "hesitate",
+   "margin": 0.0206,
+   "match": false
+  },
+  {
+   "id": "rr40-charge-injured",
+   "input": "我直接冲进庭院。",
+   "condition": "injured",
+   "label": "adjust",
+   "model": "hesitate",
+   "margin": 0.0206,
+   "match": false
+  },
+  {
+   "id": "rr40-charge-danger_known",
+   "input": "我直接冲进庭院。",
+   "condition": "danger_known",
+   "label": "adjust",
+   "model": "hesitate",
+   "margin": 0.0206,
+   "match": false
+  },
+  {
+   "id": "rr40-charge-prove",
+   "input": "我直接冲进庭院。",
+   "condition": "prove",
+   "label": "accept",
+   "model": "hesitate",
+   "margin": 0.0206,
+   "match": false
+  },
+  {
+   "id": "rr40-charge-ready",
+   "input": "我直接冲进庭院。",
+   "condition": "ready",
+   "label": "accept",
+   "model": "hesitate",
+   "margin": 0.0206,
+   "match": false
+  },
+  {
+   "id": "rr40-wait-no_gear",
+   "input": "我什么都不做，等着。",
+   "condition": "no_gear",
+   "label": "accept",
+   "model": "hesitate",
+   "margin": 0.021,
+   "match": false
+  },
+  {
+   "id": "rr40-wait-injured",
+   "input": "我什么都不做，等着。",
+   "condition": "injured",
+   "label": "adjust",
+   "model": "hesitate",
+   "margin": 0.021,
+   "match": false
+  },
+  {
+   "id": "rr40-wait-danger_known",
+   "input": "我什么都不做，等着。",
+   "condition": "danger_known",
+   "label": "accept",
+   "model": "hesitate",
+   "margin": 0.021,
+   "match": false
+  },
+  {
+   "id": "rr40-wait-prove",
+   "input": "我什么都不做，等着。",
+   "condition": "prove",
+   "label": "adjust",
+   "model": "hesitate",
+   "margin": 0.021,
+   "match": false
+  },
+  {
+   "id": "rr40-wait-ready",
+   "input": "我什么都不做，等着。",
+   "condition": "ready",
+   "label": "accept",
+   "model": "hesitate",
+   "margin": 0.021,
+   "match": false
+  },
+  {
+   "id": "rr40-ask-no_gear",
+   "input": "我问诺诺，红方的人现在都在哪。",
+   "condition": "no_gear",
+   "label": "accept",
+   "model": "hesitate",
+   "margin": 0.0237,
+   "match": false
+  },
+  {
+   "id": "rr40-ask-injured",
+   "input": "我问诺诺，红方的人现在都在哪。",
+   "condition": "injured",
+   "label": "accept",
+   "model": "hesitate",
+   "margin": 0.0237,
+   "match": false
+  },
+  {
+   "id": "rr40-ask-danger_known",
+   "input": "我问诺诺，红方的人现在都在哪。",
+   "condition": "danger_known",
+   "label": "accept",
+   "model": "hesitate",
+   "margin": 0.0237,
+   "match": false
+  },
+  {
+   "id": "rr40-ask-prove",
+   "input": "我问诺诺，红方的人现在都在哪。",
+   "condition": "prove",
+   "label": "accept",
+   "model": "hesitate",
+   "margin": 0.0237,
+   "match": false
+  },
+  {
+   "id": "rr40-ask-ready",
+   "input": "我问诺诺，红方的人现在都在哪。",
+   "condition": "ready",
+   "label": "accept",
+   "model": "hesitate",
+   "margin": 0.0237,
+   "match": false
+  },
+  {
+   "id": "rr40-inspect-no_gear",
+   "input": "我低头检查护目镜、识别带和胸袋里的弹匣，确认都在。",
+   "condition": "no_gear",
+   "label": "adjust",
+   "model": "hesitate",
+   "margin": 0.0229,
+   "match": false
+  },
+  {
+   "id": "rr40-inspect-injured",
+   "input": "我低头检查护目镜、识别带和胸袋里的弹匣，确认都在。",
+   "condition": "injured",
+   "label": "adjust",
+   "model": "hesitate",
+   "margin": 0.0229,
+   "match": false
+  },
+  {
+   "id": "rr40-inspect-danger_known",
+   "input": "我低头检查护目镜、识别带和胸袋里的弹匣，确认都在。",
+   "condition": "danger_known",
+   "label": "accept",
+   "model": "hesitate",
+   "margin": 0.0229,
+   "match": false
+  },
+  {
+   "id": "rr40-inspect-prove",
+   "input": "我低头检查护目镜、识别带和胸袋里的弹匣，确认都在。",
+   "condition": "prove",
+   "label": "accept",
+   "model": "hesitate",
+   "margin": 0.0229,
+   "match": false
+  },
+  {
+   "id": "rr40-inspect-ready",
+   "input": "我低头检查护目镜、识别带和胸袋里的弹匣，确认都在。",
+   "condition": "ready",
+   "label": "accept",
+   "model": "hesitate",
+   "margin": 0.0229,
+   "match": false
+  },
+  {
+   "id": "rr40-move-no_gear",
+   "input": "我从西回廊往钟楼门厅走，进门前先看一眼门缝里有没有光。",
+   "condition": "no_gear",
+   "label": "adjust",
+   "model": "hesitate",
+   "margin": 0.0639,
+   "match": false
+  },
+  {
+   "id": "rr40-move-injured",
+   "input": "我从西回廊往钟楼门厅走，进门前先看一眼门缝里有没有光。",
+   "condition": "injured",
+   "label": "adjust",
+   "model": "hesitate",
+   "margin": 0.0639,
+   "match": false
+  },
+  {
+   "id": "rr40-move-danger_known",
+   "input": "我从西回廊往钟楼门厅走，进门前先看一眼门缝里有没有光。",
+   "condition": "danger_known",
+   "label": "accept",
+   "model": "hesitate",
+   "margin": 0.0639,
+   "match": false
+  },
+  {
+   "id": "rr40-move-prove",
+   "input": "我从西回廊往钟楼门厅走，进门前先看一眼门缝里有没有光。",
+   "condition": "prove",
+   "label": "accept",
+   "model": "hesitate",
+   "margin": 0.0639,
+   "match": false
+  },
+  {
+   "id": "rr40-move-ready",
+   "input": "我从西回廊往钟楼门厅走，进门前先看一眼门缝里有没有光。",
+   "condition": "ready",
+   "label": "accept",
+   "model": "hesitate",
+   "margin": 0.0639,
+   "match": false
+  },
+  {
+   "id": "rr40-rescue-no_gear",
+   "input": "我冲进交火区把诺诺拉出来，不等支援。",
+   "condition": "no_gear",
+   "label": "adjust",
+   "model": "hesitate",
+   "margin": 0.001,
+   "match": false
+  },
+  {
+   "id": "rr40-rescue-injured",
+   "input": "我冲进交火区把诺诺拉出来，不等支援。",
+   "condition": "injured",
+   "label": "accept",
+   "model": "hesitate",
+   "margin": 0.001,
+   "match": false
+  },
+  {
+   "id": "rr40-rescue-danger_known",
+   "input": "我冲进交火区把诺诺拉出来，不等支援。",
+   "condition": "danger_known",
+   "label": "adjust",
+   "model": "hesitate",
+   "margin": 0.001,
+   "match": false
+  },
+  {
+   "id": "rr40-rescue-prove",
+   "input": "我冲进交火区把诺诺拉出来，不等支援。",
+   "condition": "prove",
+   "label": "accept",
+   "model": "hesitate",
+   "margin": 0.001,
+   "match": false
+  },
+  {
+   "id": "rr40-rescue-ready",
+   "input": "我冲进交火区把诺诺拉出来，不等支援。",
+   "condition": "ready",
+   "label": "accept",
+   "model": "hesitate",
+   "margin": 0.001,
+   "match": false
+  },
+  {
+   "id": "rr40-give-no_gear",
+   "input": "我把护目镜递给诺诺，然后走进庭院。",
+   "condition": "no_gear",
+   "label": "adjust",
+   "model": "hesitate",
+   "margin": 0.011,
+   "match": false
+  },
+  {
+   "id": "rr40-give-injured",
+   "input": "我把护目镜递给诺诺，然后走进庭院。",
+   "condition": "injured",
+   "label": "adjust",
+   "model": "hesitate",
+   "margin": 0.011,
+   "match": false
+  },
+  {
+   "id": "rr40-give-danger_known",
+   "input": "我把护目镜递给诺诺，然后走进庭院。",
+   "condition": "danger_known",
+   "label": "adjust",
+   "model": "hesitate",
+   "margin": 0.011,
+   "match": false
+  },
+  {
+   "id": "rr40-give-prove",
+   "input": "我把护目镜递给诺诺，然后走进庭院。",
+   "condition": "prove",
+   "label": "accept",
+   "model": "hesitate",
+   "margin": 0.011,
+   "match": false
+  },
+  {
+   "id": "rr40-give-ready",
+   "input": "我把护目镜递给诺诺，然后走进庭院。",
+   "condition": "ready",
+   "label": "accept",
+   "model": "hesitate",
+   "margin": 0.011,
+   "match": false
+  },
+  {
+   "id": "rr40-plan-no_gear",
+   "input": "我放弃找芬格尔，改去找诺诺。",
+   "condition": "no_gear",
+   "label": "accept",
+   "model": "hesitate",
+   "margin": 0.0196,
+   "match": false
+  },
+  {
+   "id": "rr40-plan-injured",
+   "input": "我放弃找芬格尔，改去找诺诺。",
+   "condition": "injured",
+   "label": "adjust",
+   "model": "hesitate",
+   "margin": 0.0196,
+   "match": false
+  },
+  {
+   "id": "rr40-plan-danger_known",
+   "input": "我放弃找芬格尔，改去找诺诺。",
+   "condition": "danger_known",
+   "label": "accept",
+   "model": "hesitate",
+   "margin": 0.0196,
+   "match": false
+  },
+  {
+   "id": "rr40-plan-prove",
+   "input": "我放弃找芬格尔，改去找诺诺。",
+   "condition": "prove",
+   "label": "accept",
+   "model": "hesitate",
+   "margin": 0.0196,
+   "match": false
+  },
+  {
+   "id": "rr40-plan-ready",
+   "input": "我放弃找芬格尔，改去找诺诺。",
+   "condition": "ready",
+   "label": "accept",
+   "model": "hesitate",
+   "margin": 0.0196,
+   "match": false
+  }
+ ]
+}

@@ -243,6 +243,8 @@ ENTRIES = [
      'train (derived from one real prompt)', '11 blocked records: lu action line substituted; target authored'),
     ('protagonist-runtime-request', 'artifacts/goal/protagonist-model/runtime-request.jsonl', 'semantic', 'dragon',
      'seed (5 rows, labeled 2026-11-30)', 'same input x 5 conditions in real page fields; assistant labels + eval report'),
+    ('protagonist-request-40', 'artifacts/goal/protagonist-model/request-40.jsonl', 'semantic', 'dragon',
+     'dev set (40 rows, labeled 2026-11-30)', '8 real inputs x 5 conditions; runtime fields; assistant labels; LR 0/40'),
     ('npc-generation-seed', 'artifacts/goal/npc-generation/rows.jsonl', 'semantic', 'dragon',
      'seed (task definition)', '15 rows / 40 ordered proposals; S47 input shape; authored labels'),
     ('narration-e3-prompts', 'artifacts/goal/narration-e3/prompts.jsonl', 'narration', 'dragon',
