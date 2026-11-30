@@ -319,3 +319,4 @@ G1 之后新增：
 - 任务 deadline（2026-11-29，S60）：`Task.deadline?: WorldTime`；`normalizeTask` 校验；`applyPoint` 用点后时间比较，过期 `tasksAchieved` 不写入（保持 pending），按时写入；单测晚/准时与子任务 deadline 通过（state.test 36）。抽取 deadline 仍属模型/数据；静态世界未带。
 - D-024 默认切换（2026-11-30，用户裁决）：产品页默认早交还（玩家点结算+叙事完成即交还），`?schedHandback=off` 保留模型交还对照；`__worldArm` 与 armInfo 记录 player/model；移动 ≤60 s 需按新默认重测，质量/自动链对照重跑。
 - 早交还默认验证（2026-11-30）：micro-only、4×CPU+gpu-lite 两回合 COMPLETED、0 失败；再次可行动 51.0/64.4 s（1/2 ≤60），首段 9.0/9.9 s；旧默认 82.0/83.6 s；真机与自动链/质量复测未做。证据 `smoke-mobile-early-20261130.json`。
+- 生成式解析启动（2026-11-30，S61）：text→ActionStructure；open-action 120（97/23）+ T63 50（38/12，81 谓词）合成 compact JSON 目标；char seq2seq+attention，135 train / 12 real test / 23 authored test；程序解析只作基线（47/81、compound 0/22）。训练运行中，结果见 `report.json`；不再新增检查器。
