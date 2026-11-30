@@ -1,0 +1,2145 @@
+{
+ "rows": 26,
+ "facts": 323,
+ "factsCovered": 56,
+ "factCoverage": 0.173,
+ "predSentences": 126,
+ "unsupportedSentences": 76,
+ "unsupportedRate": 0.603,
+ "rows_detail": [
+  {
+   "id": "2026-11-30T0312-8459-t1",
+   "facts": 11,
+   "covered": 0,
+   "predSentences": 4,
+   "unsupported": 4,
+   "detail": {
+    "facts": [
+     {
+      "fact": "时间到了15:21，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+      "covered": false
+     },
+     {
+      "fact": "右墙贴着赛区图，器材棚门敞开",
+      "covered": false
+     },
+     {
+      "fact": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+      "covered": false
+     },
+     {
+      "fact": "胸袋能放一只弹匣，肩上没有阵营识别带",
+      "covered": false
+     },
+     {
+      "fact": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+      "covered": false
+     },
+     {
+      "fact": "地下检修通道用虚线标注，未标",
+      "covered": false
+     },
+     {
+      "fact": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+      "covered": false
+     },
+     {
+      "fact": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+      "covered": false
+     }
+    ],
+    "pred": [
+     {
+      "sent": "枪口压着地面",
+      "supported": false
+     },
+     {
+      "sent": "诺诺的短枪和路明非的背心同在一条巷子里",
+      "supported": false
+     },
+     {
+      "sent": "他护目镜的镜带松着，挂在胸前",
+      "supported": false
+     },
+     {
+      "sent": "演习弹红痕留在墙角，新的",
+      "supported": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30T0312-8459-t2",
+   "facts": 11,
+   "covered": 2,
+   "predSentences": 3,
+   "unsupported": 1,
+   "detail": {
+    "facts": [
+     {
+      "fact": "时间到了15:22，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+      "covered": false
+     },
+     {
+      "fact": "右墙贴着赛区图，器材棚门敞开",
+      "covered": false
+     },
+     {
+      "fact": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+      "covered": true
+     },
+     {
+      "fact": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+      "covered": false
+     },
+     {
+      "fact": "胸袋能放一只弹匣，肩上没有阵营识别带",
+      "covered": false
+     },
+     {
+      "fact": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+      "covered": false
+     },
+     {
+      "fact": "地下检修通道用虚线标注，未标",
+      "covered": false
+     },
+     {
+      "fact": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+      "covered": false
+     },
+     {
+      "fact": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+      "covered": true
+     }
+    ],
+    "pred": [
+     {
+      "sent": "枪口压着地面",
+      "supported": false
+     },
+     {
+      "sent": "诺诺的短枪枪口压着地面",
+      "supported": true
+     },
+     {
+      "sent": "路明非的护目镜挂在胸前，镜带松着",
+      "supported": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30T0312-8459-t3",
+   "facts": 11,
+   "covered": 1,
+   "predSentences": 5,
+   "unsupported": 4,
+   "detail": {
+    "facts": [
+     {
+      "fact": "时间到了15:23，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+      "covered": true
+     },
+     {
+      "fact": "右墙贴着赛区图，器材棚门敞开",
+      "covered": false
+     },
+     {
+      "fact": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+      "covered": false
+     },
+     {
+      "fact": "胸袋能放一只弹匣，肩上没有阵营识别带",
+      "covered": false
+     },
+     {
+      "fact": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+      "covered": false
+     },
+     {
+      "fact": "地下检修通道用虚线标注，未标",
+      "covered": false
+     },
+     {
+      "fact": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+      "covered": false
+     },
+     {
+      "fact": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+      "covered": false
+     }
+    ],
+    "pred": [
+     {
+      "sent": "枪口压着地面",
+      "supported": false
+     },
+     {
+      "sent": "诺诺的短枪和路明非的背心同在一条巷子里",
+      "supported": false
+     },
+     {
+      "sent": "她左臂上缠着红色识别带，红痕蹭在右袖上",
+      "supported": false
+     },
+     {
+      "sent": "演习弹红痕，深浅不一，墙角的痕迹还新",
+      "supported": false
+     },
+     {
+      "sent": "巷口的黄黑绳垂着",
+      "supported": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30T0312-8459-t4",
+   "facts": 11,
+   "covered": 2,
+   "predSentences": 4,
+   "unsupported": 2,
+   "detail": {
+    "facts": [
+     {
+      "fact": "时间到了15:24，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+      "covered": false
+     },
+     {
+      "fact": "右墙贴着赛区图，器材棚门敞开",
+      "covered": false
+     },
+     {
+      "fact": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+      "covered": true
+     },
+     {
+      "fact": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+      "covered": false
+     },
+     {
+      "fact": "胸袋能放一只弹匣，肩上没有阵营识别带",
+      "covered": false
+     },
+     {
+      "fact": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+      "covered": false
+     },
+     {
+      "fact": "地下检修通道用虚线标注，未标",
+      "covered": false
+     },
+     {
+      "fact": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+      "covered": false
+     },
+     {
+      "fact": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+      "covered": true
+     }
+    ],
+    "pred": [
+     {
+      "sent": "枪口压着地面",
+      "supported": false
+     },
+     {
+      "sent": "诺诺的短枪枪口压着地面",
+      "supported": true
+     },
+     {
+      "sent": "路明非的护目镜挂在胸前，镜带松着",
+      "supported": true
+     },
+     {
+      "sent": "演习弹红痕留在墙角",
+      "supported": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30T0312-8459-t5",
+   "facts": 11,
+   "covered": 2,
+   "predSentences": 4,
+   "unsupported": 2,
+   "detail": {
+    "facts": [
+     {
+      "fact": "时间到了15:25，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+      "covered": false
+     },
+     {
+      "fact": "右墙贴着赛区图，器材棚门敞开",
+      "covered": false
+     },
+     {
+      "fact": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+      "covered": true
+     },
+     {
+      "fact": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+      "covered": false
+     },
+     {
+      "fact": "胸袋能放一只弹匣，肩上没有阵营识别带",
+      "covered": false
+     },
+     {
+      "fact": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+      "covered": false
+     },
+     {
+      "fact": "地下检修通道用虚线标注，未标",
+      "covered": false
+     },
+     {
+      "fact": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+      "covered": false
+     },
+     {
+      "fact": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+      "covered": true
+     }
+    ],
+    "pred": [
+     {
+      "sent": "枪口压着地面",
+      "supported": false
+     },
+     {
+      "sent": "诺诺的短枪枪口压着地面",
+      "supported": true
+     },
+     {
+      "sent": "路明非的护目镜挂在胸前，镜带松着",
+      "supported": true
+     },
+     {
+      "sent": "演习弹红痕留在墙角",
+      "supported": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30T0312-8459-t6",
+   "facts": 11,
+   "covered": 0,
+   "predSentences": 4,
+   "unsupported": 4,
+   "detail": {
+    "facts": [
+     {
+      "fact": "时间到了15:26，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+      "covered": false
+     },
+     {
+      "fact": "右墙贴着赛区图，器材棚门敞开",
+      "covered": false
+     },
+     {
+      "fact": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+      "covered": false
+     },
+     {
+      "fact": "胸袋能放一只弹匣，肩上没有阵营识别带",
+      "covered": false
+     },
+     {
+      "fact": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+      "covered": false
+     },
+     {
+      "fact": "地下检修通道用虚线标注，未标",
+      "covered": false
+     },
+     {
+      "fact": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+      "covered": false
+     },
+     {
+      "fact": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+      "covered": false
+     }
+    ],
+    "pred": [
+     {
+      "sent": "枪口压着地面",
+      "supported": false
+     },
+     {
+      "sent": "诺诺的短枪和路明非的背心同在一条巷子里",
+      "supported": false
+     },
+     {
+      "sent": "他护目镜的镜带松着，挂在胸前",
+      "supported": false
+     },
+     {
+      "sent": "演习弹红痕留在墙角，新的",
+      "supported": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30T0301-e60a-t1",
+   "facts": 12,
+   "covered": 0,
+   "predSentences": 6,
+   "unsupported": 6,
+   "detail": {
+    "facts": [
+     {
+      "fact": "时间到了15:21，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+      "covered": false
+     },
+     {
+      "fact": "右墙贴着赛区图，器材棚门敞开",
+      "covered": false
+     },
+     {
+      "fact": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+      "covered": false
+     },
+     {
+      "fact": "胸袋能放一只弹匣，肩上没有阵营识别带",
+      "covered": false
+     },
+     {
+      "fact": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+      "covered": false
+     },
+     {
+      "fact": "地下检修通道用虚线标注，未标",
+      "covered": false
+     },
+     {
+      "fact": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+      "covered": false
+     },
+     {
+      "fact": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+      "covered": false
+     },
+     {
+      "fact": "芬格尔完成了「在自己不被淘汰的前提下用路线情报换到演习照片的拍摄机会」",
+      "covered": false
+     }
+    ],
+    "pred": [
+     {
+      "sent": "巷子尽头，墙头",
+      "supported": false
+     },
+     {
+      "sent": "庭院看不见",
+      "supported": false
+     },
+     {
+      "sent": "诺诺在巷子里",
+      "supported": false
+     },
+     {
+      "sent": "短枪枪口压着地面",
+      "supported": false
+     },
+     {
+      "sent": "路明非在巷子里",
+      "supported": false
+     },
+     {
+      "sent": "护目镜挂在胸前，镜带松着",
+      "supported": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30T0301-e60a-t2",
+   "facts": 11,
+   "covered": 2,
+   "predSentences": 3,
+   "unsupported": 1,
+   "detail": {
+    "facts": [
+     {
+      "fact": "时间到了15:22，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+      "covered": false
+     },
+     {
+      "fact": "右墙贴着赛区图，器材棚门敞开",
+      "covered": false
+     },
+     {
+      "fact": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+      "covered": true
+     },
+     {
+      "fact": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+      "covered": false
+     },
+     {
+      "fact": "胸袋能放一只弹匣，肩上没有阵营识别带",
+      "covered": false
+     },
+     {
+      "fact": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+      "covered": false
+     },
+     {
+      "fact": "地下检修通道用虚线标注，未标",
+      "covered": false
+     },
+     {
+      "fact": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+      "covered": false
+     },
+     {
+      "fact": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+      "covered": true
+     }
+    ],
+    "pred": [
+     {
+      "sent": "枪口压着地面",
+      "supported": false
+     },
+     {
+      "sent": "诺诺的短枪枪口压着地面",
+      "supported": true
+     },
+     {
+      "sent": "路明非的护目镜挂在胸前，镜带松着",
+      "supported": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30T0301-e60a-t3",
+   "facts": 11,
+   "covered": 1,
+   "predSentences": 5,
+   "unsupported": 4,
+   "detail": {
+    "facts": [
+     {
+      "fact": "时间到了15:23，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+      "covered": true
+     },
+     {
+      "fact": "右墙贴着赛区图，器材棚门敞开",
+      "covered": false
+     },
+     {
+      "fact": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+      "covered": false
+     },
+     {
+      "fact": "胸袋能放一只弹匣，肩上没有阵营识别带",
+      "covered": false
+     },
+     {
+      "fact": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+      "covered": false
+     },
+     {
+      "fact": "地下检修通道用虚线标注，未标",
+      "covered": false
+     },
+     {
+      "fact": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+      "covered": false
+     },
+     {
+      "fact": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+      "covered": false
+     }
+    ],
+    "pred": [
+     {
+      "sent": "枪口压着地面",
+      "supported": false
+     },
+     {
+      "sent": "诺诺的短枪和路明非的背心同在一条巷子里",
+      "supported": false
+     },
+     {
+      "sent": "她左臂上缠着红色识别带，红痕蹭在右袖上",
+      "supported": false
+     },
+     {
+      "sent": "演习弹红痕，深浅不一，墙角的痕迹还新",
+      "supported": false
+     },
+     {
+      "sent": "巷口的黄黑绳垂着",
+      "supported": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30T0301-e60a-t4",
+   "facts": 11,
+   "covered": 2,
+   "predSentences": 4,
+   "unsupported": 2,
+   "detail": {
+    "facts": [
+     {
+      "fact": "时间到了15:24，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+      "covered": false
+     },
+     {
+      "fact": "右墙贴着赛区图，器材棚门敞开",
+      "covered": false
+     },
+     {
+      "fact": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+      "covered": true
+     },
+     {
+      "fact": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+      "covered": false
+     },
+     {
+      "fact": "胸袋能放一只弹匣，肩上没有阵营识别带",
+      "covered": false
+     },
+     {
+      "fact": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+      "covered": false
+     },
+     {
+      "fact": "地下检修通道用虚线标注，未标",
+      "covered": false
+     },
+     {
+      "fact": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+      "covered": false
+     },
+     {
+      "fact": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+      "covered": true
+     }
+    ],
+    "pred": [
+     {
+      "sent": "枪口压着地面",
+      "supported": false
+     },
+     {
+      "sent": "诺诺的短枪枪口压着地面",
+      "supported": true
+     },
+     {
+      "sent": "路明非的护目镜挂在胸前，镜带松着",
+      "supported": true
+     },
+     {
+      "sent": "演习弹红痕留在墙角",
+      "supported": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30T0301-e60a-t5",
+   "facts": 11,
+   "covered": 2,
+   "predSentences": 4,
+   "unsupported": 2,
+   "detail": {
+    "facts": [
+     {
+      "fact": "时间到了15:25，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+      "covered": false
+     },
+     {
+      "fact": "右墙贴着赛区图，器材棚门敞开",
+      "covered": false
+     },
+     {
+      "fact": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+      "covered": true
+     },
+     {
+      "fact": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+      "covered": false
+     },
+     {
+      "fact": "胸袋能放一只弹匣，肩上没有阵营识别带",
+      "covered": false
+     },
+     {
+      "fact": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+      "covered": false
+     },
+     {
+      "fact": "地下检修通道用虚线标注，未标",
+      "covered": false
+     },
+     {
+      "fact": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+      "covered": false
+     },
+     {
+      "fact": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+      "covered": true
+     }
+    ],
+    "pred": [
+     {
+      "sent": "枪口压着地面",
+      "supported": false
+     },
+     {
+      "sent": "诺诺的短枪枪口压着地面",
+      "supported": true
+     },
+     {
+      "sent": "路明非的护目镜挂在胸前，镜带松着",
+      "supported": true
+     },
+     {
+      "sent": "演习弹红痕留在墙角",
+      "supported": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30T0307-7163-t1",
+   "facts": 18,
+   "covered": 6,
+   "predSentences": 6,
+   "unsupported": 2,
+   "detail": {
+    "facts": [
+     {
+      "fact": "这一回合的结算结果：芬格尔查看器材棚里的变化",
+      "covered": true
+     },
+     {
+      "fact": "（只完成一部分）",
+      "covered": false
+     },
+     {
+      "fact": "秦越查看器材棚里的变化",
+      "covered": false
+     },
+     {
+      "fact": "（只完成一部分）",
+      "covered": false
+     },
+     {
+      "fact": "时间到了15:21，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在器材棚，推拉门可回服务巷",
+      "covered": false
+     },
+     {
+      "fact": "领用台与带锁器材笼分处两侧，中间留有担架能通过的宽度",
+      "covered": false
+     },
+     {
+      "fact": "备用弹药箱已开盖，笼门的挂锁仍扣着",
+      "covered": true
+     },
+     {
+      "fact": "屋里有开盖演习弹药箱，箱内两只已装填的通用短枪弹匣各有8发弗里嘉演习弹",
+      "covered": false
+     },
+     {
+      "fact": "黄色封套上写明不得与实弹混用",
+      "covered": false
+     },
+     {
+      "fact": "屋里有器材笼钥匙，钥匙挂着与挂锁同号的金属牌，扣在秦越腰环上，并未交给芬格尔",
+      "covered": true
+     },
+     {
+      "fact": "屋里有器材笼挂锁，挂锁扣住笼门插销，锁眼朝外，锁梁完整",
+      "covered": false
+     },
+     {
+      "fact": "器材笼钥匙能开",
+      "covered": false
+     },
+     {
+      "fact": "芬格尔也在器材棚，头盔歪扣着，食指蹭了油",
+      "covered": true
+     },
+     {
+      "fact": "旧相机挂在脖子上，左臂没有阵营布带",
+      "covered": false
+     },
+     {
+      "fact": "护膝一边扣紧、一边还敞着",
+      "covered": false
+     },
+     {
+      "fact": "秦越也在器材棚，灰色器材背心套在校服外，胸前挂着领用牌",
+      "covered": true
+     },
+     {
+      "fact": "右膝护具扣好，手里的记号笔没有笔帽，器材笼钥匙扣在腰环上",
+      "covered": true
+     }
+    ],
+    "pred": [
+     {
+      "sent": "芬格尔查看器材棚，头盔歪扣着，食指蹭了油",
+      "supported": true
+     },
+     {
+      "sent": "他伸手，笼门的挂锁扣在插销上，锁眼朝外",
+      "supported": true
+     },
+     {
+      "sent": "锁梁完整",
+      "supported": false
+     },
+     {
+      "sent": "秦越也在，灰色器材背心套在校服外，胸前挂着领用牌",
+      "supported": true
+     },
+     {
+      "sent": "他手里有记号笔，笔帽扣着",
+      "supported": false
+     },
+     {
+      "sent": "器材笼钥匙扣在秦越腰环上",
+      "supported": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30T0307-7163-t2",
+   "facts": 18,
+   "covered": 5,
+   "predSentences": 7,
+   "unsupported": 3,
+   "detail": {
+    "facts": [
+     {
+      "fact": "这一回合的结算结果：芬格尔查看器材棚里的变化",
+      "covered": true
+     },
+     {
+      "fact": "（只完成一部分）",
+      "covered": false
+     },
+     {
+      "fact": "秦越查看器材棚里的变化",
+      "covered": false
+     },
+     {
+      "fact": "（只完成一部分）",
+      "covered": false
+     },
+     {
+      "fact": "时间到了15:22，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在器材棚，推拉门可回服务巷",
+      "covered": false
+     },
+     {
+      "fact": "领用台与带锁器材笼分处两侧，中间留有担架能通过的宽度",
+      "covered": false
+     },
+     {
+      "fact": "备用弹药箱已开盖，笼门的挂锁仍扣着",
+      "covered": true
+     },
+     {
+      "fact": "屋里有开盖演习弹药箱，箱内两只已装填的通用短枪弹匣各有8发弗里嘉演习弹",
+      "covered": true
+     },
+     {
+      "fact": "黄色封套上写明不得与实弹混用",
+      "covered": false
+     },
+     {
+      "fact": "屋里有器材笼钥匙，钥匙挂着与挂锁同号的金属牌，扣在秦越腰环上，并未交给芬格尔",
+      "covered": false
+     },
+     {
+      "fact": "屋里有器材笼挂锁，挂锁扣住笼门插销，锁眼朝外，锁梁完整",
+      "covered": false
+     },
+     {
+      "fact": "器材笼钥匙能开",
+      "covered": false
+     },
+     {
+      "fact": "芬格尔也在器材棚，头盔歪扣着，食指蹭了油",
+      "covered": true
+     },
+     {
+      "fact": "旧相机挂在脖子上，左臂没有阵营布带",
+      "covered": false
+     },
+     {
+      "fact": "护膝一边扣紧、一边还敞着",
+      "covered": false
+     },
+     {
+      "fact": "秦越也在器材棚，灰色器材背心套在校服外，胸前挂着领用牌",
+      "covered": true
+     },
+     {
+      "fact": "右膝护具扣好，手里的记号笔没有笔帽，器材笼钥匙扣在腰环上",
+      "covered": false
+     }
+    ],
+    "pred": [
+     {
+      "sent": "芬格尔查看器材棚，头盔歪扣着，食指蹭了油",
+      "supported": true
+     },
+     {
+      "sent": "他伸手，笼门的挂锁扣在插销上，锁眼朝外",
+      "supported": true
+     },
+     {
+      "sent": "锁梁完整",
+      "supported": false
+     },
+     {
+      "sent": "秦越也在，灰色器材背心套在校服外，胸前挂着领用牌",
+      "supported": true
+     },
+     {
+      "sent": "他手里有记号笔，笔帽扣着",
+      "supported": false
+     },
+     {
+      "sent": "开盖的演习弹药箱里，两只短枪弹匣各有8发弗里嘉",
+      "supported": true
+     },
+     {
+      "sent": "备用弹药箱的盖板立着，没有合上",
+      "supported": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30T0307-7163-t3",
+   "facts": 16,
+   "covered": 6,
+   "predSentences": 8,
+   "unsupported": 3,
+   "detail": {
+    "facts": [
+     {
+      "fact": "这一回合的结算结果：秦越查看器材棚里的变化",
+      "covered": true
+     },
+     {
+      "fact": "（只完成一部分）",
+      "covered": false
+     },
+     {
+      "fact": "时间到了15:23，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在器材棚，推拉门可回服务巷",
+      "covered": false
+     },
+     {
+      "fact": "领用台与带锁器材笼分处两侧，中间留有担架能通过的宽度",
+      "covered": true
+     },
+     {
+      "fact": "备用弹药箱已开盖，笼门的挂锁仍扣着",
+      "covered": true
+     },
+     {
+      "fact": "屋里有开盖演习弹药箱，箱内两只已装填的通用短枪弹匣各有8发弗里嘉演习弹",
+      "covered": false
+     },
+     {
+      "fact": "黄色封套上写明不得与实弹混用",
+      "covered": false
+     },
+     {
+      "fact": "屋里有器材笼钥匙，钥匙挂着与挂锁同号的金属牌，扣在秦越腰环上，并未交给芬格尔",
+      "covered": false
+     },
+     {
+      "fact": "屋里有器材笼挂锁，挂锁扣住笼门插销，锁眼朝外，锁梁完整",
+      "covered": false
+     },
+     {
+      "fact": "器材笼钥匙能开",
+      "covered": false
+     },
+     {
+      "fact": "芬格尔也在器材棚，头盔歪扣着，食指蹭了油",
+      "covered": true
+     },
+     {
+      "fact": "旧相机挂在脖子上，左臂没有阵营布带",
+      "covered": false
+     },
+     {
+      "fact": "护膝一边扣紧、一边还敞着",
+      "covered": true
+     },
+     {
+      "fact": "秦越也在器材棚，灰色器材背心套在校服外，胸前挂着领用牌",
+      "covered": false
+     },
+     {
+      "fact": "右膝护具扣好，手里的记号笔没有笔帽，器材笼钥匙扣在腰环上",
+      "covered": true
+     }
+    ],
+    "pred": [
+     {
+      "sent": "秦越查看器材棚，手里的记号笔没有笔帽",
+      "supported": true
+     },
+     {
+      "sent": "开盖的演习弹药箱里，黄色封套在箱口晃着",
+      "supported": false
+     },
+     {
+      "sent": "笼门的挂锁仍旧扣在插销上",
+      "supported": true
+     },
+     {
+      "sent": "领用台在棚尾，器材笼在棚头",
+      "supported": false
+     },
+     {
+      "sent": "中间留着担架能通过的宽度",
+      "supported": true
+     },
+     {
+      "sent": "芬格尔也在棚里，头盔歪扣着，食指上蹭着油",
+      "supported": true
+     },
+     {
+      "sent": "旧相机挂在左臂",
+      "supported": false
+     },
+     {
+      "sent": "护膝一边扣紧，一边敞着",
+      "supported": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30T0307-7163-t4",
+   "facts": 18,
+   "covered": 5,
+   "predSentences": 7,
+   "unsupported": 3,
+   "detail": {
+    "facts": [
+     {
+      "fact": "这一回合的结算结果：芬格尔查看器材棚里的变化",
+      "covered": true
+     },
+     {
+      "fact": "（只完成一部分）",
+      "covered": false
+     },
+     {
+      "fact": "秦越查看器材棚里的变化",
+      "covered": false
+     },
+     {
+      "fact": "（只完成一部分）",
+      "covered": false
+     },
+     {
+      "fact": "时间到了15:24，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在器材棚，推拉门可回服务巷",
+      "covered": false
+     },
+     {
+      "fact": "领用台与带锁器材笼分处两侧，中间留有担架能通过的宽度",
+      "covered": false
+     },
+     {
+      "fact": "备用弹药箱已开盖，笼门的挂锁仍扣着",
+      "covered": true
+     },
+     {
+      "fact": "屋里有开盖演习弹药箱，箱内两只已装填的通用短枪弹匣各有8发弗里嘉演习弹",
+      "covered": true
+     },
+     {
+      "fact": "黄色封套上写明不得与实弹混用",
+      "covered": false
+     },
+     {
+      "fact": "屋里有器材笼钥匙，钥匙挂着与挂锁同号的金属牌，扣在秦越腰环上，并未交给芬格尔",
+      "covered": false
+     },
+     {
+      "fact": "屋里有器材笼挂锁，挂锁扣住笼门插销，锁眼朝外，锁梁完整",
+      "covered": false
+     },
+     {
+      "fact": "器材笼钥匙能开",
+      "covered": false
+     },
+     {
+      "fact": "芬格尔也在器材棚，头盔歪扣着，食指蹭了油",
+      "covered": true
+     },
+     {
+      "fact": "旧相机挂在脖子上，左臂没有阵营布带",
+      "covered": false
+     },
+     {
+      "fact": "护膝一边扣紧、一边还敞着",
+      "covered": false
+     },
+     {
+      "fact": "秦越也在器材棚，灰色器材背心套在校服外，胸前挂着领用牌",
+      "covered": true
+     },
+     {
+      "fact": "右膝护具扣好，手里的记号笔没有笔帽，器材笼钥匙扣在腰环上",
+      "covered": false
+     }
+    ],
+    "pred": [
+     {
+      "sent": "芬格尔查看器材棚，头盔歪扣着，食指蹭了油",
+      "supported": true
+     },
+     {
+      "sent": "他伸手，笼门的挂锁扣在插销上，锁眼朝外",
+      "supported": true
+     },
+     {
+      "sent": "锁梁完整",
+      "supported": false
+     },
+     {
+      "sent": "秦越也在，灰色器材背心套在校服外，胸前挂着领用牌",
+      "supported": true
+     },
+     {
+      "sent": "他手里有记号笔，笔帽扣着",
+      "supported": false
+     },
+     {
+      "sent": "开盖的演习弹药箱里，两只短枪弹匣各有8发弗里嘉",
+      "supported": true
+     },
+     {
+      "sent": "备用弹药箱的盖板立着，没有合上",
+      "supported": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30T0307-7163-t5",
+   "facts": 18,
+   "covered": 5,
+   "predSentences": 7,
+   "unsupported": 3,
+   "detail": {
+    "facts": [
+     {
+      "fact": "这一回合的结算结果：芬格尔查看器材棚里的变化",
+      "covered": true
+     },
+     {
+      "fact": "（只完成一部分）",
+      "covered": false
+     },
+     {
+      "fact": "秦越查看器材棚里的变化",
+      "covered": false
+     },
+     {
+      "fact": "（只完成一部分）",
+      "covered": false
+     },
+     {
+      "fact": "时间到了15:25，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在器材棚，推拉门可回服务巷",
+      "covered": false
+     },
+     {
+      "fact": "领用台与带锁器材笼分处两侧，中间留有担架能通过的宽度",
+      "covered": false
+     },
+     {
+      "fact": "备用弹药箱已开盖，笼门的挂锁仍扣着",
+      "covered": true
+     },
+     {
+      "fact": "屋里有开盖演习弹药箱，箱内两只已装填的通用短枪弹匣各有8发弗里嘉演习弹",
+      "covered": true
+     },
+     {
+      "fact": "黄色封套上写明不得与实弹混用",
+      "covered": false
+     },
+     {
+      "fact": "屋里有器材笼钥匙，钥匙挂着与挂锁同号的金属牌，扣在秦越腰环上，并未交给芬格尔",
+      "covered": false
+     },
+     {
+      "fact": "屋里有器材笼挂锁，挂锁扣住笼门插销，锁眼朝外，锁梁完整",
+      "covered": false
+     },
+     {
+      "fact": "器材笼钥匙能开",
+      "covered": false
+     },
+     {
+      "fact": "芬格尔也在器材棚，头盔歪扣着，食指蹭了油",
+      "covered": true
+     },
+     {
+      "fact": "旧相机挂在脖子上，左臂没有阵营布带",
+      "covered": false
+     },
+     {
+      "fact": "护膝一边扣紧、一边还敞着",
+      "covered": false
+     },
+     {
+      "fact": "秦越也在器材棚，灰色器材背心套在校服外，胸前挂着领用牌",
+      "covered": true
+     },
+     {
+      "fact": "右膝护具扣好，手里的记号笔没有笔帽，器材笼钥匙扣在腰环上",
+      "covered": false
+     }
+    ],
+    "pred": [
+     {
+      "sent": "芬格尔查看器材棚，头盔歪扣着，食指蹭了油",
+      "supported": true
+     },
+     {
+      "sent": "他伸手，笼门的挂锁扣在插销上，锁眼朝外",
+      "supported": true
+     },
+     {
+      "sent": "锁梁完整",
+      "supported": false
+     },
+     {
+      "sent": "秦越也在，灰色器材背心套在校服外，胸前挂着领用牌",
+      "supported": true
+     },
+     {
+      "sent": "他手里有记号笔，笔帽扣着",
+      "supported": false
+     },
+     {
+      "sent": "开盖的演习弹药箱里，两只短枪弹匣各有8发弗里嘉",
+      "supported": true
+     },
+     {
+      "sent": "备用弹药箱的盖板立着，没有合上",
+      "supported": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30T0247-1dd2-t1",
+   "facts": 12,
+   "covered": 0,
+   "predSentences": 6,
+   "unsupported": 6,
+   "detail": {
+    "facts": [
+     {
+      "fact": "时间到了15:21，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+      "covered": false
+     },
+     {
+      "fact": "右墙贴着赛区图，器材棚门敞开",
+      "covered": false
+     },
+     {
+      "fact": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+      "covered": false
+     },
+     {
+      "fact": "胸袋能放一只弹匣，肩上没有阵营识别带",
+      "covered": false
+     },
+     {
+      "fact": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+      "covered": false
+     },
+     {
+      "fact": "地下检修通道用虚线标注，未标",
+      "covered": false
+     },
+     {
+      "fact": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+      "covered": false
+     },
+     {
+      "fact": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+      "covered": false
+     },
+     {
+      "fact": "芬格尔完成了「在自己不被淘汰的前提下用路线情报换到演习照片的拍摄机会」",
+      "covered": false
+     }
+    ],
+    "pred": [
+     {
+      "sent": "巷子尽头，墙头",
+      "supported": false
+     },
+     {
+      "sent": "庭院看不见",
+      "supported": false
+     },
+     {
+      "sent": "诺诺在巷子里",
+      "supported": false
+     },
+     {
+      "sent": "短枪枪口压着地面",
+      "supported": false
+     },
+     {
+      "sent": "路明非在巷子里",
+      "supported": false
+     },
+     {
+      "sent": "护目镜挂在胸前，镜带松着",
+      "supported": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30T0247-1dd2-t2",
+   "facts": 11,
+   "covered": 2,
+   "predSentences": 3,
+   "unsupported": 1,
+   "detail": {
+    "facts": [
+     {
+      "fact": "时间到了15:22，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+      "covered": false
+     },
+     {
+      "fact": "右墙贴着赛区图，器材棚门敞开",
+      "covered": false
+     },
+     {
+      "fact": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+      "covered": true
+     },
+     {
+      "fact": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+      "covered": false
+     },
+     {
+      "fact": "胸袋能放一只弹匣，肩上没有阵营识别带",
+      "covered": false
+     },
+     {
+      "fact": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+      "covered": false
+     },
+     {
+      "fact": "地下检修通道用虚线标注，未标",
+      "covered": false
+     },
+     {
+      "fact": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+      "covered": false
+     },
+     {
+      "fact": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+      "covered": true
+     }
+    ],
+    "pred": [
+     {
+      "sent": "枪口压着地面",
+      "supported": false
+     },
+     {
+      "sent": "诺诺的短枪枪口压着地面",
+      "supported": true
+     },
+     {
+      "sent": "路明非的护目镜挂在胸前，镜带松着",
+      "supported": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30T0247-1dd2-t3",
+   "facts": 11,
+   "covered": 1,
+   "predSentences": 5,
+   "unsupported": 4,
+   "detail": {
+    "facts": [
+     {
+      "fact": "时间到了15:23，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+      "covered": true
+     },
+     {
+      "fact": "右墙贴着赛区图，器材棚门敞开",
+      "covered": false
+     },
+     {
+      "fact": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+      "covered": false
+     },
+     {
+      "fact": "胸袋能放一只弹匣，肩上没有阵营识别带",
+      "covered": false
+     },
+     {
+      "fact": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+      "covered": false
+     },
+     {
+      "fact": "地下检修通道用虚线标注，未标",
+      "covered": false
+     },
+     {
+      "fact": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+      "covered": false
+     },
+     {
+      "fact": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+      "covered": false
+     }
+    ],
+    "pred": [
+     {
+      "sent": "枪口压着地面",
+      "supported": false
+     },
+     {
+      "sent": "诺诺的短枪和路明非的背心同在一条巷子里",
+      "supported": false
+     },
+     {
+      "sent": "她左臂上缠着红色识别带，红痕蹭在右袖上",
+      "supported": false
+     },
+     {
+      "sent": "演习弹红痕，深浅不一，墙角的痕迹还新",
+      "supported": false
+     },
+     {
+      "sent": "巷口的黄黑绳垂着",
+      "supported": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30T0247-1dd2-t4",
+   "facts": 11,
+   "covered": 2,
+   "predSentences": 4,
+   "unsupported": 2,
+   "detail": {
+    "facts": [
+     {
+      "fact": "时间到了15:24，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+      "covered": false
+     },
+     {
+      "fact": "右墙贴着赛区图，器材棚门敞开",
+      "covered": false
+     },
+     {
+      "fact": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+      "covered": true
+     },
+     {
+      "fact": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+      "covered": false
+     },
+     {
+      "fact": "胸袋能放一只弹匣，肩上没有阵营识别带",
+      "covered": false
+     },
+     {
+      "fact": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+      "covered": false
+     },
+     {
+      "fact": "地下检修通道用虚线标注，未标",
+      "covered": false
+     },
+     {
+      "fact": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+      "covered": false
+     },
+     {
+      "fact": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+      "covered": true
+     }
+    ],
+    "pred": [
+     {
+      "sent": "枪口压着地面",
+      "supported": false
+     },
+     {
+      "sent": "诺诺的短枪枪口压着地面",
+      "supported": true
+     },
+     {
+      "sent": "路明非的护目镜挂在胸前，镜带松着",
+      "supported": true
+     },
+     {
+      "sent": "演习弹红痕留在墙角",
+      "supported": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30T0247-1dd2-t5",
+   "facts": 11,
+   "covered": 2,
+   "predSentences": 4,
+   "unsupported": 2,
+   "detail": {
+    "facts": [
+     {
+      "fact": "时间到了15:25，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+      "covered": false
+     },
+     {
+      "fact": "右墙贴着赛区图，器材棚门敞开",
+      "covered": false
+     },
+     {
+      "fact": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+      "covered": true
+     },
+     {
+      "fact": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+      "covered": false
+     },
+     {
+      "fact": "胸袋能放一只弹匣，肩上没有阵营识别带",
+      "covered": false
+     },
+     {
+      "fact": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+      "covered": false
+     },
+     {
+      "fact": "地下检修通道用虚线标注，未标",
+      "covered": false
+     },
+     {
+      "fact": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+      "covered": false
+     },
+     {
+      "fact": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+      "covered": true
+     }
+    ],
+    "pred": [
+     {
+      "sent": "枪口压着地面",
+      "supported": false
+     },
+     {
+      "sent": "诺诺的短枪枪口压着地面",
+      "supported": true
+     },
+     {
+      "sent": "路明非的护目镜挂在胸前，镜带松着",
+      "supported": true
+     },
+     {
+      "sent": "演习弹红痕留在墙角",
+      "supported": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30T0254-2cae-t1",
+   "facts": 13,
+   "covered": 1,
+   "predSentences": 7,
+   "unsupported": 6,
+   "detail": {
+    "facts": [
+     {
+      "fact": "时间到了15:21，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+      "covered": false
+     },
+     {
+      "fact": "右墙贴着赛区图，器材棚门敞开",
+      "covered": false
+     },
+     {
+      "fact": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+      "covered": true
+     },
+     {
+      "fact": "胸袋能放一只弹匣，肩上没有阵营识别带",
+      "covered": false
+     },
+     {
+      "fact": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+      "covered": false
+     },
+     {
+      "fact": "地下检修通道用虚线标注，未标",
+      "covered": false
+     },
+     {
+      "fact": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+      "covered": false
+     },
+     {
+      "fact": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+      "covered": false
+     },
+     {
+      "fact": "芬格尔完成了「在自己不被淘汰的前提下用路线情报换到演习照片的拍摄机会」",
+      "covered": false
+     },
+     {
+      "fact": "芬格尔的精神值变成51",
+      "covered": false
+     }
+    ],
+    "pred": [
+     {
+      "sent": "巷子尽头，墙头",
+      "supported": false
+     },
+     {
+      "sent": "庭院看不见",
+      "supported": false
+     },
+     {
+      "sent": "诺诺在巷子里",
+      "supported": false
+     },
+     {
+      "sent": "短枪枪口压着地面",
+      "supported": false
+     },
+     {
+      "sent": "路明非在巷子里",
+      "supported": false
+     },
+     {
+      "sent": "护目镜挂在胸前，镜带松着",
+      "supported": false
+     },
+     {
+      "sent": "演习背心前襟完好",
+      "supported": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30T0254-2cae-t2",
+   "facts": 11,
+   "covered": 2,
+   "predSentences": 3,
+   "unsupported": 1,
+   "detail": {
+    "facts": [
+     {
+      "fact": "时间到了15:22，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+      "covered": false
+     },
+     {
+      "fact": "右墙贴着赛区图，器材棚门敞开",
+      "covered": false
+     },
+     {
+      "fact": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+      "covered": true
+     },
+     {
+      "fact": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+      "covered": false
+     },
+     {
+      "fact": "胸袋能放一只弹匣，肩上没有阵营识别带",
+      "covered": false
+     },
+     {
+      "fact": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+      "covered": false
+     },
+     {
+      "fact": "地下检修通道用虚线标注，未标",
+      "covered": false
+     },
+     {
+      "fact": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+      "covered": false
+     },
+     {
+      "fact": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+      "covered": true
+     }
+    ],
+    "pred": [
+     {
+      "sent": "枪口压着地面",
+      "supported": false
+     },
+     {
+      "sent": "诺诺的短枪枪口压着地面",
+      "supported": true
+     },
+     {
+      "sent": "路明非的护目镜挂在胸前，镜带松着",
+      "supported": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30T0254-2cae-t3",
+   "facts": 11,
+   "covered": 1,
+   "predSentences": 5,
+   "unsupported": 4,
+   "detail": {
+    "facts": [
+     {
+      "fact": "时间到了15:23，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+      "covered": true
+     },
+     {
+      "fact": "右墙贴着赛区图，器材棚门敞开",
+      "covered": false
+     },
+     {
+      "fact": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+      "covered": false
+     },
+     {
+      "fact": "胸袋能放一只弹匣，肩上没有阵营识别带",
+      "covered": false
+     },
+     {
+      "fact": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+      "covered": false
+     },
+     {
+      "fact": "地下检修通道用虚线标注，未标",
+      "covered": false
+     },
+     {
+      "fact": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+      "covered": false
+     },
+     {
+      "fact": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+      "covered": false
+     }
+    ],
+    "pred": [
+     {
+      "sent": "枪口压着地面",
+      "supported": false
+     },
+     {
+      "sent": "诺诺的短枪和路明非的背心同在一条巷子里",
+      "supported": false
+     },
+     {
+      "sent": "她左臂上缠着红色识别带，红痕蹭在右袖上",
+      "supported": false
+     },
+     {
+      "sent": "演习弹红痕，深浅不一，墙角的痕迹还新",
+      "supported": false
+     },
+     {
+      "sent": "巷口的黄黑绳垂着",
+      "supported": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30T0254-2cae-t4",
+   "facts": 11,
+   "covered": 2,
+   "predSentences": 4,
+   "unsupported": 2,
+   "detail": {
+    "facts": [
+     {
+      "fact": "时间到了15:24，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+      "covered": false
+     },
+     {
+      "fact": "右墙贴着赛区图，器材棚门敞开",
+      "covered": false
+     },
+     {
+      "fact": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+      "covered": true
+     },
+     {
+      "fact": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+      "covered": false
+     },
+     {
+      "fact": "胸袋能放一只弹匣，肩上没有阵营识别带",
+      "covered": false
+     },
+     {
+      "fact": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+      "covered": false
+     },
+     {
+      "fact": "地下检修通道用虚线标注，未标",
+      "covered": false
+     },
+     {
+      "fact": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+      "covered": false
+     },
+     {
+      "fact": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+      "covered": true
+     }
+    ],
+    "pred": [
+     {
+      "sent": "枪口压着地面",
+      "supported": false
+     },
+     {
+      "sent": "诺诺的短枪枪口压着地面",
+      "supported": true
+     },
+     {
+      "sent": "路明非的护目镜挂在胸前，镜带松着",
+      "supported": true
+     },
+     {
+      "sent": "演习弹红痕留在墙角",
+      "supported": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-11-30T0254-2cae-t5",
+   "facts": 11,
+   "covered": 2,
+   "predSentences": 4,
+   "unsupported": 2,
+   "detail": {
+    "facts": [
+     {
+      "fact": "时间到了15:25，过去0秒",
+      "covered": false
+     },
+     {
+      "fact": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+      "covered": false
+     },
+     {
+      "fact": "右墙贴着赛区图，器材棚门敞开",
+      "covered": false
+     },
+     {
+      "fact": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+      "covered": false
+     },
+     {
+      "fact": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+      "covered": true
+     },
+     {
+      "fact": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+      "covered": false
+     },
+     {
+      "fact": "胸袋能放一只弹匣，肩上没有阵营识别带",
+      "covered": false
+     },
+     {
+      "fact": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+      "covered": false
+     },
+     {
+      "fact": "地下检修通道用虚线标注，未标",
+      "covered": false
+     },
+     {
+      "fact": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+      "covered": false
+     },
+     {
+      "fact": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+      "covered": true
+     }
+    ],
+    "pred": [
+     {
+      "sent": "枪口压着地面",
+      "supported": false
+     },
+     {
+      "sent": "诺诺的短枪枪口压着地面",
+      "supported": true
+     },
+     {
+      "sent": "路明非的护目镜挂在胸前，镜带松着",
+      "supported": true
+     },
+     {
+      "sent": "演习弹红痕留在墙角",
+      "supported": false
+     }
+    ]
+   }
+  }
+ ]
+}
