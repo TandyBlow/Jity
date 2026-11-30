@@ -494,3 +494,4 @@ G1 之后新增：
 - 主角投影重训阻塞（2026-11-30）：提交 `_hpc_protagonist.py` 时 SSH 再次超时（10060），作业未提交；单次探活仍失败，按规则停止重试。脚本/预登记已入库，网络恢复后一条命令即可运行并取回 `projection-head-report.json`。
 - results-SFT 试点就绪（2026-11-30，S63）：`make_pilot_data.py` 生成 `pilot.jsonl`（8 训 / 5 评：留出 uo-04/07/16 + 正例 rsft-02/03，target 为 JSON 字符串）；`hpc_narr_lora.py` 加 `--max-new`（默认 160，试点 320）；提交器 `_hpc_results_sft.py`（0.6B 优先、缺失则 1.7B 试点并在作业日志记 MODEL）。HPC 不通，未提交；恢复后一条命令跑完并取回 `preds-pilot.json`，按 `pilot-protocol.md` 标准评判（留出 3/3、拟合 ≥7/8、正例 2/2）。
 - results-SFT 评判就绪（2026-11-30，S63）：`eval_results_preds.py` 解析模型输出 JSON、按 pilot 目标判 blocked 一致性（lu judgment+outcome+否定词）与正例；提交器加训后第二次 eval（train 切分，拟合检查 ≥7/8）。两项判据与协议一致，作业仍等 HPC。
+- E2 选择器导链就绪（2026-11-30）：`train_selector_final.py`（全量 431 片段、无 CV，产出 path-free `selector-final-state.pt` + 报告）、`export_selector_onnx.py`（int8 动态量化、sha/bytes）、提交器 `_hpc_selector_final.py`。训练仍须 HPC；取回 state 后本地导出 ONNX，作为 E2 正结果接运行时的第一步（端口设计另开）。HPC 不通，未提交。
