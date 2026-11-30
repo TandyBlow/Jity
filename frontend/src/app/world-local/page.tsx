@@ -25,7 +25,7 @@ import { createMicroTaskVerifier } from '@/lib/world-engine/local/micro/task-pro
 import { createMicroTaskProposer, type TaskLedgerSnapshot } from '@/lib/world-engine/local/micro/task-proposer';
 import { createMicroGoalTasks, type GoalTaskLedgerSnapshot } from '@/lib/world-engine/local/micro/goal-verifier';
 import { createProgramSubtasks } from '@/lib/world-engine/local/micro/subtasks';
-import { loadDecisionModel } from '@/lib/world-engine/local/micro/decision-model';
+import { loadDecisionModel, runtimeDecisionText } from '@/lib/world-engine/local/micro/decision-model';
 import { createSanityUpdate } from '@/lib/world-engine/local/micro/sanity-update';
 import { loadNpcRanker } from '@/lib/world-engine/local/micro/npc-ranker';
 import { createSubtaskJudge, createJudgedSubtasks } from '@/lib/world-engine/local/micro/subtask-judge';
@@ -690,8 +690,11 @@ export default function WorldLocalPage() {
   // Experimental protagonist autonomy: player input is an intent, not a command.
   const [protagonistAutonomy] = useState(() => typeof window !== 'undefined'
     && new URLSearchParams(window.location.search).get('protagonist') === 'autonomy');
-  const [protagonistModel] = useState(() => typeof window !== 'undefined'
-    && new URLSearchParams(window.location.search).get('protagonistModel') === 'lr');
+  const [protagonistModel] = useState<'lr' | 'runtime-lr' | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const value = new URLSearchParams(window.location.search).get('protagonistModel');
+    return value === 'lr' || value === 'runtime-lr' ? value : null;
+  });
   const [sanityUpdateModel] = useState(() => typeof window !== 'undefined'
     && new URLSearchParams(window.location.search).get('sanityUpdate') === 'minirbt');
   const [behaviorRankModel] = useState(() => typeof window !== 'undefined'
@@ -1197,7 +1200,9 @@ export default function WorldLocalPage() {
           : undefined;
         const useModelPorts = microEnabled && semanticArm !== 'rules';
         const protagonistDecisionModel = protagonistAutonomy && protagonistModel
-          ? await loadDecisionModel('/micro/decision-grid-lr.json') ?? undefined
+          ? (protagonistModel === 'runtime-lr'
+            ? await loadDecisionModel('/micro/runtime-decision-lr.json', runtimeDecisionText) ?? undefined
+            : await loadDecisionModel('/micro/decision-grid-lr.json') ?? undefined)
           : undefined;
         const sanityModel = sanityUpdateModel && useModelPorts
           ? createSanityUpdate({ onStats: (record) => recordMicro('sanity-update', record) })
@@ -1255,7 +1260,9 @@ export default function WorldLocalPage() {
             armInfo.action = actionSpace ? 'space' : (actionTemplateOnly || microOnly ? 'template' : 'llm');
             armInfo.exploreEpsilon = exploreEpsilon ?? null;
             armInfo.protagonist = protagonistAutonomy ? 'autonomy' : 'direct';
-            armInfo.protagonistModel = protagonistDecisionModel ? 'decision-grid-lr' : (protagonistModel ? 'decision-grid-lr-unavailable' : null);
+            armInfo.protagonistModel = protagonistDecisionModel
+              ? (protagonistModel === 'runtime-lr' ? 'runtime-lr' : 'decision-grid-lr')
+              : (protagonistModel ? `${protagonistModel}-unavailable` : null);
             armInfo.sanityUpdate = sanityModel ? 'minirbt-update' : (sanityUpdateModel ? 'minirbt-update-unavailable' : null);
             armInfo.behaviorRank = behaviorRanker ? 'npc-ranker-lr' : (behaviorRankModel ? 'npc-ranker-lr-unavailable' : null);
             armInfo.behaviorGen = behaviorGenRecord ? 'record' : null;

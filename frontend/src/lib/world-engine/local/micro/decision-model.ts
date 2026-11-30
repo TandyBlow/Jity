@@ -21,6 +21,10 @@ export interface DecisionWeights {
   meta?: Record<string, unknown>;
 }
 
+export function runtimeDecisionText(input: ProtagonistDecisionInput): string {
+  return `${input.text} ${(input.facts ?? input.knowledge).join(' ')}`.trim();
+}
+
 export function decisionModelText(input: ProtagonistDecisionInput): string {
   return `${input.text} personality=${input.personality.join('，') || '无'}`
     + ` sanity=理智 ${input.sanity}/100`
@@ -70,9 +74,10 @@ export function scoreDecision(weights: DecisionWeights, text: string): { decisio
   return { decision: weights.classes[best], scores };
 }
 
-export function createDecisionModel(weights: DecisionWeights): (input: ProtagonistDecisionInput) => ProtagonistVerdict {
+export function createDecisionModel(weights: DecisionWeights,
+  textOf: (input: ProtagonistDecisionInput) => string = decisionModelText): (input: ProtagonistDecisionInput) => ProtagonistVerdict {
   return (input: ProtagonistDecisionInput): ProtagonistVerdict => {
-    const { decision, scores } = scoreDecision(weights, decisionModelText(input));
+    const { decision, scores } = scoreDecision(weights, textOf(input));
     console.info(`[world-local decision-model] decision=${decision}`
       + ` scores=${scores.map((score) => score.toFixed(2)).join(',')}`);
     return { decision: decision as ProtagonistVerdict['decision'], reason: '' };
@@ -81,11 +86,12 @@ export function createDecisionModel(weights: DecisionWeights): (input: Protagoni
 
 /** Load once per page; a failed fetch or malformed payload logs and returns
  * null so the arm keeps the program control instead of breaking startup. */
-export async function loadDecisionModel(url: string): Promise<ProtagonistDecisionModel | null> {
+export async function loadDecisionModel(url: string,
+  textOf: (input: ProtagonistDecisionInput) => string = decisionModelText): Promise<ProtagonistDecisionModel | null> {
   try {
     const response = await fetch(url);
     if (!response.ok) throw new Error(`decision_model_http_${response.status}`);
-    return createDecisionModel(readWeights(await response.json()));
+    return createDecisionModel(readWeights(await response.json()), textOf);
   } catch (error) {
     console.info(`[world-local decision-model] load failed ${error instanceof Error ? error.message : String(error)}`);
     return null;

@@ -202,3 +202,12 @@ numpy 多项 LR（800 epochs、L2 1e-4）；request-40 三个运行时投影变�
   未见输入返回合法类。**未接页面臂**：接线需要与训练一致的投影（输入+可见事实，
   不是现有 `decisionModelText` 的长字段），且页面验证受内存限制；接线与页面验证
   是下一步，实验臂隔离，不动默认。
+
+## 页面实验臂接线（2026-11-30）
+
+- `?protagonist=autonomy&protagonistModel=runtime-lr`：加载 `runtime-decision-lr.json`，
+  序列化器 = `runtimeDecisionText`（输入 + facts 短语，不含长人格/任务）；
+  `?protagonistModel=lr` 仍指 decision-grid 模型（默认实验配置不变）。
+- 代码级验证：tsc 干净、全量 vitest 135 文件 1660 passed / 17 skipped（含 4 条新测试）。
+- **未跑页面**（内存限制）：armInfo 会记 `runtime-lr`，但该臂的真实回合表现未验证；
+  adjust 输出无动作文本，仍按现有读取器回退程序臂。

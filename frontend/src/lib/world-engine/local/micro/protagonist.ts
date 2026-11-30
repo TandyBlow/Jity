@@ -28,6 +28,9 @@ export interface ProtagonistDecisionInput {
   tasks: string[];
   knowledge: string[];
   experience: string[];
+  /** Condition facts as phrases (visibleFacts); the runtime-format model uses
+   * exactly these, not the long personality/task fields. */
+  facts?: string[];
 }
 
 /** A model may answer, or return null to abstain; invalid answers fall back to
@@ -93,6 +96,7 @@ export function buildProtagonistDecisionInput(input: {
     tasks: scene.actor.tasks.filter((task) => task.status === 'pending').map((task) => task.goal),
     knowledge: [...scene.recentEvents.slice(-3), ...facts],
     experience: [],
+    facts,
   };
 }
 
