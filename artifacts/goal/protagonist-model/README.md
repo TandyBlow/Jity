@@ -192,3 +192,13 @@ numpy 多项 LR（800 epochs、L2 1e-4）；request-40 三个运行时投影变�
   train acc 只作拟合检查。
 - 端口注意：分类器不产生 `adjustedAction`；predict=adjust 时现有读取器会拒绝并回退
   程序臂。直接可用的是 accept/refuse/hesitate/delay；adjust 需要行为生成器配合。
+
+## 运行时 LR 工件（2026-11-30）
+
+- `runtime-decision-lr.json`：818 词、55.9 KB、sha `49fd21b6…`，train acc 0.863；
+  已复制到 `frontend/public/micro/`，与 `decision-grid-lr-v1` 同 schema。
+- 代码级验证：`runtime-decision-model.test.ts`（3 项）用真实 `scoreDecision` 断言
+  schema、同一输入五条件反应（no_gear/injured/danger=adjust、prove/ready=accept）、
+  未见输入返回合法类。**未接页面臂**：接线需要与训练一致的投影（输入+可见事实，
+  不是现有 `decisionModelText` 的长字段），且页面验证受内存限制；接线与页面验证
+  是下一步，实验臂隔离，不动默认。

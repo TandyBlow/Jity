@@ -506,3 +506,4 @@ G1 之后新增：
 - 主角 40 行 CV 预登记（2026-11-30，S48）：留一输入 CV（8 折 × 5 条件），三投影变体；判据任一 > 多数类 0.625 才扩标注，否则先改表示（T69 标签）。脚本 `train_request40_cv.py`。
 - 主角 80 行扩标（2026-11-30，S48）：40 行 CV input+facts 0.775 > 0.625 基线（预登记通过），新增 8 个真实输入 × 5 条件 → `request-80.jsonl`（accept 52 / adjust 28，多数类 0.65）。预登记：CV > 0.70 且 held-out adjust 召回 > 0.25 才继续训练/端口。
 - 主角 80 行 CV 通过（2026-11-30，S48）：input+facts 0.787（>0.70）、held-out adjust 召回 0.5（>0.25）；+理智 0.775/0.5。按预登记进入训练/导出：`train_runtime_lr.py` 全量 80 行，导出 `runtime-decision-lr.json`（schema 同 decision-grid-lr-v1，文本=输入+事实短语）；分类器不产 adjustedAction，adjust 仍会回退程序臂，直接可用 accept/refuse/hesitate/delay。
+- 运行时 LR 工件（2026-11-30，S48）：HPC 训练 80 行导出 `runtime-decision-lr.json`（818 词、55.9 KB、sha `49fd21b6…`、train acc 0.863），已入 `frontend/public/micro/`；`runtime-decision-model.test.ts` 3 项通过（真实 scoreDecision：schema、五条件反应、未见输入合法类）。未接页面臂（需与训练一致的投影，页面验证待内存）。
