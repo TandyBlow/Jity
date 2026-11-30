@@ -557,3 +557,4 @@ G1 之后新增：
 - brief 最小化实验（2026-12-01，预登记 `artifacts/goal/narration-brief-minimal/protocol.md`）：A=录制 brief vs G=去掉物品/旁人/地点外貌清单（保留行动/结果/时间/地点名/环境标记），8 回合 × 2 臂 × 4 种子、温度 0.45；判据 G 复述率 ≤ A 的 0.6 倍、行动出现率 ≥0.8、空率不高于 A+0.1。样本生成与本地 llama-server 在运行中被内存压力 reap（空闲内存 ~4.7 GB），**实验中止、未出结果**；不自行重启（reaper 指令），等内存窗口或用户允许后再跑。度量脚本 `score.py` 已就绪。
 - brief 输入卫生（2026-12-01）：`环境=<id>:<文本>` 与 `涉及=<ids>` 标记映射为显示名（此前原样把 item/character id 喂给模型，与 `去向=` 同类）；单测覆盖；全量 vitest 1665 通过。仍存在“初始外观与变化并存”的语义问题（见 narration-appearance 预登记）。
 - id 泄漏面复核（2026-12-01）：扫描 7 个会话全部录制 prompt 的 facts 段，snake_case id 只出现在 `去向=`/`环境=` 两类标记中（slot_* 为去向值内部片段）；两类现均已处理，观测数据中无其它 id 泄漏点。
+- 投影修复锁定（2026-12-01）：新增 `projection.test.ts`，断言“视角持有物解析到所在房间并进入 scene.objects”，旧实现（containerId===room）必失败；全量 vitest 1666 通过。
