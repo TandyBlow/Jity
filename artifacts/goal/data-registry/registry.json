@@ -1211,6 +1211,17 @@
    "note": "batch5 verbatim 20-turn acceptance/item inputs; T81 conditional-merge convention"
   },
   {
+   "name": "action-parse-adjacency",
+   "path": "artifacts/goal/action-parse-structure/t111-train6.jsonl",
+   "task": "semantic",
+   "world": "authored",
+   "split": "train 20",
+   "rows": 20,
+   "bytes": 7021,
+   "sha256": "cf40e79028b28bac02b91fca4e0374a030b84445ed165b5e797fcbb7758501f1",
+   "note": "authored adjacency split/single-verb batch; zero-gap boundary deficit 6 vs 122"
+  },
+  {
    "name": "action-parse-unseen",
    "path": "artifacts/goal/action-parse-structure/unseen-test.jsonl",
    "task": "semantic",
@@ -1250,8 +1261,8 @@
    "world": "dragon",
    "split": "seed (task definition)",
    "rows": 15,
-   "bytes": 34088,
-   "sha256": "8e1b0535702d3b8d8b5dba8422c75fc65be6aef63f23f0e8401f64d87ba7f6cd",
+   "bytes": 35079,
+   "sha256": "ae456204a795fd44b07928bde419bb4d495dd94c9cf598c308eec4b805bd4334",
    "note": "15 rows / 40 ordered proposals; S47 input shape; authored labels"
   },
   {

@@ -233,6 +233,8 @@ ENTRIES = [
      'train 27', 'batch4 verbatim acceptance-turn inputs; t111 span convention'),
     ('action-parse-t111e', 'artifacts/goal/action-parse-structure/t111-train5.jsonl', 'semantic', 'dragon',
      'train 34', 'batch5 verbatim 20-turn acceptance/item inputs; T81 conditional-merge convention'),
+    ('action-parse-adjacency', 'artifacts/goal/action-parse-structure/t111-train6.jsonl', 'semantic', 'authored',
+     'train 20', 'authored adjacency split/single-verb batch; zero-gap boundary deficit 6 vs 122'),
     ('action-parse-unseen', 'artifacts/goal/action-parse-structure/unseen-test.jsonl', 'semantic', 'dragon',
      'test-only', '10 T111 inputs hand-annotated; never train'),
     ('results-sft-seed', 'artifacts/goal/results-sft/records.jsonl', 'semantic', 'dragon',

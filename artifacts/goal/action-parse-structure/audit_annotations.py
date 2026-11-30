@@ -12,7 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FILES = ('rows.jsonl', 't111-train.jsonl', 't111-train2.jsonl', 't111-train3.jsonl',
-         't111-train4.jsonl', 't111-train5.jsonl', 'unseen-test.jsonl')
+         't111-train4.jsonl', 't111-train5.jsonl', 't111-train6.jsonl', 'unseen-test.jsonl')
 NEG = ('不', '没', '未', '别')
 INTENT = ('想', '打算', '准备', '要', '如果', '万一', '要是', '除非', '让', '请', '叫')
 

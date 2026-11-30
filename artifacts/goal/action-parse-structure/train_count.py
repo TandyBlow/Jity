@@ -37,7 +37,7 @@ class CountModel(nn.Module):
 
 def load_rows():
     rows = [json.loads(line) for line in (HERE / 'rows.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
-    for name in ('t111-train.jsonl', 't111-train2.jsonl', 't111-train3.jsonl', 't111-train4.jsonl', 't111-train5.jsonl'):
+    for name in ('t111-train.jsonl', 't111-train2.jsonl', 't111-train3.jsonl', 't111-train4.jsonl', 't111-train5.jsonl', 't111-train6.jsonl'):
         rows += [json.loads(line) for line in (HERE / name).read_text(encoding='utf-8').splitlines() if line.strip()]
     unseen = []
     for line in (HERE / 'unseen-test.jsonl').read_text(encoding='utf-8').splitlines():
