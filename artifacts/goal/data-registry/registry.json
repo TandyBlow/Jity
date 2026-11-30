@@ -1116,7 +1116,7 @@
    "path": "artifacts/goal/item-positions/rows.jsonl",
    "task": "semantic",
    "world": "authored+dragon",
-   "split": "train 12 / dev 10 / test-only 3",
+   "split": "train 24 / dev 24 / test-only 3",
    "rows": 51,
    "bytes": 97102,
    "sha256": "def3284d88514603cda34bf1346ff6af8b8d5b90a21a1385d35bf489a3578cd3",
@@ -1131,7 +1131,7 @@
    "rows": 738,
    "bytes": 234090,
    "sha256": "2f7e09400080c671d0813e78349059592750b4df6f2f0b6eefca0d9380676dfa",
-   "note": "349 (item, container) pairs / 21 positive; char-probe floor only"
+   "note": "738 (item, container) pairs / 38 positive; char-probe floor only"
   },
   {
    "name": "semantic-micro-bench",
