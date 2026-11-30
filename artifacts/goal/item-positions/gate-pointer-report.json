@@ -1,0 +1,34 @@
+{
+ "splits": {
+  "train": {
+   "gateRows": 39,
+   "moveItems": 21,
+   "negativeItems": 18,
+   "gateAccuracy": 1.0,
+   "gateRecall": 1.0,
+   "abstainedNegatives": "18/18",
+   "pointerRowTop1": 1.0,
+   "pointerEvaluated": 21
+  },
+  "dev": {
+   "gateRows": 33,
+   "moveItems": 20,
+   "negativeItems": 13,
+   "gateAccuracy": 0.667,
+   "gateRecall": 0.7,
+   "abstainedNegatives": "8/13",
+   "pointerRowTop1": 0.857,
+   "pointerEvaluated": 14
+  },
+  "test-only": {
+   "gateRows": 3,
+   "moveItems": 3,
+   "negativeItems": 0,
+   "gateAccuracy": 0.667,
+   "gateRecall": 0.667,
+   "abstainedNegatives": "0/0",
+   "pointerRowTop1": 0.0,
+   "pointerEvaluated": 2
+  }
+ }
+}
