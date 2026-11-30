@@ -515,3 +515,4 @@ G1 之后新增：
 - SFT adapter 调试（2026-11-30，S63，HPC 285041）：adapter 文件与加载正常；二次加载 + 普通 chat template 会进入 Qwen3 thinking 模式，320 token 被分析耗尽——此前 train 切分"复读"是模板/预算问题而非 adapter 故障。主判负不变，拟合检查不作能力信号；未来 Qwen3-0.6B SFT 需显式关 thinking 并提高 max-new。
 - 构建状态（2026-11-30 深夜）：`.next/BUILD_ID` 停在 15:17，晚于它的改动包括 `page.tsx`（behaviorGen 臂）、`decision-model.ts`/`protagonist.ts`（facts 投影与 runtime-lr 臂）、`public/micro/runtime-decision-lr.json`。**下次页面验证前必须先 `npm run build` 再启动**；低内存下构建本身可能失败，需内存窗口。
 - 主角标签审计（2026-11-30，S48）：35 条 adjust 中 8 条丢失原动作（应 refuse），已修正为 accept 65 / adjust 27 / refuse 8，adjust 种子 27 条。重跑 100 行 CV 复验（判据 ≥0.787 且 adjust 召回 ≥0.5）；未过则回退旧标签并记录口径缺陷。
+- 主角口径修正（2026-11-30，S48）：8 条丢意图 adjust 改 refuse 后，真实 CV = 80 行 0.75/0.458、100 行 0.75/0.481（此前 0.787/0.81 是标签噪声上的虚高）。纠正保留、100 行扩容不采纳；公开模型按修正 80 行重训（HPC 重提交）。主角线仍为弱正结果（0.75 vs 多数类 0.65）。
