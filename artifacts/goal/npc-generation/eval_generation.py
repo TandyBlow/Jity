@@ -15,6 +15,9 @@ from eval_proposals import repeated  # noqa: E402
 
 FOLDS = ('nb2', 'nb3', 'uk')
 LOCAL = HERE.parents[2] / '.local' / 'npc-gen'
+if '--dir' in sys.argv:
+    LOCAL = Path(sys.argv[sys.argv.index('--dir') + 1])
+OUT_DIR = HERE if '--out-dir' not in sys.argv else Path(sys.argv[sys.argv.index('--out-dir') + 1])
 
 
 def parse_proposals(text):
@@ -96,8 +99,8 @@ def main():
         evals = report['folds']['eval']
         report['means'] = {key: round(sum(s[key] for s in evals if s[key] is not None) / len(evals), 3)
                            for key in ('parseRate', 'legalityRate', 'firstProposalLegalRate', 'repetitionRate')}
-    (HERE / 'generation-report.json').write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
-    print('WROTE', HERE / 'generation-report.json')
+    (OUT_DIR / 'generation-report.json').write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
+    print('WROTE', OUT_DIR / 'generation-report.json')
 
 
 if __name__ == '__main__':
