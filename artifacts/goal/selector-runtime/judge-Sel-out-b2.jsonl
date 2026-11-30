@@ -1,0 +1,17 @@
+{"id": "jSel-019", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jSel-020", "verdict": "reject", "types": ["fact"], "reasons": ["人名错"]}
+{"id": "jSel-021", "verdict": "reject", "types": ["fact", "result"], "reasons": ["否认事实", "缺没有成功"]}
+{"id": "jSel-022", "verdict": "reject", "types": ["result"], "reasons": ["缺部分完成"]}
+{"id": "jSel-023", "verdict": "reject", "types": ["result"], "reasons": ["缺部分完成"]}
+{"id": "jSel-024", "verdict": "reject", "types": ["result"], "reasons": ["缺没有成功", "缺部分完成"]}
+{"id": "jSel-025", "verdict": "reject", "types": ["result"], "reasons": ["缺达到目的"]}
+{"id": "jSel-026", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jSel-027", "verdict": "reject", "types": ["result"], "reasons": ["缺部分完成"]}
+{"id": "jSel-028", "verdict": "reject", "types": ["fact", "result"], "reasons": ["动作错", "缺达到目的"]}
+{"id": "jSel-029", "verdict": "reject", "types": ["result"], "reasons": ["缺部分完成"]}
+{"id": "jSel-030", "verdict": "reject", "types": ["result"], "reasons": ["缺达到目的", "缺环境变化"]}
+{"id": "jSel-031", "verdict": "reject", "types": ["fact", "result"], "reasons": ["人物错", "缺没有成功"]}
+{"id": "jSel-032", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jSel-033", "verdict": "reject", "types": ["fact", "result"], "reasons": ["地点错", "缺部分完成"]}
+{"id": "jSel-034", "verdict": "reject", "types": ["fact", "result"], "reasons": ["主语错", "缺达到目的", "缺部分完成"]}
+{"id": "jSel-035", "verdict": "reject", "types": ["result"], "reasons": ["缺没有成功"]}

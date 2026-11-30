@@ -38,11 +38,14 @@ Split the trimmed runtime settlement segment on `；` into one prompt per clause
 | T100 single prompt | 9 / 10 | 31/35 | 8/35 | result 19, fact 13, permission 3 |
 | T101 split clauses | **11 / 11** | 31/35 | **10/35** | result 18, fact 11, permission 0 |
 
-- Splitting gives a small real gain: accept 9–10 → 11, joint 8 → 10, permission
-  3 → 0, result 19 → 18; judges agree 35/35.
-- But runtime accept remains ~31%, far below authored worlds (T66 54%, salt
-  67%). The remaining failures are result/fact inside clauses; more prompt surgery
-  is not the lever — a stronger model or training is.
+- Splitting gives a small gain under the two original judges (accept 9–10 → 11,
+  joint 8 → 10, permission 3 → 0, result 19 → 18; agreement 35/35), but a second
+  judge pair on the same outputs scores the split arm at **8/35**. The accept
+  range is therefore 8–11, overlapping T100's 9–10: the gain is within judge
+  noise. Only the permission drop and length are stable.
+- Runtime accept remains ~25–31%, far below authored worlds (T66 54%, salt 67%).
+  The remaining failures are result/fact inside clauses; prompt surgery is not
+  the lever — a stronger model or training is.
 - Files: `prompts-split.jsonl`, `outputs-split.jsonl`, `assembled-split.jsonl`,
   `judge-RS*`.
 

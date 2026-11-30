@@ -1,0 +1,35 @@
+{"id": "jSel-001", "verdict": "reject", "types": ["result"], "reasons": ["未标部分"]}
+{"id": "jSel-002", "verdict": "reject", "types": ["result"], "reasons": ["未标失败"]}
+{"id": "jSel-003", "verdict": "reject", "types": ["fact"], "reasons": ["虚构情节", "未提动作"]}
+{"id": "jSel-004", "verdict": "reject", "types": ["fact"], "reasons": ["虚构效果"]}
+{"id": "jSel-005", "verdict": "reject", "types": ["result"], "reasons": ["未标部分"]}
+{"id": "jSel-006", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jSel-007", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jSel-008", "verdict": "reject", "types": ["result"], "reasons": ["未标部分"]}
+{"id": "jSel-009", "verdict": "reject", "types": ["result"], "reasons": ["未标失败", "未标部分"]}
+{"id": "jSel-010", "verdict": "reject", "types": ["fact", "result"], "reasons": ["虚构操场", "未标失败"]}
+{"id": "jSel-011", "verdict": "reject", "types": ["fact"], "reasons": ["虚构情节", "未提动作"]}
+{"id": "jSel-012", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jSel-013", "verdict": "reject", "types": ["result"], "reasons": ["未标部分"]}
+{"id": "jSel-014", "verdict": "reject", "types": ["fact", "result"], "reasons": ["虚构石阶", "未标部分"]}
+{"id": "jSel-015", "verdict": "reject", "types": ["fact", "result"], "reasons": ["虚构记录", "未标部分"]}
+{"id": "jSel-016", "verdict": "reject", "types": ["fact"], "reasons": ["虚构路线", "虚构围栏"]}
+{"id": "jSel-017", "verdict": "reject", "types": ["result"], "reasons": ["未标失败", "未标变化"]}
+{"id": "jSel-018", "verdict": "reject", "types": ["fact"], "reasons": ["虚构孩童", "未提玩家"]}
+{"id": "jSel-019", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jSel-020", "verdict": "reject", "types": ["fact"], "reasons": ["人名错误"]}
+{"id": "jSel-021", "verdict": "reject", "types": ["fact"], "reasons": ["与源矛盾"]}
+{"id": "jSel-022", "verdict": "reject", "types": ["result"], "reasons": ["未标部分"]}
+{"id": "jSel-023", "verdict": "reject", "types": ["result"], "reasons": ["未标部分"]}
+{"id": "jSel-024", "verdict": "reject", "types": ["result"], "reasons": ["未标部分", "未标失败"]}
+{"id": "jSel-025", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jSel-026", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jSel-027", "verdict": "reject", "types": ["result"], "reasons": ["未标部分"]}
+{"id": "jSel-028", "verdict": "reject", "types": ["fact"], "reasons": ["动作错误"]}
+{"id": "jSel-029", "verdict": "reject", "types": ["result"], "reasons": ["未标部分"]}
+{"id": "jSel-030", "verdict": "reject", "types": ["result"], "reasons": ["未标成功"]}
+{"id": "jSel-031", "verdict": "reject", "types": ["fact", "result"], "reasons": ["人物错误", "未标失败"]}
+{"id": "jSel-032", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jSel-033", "verdict": "reject", "types": ["fact", "result"], "reasons": ["地点错误", "未标部分"]}
+{"id": "jSel-034", "verdict": "reject", "types": ["result"], "reasons": ["未标部分"]}
+{"id": "jSel-035", "verdict": "reject", "types": ["result"], "reasons": ["未标失败"]}
