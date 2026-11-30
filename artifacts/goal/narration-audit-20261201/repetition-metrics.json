@@ -1,0 +1,66 @@
+[
+ {
+  "turn": "sc01-dialogue-nono-neutrality",
+  "chars": 106,
+  "sentences": 5,
+  "repeat8Rate": 0.0,
+  "briefSentenceOverlap": 0.0,
+  "nearDuplicateSentenceRate": 0.0
+ },
+ {
+  "turn": "sc02-conflict-yard-cover",
+  "chars": 139,
+  "sentences": 6,
+  "repeat8Rate": 0.0,
+  "briefSentenceOverlap": 0.5,
+  "nearDuplicateSentenceRate": 0.0
+ },
+ {
+  "turn": "sc03-move-shed",
+  "chars": 197,
+  "sentences": 10,
+  "repeat8Rate": 0.011,
+  "briefSentenceOverlap": 0.3,
+  "nearDuplicateSentenceRate": 0.0
+ },
+ {
+  "turn": "sc04-item-magazine",
+  "chars": 226,
+  "sentences": 9,
+  "repeat8Rate": 0.0,
+  "briefSentenceOverlap": 0.444,
+  "nearDuplicateSentenceRate": 0.0
+ },
+ {
+  "turn": "sc05-move-hatch",
+  "chars": 157,
+  "sentences": 9,
+  "repeat8Rate": 0.0,
+  "briefSentenceOverlap": 0.1,
+  "nearDuplicateSentenceRate": 0.0
+ },
+ {
+  "turn": "sc06-env-hatch-route",
+  "chars": 159,
+  "sentences": 8,
+  "repeat8Rate": 0.0,
+  "briefSentenceOverlap": 0.25,
+  "nearDuplicateSentenceRate": 0.0
+ },
+ {
+  "turn": "sc07-move-foyer",
+  "chars": 198,
+  "sentences": 8,
+  "repeat8Rate": 0.163,
+  "briefSentenceOverlap": 0.333,
+  "nearDuplicateSentenceRate": 0.222
+ },
+ {
+  "turn": "sc08-env-foyer-table",
+  "chars": 196,
+  "sentences": 6,
+  "repeat8Rate": 0.0,
+  "briefSentenceOverlap": 0.286,
+  "nearDuplicateSentenceRate": 0.0
+ }
+]
