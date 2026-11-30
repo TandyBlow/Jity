@@ -33,5 +33,75 @@
   "jaccard50Rate": 0.568,
   "unmatched": 6
  },
- "gateVerdict": "pass on representation overlap: must 0.927 (80/80 must when rendered in brief style), optional 0.981 after the projection fix (was 0.753), forbidden material absent from runtime facts. Port still requires the fact renderer (brief-style prefixes, marker split) which is part of the port itself."
+ "gateVerdict": "pass on representation overlap: must 0.927 (80/80 must when rendered in brief style), optional 0.981 after the projection fix (was 0.753), forbidden material absent from runtime facts. Port still requires the fact renderer (brief-style prefixes, marker split) which is part of the port itself.",
+ "inputs": {
+  "turns": "28 labeled T111 turns, all matched to evidence transports; 62 points replayed with stateDigest verification (0 mismatches)",
+  "settledText": "parsed per turn from recorded narration prompts (prepare_gap_inputs.py)",
+  "runtimeTexts": "facts + place/present/objects notes + licensed details/quotes, rendered canonically (gap-probe.test.ts)"
+ },
+ "selectorTransfer": {
+  "sanityAgreementOnLabeledFragments": 0.998,
+  "labeledFragments": 431,
+  "runtimeFacts": 231,
+  "byKind": {
+   "time": {
+    "optional": 30,
+    "forbidden": 1
+   },
+   "at": {
+    "optional": 133
+   },
+   "result": {
+    "forbidden": 20,
+    "optional": 4,
+    "must": 32
+   },
+   "task_achieved": {
+    "optional": 5
+   },
+   "move": {
+    "optional": 1
+   },
+   "item_discovered": {
+    "optional": 3
+   },
+   "personality_changed": {
+    "forbidden": 2
+   }
+  }
+ },
+ "unmatchedOptionalBeforeFix": {
+  "count": 80,
+  "of": 324,
+  "categories": {
+   "item room lines (屋里有...)": 51,
+   "pocket lines (胸袋...)": 23,
+   "other (conditional/branch lines)": 6
+  }
+ },
+ "resultFactRendering": {
+  "rawJoinedText": {
+   "must": 32,
+   "optional": 4,
+   "forbidden": 20,
+   "n": 56
+  },
+  "markersStripped": {
+   "must": 42,
+   "optional": 6,
+   "forbidden": 8,
+   "n": 56
+  },
+  "perClauseNoPrefix": {
+   "must": 60,
+   "optional": 10,
+   "forbidden": 10,
+   "n": 80
+  },
+  "perClauseWithBriefPrefix": {
+   "must": 80,
+   "n": 80
+  },
+  "reading": "result facts must be rendered per actor as “这一回合的结算结果：<clause>。” and outcome/涉及 markers split out as separate fragments; then the selector labels them must as trained"
+ }
 }
