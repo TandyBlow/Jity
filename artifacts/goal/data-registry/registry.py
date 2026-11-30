@@ -243,6 +243,8 @@ ENTRIES = [
      'train (derived from one real prompt)', '11 blocked records: lu action line substituted; target authored'),
     ('npc-generation-seed', 'artifacts/goal/npc-generation/rows.jsonl', 'semantic', 'dragon',
      'seed (task definition)', '15 rows / 40 ordered proposals; S47 input shape; authored labels'),
+    ('narration-e3-prompts', 'artifacts/goal/narration-e3/prompts.jsonl', 'narration', 'dragon',
+     'eval-only (28 turns x A0/A1)', 'explicit-selection prompts: forbidden segments removed; derived from E2 labels'),
     ('prose-review-bench', 'artifacts/goal/prose-review-bench/rows.jsonl', 'narration', 'dragon',
      'T62 split + E1v3 test-only', '135 sentence rows; supported/defect review benchmark'),
     ('semantic-micro-bench', 'artifacts/goal/semantic-micro/bench-v1.jsonl', 'semantic', 'dragon',

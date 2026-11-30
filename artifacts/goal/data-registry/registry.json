@@ -1266,6 +1266,17 @@
    "note": "15 rows / 40 ordered proposals; S47 input shape; authored labels"
   },
   {
+   "name": "narration-e3-prompts",
+   "path": "artifacts/goal/narration-e3/prompts.jsonl",
+   "task": "narration",
+   "world": "dragon",
+   "split": "eval-only (28 turns x A0/A1)",
+   "rows": 56,
+   "bytes": 109013,
+   "sha256": "a4d25abf263ead45c35d0097c3e12d19fd11254c93f6b7d2466fcbc8fb048a01",
+   "note": "explicit-selection prompts: forbidden segments removed; derived from E2 labels"
+  },
+  {
    "name": "prose-review-bench",
    "path": "artifacts/goal/prose-review-bench/rows.jsonl",
    "task": "narration",
