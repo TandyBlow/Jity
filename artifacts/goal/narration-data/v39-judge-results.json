@@ -1,0 +1,25 @@
+{
+ "summary": {
+  "v3": {
+   "fact": 3.22,
+   "info": 3.0,
+   "permission": 3.98,
+   "natural": 3.02,
+   "literary": 2.65,
+   "coherence": 3.09
+  },
+  "v9": {
+   "fact": 2.96,
+   "info": 3.07,
+   "permission": 3.72,
+   "natural": 3.17,
+   "literary": 2.63,
+   "coherence": 3.17
+  }
+ },
+ "wins": {
+  "v3": 18,
+  "v9": 24,
+  "tie": 4
+ }
+}
