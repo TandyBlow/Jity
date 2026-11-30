@@ -187,7 +187,7 @@ def main():
         'history': history,
         'testReal': evaluate(decoder, encoder, test_real, vocab, inverse, program),
         'testAuthored': evaluate(decoder, encoder, test_authored, vocab, inverse),
-        'model': str(model_path),
+        'model': '.local/action-gen/seq2seq.pt',
     }
     (HERE / 'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
     print(json.dumps(report, ensure_ascii=False, indent=1))

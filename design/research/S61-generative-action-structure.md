@@ -28,4 +28,5 @@
 
 - 训练到 epoch 17/40，loss 44.28→4.12，被系统低内存保护终止；**没有保存 checkpoint、没有 report.json**，不得引用任何指标。
 - 按内存 guard 要求未自行重启；数据/脚本已提交（`badf488b`）。内存当前约 5.9 GB，用户明确要求时可重跑（可缩短输出上限或分批）。
+- 2026-11-30：按用户要求训练移交 HPC（作业 `284540`，CPU 分区，2h 上限）；提交/轮询/取回为主工作树本地忽略脚本 `frontend/scripts/_hpc_actiongen_submit.py`、`_hpc_actiongen_fetch.py`；结果尚未取回。report 的 `model` 字段改为相对路径，避免远端 home 路径进入脱敏检查。
 - 首个可引用的评价应在 real test 12 上给出 valid JSON、compound、字段 exact 与 charF1，并与程序基线并列。
