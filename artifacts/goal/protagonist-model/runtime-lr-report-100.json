@@ -1,0 +1,10 @@
+{
+ "trainAccuracy": 0.88,
+ "terms": 902,
+ "labels": {
+  "adjust": 35,
+  "accept": 65
+ },
+ "bytes": 61667,
+ "sha256": "3a021732e08b107e547727a85c4d954605067759fcb8d13c5adca047fd948dd8"
+}

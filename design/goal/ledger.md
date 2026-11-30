@@ -510,3 +510,4 @@ G1 之后新增：
 - 主角运行时实验臂（2026-11-30，S48）：页面 `?protagonistModel=runtime-lr` 接 80 行模型，`runtimeDecisionText` 只序列化输入+facts；`ProtagonistDecisionInput` 增加 facts 字段；tsc 干净、vitest 135 文件 1660 passed / 17 skipped（4 条新测试）。未跑页面（内存），arm 未验证；adjust 无动作文本仍回退程序臂。默认实验臂（decision-grid）不变。
 - 主角运行时臂端到端测试（2026-11-30，S48）：`protagonist.test.ts` 新增真实链路测试——committed scene → `buildProtagonistDecisionInput` → `runtimeDecisionText` → 真实权重 → verdict：prove=accept、injured=adjust。全量 135 文件 1661 passed / 17 skipped。页面（fetch+控制器）仍未验证。
 - 主角 100 行扩容预登记（2026-11-30，S48）：80 行 CV 0.787/0.5 与单元级端到端链路（prove=accept、injured=adjust）成立后扩 4 输入 → `request-100.jsonl`（accept 65/adjust 35）。判据：CV ≥0.787 且 adjust 召回 ≥0.5 才保留；否则回退 80 行。页面验证仍是产品级前提。
+- 主角 100 行模型上线实验臂（2026-11-30，S48）：CV 0.81/adjust 0.543 达标，导出 902 词/61.7KB（sha `3a021732…`、train 0.88），替换 `public/micro/runtime-decision-lr.json`；五条件预测与 80 行一致；vitest 全量通过。页面未跑。

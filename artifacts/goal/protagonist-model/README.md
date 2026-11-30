@@ -218,3 +218,11 @@ numpy 多项 LR（800 epochs、L2 1e-4）；request-40 三个运行时投影变�
 前提；据此允许先扩数据：新增 4 个真实输入 × 5 条件 → `request-100.jsonl`
 （accept 65 / adjust 35，多数类 0.65）。**判据**：留一输入 CV input+facts ≥ 0.787
 且 adjust 召回 ≥ 0.5 才保留扩容；否则回退 80 行。
+
+## 100 行模型替换（2026-11-30）
+
+- CV 达标（input+facts 0.81、adjust 召回 0.543）后全量训练导出：
+  902 词、61.7 KB、sha `3a021732…`、train acc 0.88；五条件预测与 80 行模型一致
+  （no_gear/injured/danger=adjust、prove/ready=accept）。
+- 已替换 `frontend/public/micro/runtime-decision-lr.json`；受影响测试 17 项与全量
+  vitest 全部通过。页面验证仍待内存。

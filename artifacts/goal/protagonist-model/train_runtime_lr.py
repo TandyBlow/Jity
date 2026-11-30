@@ -33,7 +33,10 @@ def model_text(row):
 
 
 def main():
-    rows = [json.loads(l) for l in (HERE / 'request-80.jsonl').read_text(encoding='utf-8').splitlines() if l.strip()]
+    import sys
+    rows_path = Path(sys.argv[sys.argv.index('--rows') + 1]) if '--rows' in sys.argv else HERE / 'request-80.jsonl'
+    out_path = Path(sys.argv[sys.argv.index('--out') + 1]) if '--out' in sys.argv else HERE / 'runtime-decision-lr.json'
+    rows = [json.loads(l) for l in rows_path.read_text(encoding='utf-8').splitlines() if l.strip()]
     texts = [model_text(row) for row in rows]
     df = Counter()
     for text in texts:
@@ -73,13 +76,13 @@ def main():
         'idf': [round(float(value), 5) for value in idf],
         'coef': [[round(float(value), 5) for value in row] for row in w],
         'intercept': [round(float(value), 5) for value in b],
-        'meta': {'source': 'protagonist-model/request-80.jsonl', 'text': 'input + visibleFacts',
+        'meta': {'source': str(rows_path.relative_to(ROOT) if rows_path.is_absolute() else rows_path), 'text': 'input + visibleFacts',
                  'rows': len(rows), 'labels': dict(Counter(row['label'] for row in rows)),
                  'trainAccuracy': round(train_acc, 3),
                  'generalization': 'leave-one-input-out CV: input_facts 0.787, adjust recall 0.5',
                  'note': 'adjust predictions have no action text; caller falls back unless a generator provides one'},
     }
-    out = HERE / 'runtime-decision-lr.json'
+    out = out_path
     out.write_text(json.dumps(payload, ensure_ascii=False), encoding='utf-8')
     report = {'trainAccuracy': round(train_acc, 3), 'terms': len(terms), 'labels': payload['meta']['labels'],
               'bytes': out.stat().st_size, 'sha256': hashlib.sha256(out.read_bytes()).hexdigest()}
