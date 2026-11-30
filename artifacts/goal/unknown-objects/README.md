@@ -35,7 +35,7 @@
    fact.outcome 与 fact.text。
 2. 正确 = label/outcome 与 `expected` 一致，且 blocked 行的 fact 含否定词、
    **不**把 `unknown` 写成已存在/已拿到；反例行必须 `completed`。
-3. 按世界分组报告：dragon（13 行）、tower（3 行）；另报“子串陷阱”子集
+3. 按世界分组报告：dragon（12 行）、tower（4 行）；另报“子串陷阱”子集
    （uo-01/04/07/10/16）与“未登记人物”子集（uo-06/12）。
 4. 标签是助手独立标注，不是程序规则输出；评价不参与调参的行单独冻结。
 

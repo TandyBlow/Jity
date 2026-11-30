@@ -25,10 +25,21 @@
 - 未登记物体一律 blocked；已登记且在场的动作不误拦。
 - 修正由本 Agent 完成，源 raw 同时保留，便于复核。
 
+## 派生训练对（`records-dragon.jsonl`，11 条，`build_records.py`）
+
+- 从 rsft-01 的真实 prompt 派生：只替换 `路明非（id=lu）行动：` 一行，
+  target 换成该行对应的 blocked 判定与具体否定事实（如"路明非手里没有短枪"）；
+  诺诺的判定/事实保持原样。
+- 覆盖 unknown-objects 的 11 个 dragon blocked 行（uo-01/02/03/04/05/06/07/08/10/15/16）。
+  uo-09（医疗箱 partial）排除：该期望需要医疗箱在场的场景，本捕获（服务巷）没有它，
+  等医护场景的真实 prompt 再补。tower 4 行（uo-11–14）等塔楼/灯塔世界的捕获。
+- 限制：同一条 group/场景（诺诺+路明非、服务巷），换的只有玩家行动；
+  这 11 条不是独立评价集，评价仍用 unknown-objects 全 16 行。
+
 ## 下一步
 
-1. 用 `artifacts/goal/unknown-objects/rows.jsonl` 的 16 行扩成同格式
-   prompt/target（需要各自的场景上下文；可从本次 3 条 prompt 派生同世界的成员/场景块）。
+1. ~~用 unknown-objects 16 行扩 prompt/target~~：dragon 11 行已完成；
+   剩余 uo-09 与 tower 4 行需要各自场景的真实捕获，不合成。
 2. 先在 LLM 臂上做小学习率适配（HPC，LoRA 或全参小模型），留出世界/场景评价；
    成功标准：unknown-objects 集 blocked 判定与事实一致率 ≥ 14/16，反例 3/3 不被误拦。
 3. 通过后再讨论替换 `micro/results.ts` 的词表模板（架构约束要求模型承担行动结果）。

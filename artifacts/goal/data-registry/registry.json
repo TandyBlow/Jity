@@ -1233,6 +1233,17 @@
    "note": "3 records: 1 unknown-object correction, 2 positive examples"
   },
   {
+   "name": "results-sft-dragon",
+   "path": "artifacts/goal/results-sft/records-dragon.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "train (derived from one real prompt)",
+   "rows": 11,
+   "bytes": 77993,
+   "sha256": "7382fdd2f7a002621471f75d937ba3d2c758d1943923f7769eb25f1f3d3304e2",
+   "note": "11 blocked records: lu action line substituted; target authored"
+  },
+  {
    "name": "prose-review-bench",
    "path": "artifacts/goal/prose-review-bench/rows.jsonl",
    "task": "narration",
