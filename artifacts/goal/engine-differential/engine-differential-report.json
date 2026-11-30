@@ -1,0 +1,42 @@
+{
+ "sessions": {
+  "session-abnormal-20261130.json": {
+   "turns": 6,
+   "points": 42,
+   "mismatches": 0
+  },
+  "session-ops-20261130.json": {
+   "turns": 5,
+   "points": 30,
+   "mismatches": 0
+  },
+  "session-plan-20261130.json": {
+   "turns": 5,
+   "points": 30,
+   "mismatches": 0
+  },
+  "session-push-20261130.json": {
+   "turns": 5,
+   "points": 30,
+   "mismatches": 0
+  },
+  "session-talk-20261130.json": {
+   "turns": 5,
+   "points": 30,
+   "mismatches": 0
+  },
+  "smoke-20261130-1.json": {
+   "turns": 5,
+   "points": 30,
+   "mismatches": 0
+  },
+  "scenarios-20261201.json": {
+   "turns": 8,
+   "points": 72,
+   "mismatches": 0
+  }
+ },
+ "points": 264,
+ "mismatches": [],
+ "headMismatches": []
+}
