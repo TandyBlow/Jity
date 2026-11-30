@@ -68,8 +68,6 @@ def main():
                          'facts': [row['fact']], 'items': items_list, 'containers': containers,
                          'target': row['target'], 'note': row.get('note')})
     for row in rows_out:
-        if not row['target']:
-            continue
         for item in row['items']:
             for container in row['containers']:
                 label = int(any(t['entityId'] == item['id'] and t['containerId'] == container['id']
