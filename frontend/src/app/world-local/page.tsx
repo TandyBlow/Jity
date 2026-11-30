@@ -1314,7 +1314,7 @@ export default function WorldLocalPage() {
           ...(microTaskProposer ? { microTaskProposer } : {}),
           ...(microGoalTasks ? { microGoalTasks } : {}),
           ...(microSubtasks ? { microSubtasks } : {}),
-          ...(microEnabled ? { structuredActions: true, programScene: true, localPosition: true } : {}),
+          ...(microEnabled ? { structuredActions: true, programScene: true, localPosition: true, itemEffectDefault: true } : {}),
           narrationEngine: narration ?? undefined,
           // The static world names the player's character; the first point of
           // a player round holds only that character so its settlement can

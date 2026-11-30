@@ -13,7 +13,7 @@ import type { InferenceEngine } from '../../../runtime/engine';
 import type { UpdatesCall, UpdatesStage } from '../../../schedule';
 import { callJson, JsonCallError, joinedMs, joinedRaw } from './engine-call';
 import { filterSubtasksByAccepted, verifyTaskAchievements, type VerifierVerdict } from './task-verifier';
-import type { ModelCallEvidence, SanityModelAnswer, SettlementEvidence, SettlementOptions, SettlementOutcome } from './types';
+import type { ModelCallEvidence, ItemEffectInput, SanityModelAnswer, SettlementEvidence, SettlementOptions, SettlementOutcome } from './types';
 import {
   SETTLEMENT_STAGES, activeChangeIds, activeRecords, allEntityIds, allKnownTaskIds, allTasks,
   appearanceLine, asInteger, asRecord, asString, currentAchieved, errorText,
@@ -236,6 +236,27 @@ const POSITION_SCHEMA = {
             type: 'object', additionalProperties: false, required: ['entityId', 'relation'],
             properties: { entityId: { type: 'string' }, relation: { enum: [...RELATIONS] } },
           }] },
+        },
+      },
+    },
+  },
+};
+
+const ITEM_POSITION_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['positions'],
+  properties: {
+    positions: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['entityId', 'containerId'],
+        properties: {
+          entityId: { type: 'string' },
+          containerId: { type: 'string' },
+          slotId: { type: ['string', 'null'] },
         },
       },
     },
@@ -818,6 +839,49 @@ function sameCurrentPosition(state: WorldState, entityId: Id, next: { containerI
   return current.containerId === next.containerId
     && (current.slotId ?? null) === (next.slotId ?? null)
     && relative(current.relativeTo, next.relativeTo);
+}
+
+/** Default S55 port: one small question for the scanned items when the page
+ * enables it. The program validates ids only; deciding whether an item was
+ * picked up or put down is the model's job. The strict micro-only arm keeps
+ * its no-LLM contract and stays on the program hints. */
+export function createItemPositionModel(engine: InferenceEngine, options: SettlementOptions): (input: ItemEffectInput) => Promise<{ positions: Array<{ entityId: Id; containerId: Id; slotId?: Id | null }> } | null> {
+  return async (input) => {
+    const facts = input.facts.map((text) => text.slice(0, 120)).join('；').slice(0, 900);
+    const items = input.items.map((item) =>
+      `${item.id}=${item.name}（当前 ${item.position?.containerId ?? '?'}/${item.position?.slotId ?? '-'}）`).join('；');
+    const containers = input.containers.map((row) => {
+      const kind = row.kind === 'location' ? '地点' : row.kind === 'character' ? '人物' : '物品';
+      const slots = row.slots.length ? `，槽位 ${row.slots.map((slot) => `${slot.id}=${slot.label}`).join('、')}` : '';
+      return `${row.id}=${row.name}（${kind}${slots}）`;
+    }).join('；');
+    const prompt = [
+      '你是中文跑团游戏的位置结算器。只输出 JSON。',
+      `本回合结算事实：${facts}`,
+      `物品当前：${items}`,
+      `可放容器：${containers}`,
+      '逐个判断物品这回合是否被移动：被拿起、收起、塞进、装进、系到某人身上 → containerId 写那个人物 id；放到某地点、家具或容器里 → 写对应 id，有槽位再加 slotId；只是看着、指着或没有实际位置变化的不输出。',
+      '输出 {"positions":[{"entityId":"物品 id","containerId":"容器 id"}]}，有槽位加 "slotId"；没有物品移动输出 {"positions":[]}。三个 id 都只能从上面的清单里选。',
+    ].join(String.fromCharCode(10));
+    try {
+      const answer = await callJson(engine, prompt, {
+        maxTokens: 220,
+        temperature: options.temperature ?? 0,
+        timeoutMs: options.timeoutMs,
+        maxPromptChars: options.maxPromptChars,
+        jsonSchema: ITEM_POSITION_SCHEMA,
+        validate: (value) => {
+          const row = asRecord(value);
+          if (!row || !Array.isArray(row.positions)) throw new Error('positions must be an array');
+        },
+      });
+      const row = asRecord(answer.value);
+      return { positions: Array.isArray(row?.positions)
+        ? row.positions as Array<{ entityId: Id; containerId: Id; slotId?: Id | null }> : [] };
+    } catch {
+      return null;
+    }
+  };
 }
 
 /** S55: item positions come from a model port. The base position stage keeps

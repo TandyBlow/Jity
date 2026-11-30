@@ -7,6 +7,7 @@ import { buildInitialState } from '../../state';
 import { projectStage, unwrapIdBrackets } from './support';
 import type { RoundProgressEvidence } from './support';
 import { createContinuationPolicy, createSettlementHandlers, continuationPolicy } from './index';
+import { createItemPositionModel } from './updates';
 import { isExampleFactText } from './results';
 
 class ScriptedEngine implements InferenceEngine {
@@ -1856,6 +1857,22 @@ describe('six-stage updates', () => {
     expect((rejected.value as UpdatesCall).changes.tool).toBeUndefined();
     const detail = rejected.evidence.detail as { stageDetail?: { itemEffects?: { rejected?: string[] } } };
     expect(detail.stageDetail?.itemEffects?.rejected).toEqual(['tool']);
+  });
+
+  it('builds the default item-position port prompt and parses its answer', async () => {
+    const engine = new ScriptedEngine([JSON.stringify({ positions: [{ entityId: 'tool', containerId: 'b' }] })]);
+    const port = createItemPositionModel(engine, {});
+    const answer = await port({
+      facts: ['甲把工具塞进乙的背包（达到目的）。'],
+      items: [{ id: 'tool', name: '工具', position: { containerId: 'a', slotId: null } }],
+      containers: [
+        { id: 'a', name: '甲', kind: 'character', slots: [] },
+        { id: 'b', name: '乙', kind: 'character', slots: [] },
+      ],
+    });
+    expect(answer?.positions).toEqual([{ entityId: 'tool', containerId: 'b' }]);
+    expect(engine.prompts[0]).toContain('可放容器');
+    expect(engine.prompts[0]).toContain('b=乙（人物）');
   });
 
   it('rejects a subtask that restates its parent goal', async () => {

@@ -22,6 +22,7 @@ import { createSettlementModelPort, type PortSubmission, type SettlementModelPor
 import { describeCharacter, describeDelta, describeItem, describeLocation, factVisibleToPov, instructNarrationInput, legacyNarrationInput, locationName, roomName, roomOf, sameRoomItems, taskText, visibleCharacters, activeText } from './prompt';
 import { rulesNarration } from './rules-narration';
 import { destinationsMatchState } from './semantics/settlement/fact-destinations';
+import { createItemPositionModel } from './semantics/settlement/updates';
 
 /** One worked example for the instruct brief (evaluation arm). Names and
  * props belong to another scene; the instructions forbid copying them. */
@@ -122,6 +123,9 @@ export interface GameModelOptions {
   environmentModel?: import('./semantics/settlement/types').EnvironmentModel;
   /** S55 experiment port: model item positions from settled facts. */
   itemEffectModel?: import('./semantics/settlement/types').ItemEffectModel;
+  /** Product default (microEnabled): build the S55 item-position port from the
+   * semantic engine when no explicit port is given. Off in the micro-only arm. */
+  itemEffectDefault?: boolean;
   /** Experimental micro workflow: a rules+scorer targets port. When it returns
    * null or a rejected proposal, the existing LLM path runs and the reason is
    * recorded on the task evidence. Default off (undefined = LLM only). */
@@ -308,7 +312,10 @@ export class LocalGameModel implements WorldModelPort {
     this.settlement = createSettlementModelPort(semanticEngine, {
       microOnly: this.options.microOnly,
       sanityModel: this.options.sanityModel,
-      itemEffectModel: this.options.itemEffectModel,
+      itemEffectModel: this.options.itemEffectModel
+        ?? (this.options.itemEffectDefault && !this.options.microOnly
+          ? createItemPositionModel(this.engine, { maxPromptChars: 11_900 })
+          : undefined),
       personalityModel: this.options.personalityModel,
       environmentModel: this.options.environmentModel,
       microResults: settledResults,
