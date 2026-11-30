@@ -36,6 +36,9 @@ class BioModel(nn.Module):
 def load_rows():
     rows = [json.loads(line) for line in (HERE / 'rows.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
     rows += [json.loads(line) for line in (HERE / 't111-train.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
+    rows += [json.loads(line) for line in (HERE / 't111-train2.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
+    rows += [json.loads(line) for line in (HERE / 't111-train3.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
+    rows += [json.loads(line) for line in (HERE / 't111-train4.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
     unseen = []
     for line in (HERE / 'unseen-test.jsonl').read_text(encoding='utf-8').splitlines():
         if not line.strip():
@@ -100,7 +103,7 @@ def main():
     model.eval()
     report = {'splits': {}}
     with torch.no_grad():
-        for split in ('train', 'dev', 't111-train', 'talk-dev', 'test', 'unseen'):
+        for split in ('train', 'dev', 't111-train', 'talk-dev', 'plan-dev', 'test', 'unseen'):
             subset = [r for r in rows if r['split'] == split]
             if not subset:
                 continue
@@ -139,8 +142,8 @@ def main():
                 'spanTol1Rate': round(span_ok / span_total, 3) if span_total else None,
             }
     OUT.mkdir(parents=True, exist_ok=True)
-    torch.save(model, OUT / 'action-bio-minirbt.pt')
-    (HERE / 'bio-report.json').write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
+    torch.save(model, OUT / 'action-bio-minirbt-v2.pt')
+    (HERE / 'bio-report-v2.json').write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
     print(json.dumps(report, ensure_ascii=False, indent=1))
 
 

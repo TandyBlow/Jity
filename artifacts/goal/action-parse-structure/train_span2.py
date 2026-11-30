@@ -102,12 +102,12 @@ def main():
     with torch.no_grad():
         for split in ('train', 'dev', 't111-train', 'talk-dev', 'test', 'unseen'):
             subset = [r for r in rows if r['split'] == split]
-                if split == 'unseen':
-                    subset = [json.loads(line) for line in (HERE / 'unseen-test.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
-                    for r in subset:
-                        r['actions'] = [{'span': a['span'], 'start': a['start'], 'end': a['end'], 'negated': False, 'hypothetical': False} for a in r['spans']]
-                        r['actionCount'] = r['count']
-                        r['compound'] = r['count'] > 1
+            if split == 'unseen':
+                subset = [json.loads(line) for line in (HERE / 'unseen-test.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
+                for r in subset:
+                    r['actions'] = [{'span': a['span'], 'start': a['start'], 'end': a['end'], 'negated': False, 'hypothetical': False} for a in r['spans']]
+                    r['actionCount'] = r['count']
+                    r['compound'] = r['count'] > 1
             if not subset:
                 continue
             count_ok = span_ok = span_total = compound_ok = 0

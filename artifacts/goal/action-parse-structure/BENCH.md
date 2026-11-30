@@ -10,6 +10,7 @@
 | `t111-train.jsonl` | train / dev | 17 | 12 训练 + 5 talk-dev；文本与真实会话逐字一致 |
 | `t111-train2.jsonl` | train / dev | 14 | 11 训练（batch2 物品动作）+ 3 plan-dev |
 | `t111-train3.jsonl` | train | 6 | 单动作问句负例（修复"问句内容算第二动作"） |
+| `t111-train4.jsonl` | train | 27 | 11-30 验收回合逐字输入（stress/risky/extra/subtask/conflict/mistport）；连接词不进 span（t111 约定） |
 | `unseen-test.jsonl` | test-only | 10 | T111 混合会话输入；**不得训练**；push/smoke 行与训练同会话（偏乐观） |
 
 禁训：`unseen-test.jsonl`、`talk-dev`、`plan-dev`、`test` 切分。
@@ -38,6 +39,9 @@
 - plan/意图改变句的动作数（分类器 1.0 但 BIO run 0.667）与边界（0.5）。
 - unseen 与训练同会话的 push/smoke 泄漏；真实独立集需要新会话/世界。
 - 实体绑定（target/item id）未做；span 只解决"做了什么"的文本结构。
+- **标注约定分裂**：`rows.jsonl` 的 span 含"再/然后"等连接词（15 处），t111 系列不含；
+  T81 把"打算"标 hypothetical，t111 系列未标。跨源 flags/边界口径不一致是已知噪声，
+  冻结数据不回改；新批次统一按 t111 约定（连接词不进 span，意图句标 hypothetical）。
 
 ## 变更规则
 

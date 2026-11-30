@@ -229,6 +229,8 @@ ENTRIES = [
      'train 11 / plan-dev 3', 'batch2 item actions + plan held-out'),
     ('action-parse-questions', 'artifacts/goal/action-parse-structure/t111-train3.jsonl', 'semantic', 'dragon',
      'train 6', 'single-action question negatives'),
+    ('action-parse-t111d', 'artifacts/goal/action-parse-structure/t111-train4.jsonl', 'semantic', 'dragon+mistport',
+     'train 27', 'batch4 verbatim acceptance-turn inputs; t111 span convention'),
     ('action-parse-unseen', 'artifacts/goal/action-parse-structure/unseen-test.jsonl', 'semantic', 'dragon',
      'test-only', '10 T111 inputs hand-annotated; never train'),
     ('results-sft-seed', 'artifacts/goal/results-sft/records.jsonl', 'semantic', 'dragon',
