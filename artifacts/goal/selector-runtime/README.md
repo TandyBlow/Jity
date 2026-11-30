@@ -9,8 +9,9 @@ candidates (best-of-3)?
 - Candidates: 3 runtime sets on the 48 split-prompts (temp 0.2 / 0.7 / 1.0).
 - Selection: argmax P(accept) per row → 22 from t02, 9 from t07, 4 from t10;
   `select.json`, `selected.jsonl`.
-- Judging: judge A 35/35; judge B partial (17 rows, 3 accepts); the other B
-  shard never completed.
+- Judging: judge A 7/35; original judge B 6/35; a replacement pair scores the
+  same outputs 11/18 + 3/17 = **14/35**. The accept range is therefore 6–14/35,
+  and judge variance dominates the comparison.
 
 ## Results
 
@@ -18,12 +19,14 @@ candidates (best-of-3)?
 | --- | --- | --- | --- | --- |
 | T100 single prompt | 9–10/35 | 31/35 | 8/35 | result 19, fact 13, permission 3 |
 | T101 split clauses | 8–11/35 | 31/35 | 10/35 | result 18, fact 11, permission 0 |
-| T102 verifier selection | **7/35** | 30/35 | 7/35 | result 20, fact 13 |
+| T102 verifier selection | 6–14/35 (A 7, B 6, B' 14) | 30/35 | 7/35 (A) | result 20, fact 13 |
 
-- Verifier-guided selection does not improve on the split arm (7 vs 8–11) and is
-  at the bottom of the single-prompt range.
-- LODO 0.53–0.67 is too weak to rank runtime candidates; the verifier inherits
-  authored-world cues that do not separate runtime outputs.
+- The selected arm cannot be separated from the split or single arms given judge
+  variance: A/B put it at 6–7, the replacement pair at 14.
+- The lesson is not "selection works" or "selection fails"; it is that the
+  runtime accept metric is not stable enough to rank these arms without a fixed
+  judge panel or human evaluation.
+- LODO 0.53–0.67 verifier is weak regardless; do not adopt.
 
 ## Reading
 
