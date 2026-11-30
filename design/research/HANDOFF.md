@@ -77,6 +77,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Runtime verifier selection (T102) | `artifacts/goal/selector-runtime/` | Verifier trained on 144 authored outputs (LODO 0.53–0.67), best-of-3 over temp 0.2/0.7/1.0 runtime candidates: accept **6–14/35** across judges (A 7, B 6, replacement pair 14), overlapping split (8–11) and single (9–10). Judge variance dominates; selection cannot be ranked without a fixed panel or human eval. |
 | Injury attribution add-data (T103) | `artifacts/goal/injury-extra/` | 60 authored rows (role 16, temporal 16, negation 14, pretense 14; 40 train / 20 dev; audit 11/12). Char probe T47+40 tested on T55: self 0.717→0.750, other 0.217→0.183, severity 0.650→0.617; T47 held-out slightly up. No material cross-world gain; label convention/representation is the bottleneck. |
 | Local T5 fine-tune (T104) | `artifacts/goal/t5-narration/` | 77M T5 fine-tuned on T66 (30 train), tested on unseen dev-market (15): charF1 0.265 → **0.599** (6 epochs), mean length 18.1 → 89.6, 4/15 in 85–100; 10 epochs overfits (0.541). Data is learnable with a real training gain; 1.7B LoRA remains the HPC plan; charF1 not blind-judged. |
+| Runtime T5 fine-tune (T105) | `artifacts/goal/t5-runtime/` | 21 runtime pairs (n1/n2/n4) train, 19 held-out sessions (n5–n7) test: charF1 0.281 → **0.433**, length 20.2 → 66.0, 1/19 in band. The runtime gap is trainable but absolute quality is far from the target; needs more runtime pairs and 1.7B. |
 
 ## 2026-11-29 parallel batches (T46–T54)
 
@@ -239,6 +240,9 @@ modified. Each item names the code, the evidence, and the acceptance check.
   unseen dev-market (15): charF1 0.265 → **0.599** (6 epochs), length 18.1 → 89.6,
   4/15 in band; 10 epochs overfits. Real training gain at small scale; 1.7B LoRA is
   still the HPC plan, charF1 is not blind-judged.
+- **Runtime T5 fine-tune** (T105): `t5-runtime/` — 21 runtime pairs train, 19 held-out
+  sessions test: charF1 0.281 → **0.433**, length 20.2 → 66.0, 1/19 in band. The
+  runtime gap is trainable; absolute quality still low; more pairs + 1.7B needed.
 - **I45 reproducibility** (T74): `design/research/T74-i45-reproducibility.md` — same
   prompts rerun on the chat endpoint give 22/45 facts, 33/45 length, 16/45 joint;
   per-row verdict agreement 38/45. Raw `/completion` is off-distribution (echo/loops)
