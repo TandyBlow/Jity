@@ -100,7 +100,9 @@ const NARRATION_MODELS = {
 // 20-input, 8-scenario and offline gates all pass at 8192 (D-142).
 const DEFAULT_SEMANTIC_CTX = 8_192;
 type NarrationModelKey = keyof typeof NARRATION_MODELS;
-const DEFAULT_NARRATION_MODEL: NarrationModelKey = 'qwen3-1.7b-narr-lora';
+// 2026-11-30 user decision: v3 is the temporary default narration arm; the
+// lora arm stays selectable via ?narrationModel=qwen3-1.7b-narr-lora.
+const DEFAULT_NARRATION_MODEL: NarrationModelKey = 'qwen3-1.7b-narr-v3';
 type Phase = 'loading' | 'ready' | 'thinking' | 'streaming' | 'error';
 const isPhoneBrowser = (): boolean => typeof navigator !== 'undefined' && /Mobi|Android|iPhone/i.test(navigator.userAgent);
 
