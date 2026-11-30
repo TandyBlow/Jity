@@ -509,3 +509,4 @@ G1 之后新增：
 - 运行时 LR 工件（2026-11-30，S48）：HPC 训练 80 行导出 `runtime-decision-lr.json`（818 词、55.9 KB、sha `49fd21b6…`、train acc 0.863），已入 `frontend/public/micro/`；`runtime-decision-model.test.ts` 3 项通过（真实 scoreDecision：schema、五条件反应、未见输入合法类）。未接页面臂（需与训练一致的投影，页面验证待内存）。
 - 主角运行时实验臂（2026-11-30，S48）：页面 `?protagonistModel=runtime-lr` 接 80 行模型，`runtimeDecisionText` 只序列化输入+facts；`ProtagonistDecisionInput` 增加 facts 字段；tsc 干净、vitest 135 文件 1660 passed / 17 skipped（4 条新测试）。未跑页面（内存），arm 未验证；adjust 无动作文本仍回退程序臂。默认实验臂（decision-grid）不变。
 - 主角运行时臂端到端测试（2026-11-30，S48）：`protagonist.test.ts` 新增真实链路测试——committed scene → `buildProtagonistDecisionInput` → `runtimeDecisionText` → 真实权重 → verdict：prove=accept、injured=adjust。全量 135 文件 1661 passed / 17 skipped。页面（fetch+控制器）仍未验证。
+- 主角 100 行扩容预登记（2026-11-30，S48）：80 行 CV 0.787/0.5 与单元级端到端链路（prove=accept、injured=adjust）成立后扩 4 输入 → `request-100.jsonl`（accept 65/adjust 35）。判据：CV ≥0.787 且 adjust 召回 ≥0.5 才保留；否则回退 80 行。页面验证仍是产品级前提。

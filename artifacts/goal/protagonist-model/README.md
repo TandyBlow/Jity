@@ -211,3 +211,10 @@ numpy 多项 LR（800 epochs、L2 1e-4）；request-40 三个运行时投影变�
 - 代码级验证：tsc 干净、全量 vitest 135 文件 1660 passed / 17 skipped（含 4 条新测试）。
 - **未跑页面**（内存限制）：armInfo 会记 `runtime-lr`，但该臂的真实回合表现未验证；
   adjust 输出无动作文本，仍按现有读取器回退程序臂。
+
+## 100 行扩容（预登记，2026-11-30）
+
+单元级端到端链路已验证（真实权重：prove=accept、injured=adjust），页面验证仍是产品级
+前提；据此允许先扩数据：新增 4 个真实输入 × 5 条件 → `request-100.jsonl`
+（accept 65 / adjust 35，多数类 0.65）。**判据**：留一输入 CV input+facts ≥ 0.787
+且 adjust 召回 ≥ 0.5 才保留扩容；否则回退 80 行。
