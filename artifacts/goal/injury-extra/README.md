@@ -35,7 +35,10 @@ Does 40 new targeted rows improve cross-world injury labels?
   convention or change the input representation first.
 - The batch remains useful as in-distribution training/dev data (40/20).
 
-Label source: assistant-authored, structurally checked; 12-row independent audit:
-**11/12 OK**, one complaint is a taxonomy mismatch (the row is a counterfactual
-"要是…早就废了"; the schema has no counterfactual slice, mapped to pretense with
-correct labels).
+Label source: assistant-authored, structurally checked; 12-row independent audit
+initially 10–11/12 (two auditors disagreed on one row). The disputed row
+(inj103a-011) was a real label error: a healed injury had been marked
+`self_injured=yes, severity=mild`, while all 27 healed rows in T47 are
+`no/none`. Fixed to `no/none`; after the fix **12/12** rows follow the label
+conventions. The other complaint was a taxonomy mismatch (counterfactual slice
+not in the schema; row kept as pretense).

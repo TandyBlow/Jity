@@ -755,8 +755,8 @@
    "world": "general-zh",
    "split": "train 40 / dev 20",
    "rows": 60,
-   "bytes": 20507,
-   "sha256": "73bd3deafe632b89cff4746071bc3c67b0b279274ad8930c2c7d7f475fb99152",
+   "bytes": 20506,
+   "sha256": "73e843c7cba90305099cb3169fceefdc377eda849c4c3be20eb0e1808b3e64e1",
    "note": "60 rows: role 16, temporal 16, negation 14, pretense 14; audit 11/12 (1 taxonomy); T55 self +0.033, other -0.033, severity -0.033"
   },
   {

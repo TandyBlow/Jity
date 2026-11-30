@@ -7,8 +7,10 @@ pretense 的新世界数据，能否提升 T55 跨世界指标？
 
 - 数据：60 条（高原牧场/海岛渔村各 30）：role 16、temporal 16、negation 14、
   pretense 14；40 train / 20 dev；标签同 injury-v1；evidence 为原文子串。
-- 审计：12 条独立盲审 **11/12 OK**；1 条是分类约定（反事实“要是…早就废了”，
-  schema 无 counterfactual 切片，归为 pretense，标签正确）。
+- 审计：12 条独立盲审，初判 10–11/12（两名审计员对一行有分歧）。被指出的
+  inj103a-011 是真实错误：愈合伤被标 `self_injured=yes, severity=mild`，而 T47
+  的 27 条 healed 行全部是 `no/none`；已修正为 `no/none`，修正后 **12/12** 符合
+  约定。另一条是分类约定（反事实切片不在 schema，保留为 pretense）。
 - 探针：char TF-IDF + 每标签逻辑回归；训练 T47 train（+ 新 40 条），测试 T47 留出
   60 与 T55 跨世界 60（test-only）。
 
