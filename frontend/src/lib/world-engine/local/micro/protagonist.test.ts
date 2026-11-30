@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { buildTestWorld } from '../semantics/actions/fixtures';
 import { buildScene } from '../semantics/actions';
 import { decideProtagonistAction, buildProtagonistDecisionInput, readProtagonistVerdict } from './protagonist';
+import runtimeWeights from '../../../../../public/micro/runtime-decision-lr.json';
+import { createDecisionModel, runtimeDecisionText, type DecisionWeights } from './decision-model';
 
 function sceneWith(personality: string, sanity: number, events: string[] = []) {
   const world = buildTestWorld();
@@ -121,6 +123,21 @@ describe('protagonist decision model port (S48)', () => {
     expect(input.knowledge).toContain('知道那边正在交火');
     expect(input.knowledge).toContain('急着证明自己的能力');
     expect(input.experience).toEqual([]);
+  });
+
+  it('drives the runtime-lr arm end to end on committed scene data', () => {
+    const model = createDecisionModel(runtimeWeights as unknown as DecisionWeights, runtimeDecisionText);
+    const prove = buildProtagonistDecisionInput({
+      text: '我直接冲进庭院。', scene: sceneWith('谨慎', 55).scene,
+      conditions: { gear: true, prove: true },
+    });
+    expect(runtimeDecisionText(prove)).toBe('我直接冲进庭院。 护具已经穿戴好 急着证明自己的能力');
+    expect(model(prove).decision).toBe('accept');
+    const injured = buildProtagonistDecisionInput({
+      text: '我直接冲进庭院。', scene: sceneWith('谨慎', 55).scene,
+      conditions: { gear: true, injured: true },
+    });
+    expect(model(injured).decision).toBe('adjust');
   });
 
   it('accepts a valid model verdict and rejects unrealizable or unknown ones', () => {
