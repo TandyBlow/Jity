@@ -1,0 +1,29 @@
+# E2 事实级选择标注协议（2026-11-30）
+
+**单位.** 叙事输入 brief 的"事实："块按 `；。/换行` 切分；每个片段一个标签。
+
+**角色（role）与选择（select）：**
+
+| role | 例子 | select |
+| --- | --- | --- |
+| intent | "玩家这回合让X做的事：…" | forbidden（只能经结算结果进入正文） |
+| result | "这一回合的结算结果：…（达到目的/没有成功）" | must（本回合事件） |
+| meta | "涉及=nono" | forbidden（结算元数据） |
+| scene | 时间、地点、人物/物品描述 | optional |
+
+**三值轴（只对 result 片段）：**
+
+- `action_exists` ∈ {yes, partial, no}：行动是否发生。
+- `goal_outcome` ∈ {achieved, partial, not}：目标结果。
+
+"部分完成"必须如实标 partial，不允许压成 yes/no（E1 标注显示正文两个方向都会错）。
+
+**评价用法.**
+
+1. 选择器输出 selected fact idx 集合；must 被漏选记 selection error。
+2. 实现器只许写 selected；逐句对照 intent/forbidden 片段检查断言。
+3. 含 `action_exists=no` 的片段被写成发生 = permission error；
+   `goal_outcome=partial` 被写成 achieved 或 not = outcome error。
+
+**当前批次.** `labels-abn.jsonl`：abn-01/02/04 三回合（玩家 point），
+由本 Agent 标注；后续扩到 T111 全量，并按会话留出。
