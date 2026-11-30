@@ -1338,6 +1338,20 @@
     }
    ],
    "note": "NPC pickup; committed position stayed yard"
+  },
+  {
+   "id": "real-spare-goggles-hand",
+   "split": "test-only",
+   "world": "dragon-raja-free-day",
+   "source": "results/product/evidence/turns-item-transfer-20261130c.json turn 3 (tx-03-hand-goggles)",
+   "fact": "路明非：从器材笼里取出备用护目镜，递给对方。（达到目的）；涉及=fingel",
+   "target": [
+    {
+     "entityId": "spare_goggles",
+     "containerId": "fingel"
+    }
+   ],
+   "note": "hand to fingel; committed position stayed supply_counter/slot_shelf"
   }
  ]
 }

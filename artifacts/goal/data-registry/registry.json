@@ -1116,10 +1116,10 @@
    "path": "artifacts/goal/item-positions/rows.jsonl",
    "task": "semantic",
    "world": "authored+dragon",
-   "split": "train 40 / dev 38 / test-only 3",
-   "rows": 81,
-   "bytes": 140297,
-   "sha256": "4e0df5c5aa42d09b16ed2cbf1a394c83c03cf180a4b46182f7a73cb42bfa03ea",
+   "split": "train 40 / dev 38 / test-only 4",
+   "rows": 82,
+   "bytes": 149327,
+   "sha256": "61dad58c2e93e47d48d58421e48dc4871db63a767d9d78519cd5b3019ada2ab5",
    "note": "S55 port-shape rows; assistant labels, committed state never a label"
   },
   {
@@ -1128,10 +1128,10 @@
    "task": "semantic",
    "world": "authored+dragon",
    "split": "pairs align to rows",
-   "rows": 1093,
-   "bytes": 340092,
-   "sha256": "6b5d8cf2f1dfad063d26d3ee76712d514dfec74dc70c31ae305fa59bb7152e8d",
-   "note": "1093 (item, container) pairs / 56 positive; pair/gate/pointer probes only"
+   "rows": 1140,
+   "bytes": 359264,
+   "sha256": "48eeb7655c6e214866e2f5d220644e2b3eb92429e5d7287b00115c69cd34a84c",
+   "note": "1140 (item, container) pairs / 57 positive; pair/gate/pointer probes only"
   },
   {
    "name": "semantic-micro-bench",
