@@ -141,3 +141,18 @@ S48 的 decision-grid 模型在 25 行场景留出上 20/25，但真实页面投
   自然语言条件短语能穿透，key=value flags 与长字段不行。
 - 下一步（已定）：按 `input + 条件短语` 的投影重投影 120 行 decision-grid（用 T69 标签
   做字段映射）训练新头，request-40 上评测；投影代码改动只会在实验臂、验证后再谈默认。
+
+## 投影重训实验（预登记，2026-11-30）
+
+**假设**：把训练文本从 `key=value 长字段` 换成「输入 + 条件短语」（与运行时
+`input + visibleFacts` 同形），字符 1–3 gram LR 能在 request-40 上超过旧投影探针的
+14/40，并保留条件区分。
+
+**做法**：120 行 decision-grid 的 condition 值直接以自然短语拼接（无 key），
+numpy 多项 LR（800 epochs、L2 1e-4）；request-40 三个运行时投影变体
+（input / input+facts / input+facts+理智）评测。
+
+**先定标准**：`input_facts` 变体 match > 14/40 且三条件以上的 top-1 分布不同
+（条件区分度存在）；未达即判负，说明自由文本投影不能跨条件词汇迁移，转 T69 标签表示。
+
+**产物**：`train_projection_head.py`、`projection-head-report.json`（HPC）。
