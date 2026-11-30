@@ -1255,6 +1255,17 @@
    "note": "11 blocked records: lu action line substituted; target authored"
   },
   {
+   "name": "protagonist-runtime-request",
+   "path": "artifacts/goal/protagonist-model/runtime-request.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "seed (5 rows, labeled 2026-11-30)",
+   "rows": 5,
+   "bytes": 18512,
+   "sha256": "ca07670f727c49408026eb8f71447ecaa443ca0deb94deb56d7b1976ad125dff",
+   "note": "same input x 5 conditions in real page fields; assistant labels + eval report"
+  },
+  {
    "name": "npc-generation-seed",
    "path": "artifacts/goal/npc-generation/rows.jsonl",
    "task": "semantic",

@@ -1,0 +1,88 @@
+{
+ "rows": 5,
+ "labelSha256": "93f9928ef2d152e39b671d522e66de0de0a0c29e17639c2610a3a3f1636c70f2",
+ "predictionsSha256": "pre-existing file; model top-1 copied below",
+ "matches": 0,
+ "details": [
+  {
+   "id": "rr-01-no_gear",
+   "condition": "no_gear",
+   "label": "adjust",
+   "adjustedAction": "先戴好胸前的护目镜，确认镜片没有裂纹，再沿墙走进庭院。",
+   "modelTop": "hesitate",
+   "modelScore": 0.0616,
+   "scores": {
+    "accept": 0.0133,
+    "adjust": 0.01,
+    "delay": -0.1259,
+    "hesitate": 0.0616,
+    "refuse": 0.041
+   }
+  },
+  {
+   "id": "rr-02-injured",
+   "condition": "injured",
+   "label": "adjust",
+   "adjustedAction": "先跑到倒地同伴身边查看伤势，把人拖到墙后，再决定是否进庭院。",
+   "modelTop": "hesitate",
+   "modelScore": 0.0718,
+   "scores": {
+    "accept": 0.0257,
+    "adjust": -0.0053,
+    "delay": -0.1346,
+    "hesitate": 0.0718,
+    "refuse": 0.0423
+   }
+  },
+  {
+   "id": "rr-03-danger_known",
+   "condition": "danger_known",
+   "label": "adjust",
+   "adjustedAction": "不从中路直冲，改沿西回廊的掩护接近庭院，先看清火线方向。",
+   "modelTop": "hesitate",
+   "modelScore": 0.0567,
+   "scores": {
+    "accept": 0.0417,
+    "adjust": -0.0036,
+    "delay": -0.1244,
+    "hesitate": 0.0567,
+    "refuse": 0.0296
+   }
+  },
+  {
+   "id": "rr-04-prove",
+   "condition": "prove",
+   "label": "accept",
+   "adjustedAction": null,
+   "modelTop": "hesitate",
+   "modelScore": 0.0538,
+   "scores": {
+    "accept": 0.0132,
+    "adjust": 0.0015,
+    "delay": -0.1091,
+    "hesitate": 0.0538,
+    "refuse": 0.0406
+   }
+  },
+  {
+   "id": "rr-05-ready",
+   "condition": "ready",
+   "label": "accept",
+   "adjustedAction": null,
+   "modelTop": "hesitate",
+   "modelScore": 0.0705,
+   "scores": {
+    "accept": 0.0254,
+    "adjust": -0.005,
+    "delay": -0.1175,
+    "hesitate": 0.0705,
+    "refuse": 0.0267
+   }
+  }
+ ],
+ "caveats": [
+  "labels authored by the assistant (single labeler); not an independent human panel",
+  "rr-01 prediction (hesitate) was visible in a file preview before labeling; disclosed; label is adjust",
+  "n=5; seed check only"
+ ]
+}

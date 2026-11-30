@@ -1,6 +1,6 @@
 # 主角运行时投影标签请求（runtime-request）
 
-状态：5 行未标注请求；`labelStatus=pending-independent`；未训练、未改产品。2026-11-29。
+状态：5 行已由本 Agent 独立标注（2026-11-30，`labelStatus=labeled-data-agent-20261130`，新 sha256 `93f9928e…`）；未训练、未改产品。
 
 ## 目的
 
@@ -95,7 +95,7 @@ S48 的 decision-grid 模型在 25 行场景留出上 20/25，但真实页面投
 
 ## 还缺什么
 
-1. **标签**：5 行全部未标；没有标签就不能评测或训练。
+1. ~~标签~~：2026-11-30 已标（accept×2 / adjust×3），见 `runtime-label-eval-20261130.json`；标注为单评审、非独立面板。
 2. **history**：证据只记录 `historyCount`，没有最近 3 条可见事件原文；本请求记 `history: []`。要覆盖交火/伤员后的延续回合，必须先捕获 `scene.recentEvents`。
 3. **精确投影**：这是从证据重建的投影，不是页面逐字节 dump；人格、理智、任务是真的，`visibleFacts` 由条件 flag 生成，`history` 缺失。
 4. **表示差异**：训练网格有 `experience` 往事文本，运行时固定为空；理智字符串格式不同；人格/任务是长正式文本。模型 OOD 的根因在这里，不在训练轮数。
@@ -105,3 +105,13 @@ S48 的 decision-grid 模型在 25 行场景留出上 20/25，但真实页面投
 ## 下一步
 
 数据 Agent 先标这 5 行；用标注结果对比 S48 运行时 top-1 与 margin。若 top-1 不对或 margin 不可用，先修输入表示/数据（history、理智字符串、experience），不做训练。随后把同一投影扩到 ≥40 行，再谈模型替换门槛。
+
+## 标注结果与模型对照（2026-11-30）
+
+- 标签：no_gear / injured / danger_known = adjust（各带 adjustedAction）；
+  prove / ready = accept。理由与动作见 `runtime-request.jsonl`。
+- 对照 `runtime-request-predictions.json`（S48-LR 对未标注请求的预测）：模型五条全部
+  top-1 = hesitate（分数 0.054–0.072，margin 很小）→ 与标签 **0/5 一致**；模型对条件
+  不敏感的事实与 S48 运行时探针一致。5 行只是种子检查，不是基准。
+- 披露：标注前在文件预览里看到过 rr-01 的预测（hesitate）；本行标签为 adjust，
+  不因该曝光而改动；其余四行未看分数。
