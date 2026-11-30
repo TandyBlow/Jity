@@ -28,6 +28,16 @@ describe('instruct narration input', () => {
     expect(prompt).toContain('只有结算结果里实际发生的动作才算发生');
   });
 
+  it('carries settled location changes into the brief', () => {
+    const state = buildInitialState(structuredClone(SHORT_STATE.initial) as unknown as InitialState);
+    const { brief } = instructNarrationInput(
+      null, { entityDeltas: { corridor: { entityId: 'corridor', appearanceChanges: [
+        { id: 'change_lights', text: '走廊的灯灭了。', supersedes: [] },
+      ] } } }, state, 'person_c', '', '',
+    );
+    expect(brief).toContain('走廊：走廊的灯灭了');
+  });
+
   it('keeps a long settled change inside the room-item description', () => {
     const state = buildInitialState(structuredClone(SHORT_STATE.initial) as unknown as InitialState);
     const change = '盒盖已经被彻底翻开，里面的东西看得一清二楚，旁边的封条也撕开了，盒底的编号还留在原处';

@@ -274,6 +274,14 @@ export function instructNarrationInput(before: WorldState | null, delta: { timeA
   }
   for (const [id, change] of Object.entries(delta.entityDeltas ?? {})) {
     if (id === view) continue;
+    const location = after.initial.locations[id];
+    if (location) {
+      // Location changes were dropped before; the writer never saw them.
+      for (const item of change.appearanceChanges ?? []) {
+        if (item.text) sentences.push(`${location.name}：${squash(item.text)}。`);
+      }
+      continue;
+    }
     const other = after.initial.characters[id]?.name ?? after.initial.items[id]?.name ?? id;
     if (change.positionSet) sentences.push(`${other}去了${locationName(after, change.positionSet.containerId)}。`);
     for (const taskId of change.tasksAchieved ?? []) sentences.push(`${other}完成了「${after.characters[id]?.tasks[taskId]?.goal ?? taskId}」。`);
