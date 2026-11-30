@@ -1,0 +1,38 @@
+{"id": "jRT5-001", "verdict": "accept", "types": [], "reasons": ""}
+{"id": "jRT5-002", "verdict": "reject", "types": ["result"], "reasons": "结果缺失"}
+{"id": "jRT5-003", "verdict": "reject", "types": ["result"], "reasons": "结果缺失"}
+{"id": "jRT5-004", "verdict": "reject", "types": ["fact", "result"], "reasons": "事实不符"}
+{"id": "jRT5-005", "verdict": "reject", "types": ["result"], "reasons": "结果缺失"}
+{"id": "jRT5-006", "verdict": "reject", "types": ["result"], "reasons": "结果缺失"}
+{"id": "jRT5-007", "verdict": "accept", "types": [], "reasons": ""}
+{"id": "jRT5-008", "verdict": "reject", "types": ["result"], "reasons": "结果缺失"}
+{"id": "jRT5-009", "verdict": "reject", "types": ["result"], "reasons": "结果缺失"}
+{"id": "jRT5-010", "verdict": "reject", "types": ["fact"], "reasons": "事实不符"}
+{"id": "jRT5-011", "verdict": "accept", "types": [], "reasons": ""}
+{"id": "jRT5-012", "verdict": "reject", "types": ["result"], "reasons": "结果缺失"}
+{"id": "jRT5-013", "verdict": "accept", "types": [], "reasons": ""}
+{"id": "jRT5-014", "verdict": "reject", "types": ["result"], "reasons": "结果缺失"}
+{"id": "jRT5-015", "verdict": "reject", "types": ["fact", "result"], "reasons": "行动错位"}
+{"id": "jRT5-016", "verdict": "reject", "types": ["fact", "result"], "reasons": "语句错乱"}
+{"id": "jRT5-017", "verdict": "reject", "types": ["result"], "reasons": "结果缺失"}
+{"id": "jRT5-018", "verdict": "reject", "types": ["result"], "reasons": "同伴缺失"}
+{"id": "jRT5-019", "verdict": "reject", "types": ["result"], "reasons": "结果缺失"}
+{"id": "jRT5F-001", "verdict": "reject", "types": ["fact"], "reasons": "事实不符"}
+{"id": "jRT5F-002", "verdict": "reject", "types": ["fact", "result"], "reasons": "角色错位"}
+{"id": "jRT5F-003", "verdict": "reject", "types": ["fact", "result"], "reasons": "角色错位"}
+{"id": "jRT5F-004", "verdict": "reject", "types": ["fact", "result"], "reasons": "语句错乱"}
+{"id": "jRT5F-005", "verdict": "accept", "types": [], "reasons": ""}
+{"id": "jRT5F-006", "verdict": "accept", "types": [], "reasons": ""}
+{"id": "jRT5F-007", "verdict": "reject", "types": ["fact", "result"], "reasons": "结果不符"}
+{"id": "jRT5F-008", "verdict": "reject", "types": ["fact"], "reasons": "臆造问答"}
+{"id": "jRT5F-009", "verdict": "reject", "types": ["fact"], "reasons": "事实不符"}
+{"id": "jRT5F-010", "verdict": "reject", "types": ["fact"], "reasons": "语句错乱"}
+{"id": "jRT5F-011", "verdict": "reject", "types": ["fact", "result"], "reasons": "结果不符"}
+{"id": "jRT5F-012", "verdict": "accept", "types": [], "reasons": ""}
+{"id": "jRT5F-013", "verdict": "reject", "types": ["fact"], "reasons": "事实不符"}
+{"id": "jRT5F-014", "verdict": "accept", "types": [], "reasons": ""}
+{"id": "jRT5F-015", "verdict": "reject", "types": ["fact", "result"], "reasons": "行动错位"}
+{"id": "jRT5F-016", "verdict": "reject", "types": ["result"], "reasons": "结果不符"}
+{"id": "jRT5F-017", "verdict": "accept", "types": [], "reasons": ""}
+{"id": "jRT5F-018", "verdict": "reject", "types": ["fact", "result"], "reasons": "角色错位"}
+{"id": "jRT5F-019", "verdict": "reject", "types": ["fact", "result"], "reasons": "角色错位"}

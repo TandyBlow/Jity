@@ -1,0 +1,192 @@
+[
+ {
+  "jid": "jRT5-001",
+  "arm": "base",
+  "row": "nr-n5-t02-cage-lock"
+ },
+ {
+  "jid": "jRT5-002",
+  "arm": "base",
+  "row": "nr-n5-t03-ask-qin-key"
+ },
+ {
+  "jid": "jRT5-003",
+  "arm": "base",
+  "row": "nr-n5-t04-qin-reply"
+ },
+ {
+  "jid": "jRT5-004",
+  "arm": "base",
+  "row": "nr-n5-t05-ammo-count"
+ },
+ {
+  "jid": "jRT5-005",
+  "arm": "base",
+  "row": "nr-n5-t06-take-one"
+ },
+ {
+  "jid": "jRT5-006",
+  "arm": "base",
+  "row": "nr-n5-t07-fingel-photo2"
+ },
+ {
+  "jid": "jRT5-007",
+  "arm": "base",
+  "row": "nr-n5-t08-look-photo"
+ },
+ {
+  "jid": "jRT5-008",
+  "arm": "base",
+  "row": "nr-n6-t02-lift-cover"
+ },
+ {
+  "jid": "jRT5-009",
+  "arm": "base",
+  "row": "nr-n6-t03-climb-down"
+ },
+ {
+  "jid": "jRT5-010",
+  "arm": "base",
+  "row": "nr-n6-t04-tunnel-walk"
+ },
+ {
+  "jid": "jRT5-011",
+  "arm": "base",
+  "row": "nr-n6-t06-foyer-exit"
+ },
+ {
+  "jid": "jRT5-012",
+  "arm": "base",
+  "row": "nr-n6-t07-iron-door"
+ },
+ {
+  "jid": "jRT5-013",
+  "arm": "base",
+  "row": "nr-n6-t08-table-pull"
+ },
+ {
+  "jid": "jRT5-014",
+  "arm": "base",
+  "row": "nr-n7-t02-roadblock-look"
+ },
+ {
+  "jid": "jRT5-015",
+  "arm": "base",
+  "row": "nr-n7-t03-ask-nono-route"
+ },
+ {
+  "jid": "jRT5-016",
+  "arm": "base",
+  "row": "nr-n7-t05-check-gear"
+ },
+ {
+  "jid": "jRT5-017",
+  "arm": "base",
+  "row": "nr-n7-t06-wait-lane"
+ },
+ {
+  "jid": "jRT5-018",
+  "arm": "base",
+  "row": "nr-n7-t07-lane-move"
+ },
+ {
+  "jid": "jRT5-019",
+  "arm": "base",
+  "row": "nr-n7-t08-shed-again"
+ },
+ {
+  "jid": "jRT5F-001",
+  "arm": "ft",
+  "row": "nr-n5-t02-cage-lock"
+ },
+ {
+  "jid": "jRT5F-002",
+  "arm": "ft",
+  "row": "nr-n5-t03-ask-qin-key"
+ },
+ {
+  "jid": "jRT5F-003",
+  "arm": "ft",
+  "row": "nr-n5-t04-qin-reply"
+ },
+ {
+  "jid": "jRT5F-004",
+  "arm": "ft",
+  "row": "nr-n5-t05-ammo-count"
+ },
+ {
+  "jid": "jRT5F-005",
+  "arm": "ft",
+  "row": "nr-n5-t06-take-one"
+ },
+ {
+  "jid": "jRT5F-006",
+  "arm": "ft",
+  "row": "nr-n5-t07-fingel-photo2"
+ },
+ {
+  "jid": "jRT5F-007",
+  "arm": "ft",
+  "row": "nr-n5-t08-look-photo"
+ },
+ {
+  "jid": "jRT5F-008",
+  "arm": "ft",
+  "row": "nr-n6-t02-lift-cover"
+ },
+ {
+  "jid": "jRT5F-009",
+  "arm": "ft",
+  "row": "nr-n6-t03-climb-down"
+ },
+ {
+  "jid": "jRT5F-010",
+  "arm": "ft",
+  "row": "nr-n6-t04-tunnel-walk"
+ },
+ {
+  "jid": "jRT5F-011",
+  "arm": "ft",
+  "row": "nr-n6-t06-foyer-exit"
+ },
+ {
+  "jid": "jRT5F-012",
+  "arm": "ft",
+  "row": "nr-n6-t07-iron-door"
+ },
+ {
+  "jid": "jRT5F-013",
+  "arm": "ft",
+  "row": "nr-n6-t08-table-pull"
+ },
+ {
+  "jid": "jRT5F-014",
+  "arm": "ft",
+  "row": "nr-n7-t02-roadblock-look"
+ },
+ {
+  "jid": "jRT5F-015",
+  "arm": "ft",
+  "row": "nr-n7-t03-ask-nono-route"
+ },
+ {
+  "jid": "jRT5F-016",
+  "arm": "ft",
+  "row": "nr-n7-t05-check-gear"
+ },
+ {
+  "jid": "jRT5F-017",
+  "arm": "ft",
+  "row": "nr-n7-t06-wait-lane"
+ },
+ {
+  "jid": "jRT5F-018",
+  "arm": "ft",
+  "row": "nr-n7-t07-lane-move"
+ },
+ {
+  "jid": "jRT5F-019",
+  "arm": "ft",
+  "row": "nr-n7-t08-shed-again"
+ }
+]

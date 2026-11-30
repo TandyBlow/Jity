@@ -1,0 +1,152 @@
+[
+ {
+  "jid": "jA5-001",
+  "arm": "base",
+  "row": "ns-market-001"
+ },
+ {
+  "jid": "jA5-002",
+  "arm": "base",
+  "row": "ns-market-002"
+ },
+ {
+  "jid": "jA5-003",
+  "arm": "base",
+  "row": "ns-market-003"
+ },
+ {
+  "jid": "jA5-004",
+  "arm": "base",
+  "row": "ns-market-004"
+ },
+ {
+  "jid": "jA5-005",
+  "arm": "base",
+  "row": "ns-market-005"
+ },
+ {
+  "jid": "jA5-006",
+  "arm": "base",
+  "row": "ns-market-006"
+ },
+ {
+  "jid": "jA5-007",
+  "arm": "base",
+  "row": "ns-market-007"
+ },
+ {
+  "jid": "jA5-008",
+  "arm": "base",
+  "row": "ns-market-008"
+ },
+ {
+  "jid": "jA5-009",
+  "arm": "base",
+  "row": "ns-market-009"
+ },
+ {
+  "jid": "jA5-010",
+  "arm": "base",
+  "row": "ns-market-010"
+ },
+ {
+  "jid": "jA5-011",
+  "arm": "base",
+  "row": "ns-market-011"
+ },
+ {
+  "jid": "jA5-012",
+  "arm": "base",
+  "row": "ns-market-012"
+ },
+ {
+  "jid": "jA5-013",
+  "arm": "base",
+  "row": "ns-market-013"
+ },
+ {
+  "jid": "jA5-014",
+  "arm": "base",
+  "row": "ns-market-014"
+ },
+ {
+  "jid": "jA5-015",
+  "arm": "base",
+  "row": "ns-market-015"
+ },
+ {
+  "jid": "jA5F-001",
+  "arm": "ft",
+  "row": "ns-market-001"
+ },
+ {
+  "jid": "jA5F-002",
+  "arm": "ft",
+  "row": "ns-market-002"
+ },
+ {
+  "jid": "jA5F-003",
+  "arm": "ft",
+  "row": "ns-market-003"
+ },
+ {
+  "jid": "jA5F-004",
+  "arm": "ft",
+  "row": "ns-market-004"
+ },
+ {
+  "jid": "jA5F-005",
+  "arm": "ft",
+  "row": "ns-market-005"
+ },
+ {
+  "jid": "jA5F-006",
+  "arm": "ft",
+  "row": "ns-market-006"
+ },
+ {
+  "jid": "jA5F-007",
+  "arm": "ft",
+  "row": "ns-market-007"
+ },
+ {
+  "jid": "jA5F-008",
+  "arm": "ft",
+  "row": "ns-market-008"
+ },
+ {
+  "jid": "jA5F-009",
+  "arm": "ft",
+  "row": "ns-market-009"
+ },
+ {
+  "jid": "jA5F-010",
+  "arm": "ft",
+  "row": "ns-market-010"
+ },
+ {
+  "jid": "jA5F-011",
+  "arm": "ft",
+  "row": "ns-market-011"
+ },
+ {
+  "jid": "jA5F-012",
+  "arm": "ft",
+  "row": "ns-market-012"
+ },
+ {
+  "jid": "jA5F-013",
+  "arm": "ft",
+  "row": "ns-market-013"
+ },
+ {
+  "jid": "jA5F-014",
+  "arm": "ft",
+  "row": "ns-market-014"
+ },
+ {
+  "jid": "jA5F-015",
+  "arm": "ft",
+  "row": "ns-market-015"
+ }
+]

@@ -24,6 +24,14 @@ T100–T102 failed on?
 - Directionally: the runtime gap is trainable, not fundamental; it needs more
   runtime pairs or a larger model.
 
+## Blind check (mixed base vs FT)
+
+One judge scored base and FT outputs mixed on the same 19 held-out rows:
+**base 4/19 accept, FT 5/19**; FT puts 4/19 in the length band vs 0 for base.
+Under a shared judge the quality gain is ~1 row (within noise), unlike the
+charF1 jump; the charF1/length improvement is mostly overlap/format. A second
+judge pass is pending.
+
 ## Reading
 
 - This is the first training evidence that runtime SFT helps at small scale; it

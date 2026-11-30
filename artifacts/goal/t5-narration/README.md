@@ -23,6 +23,13 @@ T5 on T66 SFT (30 train: sea+station) and test on the unseen dev-market world
   18 to ~90 chars on an unseen world; 6 epochs is best, 10 overfits.
 - In-band count is still only 4/15; absolute quality is modest.
 
+## Blind check (mixed base vs FT)
+
+One judge scored base and FT outputs mixed on the same 15 dev-market rows:
+**FT 6/15 accept, base 0/15** (fact 8 / result 8 for FT; base rejected for result
+15 / fact 14). The charF1 gain is therefore a quality gain on this unseen world,
+not just overlap. A second judge pass is pending; the direction is clear.
+
 ## Reading
 
 - A 77M model can learn the T66 format from 30 rows; the data carries learnable

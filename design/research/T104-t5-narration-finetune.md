@@ -24,6 +24,12 @@
   6 epoch 最佳，10 epoch 过拟合。
 - 85–100 内仍只有 4/15，绝对质量有限。
 
+## Blind check（同一评委、base/FT 混合）
+
+15 条 dev-market 混合盲评：**微调 6/15 接受，base 0/15**（微调 fact 8、result 8；
+base result 15、fact 14）。因此 charF1 提升在这个未见世界上确实是质量提升，不只是
+重叠。第二名评委待回，方向已明确。
+
 ## Observation
 
 - 30 条数据对 77M 模型是可学的，且增益出现在未见世界上；base 远低于微调，
