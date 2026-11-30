@@ -82,3 +82,9 @@ legality 1.0、taskLink 0.8、purposeful 0.775、repetition 0.0（上界自检�
 - 下一步：先给这 26 条真实输入按 S47 规范手写提案（2–3 条/行）+ 理由，形成
   真实格式的开发集；再考虑扩到 100+ 与 HPC 微调。生成器（`?behaviorGen=model`）
   仍不接。
+
+## 真实输入提案（批次 1，2026-12-01）
+
+- `author_real.py` + `runtime-proposals.jsonl`：前 6 条真实输入（caesar/chu/doctor/
+  fingel/lin/manstein）共 15 条有序提案，全部通过现有校验（id、目标照抄、不在场互动、
+  问句边界）。样板确立后按同样口径补其余 20 条。
