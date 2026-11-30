@@ -137,6 +137,15 @@ train 门 0.898 / 指针 1.0（记忆化）；**dev 门 0.595、负例 8/16、�
   地图放置与摊开是"只完成一部分"，登记簿放回原处状态不一致。
 - 由此暴露一个独立缺陷：玩家行动可以引用未登记物品，results 模型照写并判达到目的
   （R01 未知实体约束在结算层没有生效），值得单独开一条研究。
+- 追查（`smoke-unknown-rule-20261130.json` / `smoke-unknown-llm-20261130.json`）：
+  - 默认 micro 臂的 results 是**程序词表端口**（`micro/results.ts`：TRANSFER/OBSTRUCTION
+    词表 + 模板“（达到目的）”），所以 `?settlementUnknownRule=1` 对事实没有影响。
+  - LLM 结果臂（`?micro=0&settlementUnknownRule=1`）两回合 8–9 分钟级，仍把
+    “急救包/手里的短枪”写成成功事实——规则文本没有被 0.6B 执行。
+  - 结论：R01 未知物体是**模型能力/数据缺口**（既不是再加提示，也不是再加正则），
+    需要“未登记物体→blocked”训练行；本目录的种子可提供 1 条。程序侧现有
+    `assertKnownEntities` 只覆盖“给/向/让/跟+人名”的引入式人名，按架构约束不再扩词表。
+
 
 
 
