@@ -1,0 +1,10 @@
+{
+ "segments": 431,
+ "labelCounts": {
+  "forbidden": 66,
+  "optional": 324,
+  "must": 41
+ },
+ "trainAccuracy": 0.998,
+ "epochs": 12
+}

@@ -156,3 +156,15 @@ numpy 多项 LR（800 epochs、L2 1e-4）；request-40 三个运行时投影变�
 （条件区分度存在）；未达即判负，说明自由文本投影不能跨条件词汇迁移，转 T69 标签表示。
 
 **产物**：`train_projection_head.py`、`projection-head-report.json`（HPC）。
+
+## 投影重训结果（2026-11-30，HPC 284817）：负结果
+
+- 训练：120 行 decision-grid，文本=输入+条件值（无 key），numpy LR；train acc 1.0。
+- 评测（request-40）：`input` 8/40；`input+facts` **13/40**（旧 LR 探针 14/40，
+  判据 >14 未过）；`input+facts+理智` 4/40。
+- 条件区分：`input+facts` 下各条件 top-1 分布不同（danger_known 全 accept、
+  prove 全 refuse、injured 6 accept），但方向与标注不符——区分度有了，迁移不对。
+- 结论（预登记判据未过）：自由文本短语投影 + 字符 n-gram 无法把 decision-grid 的
+  条件语义迁到运行时条件短语；下一步转 T69 标签表示或改变训练分布（运行时字段重投影
+  后再训），不再用同一份 120 行换投影反复试。
+- 报告 `projection-head-report.json`。

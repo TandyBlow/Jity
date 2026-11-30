@@ -22,13 +22,15 @@ def main():
     model.load_state_dict(state)
     model.eval()
     dummy = (torch.randint(0, 1000, (1, 192)), torch.ones(1, 192, dtype=torch.long))
-    fp32 = HERE / 'selector-minirbt-fp32.onnx'
+    out_dir = HERE.parents[2] / '.local' / 'selector-final'
+    out_dir.mkdir(parents=True, exist_ok=True)
+    fp32 = out_dir / 'selector-minirbt-fp32.onnx'
     torch.onnx.export(model, dummy, fp32, input_names=['input_ids', 'attention_mask'],
                       output_names=['logits'], dynamic_axes={'input_ids': {0: 'batch', 1: 'length'},
                                                              'attention_mask': {0: 'batch', 1: 'length'},
                                                              'logits': {0: 'batch'}}, opset_version=17)
     from onnxruntime.quantization import QuantType, quantize_dynamic
-    int8 = HERE / 'selector-minirbt-int8.onnx'
+    int8 = out_dir / 'selector-minirbt-int8.onnx'
     quantize_dynamic(str(fp32), str(int8), weight_type=QuantType.QInt8)
     digest = hashlib.sha256(int8.read_bytes()).hexdigest()
     report = {'fp32Bytes': fp32.stat().st_size, 'int8Bytes': int8.stat().st_size,

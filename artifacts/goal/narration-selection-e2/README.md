@@ -74,3 +74,12 @@ optional 误选为 must 2、forbidden 误选 0。
 解读：残差集中在短动词片段、内容内嵌结果标记（"（被阻止）"未拆成 marker）、
 时间/元数据行、条件分支。全部是单元边界问题而非选择能力问题；n 太小，不改标注规则，
 留给 E3 前的输入表示实验（例如把标记拆分为独立片段、给 role 提示）。
+
+## 最终模型与 ONNX 导出（2026-11-30）
+
+- `train_selector_final.py` 全量 431 片段训练：train acc **0.998**（拟合，不是泛化；
+  泛化证据是 6 折 CV 的 0.902/0.949/0.0）。
+- 导出：fp32 ONNX 41.2 MB → int8 动态量化 **10.55 MB**，sha256 `57356686…adc2b`
+  （`selector-export-report.json`）；ONNX 文件在 `.local/selector-final/`（不入库）。
+- 运行时端口设计见 `port-design.md`：约束的是 constrained 管线的 per-beat 许可清单，
+  表示缺口（brief 片段 vs SceneFact）先量化再实现。

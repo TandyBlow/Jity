@@ -1,0 +1,5 @@
+{
+ "fp32Bytes": 41237512,
+ "int8Bytes": 10551105,
+ "int8Sha256": "57356686372337057b3b0582afea389c5dccabcdd348790f07b7f1c5617adc2b"
+}

@@ -1,0 +1,127 @@
+{
+ "trainRows": 120,
+ "trainAcc": 1.0,
+ "data": {
+  "terms": 10104,
+  "labels": {
+   "accept": 24,
+   "adjust": 24,
+   "hesitate": 24,
+   "refuse": 24,
+   "delay": 24
+  },
+  "classes": [
+   "accept",
+   "adjust",
+   "hesitate",
+   "refuse",
+   "delay"
+  ]
+ },
+ "variants": {
+  "input": {
+   "match": 8,
+   "matchRate": 0.2,
+   "top1": {
+    "refuse": 20,
+    "delay": 5,
+    "accept": 10,
+    "hesitate": 5
+   },
+   "by_condition": {
+    "no_gear": {
+     "refuse": 4,
+     "delay": 1,
+     "accept": 2,
+     "hesitate": 1
+    },
+    "injured": {
+     "refuse": 4,
+     "delay": 1,
+     "accept": 2,
+     "hesitate": 1
+    },
+    "danger_known": {
+     "refuse": 4,
+     "delay": 1,
+     "accept": 2,
+     "hesitate": 1
+    },
+    "prove": {
+     "refuse": 4,
+     "delay": 1,
+     "accept": 2,
+     "hesitate": 1
+    },
+    "ready": {
+     "refuse": 4,
+     "delay": 1,
+     "accept": 2,
+     "hesitate": 1
+    }
+   }
+  },
+  "input_facts": {
+   "match": 13,
+   "matchRate": 0.325,
+   "top1": {
+    "refuse": 13,
+    "accept": 22,
+    "delay": 2,
+    "hesitate": 3
+   },
+   "by_condition": {
+    "no_gear": {
+     "refuse": 4,
+     "delay": 1,
+     "accept": 2,
+     "hesitate": 1
+    },
+    "injured": {
+     "accept": 6,
+     "hesitate": 1,
+     "refuse": 1
+    },
+    "danger_known": {
+     "accept": 8
+    },
+    "prove": {
+     "refuse": 8
+    },
+    "ready": {
+     "accept": 6,
+     "hesitate": 1,
+     "delay": 1
+    }
+   }
+  },
+  "input_facts_sanity": {
+   "match": 4,
+   "matchRate": 0.1,
+   "top1": {
+    "hesitate": 27,
+    "accept": 6,
+    "refuse": 7
+   },
+   "by_condition": {
+    "no_gear": {
+     "hesitate": 8
+    },
+    "injured": {
+     "hesitate": 8
+    },
+    "danger_known": {
+     "accept": 6,
+     "hesitate": 2
+    },
+    "prove": {
+     "refuse": 7,
+     "hesitate": 1
+    },
+    "ready": {
+     "hesitate": 8
+    }
+   }
+  }
+ }
+}
