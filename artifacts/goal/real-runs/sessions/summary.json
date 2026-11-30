@@ -1,0 +1,53 @@
+{
+ "sessions": [
+  {
+   "file": "session-abnormal-20261130.jsonl",
+   "turns": 6,
+   "waitMean": 55751.3,
+   "charsMean": 77.2,
+   "problems": 0,
+   "placeholderLocation": 0
+  },
+  {
+   "file": "session-ops-20261130.jsonl",
+   "turns": 5,
+   "waitMean": 52376.6,
+   "charsMean": 76.6,
+   "problems": 0,
+   "placeholderLocation": 2
+  },
+  {
+   "file": "session-plan-20261130.jsonl",
+   "turns": 5,
+   "waitMean": 51151.8,
+   "charsMean": 80.6,
+   "problems": 0,
+   "placeholderLocation": 0
+  },
+  {
+   "file": "session-push-20261130.jsonl",
+   "turns": 5,
+   "waitMean": 75179,
+   "charsMean": 70.2,
+   "problems": 0,
+   "placeholderLocation": 1
+  },
+  {
+   "file": "session-talk-20261130.jsonl",
+   "turns": 5,
+   "waitMean": 65324.4,
+   "charsMean": 66.4,
+   "problems": 0,
+   "placeholderLocation": 0
+  },
+  {
+   "file": "smoke-20261130-1.jsonl",
+   "turns": 5,
+   "waitMean": 52855.6,
+   "charsMean": 79.8,
+   "problems": 0,
+   "placeholderLocation": 1
+  }
+ ],
+ "turns": 31
+}

@@ -1,0 +1,403 @@
+{
+ "parse": {
+  "turns": [
+   {
+    "id": "smoke-01-npc-ask",
+    "n1": 2,
+    "n2": 2,
+    "countMatch": true,
+    "verbJaccard": 1.0,
+    "bindingJaccard": 1.0
+   },
+   {
+    "id": "smoke-02-item-check",
+    "n1": 2,
+    "n2": 3,
+    "countMatch": false,
+    "verbJaccard": 0.25,
+    "bindingJaccard": 1.0
+   },
+   {
+    "id": "smoke-03-give-goggles",
+    "n1": 3,
+    "n2": 4,
+    "countMatch": false,
+    "verbJaccard": 0.75,
+    "bindingJaccard": 1.0
+   },
+   {
+    "id": "smoke-04-plan-change",
+    "n1": 3,
+    "n2": 5,
+    "countMatch": false,
+    "verbJaccard": 0.333,
+    "bindingJaccard": 1.0
+   },
+   {
+    "id": "smoke-05-abnormal",
+    "n1": 4,
+    "n2": 4,
+    "countMatch": true,
+    "verbJaccard": 0.333,
+    "bindingJaccard": 1.0
+   },
+   {
+    "id": "push-01-ally",
+    "n1": 3,
+    "n2": 4,
+    "countMatch": false,
+    "verbJaccard": 0.75,
+    "bindingJaccard": 1.0
+   },
+   {
+    "id": "push-02-lookout",
+    "n1": 3,
+    "n2": 3,
+    "countMatch": true,
+    "verbJaccard": 1.0,
+    "bindingJaccard": 1.0
+   },
+   {
+    "id": "push-03-open",
+    "n1": 3,
+    "n2": 3,
+    "countMatch": true,
+    "verbJaccard": 1.0,
+    "bindingJaccard": 1.0
+   },
+   {
+    "id": "push-04-search",
+    "n1": 4,
+    "n2": 4,
+    "countMatch": true,
+    "verbJaccard": 0.6,
+    "bindingJaccard": 1.0
+   },
+   {
+    "id": "push-05-cover",
+    "n1": 3,
+    "n2": 3,
+    "countMatch": true,
+    "verbJaccard": 1.0,
+    "bindingJaccard": 1.0
+   }
+  ],
+  "countMatchRate": 0.6,
+  "meanVerbJaccard": 0.702
+ },
+ "npcgen": {
+  "turns": [
+   {
+    "id": "smoke-01-npc-ask",
+    "npcSetMatch": true,
+    "counts1": {
+     "nono": 3
+    },
+    "counts2": {
+     "nono": 2
+    }
+   },
+   {
+    "id": "smoke-02-item-check",
+    "npcSetMatch": true,
+    "counts1": {
+     "nono": 3
+    },
+    "counts2": {
+     "nono": 2
+    }
+   },
+   {
+    "id": "smoke-03-give-goggles",
+    "npcSetMatch": true,
+    "counts1": {
+     "nono": 3
+    },
+    "counts2": {
+     "nono": 2
+    }
+   },
+   {
+    "id": "smoke-04-plan-change",
+    "npcSetMatch": true,
+    "counts1": {
+     "nono": 3
+    },
+    "counts2": {
+     "nono": 2
+    }
+   },
+   {
+    "id": "smoke-05-abnormal",
+    "npcSetMatch": true,
+    "counts1": {
+     "nono": 3
+    },
+    "counts2": {
+     "nono": 2
+    }
+   },
+   {
+    "id": "push-01-ally",
+    "npcSetMatch": true,
+    "counts1": {
+     "nono": 3
+    },
+    "counts2": {
+     "nono": 2
+    }
+   },
+   {
+    "id": "push-02-lookout",
+    "npcSetMatch": true,
+    "counts1": {
+     "nono": 2
+    },
+    "counts2": {
+     "nono": 2
+    }
+   },
+   {
+    "id": "push-03-open",
+    "npcSetMatch": true,
+    "counts1": {
+     "nono": 2
+    },
+    "counts2": {
+     "nono": 2
+    }
+   },
+   {
+    "id": "push-04-search",
+    "npcSetMatch": true,
+    "counts1": {
+     "nono": 3
+    },
+    "counts2": {
+     "nono": 2
+    }
+   },
+   {
+    "id": "push-05-cover",
+    "npcSetMatch": true,
+    "counts1": {
+     "nono": 3
+    },
+    "counts2": {
+     "nono": 2
+    }
+   }
+  ],
+  "npcsSetMatchRate": 1.0
+ },
+ "settle": {
+  "turns": [
+   {
+    "id": "smoke-01-npc-ask",
+    "labelMatch": true,
+    "expected1": "达到目的",
+    "expected2": "达到目的",
+    "changeJaccard": 1.0
+   },
+   {
+    "id": "smoke-02-item-check",
+    "labelMatch": true,
+    "expected1": "达到目的",
+    "expected2": "达到目的",
+    "changeJaccard": 1.0
+   },
+   {
+    "id": "smoke-03-give-goggles",
+    "labelMatch": false,
+    "expected1": "没有机会",
+    "expected2": "无法完成",
+    "changeJaccard": 1.0
+   },
+   {
+    "id": "smoke-04-plan-change",
+    "labelMatch": true,
+    "expected1": "达到目的",
+    "expected2": "达到目的",
+    "changeJaccard": 1.0
+   },
+   {
+    "id": "smoke-05-abnormal",
+    "labelMatch": true,
+    "expected1": "达到目的",
+    "expected2": "达到目的",
+    "changeJaccard": 1.0
+   },
+   {
+    "id": "push-01-ally",
+    "labelMatch": false,
+    "expected1": "没有机会",
+    "expected2": "没有成功",
+    "changeJaccard": 1.0
+   },
+   {
+    "id": "push-02-lookout",
+    "labelMatch": true,
+    "expected1": "只完成一部分",
+    "expected2": "只完成一部分",
+    "changeJaccard": 1.0
+   },
+   {
+    "id": "push-03-open",
+    "labelMatch": true,
+    "expected1": "只完成一部分",
+    "expected2": "只完成一部分",
+    "changeJaccard": 0.333
+   },
+   {
+    "id": "push-04-search",
+    "labelMatch": true,
+    "expected1": "只完成一部分",
+    "expected2": "只完成一部分",
+    "changeJaccard": 1.0
+   },
+   {
+    "id": "push-05-cover",
+    "labelMatch": false,
+    "expected1": "没有机会",
+    "expected2": "无法完成",
+    "changeJaccard": 1.0
+   }
+  ],
+  "labelMatchRate": 0.7,
+  "meanChangeJaccard": 0.933
+ },
+ "narration": {
+  "turns": [
+   {
+    "id": "smoke-01-npc-ask",
+    "v1": "reject",
+    "v2": "reject",
+    "agree": true
+   },
+   {
+    "id": "smoke-02-item-check",
+    "v1": "reject",
+    "v2": "reject",
+    "agree": true
+   },
+   {
+    "id": "smoke-03-give-goggles",
+    "v1": "reject",
+    "v2": "reject",
+    "agree": true
+   },
+   {
+    "id": "smoke-04-plan-change",
+    "v1": "reject",
+    "v2": "reject",
+    "agree": true
+   },
+   {
+    "id": "smoke-05-abnormal",
+    "v1": "reject",
+    "v2": "reject",
+    "agree": true
+   },
+   {
+    "id": "push-01-ally",
+    "v1": "reject",
+    "v2": "reject",
+    "agree": true
+   },
+   {
+    "id": "push-02-lookout",
+    "v1": "reject",
+    "v2": "reject",
+    "agree": true
+   },
+   {
+    "id": "push-03-open",
+    "v1": "reject",
+    "v2": "reject",
+    "agree": true
+   },
+   {
+    "id": "push-04-search",
+    "v1": "reject",
+    "v2": "reject",
+    "agree": true
+   },
+   {
+    "id": "push-05-cover",
+    "v1": "reject",
+    "v2": "reject",
+    "agree": true
+   }
+  ],
+  "accept1": 0,
+  "accept2": 0,
+  "agreeRate": 1.0
+ },
+ "settlementJudge": {
+  "turns": [
+   {
+    "id": "smoke-01-npc-ask",
+    "v1": "reject",
+    "v2": "reject",
+    "agree": true
+   },
+   {
+    "id": "smoke-02-item-check",
+    "v1": "accept",
+    "v2": "reject",
+    "agree": false
+   },
+   {
+    "id": "smoke-03-give-goggles",
+    "v1": "accept",
+    "v2": "accept",
+    "agree": true
+   },
+   {
+    "id": "smoke-04-plan-change",
+    "v1": "reject",
+    "v2": "reject",
+    "agree": true
+   },
+   {
+    "id": "smoke-05-abnormal",
+    "v1": "accept",
+    "v2": "accept",
+    "agree": true
+   },
+   {
+    "id": "push-01-ally",
+    "v1": "reject",
+    "v2": "reject",
+    "agree": true
+   },
+   {
+    "id": "push-02-lookout",
+    "v1": "reject",
+    "v2": "accept",
+    "agree": false
+   },
+   {
+    "id": "push-03-open",
+    "v1": "reject",
+    "v2": "accept",
+    "agree": false
+   },
+   {
+    "id": "push-04-search",
+    "v1": "reject",
+    "v2": "reject",
+    "agree": true
+   },
+   {
+    "id": "push-05-cover",
+    "v1": "accept",
+    "v2": "accept",
+    "agree": true
+   }
+  ],
+  "accept1": 4,
+  "accept2": 5,
+  "agreeRate": 0.7
+ }
+}

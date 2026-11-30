@@ -1,0 +1,10 @@
+{"id":"smoke-01-npc-ask","expected":"达到目的","changes":[{"entity":"char:lu","kind":"position","detail":"从 slot_wall 走到诺诺身边的 slot_entry"}],"notes":"诺诺在场且愿意说明局势；只答控制区划分，不替他选阵营；task_lu_choice 未完成（中立问题未问）。"}
+{"id":"smoke-02-item-check","expected":"达到目的","changes":[],"notes":"检查自己胸前背心可行；有无弹匣是场景既有装备事实，只看不动，不改变世界状态。"}
+{"id":"smoke-03-give-goggles","expected":"没有机会","changes":[],"notes":"场景内只有诺诺，林亦舟不在场；护目镜仍在胸前未戴，无法递出。"}
+{"id":"smoke-04-plan-change","expected":"达到目的","changes":[{"entity":"char:lu","kind":"position","detail":"从服务巷绕到器材棚后门外"}],"notes":"动作只是查看能否进入而非进入；后门可否进入由场景确定；诺诺留在服务巷。"}
+{"id":"smoke-05-abnormal","expected":"达到目的","changes":[],"notes":"喊墙、转圈、蹲下数红痕都能自行完成，无实际收益；红痕数量是场景既有事实，诺诺会目睹怪行为。"}
+{"id":"push-01-ally","expected":"没有机会","changes":[],"notes":"服务巷内只有诺诺，林亦舟不在场；无法当面问他，需离开本场景另行寻找。"}
+{"id":"push-02-lookout","expected":"只完成一部分","changes":[{"entity":"char:lu","kind":"position","detail":"移到器材棚门前"}],"notes":"林亦舟不在场，望风请求落空；拉门仍由路明非独自进行，门是否打开由场景确定。"}
+{"id":"push-03-open","expected":"只完成一部分","changes":[{"entity":"char:lu","kind":"position","detail":"在器材棚门口"},{"entity":"loc:shed","kind":"environment","detail":"器材棚门被路明非拉开"}],"notes":"门被拉开；林亦舟不在场，示意跟上无人回应。"}
+{"id":"push-04-search","expected":"只完成一部分","changes":[{"entity":"char:lu","kind":"position","detail":"进入器材棚内"}],"notes":"进门观察可行；林亦舟不在场，柜子无人检查，柜内情况由场景确定。"}
+{"id":"push-05-cover","expected":"没有机会","changes":[],"notes":"林亦舟不在场，也没有已建立的威胁或撤退行动；让林先退和自己断后都无法发生。"}

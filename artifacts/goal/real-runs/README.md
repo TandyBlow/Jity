@@ -31,12 +31,13 @@
 `extract_session.py` 把证据规范化为逐回合 JSONL：保留 before/after 状态视图、
 状态差分、NPC 决策、结算调用、叙事输入、正文与问题；只复制，不判断。
 
-## 首个会话（冒烟）
+## 第一批会话（2026-11-30）
 
-`smoke-20261130-1.json`：5 回合 COMPLETED，0 failures，5/5 有模型正文；
-接受耗时 6.4–18.2 s，总耗时 49–58 s；刷新恢复通过。字段完整：每回合有
-before/after 快照（第 1 回合用静态世界 initial）、36–46 条 action 行、
-43–46 条结算调用、叙事 prompt、正文与问题标记。
+6 个会话 31 回合全部 COMPLETED、0 failures：smoke 5、push 5、talk 5、
+ops 5、plan 5、abnormal 6；接受耗时 4.4–28.5 s，整回合 47–87 s，正文
+54–128 字。原始证据（约 11 MB/5 回合）在 `.local/real-runs/raw/`，规范化
+逐回合 JSONL 在 `sessions/`。前 10 回合已由 10 个独立标注 agent 完成五组
+任务，结果在 `annotations/batch1/`。
 
 ## 测试玩家计划
 
@@ -59,6 +60,15 @@ before/after 快照（第 1 回合用静态世界 initial）、36–46 条 actio
 世界文件与多世界加载；静态世界路径与注册哈希目前写死在产品页
 （`static-world-registration.ts`），属于产品改动，需与产品分支协调后再做。
 第一批先在龙族世界跑通，世界 2/3 作为下一批交付。
+
+## 首批观察（待复核）
+
+- 位置更新任务在 2 个回合输出占位符 `containerId: "地点id"`、`slotId: "lower_stairs"`，
+  位置没有真正变化；随后正文写“走到诺诺身边”，与结算事实不符。
+- 双评委对 smoke+push 10 回合正文 **0/10 接受**（一致 10/10）：未结算的移动、
+  问话回答、递物被写成已发生；结算事实块只有状态与 NPC 事件时尤其明显。
+- 结算调用在证据里只有 promptChars，没有 prompt 原文（叙事 prompt 有）；需要
+  产品侧暴露 settlement 任务输入，或在采集壳里加模型调用钩子。
 
 ## 标注与评价边界
 

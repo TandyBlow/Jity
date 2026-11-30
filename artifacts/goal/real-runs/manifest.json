@@ -1,0 +1,82 @@
+{
+ "sessions": [
+  {
+   "runId": "2026-11-30T0312-8459",
+   "evidence": ".local\\real-runs\\raw\\session-abnormal-20261130.json",
+   "evidenceSha256": "10334f843906fb6034c2b0e8a26d81419b835e29e02ba922bbe2d39b3546d643",
+   "status": "COMPLETED",
+   "turns": 6,
+   "base": "http://127.0.0.1:3178",
+   "intent": "capture",
+   "startedAt": "2026-11-30T03:12:51.634Z",
+   "finishedAt": "2026-11-30T03:19:30.157Z",
+   "normalized": "artifacts\\goal\\real-runs\\sessions\\session-abnormal-20261130.jsonl",
+   "normalizedSha256": "c9b356968507c12dab14729219cc07987af315344b8b5a9d9c1cfacc575fd3e6"
+  },
+  {
+   "runId": "2026-11-30T0301-e60a",
+   "evidence": ".local\\real-runs\\raw\\session-ops-20261130.json",
+   "evidenceSha256": "3fffdd191898987d84641e3f02e8de65efc7099369cf3bf58f546d7f11c0a376",
+   "status": "COMPLETED",
+   "turns": 5,
+   "base": "http://127.0.0.1:3178",
+   "intent": "capture",
+   "startedAt": "2026-11-30T03:01:46.164Z",
+   "finishedAt": "2026-11-30T03:07:17.323Z",
+   "normalized": "artifacts\\goal\\real-runs\\sessions\\session-ops-20261130.jsonl",
+   "normalizedSha256": "fc69d1cfef4fad6d7f86f9515390061f15a3c2d52850066e799eadec381c1264"
+  },
+  {
+   "runId": "2026-11-30T0307-7163",
+   "evidence": ".local\\real-runs\\raw\\session-plan-20261130.json",
+   "evidenceSha256": "e1e4c4a4b8b79f70ed0d8a94ecdf4d62c2530c834eb143c8a335eded35e7a229",
+   "status": "COMPLETED",
+   "turns": 5,
+   "base": "http://127.0.0.1:3178",
+   "intent": "capture",
+   "startedAt": "2026-11-30T03:07:21.401Z",
+   "finishedAt": "2026-11-30T03:12:50.456Z",
+   "normalized": "artifacts\\goal\\real-runs\\sessions\\session-plan-20261130.jsonl",
+   "normalizedSha256": "8c6d76c0751aa1de14cb23a4f358902ac1daf5dae8513f39639c61080aba5a9e"
+  },
+  {
+   "runId": "2026-11-30T0247-1dd2",
+   "evidence": ".local\\real-runs\\raw\\session-push-20261130.json",
+   "evidenceSha256": "82a336b26f6342520f8893ab7b4fdb3dc0cae411db1366cc107cf0ba5221b676",
+   "status": "COMPLETED",
+   "turns": 5,
+   "base": "http://127.0.0.1:3178",
+   "intent": "capture",
+   "startedAt": "2026-11-30T02:47:00.146Z",
+   "finishedAt": "2026-11-30T02:54:51.771Z",
+   "normalized": "artifacts\\goal\\real-runs\\sessions\\session-push-20261130.jsonl",
+   "normalizedSha256": "a7e67485a32a8af62be3c933c7652359768846abe104a2e730e2910282a437d5"
+  },
+  {
+   "runId": "2026-11-30T0254-2cae",
+   "evidence": ".local\\real-runs\\raw\\session-talk-20261130.json",
+   "evidenceSha256": "a16140dc37bf8fb7b5ff2d27f40befb71732afb63f0fb1538bcd78c6685cdf28",
+   "status": "COMPLETED",
+   "turns": 5,
+   "base": "http://127.0.0.1:3178",
+   "intent": "capture",
+   "startedAt": "2026-11-30T02:54:53.986Z",
+   "finishedAt": "2026-11-30T03:01:44.857Z",
+   "normalized": "artifacts\\goal\\real-runs\\sessions\\session-talk-20261130.jsonl",
+   "normalizedSha256": "368808276b037f3db9c70177fc68574d34e2a90ca416c58409cd955ecd920a11"
+  },
+  {
+   "runId": "2026-11-30T0240-fd09",
+   "evidence": ".local\\real-runs\\raw\\smoke-20261130-1.json",
+   "evidenceSha256": "5553779188114c6dc4e5e6e1e538a9fc691960c0ee2e61164ad55265c03b693a",
+   "status": "COMPLETED",
+   "turns": 5,
+   "base": "http://127.0.0.1:3178",
+   "intent": "smoke",
+   "startedAt": "2026-11-30T02:40:19.527Z",
+   "finishedAt": "2026-11-30T02:46:13.115Z",
+   "normalized": "artifacts\\goal\\real-runs\\sessions\\smoke-20261130-1.jsonl",
+   "normalizedSha256": "0cc7d2659ade550b64397b2e0fde516adf0450d5b5fbc7a87f602785938071ab"
+  }
+ ]
+}

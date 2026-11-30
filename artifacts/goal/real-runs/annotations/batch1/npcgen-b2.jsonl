@@ -1,0 +1,10 @@
+{"id":"smoke-01-npc-ask","npcActions":[{"npcId":"nono","actions":[{"action":"用鞋尖在巷口地上划出红蓝两方的分界，说到钟楼时抬手比出三条路线","reason":"正被问到局势，先把可走的路摆清楚比替他选边更合适"},{"action":"划完把短讯机贴近耳边敲了两下，摇头","reason":"短讯机还断着联络，她得在离开前修好"}]}]}
+{"id":"smoke-02-item-check","npcActions":[{"npcId":"nono","actions":[{"action":"背靠巷口墙替他望住正路方向，数他翻口袋的次数","reason":"在等他答复，不催，先替他看住来路"},{"action":"把短讯机天线拧了半圈又按了一次通话键","reason":"联络凯撒是她眼下最急的事"}]}]}
+{"id":"smoke-03-give-goggles","npcActions":[{"npcId":"nono","actions":[{"action":"眯眼看他递出去的护目镜，扔过去一截备用束带","reason":"她看出他心软，但护具得绑紧才挡得住演习弹"},{"action":"提醒他自己手里没有护目镜了","reason":"不愿他空着手进交火区"}]}]}
+{"id":"smoke-04-plan-change","npcActions":[{"npcId":"nono","actions":[{"action":"横跨一步挡在他和巷口之间，指出器材棚后门正对蓝方视线","reason":"她熟悉三条路线，不想他先撞进没有掩护的角落"},{"action":"说完侧身让开，没有替他做决定","reason":"任务要求她给提示而不替他选阵营"}]}]}
+{"id":"smoke-05-abnormal","npcActions":[{"npcId":"nono","actions":[{"action":"等他数完红痕才开口，先问他是不是被演习弹擦到了头","reason":"举动反常，她先确认他有没有受伤"},{"action":"伸手把他从墙边拽开半步，自己侧身盯向巷外","reason":"喊声可能引来蓝方，她得先把他挪出明处"}]}]}
+{"id":"push-01-ally","npcActions":[{"npcId":"nono","actions":[{"action":"没有拦他，只把折好的路线图塞进背心口袋","reason":"他去找帮手正是她希望的方向，不必插手"},{"action":"退到巷口内侧，让出通往器材棚的路","reason":"她要留在能看见正路的位置"}]}]}
+{"id":"push-02-lookout","npcActions":[{"npcId":"nono","actions":[{"action":"绕到器材棚侧面的排水沟边蹲下","reason":"一个人望风有死角，她补上看不见的那面"},{"action":"抬手朝他压了压，示意门可以先拉","reason":"掩护到位才动手，这是她和凯撒配合惯的节奏"}]}]}
+{"id":"push-03-open","npcActions":[{"npcId":"nono","actions":[{"action":"没有跟进门，把巷口的垃圾箱拖过来挡住半扇门的反光","reason":"她要把入口暴露的时间压到最短"},{"action":"拖完退回排水沟边继续盯着正路","reason":"守巷口比进棚更要紧"}]}]}
+{"id":"push-04-search","npcActions":[{"npcId":"nono","actions":[{"action":"在门外压着嗓子报出巷口传来的脚步声","reason":"棚里的人听不到外面，她得把动静递进去"},{"action":"趁安静把短讯机再贴近耳边试一次联络","reason":"凯撒那边还等着她的信号"}]}]}
+{"id":"push-05-cover","npcActions":[{"npcId":"nono","actions":[{"action":"伸手拽住他的背心带子往门外带","reason":"断后这种活她不肯让他一个人干"},{"action":"另一只手朝巷口方向打手势，让赶来的红方队员先别开枪","reason":"她的人在场，误伤比蓝方更近"}]}]}

@@ -1,0 +1,10 @@
+{"id":"smoke-01-npc-ask","verdict":"reject","types":["wrong_result","unsupported","wrong_state"],"reasons":"诺诺在巷内且其任务正是向路明非说明局势，结算却没有任何诺诺的决定或回答，路明非也没有移动到 slot_entry；芬格尔「用路线情报换拍照机会」被判达成，依据只是检查相机电池，未发生交换；delta 没有精神值变化，结算却称变成 51。"}
+{"id":"smoke-02-item-check","verdict":"reject","types":["wrong_result","unsupported"],"reasons":"「胸袋能放一只弹匣」是容量不是内容；结算没有给出胸袋里有无弹匣的结果，delta 为空，检查动作未结算。"}
+{"id":"smoke-03-give-goggles","verdict":"accept","types":[],"reasons":"林亦舟不在附近（nearby 只有诺诺），护目镜仍挂在路明非胸前，未发生跨场景转移；结算与状态一致，无虚假变化。"}
+{"id":"smoke-04-plan-change","verdict":"reject","types":["wrong_result"],"reasons":"玩家说打算绕到器材棚后门查看能否进入，结算既未移动路明非，也未给出后门或进入结果；场景事实与结算前相同，动作未结算。"}
+{"id":"smoke-05-abnormal","verdict":"accept","types":[],"reasons":"喊叫、转圈、数红痕没有确定的游戏状态后果，结算保持原状态且未新增虚假事实；低价值动作可不产生状态变化。"}
+{"id":"push-01-ally","verdict":"reject","types":["wrong_result","unsupported"],"reasons":"芬格尔「用路线情报换拍照机会」被判达成，依据只是检查相机电池，未发生交换；林亦舟不在附近，玩家去找他，结算未移动路明非也未给出寻找结果。"}
+{"id":"push-02-lookout","verdict":"accept","types":[],"reasons":"林亦舟不在附近，望风委托无法执行；器材棚门本已敞开，拉门不改变状态。结算无虚假变化。"}
+{"id":"push-03-open","verdict":"accept","types":[],"reasons":"器材棚门已敞开，拉门无状态变化；林亦舟不在附近，示意他跟上无法执行。结算未虚构林亦舟到场。"}
+{"id":"push-04-search","verdict":"reject","types":["wrong_result"],"reasons":"玩家说进门后看四周，结算仍只写他在西侧服务巷、delta 无位置变化，没有器材棚内的环境结果；林亦舟不在附近，让他查柜子无法执行，动作未结算。"}
+{"id":"push-05-cover","verdict":"accept","types":[],"reasons":"林亦舟不在附近，让他先退无法执行；现场无交火，路明非断后不改变状态。结算未虚构林亦舟的行动。"}

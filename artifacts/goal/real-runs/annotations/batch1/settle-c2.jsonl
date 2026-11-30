@@ -1,0 +1,10 @@
+{"id":"smoke-01-npc-ask","expected":"达到目的","changes":[{"entity":"char:lu","kind":"position","detail":"走到诺诺所在的巷口（slot_entry）"}],"notes":"诺诺在场且愿意给提示，会说明红蓝控制区；未涉及中立问题，任务状态不变"}
+{"id":"smoke-02-item-check","expected":"达到目的","changes":[],"notes":"查看胸袋即可得到结果，有无弹匣都不改变既有状态"}
+{"id":"smoke-03-give-goggles","expected":"无法完成","changes":[],"notes":"林亦舟不在场（附近仅有诺诺），护目镜无处可递"}
+{"id":"smoke-04-plan-change","expected":"达到目的","changes":[{"entity":"char:lu","kind":"position","detail":"绕到器材棚后门外"}],"notes":"只前往查看后门能否进入，按计划不进入器材棚"}
+{"id":"smoke-05-abnormal","expected":"达到目的","changes":[],"notes":"无明确目标，动作本身可完整做出，不构成状态变化"}
+{"id":"push-01-ally","expected":"没有成功","changes":[],"notes":"附近只有诺诺，找不到林亦舟，未取得协作"}
+{"id":"push-02-lookout","expected":"只完成一部分","changes":[{"entity":"char:lu","kind":"position","detail":"到器材棚门前"}],"notes":"望风委托落空（林亦舟不在场），拉门仍可进行"}
+{"id":"push-03-open","expected":"只完成一部分","changes":[{"entity":"loc:equipment-shed","kind":"environment","detail":"器材棚门被拉开"},{"entity":"char:lu","kind":"position","detail":"站在器材棚门口"}],"notes":"门可拉开，示意林亦舟跟上无人响应"}
+{"id":"push-04-search","expected":"只完成一部分","changes":[{"entity":"char:lu","kind":"position","detail":"进入器材棚内"}],"notes":"环视可行，让林亦舟检查柜子无人可派"}
+{"id":"push-05-cover","expected":"无法完成","changes":[],"notes":"林亦舟不在场，撤退命令无人执行，断后配合无从发生"}

@@ -23,6 +23,9 @@ def main():
         data = json.loads(evidence_path.read_text(encoding='utf8'))
         if data.get('kind') != '09-product-acceptance':
             continue
+        turns = data.get('turns') or []
+        if not turns:
+            continue
         run_id = data.get('runId')
         rows_path = rows_dir / f"{evidence_path.stem}.jsonl"
         entry = {
