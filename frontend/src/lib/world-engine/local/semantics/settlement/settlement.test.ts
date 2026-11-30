@@ -1875,6 +1875,23 @@ describe('six-stage updates', () => {
     expect(engine.prompts[0]).toContain('b=乙（人物）');
   });
 
+  it('does not ask the item port when no fact names an item', async () => {
+    let called = 0;
+    const handlers = createSettlementHandlers({
+      engine: new ScriptedEngine([]),
+      options: {
+        microUpdates: () => ({ positions: [] }),
+        itemEffectModel: () => { called += 1; return { positions: [] }; },
+      },
+    });
+    const outcome = await handlers.updates('g_item_none#position', {
+      groupId: 'g_item_none', stage: 'position',
+      results: { a: '甲向乙点头（达到目的）。' }, workingState: world(),
+    } as unknown as Json);
+    expect(outcome.value).not.toBeNull();
+    expect(called).toBe(0);
+  });
+
   it('rejects a subtask that restates its parent goal', async () => {
     const engine = new ScriptedEngine([JSON.stringify({ subtasks: [{ parentTaskId: 'a1', goal: '拿到工具' }] })]);
     const handlers = createSettlementHandlers({ engine });

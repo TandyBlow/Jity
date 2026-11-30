@@ -860,7 +860,8 @@ export function createItemPositionModel(engine: InferenceEngine, options: Settle
       `本回合结算事实：${facts}`,
       `物品当前：${items}`,
       `可放容器：${containers}`,
-      '逐个判断物品这回合是否被移动：被拿起、收起、塞进、装进、系到某人身上 → containerId 写那个人物 id；放到某地点、家具或容器里 → 写对应 id，有槽位再加 slotId；只是看着、指着或没有实际位置变化的不输出。',
+      '只判断事实里真的有取放动作的物品；看着、指着、描述外观的不算。',
+      '被拿起、收起、塞进、装进、系到某人身上 → containerId 写那个人物 id（胸袋、手里、身上、包里都算是那个人的）；放到某地点、家具或容器里 → 写对应 id，有槽位再加 slotId；原地没动的不输出。',
       '输出 {"positions":[{"entityId":"物品 id","containerId":"容器 id"}]}，有槽位加 "slotId"；没有物品移动输出 {"positions":[]}。三个 id 都只能从上面的清单里选。',
     ].join(String.fromCharCode(10));
     try {
@@ -876,8 +877,10 @@ export function createItemPositionModel(engine: InferenceEngine, options: Settle
         },
       });
       const row = asRecord(answer.value);
-      return { positions: Array.isArray(row?.positions)
-        ? row.positions as Array<{ entityId: Id; containerId: Id; slotId?: Id | null }> : [] };
+      const positions = Array.isArray(row?.positions)
+        ? row.positions as Array<{ entityId: Id; containerId: Id; slotId?: Id | null }> : [];
+      console.info(`[world-local item-effect] answer=${JSON.stringify(positions).slice(0, 200)}`);
+      return { positions };
     } catch {
       return null;
     }
@@ -891,16 +894,25 @@ export function createItemPositionModel(engine: InferenceEngine, options: Settle
 async function stagePosition(ctx: StageContext): Promise<StageOutcome> {
   const outcome = await stagePositionBase(ctx);
   const model = ctx.options.itemEffectModel;
-  if (!model || !ctx.results) return outcome;
   const scanned = Array.isArray(outcome.detail.scannedEntityIds)
     ? (outcome.detail.scannedEntityIds as Id[]) : [];
   const items = scanned.filter((id) => ctx.state.items[id]);
+  console.info(`[world-local item-effect] model=${model ? 'yes' : 'no'} scanned=${scanned.length} items=${items.join(',') || '-'}`);
+  if (!model || !ctx.results) return outcome;
   if (!items.length) return outcome;
+  // Only items the settled facts actually name can change here; the rest of
+  // the room's items are noise the small model answered with no-op rows.
+  const facts = resultFacts(ctx.results).map((fact) => fact.text);
+  const mentioned = items.filter((id) => {
+    const name = ctx.state.initial.items[id]?.name ?? '';
+    return facts.some((text) => text.includes(id) || (name.length >= 2 && text.includes(name)));
+  });
+  if (!mentioned.length) return outcome;
   let answer: Awaited<ReturnType<NonNullable<typeof model>>> = null;
   try {
     answer = await model({
-      facts: resultFacts(ctx.results).map((fact) => fact.text),
-      items: items.map((id) => {
+      facts,
+      items: mentioned.map((id) => {
         const position = ctx.state.items[id]?.position;
         return {
           id, name: ctx.state.initial.items[id]?.name ?? id,
