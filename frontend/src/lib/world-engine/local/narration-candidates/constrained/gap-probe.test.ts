@@ -8,6 +8,7 @@ import { applyPoint, buildInitialState, stateDigest } from '../../state';
 import { planBeats } from './beats';
 import { projectConstrainedScene } from './projection';
 import type { SceneFact } from './types';
+import { instructNarrationInput } from '../../prompt';
 import type { CommittedRead } from '../../../runtime/committed-narration';
 import type { TimelinePoint, WorldState } from '../../../types';
 
@@ -101,10 +102,23 @@ describe.skipIf(!process.env.GAP_PROBE)('E2 representation gap probe', () => {
             });
             const scene = projected.scene;
             const plan = planBeats(scene, { combineSceneMaterial: true, seed: 0, maxBeats: 6, minChars: 18, maxChars: 380 });
+            // Rebuild the page's legacy brief from the same committed point;
+            // comparing it with the recorded prompt validates the replay.
+            const rawPoint = transport.points[pointId] as TimelinePoint;
+            const briefBuilt = instructNarrationInput(
+              before ? before.state : null,
+              { timeAdvance: rawPoint.timeAdvance, entityDeltas: after.entityDeltas },
+              after.state, after.state.protagonistId, turn.input ?? '', input?.resultsText ?? settled ?? '',
+            );
             out.push({
               session: file, turn: turn.id, pointId, input: turn.input ?? null,
               resultsText: input?.resultsText ?? settled ?? null,
               errors,
+              // Not the page's per-point prompt: the page passes actionText/
+              // resultsText only for the point that settled them. Use these
+              // only for offline brief experiments, never as evidence parity.
+              rebuiltBrief: briefBuilt.brief,
+              rebuiltPrompt: briefBuilt.prompt,
               place: { name: scene.place.name, note: scene.place.note },
               present: scene.present.map((person) => ({ name: person.name, note: person.note })),
               objects: scene.objects.map((object) => ({ name: object.name, note: object.note })),
