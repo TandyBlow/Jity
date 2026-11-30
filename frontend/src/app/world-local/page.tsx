@@ -702,6 +702,14 @@ export default function WorldLocalPage() {
   // S47 capture arm: record BehaviorGenerator inputs; null keeps templates.
   const [behaviorGenRecord] = useState(() => typeof window !== 'undefined'
     && new URLSearchParams(window.location.search).get('behaviorGen') === 'record');
+  useEffect(() => {
+    if (!behaviorGenRecord || typeof window === 'undefined') return;
+    try {
+      const saved = window.sessionStorage.getItem('__worldBehaviorInputs');
+      const g = globalThis as unknown as { __worldBehaviorInputs?: unknown[] };
+      if (saved && !g.__worldBehaviorInputs) g.__worldBehaviorInputs = JSON.parse(saved);
+    } catch { /* ignore */ }
+  }, [behaviorGenRecord]);
   const [subtaskJudgeModel] = useState(() => typeof window !== 'undefined'
     && new URLSearchParams(window.location.search).get('subtaskJudge') === 'minirbt');
   const [protagonistPersonalityOverride] = useState(() => (typeof window === 'undefined' ? undefined
@@ -1333,6 +1341,7 @@ export default function WorldLocalPage() {
             behaviorGenerator: (input: unknown) => {
               const store = ((globalThis as unknown as { __worldBehaviorInputs?: unknown[] }).__worldBehaviorInputs ??= []);
               store.push(input);
+              try { window.sessionStorage.setItem('__worldBehaviorInputs', JSON.stringify(store)); } catch { /* ignore */ }
               return null;
             },
           } : {}),

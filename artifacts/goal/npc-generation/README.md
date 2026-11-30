@@ -68,3 +68,17 @@ legality 1.0、taskLink 0.8、purposeful 0.775、repetition 0.0（上界自检�
   与 early-handback/调度顺序的关系）；在查清前不重试第三次。
 - 证据：`results/product/evidence/smoke-behaviorgen-record-20261201.json`（null）、
   `smoke-behaviorgen-record2-20261201.json`（null）。
+
+## 真实捕获成功（2026-12-01，第三次尝试）
+
+- 修复：捕获数组持久化到 `sessionStorage` 并在页面加载时回填（harness 在我 dump 前
+  会 reload，之前 window 全局被清空）；harness dump 增加 sessionStorage 兜底。
+- 结果：`?narrationCandidate=rules&action=space&behaviorGen=record` 两回合捕获
+  **26 条真实 BehaviorGenerator 输入**（13 NPC × 2 回合），字段 = S47 端口形状
+  （actor/personality/sanity/tasks/visible/items/held/recentEvents/history）；
+  4 条带 recentEvents（其余为空）。
+- 数据集：`runtime-inputs.jsonl`（带 source/sourceTurn）；证据
+  `smoke-behaviorgen-record3-20261201.json`。
+- 下一步：先给这 26 条真实输入按 S47 规范手写提案（2–3 条/行）+ 理由，形成
+  真实格式的开发集；再考虑扩到 100+ 与 HPC 微调。生成器（`?behaviorGen=model`）
+  仍不接。
