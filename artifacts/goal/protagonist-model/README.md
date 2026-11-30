@@ -129,3 +129,15 @@ S48 的 decision-grid 模型在 25 行场景留出上 20/25，但真实页面投
   + 解析后的行动类别作输入表示，把 120 行 decision-grid 重投影为运行时字段形状
   训练新头，在 request-40 上评测；40 行作者标签可作开发集，独立测试集需另建。
 - 产物：`make_request_40.py`、`request-40.jsonl`、`request-40-eval.json`。
+
+## 投影诊断（2026-11-30，`feature-diagnosis.json` / `projection-probe.json`）
+
+- 特征覆盖不是问题：40 行平均匹配 267 个 n-gram（0 行 OOV），但 top 词是空格、"="、"的"、
+  "e" 等格式词；完整运行时序列化（长人格 + 长任务 + `理智 43/100`）把判别信号稀释，
+  模型对 40 行恒输出 hesitate。
+- 投影探针（同一 LR、不训练）：`input` 单独 14/40；`input + visibleFacts 短语` 14/40
+  且**条件开始区分**（danger_known 7 accept、prove 4 refuse、injured 5 accept）；
+  再拼 16 字人格又降到 13/40。结论：**根因是投影表示稀释**，模型本身还有弱信号；
+  自然语言条件短语能穿透，key=value flags 与长字段不行。
+- 下一步（已定）：按 `input + 条件短语` 的投影重投影 120 行 decision-grid（用 T69 标签
+  做字段映射）训练新头，request-40 上评测；投影代码改动只会在实验臂、验证后再谈默认。

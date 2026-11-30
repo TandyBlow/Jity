@@ -1,0 +1,117 @@
+{
+ "summary": {
+  "rows": 40,
+  "meanMatchedTerms": 267.4,
+  "zeroMatchRows": 0,
+  "featureSpanMean": 0.1897,
+  "biasSpan": 0.1065,
+  "biasTop": "accept",
+  "combinedTopCounts": {
+   "hesitate": 40
+  }
+ },
+ "rows": [
+  {
+   "id": "rr40-charge-no_gear",
+   "matchedTerms": 262,
+   "norm": 74.4673,
+   "biasTop": "accept",
+   "combinedTop": "hesitate",
+   "featureSpan": 0.2051,
+   "biasSpan": 0.1065,
+   "topTerms": [
+    "e",
+    " ",
+    "的",
+    "=",
+    "一",
+    "自"
+   ]
+  },
+  {
+   "id": "rr40-charge-injured",
+   "matchedTerms": 262,
+   "norm": 74.4673,
+   "biasTop": "accept",
+   "combinedTop": "hesitate",
+   "featureSpan": 0.2051,
+   "biasSpan": 0.1065,
+   "topTerms": [
+    "e",
+    " ",
+    "的",
+    "=",
+    "一",
+    "自"
+   ]
+  },
+  {
+   "id": "rr40-charge-danger_known",
+   "matchedTerms": 262,
+   "norm": 74.4673,
+   "biasTop": "accept",
+   "combinedTop": "hesitate",
+   "featureSpan": 0.2051,
+   "biasSpan": 0.1065,
+   "topTerms": [
+    "e",
+    " ",
+    "的",
+    "=",
+    "一",
+    "自"
+   ]
+  },
+  {
+   "id": "rr40-charge-prove",
+   "matchedTerms": 262,
+   "norm": 74.4673,
+   "biasTop": "accept",
+   "combinedTop": "hesitate",
+   "featureSpan": 0.2051,
+   "biasSpan": 0.1065,
+   "topTerms": [
+    "e",
+    " ",
+    "的",
+    "=",
+    "一",
+    "自"
+   ]
+  },
+  {
+   "id": "rr40-charge-ready",
+   "matchedTerms": 262,
+   "norm": 74.4673,
+   "biasTop": "accept",
+   "combinedTop": "hesitate",
+   "featureSpan": 0.2051,
+   "biasSpan": 0.1065,
+   "topTerms": [
+    "e",
+    " ",
+    "的",
+    "=",
+    "一",
+    "自"
+   ]
+  },
+  {
+   "id": "rr40-wait-no_gear",
+   "matchedTerms": 273,
+   "norm": 75.477,
+   "biasTop": "accept",
+   "combinedTop": "hesitate",
+   "featureSpan": 0.1547,
+   "biasSpan": 0.1065,
+   "topTerms": [
+    "e",
+    " ",
+    "的",
+    "，",
+    "=",
+    "一"
+   ]
+  }
+ ]
+}

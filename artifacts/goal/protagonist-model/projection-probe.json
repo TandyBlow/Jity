@@ -1,0 +1,81 @@
+{
+ "probe": {
+  "input_facts": {
+   "match": 14,
+   "matchRate": 0.35,
+   "top1": {
+    "refuse": 8,
+    "accept": 23,
+    "delay": 4,
+    "hesitate": 5
+   },
+   "by_condition": {
+    "no_gear": {
+     "refuse": 2,
+     "delay": 1,
+     "accept": 4,
+     "hesitate": 1
+    },
+    "injured": {
+     "refuse": 2,
+     "accept": 5,
+     "hesitate": 1
+    },
+    "danger_known": {
+     "accept": 7,
+     "hesitate": 1
+    },
+    "prove": {
+     "refuse": 4,
+     "delay": 1,
+     "accept": 2,
+     "hesitate": 1
+    },
+    "ready": {
+     "accept": 5,
+     "delay": 2,
+     "hesitate": 1
+    }
+   }
+  },
+  "input_facts_persona_head": {
+   "match": 13,
+   "matchRate": 0.325,
+   "top1": {
+    "refuse": 16,
+    "accept": 17,
+    "delay": 2,
+    "hesitate": 5
+   },
+   "by_condition": {
+    "no_gear": {
+     "refuse": 4,
+     "delay": 1,
+     "accept": 2,
+     "hesitate": 1
+    },
+    "injured": {
+     "refuse": 5,
+     "accept": 2,
+     "hesitate": 1
+    },
+    "danger_known": {
+     "accept": 6,
+     "hesitate": 1,
+     "refuse": 1
+    },
+    "prove": {
+     "refuse": 5,
+     "delay": 1,
+     "accept": 1,
+     "hesitate": 1
+    },
+    "ready": {
+     "accept": 6,
+     "hesitate": 1,
+     "refuse": 1
+    }
+   }
+  }
+ }
+}
