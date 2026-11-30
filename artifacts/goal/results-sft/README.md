@@ -67,3 +67,14 @@ HPC 重跑（0.6B，lr 2e-5，max_len 4096）：eval 5 行 JSON 解析率 1.0（
 不在场"），但没有把 outcome 绑定到事实；8 条训练对远不足以学出"blocked 事实"的对应。
 结论：按预登记判负；不调参硬追。再投入前先查清 adapter 二次加载退化（实现问题，
 不是能力结论），并把训练对扩到至少数十条不同动作。
+
+## Adapter 二次加载调试（2026-11-30，HPC 285041）
+
+- `results-sft-out` 文件齐全（adapter_config/adapter_model.safetensors/tokenizer），
+  `PeftModel.from_pretrained` 加载正常。
+- 二次加载后用普通 chat template 生成：0.6B 先输出大段 `（thinking）` 分析，
+  320 token 预算被分析耗尽，看不到 JSON——**此前的"提示词复读"是生成模板/预算问题，
+  不是 adapter 保存/加载失败**。
+- 含义：SFT 主判负（outcome 不绑定）不变；但 train 切分拟合检查不可作为能力信号。
+  未来任何 Qwen3-0.6B SFT 必须显式关闭 thinking 并提高 max-new；运行时 GGUF 端口
+  的模板另行核对。调试脚本 `frontend/scripts/debug_adapter.py`。
