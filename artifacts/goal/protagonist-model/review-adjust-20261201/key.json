@@ -1,0 +1,217 @@
+[
+ {
+  "n": 1,
+  "id": "rr40-charge-no_gear",
+  "generator": "甲"
+ },
+ {
+  "n": 2,
+  "id": "rr40-charge-injured",
+  "generator": "乙"
+ },
+ {
+  "n": 3,
+  "id": "rr40-charge-danger_known",
+  "generator": "甲"
+ },
+ {
+  "n": 4,
+  "id": "rr40-wait-injured",
+  "generator": "甲"
+ },
+ {
+  "n": 5,
+  "id": "rr40-wait-prove",
+  "generator": "乙"
+ },
+ {
+  "n": 6,
+  "id": "rr40-give-injured",
+  "generator": "甲"
+ },
+ {
+  "n": 7,
+  "id": "rr40-give-danger_known",
+  "generator": "乙"
+ },
+ {
+  "n": 8,
+  "id": "rr80-warning_shot-no_gear",
+  "generator": "甲"
+ },
+ {
+  "n": 9,
+  "id": "rr80-wait_listen-injured",
+  "generator": "甲"
+ },
+ {
+  "n": 10,
+  "id": "rr80-wait_listen-prove",
+  "generator": "乙"
+ },
+ {
+  "n": 11,
+  "id": "rr80-ask_nono_route-injured",
+  "generator": "乙"
+ },
+ {
+  "n": 12,
+  "id": "rr80-ask_nono_route-prove",
+  "generator": "乙"
+ },
+ {
+  "n": 13,
+  "id": "ax-09",
+  "generator": "乙"
+ },
+ {
+  "n": 14,
+  "id": "ax-10",
+  "generator": "甲"
+ },
+ {
+  "n": 15,
+  "id": "ax-20",
+  "generator": "乙"
+ },
+ {
+  "n": 16,
+  "id": "ax-23",
+  "generator": "乙"
+ },
+ {
+  "n": 17,
+  "id": "ax-24",
+  "generator": "乙"
+ },
+ {
+  "n": 18,
+  "id": "ax-27",
+  "generator": "乙"
+ },
+ {
+  "n": 19,
+  "id": "ax-48",
+  "generator": "甲"
+ },
+ {
+  "n": 20,
+  "id": "ax-51",
+  "generator": "乙"
+ },
+ {
+  "n": 21,
+  "id": "ax-57",
+  "generator": "乙"
+ },
+ {
+  "n": 22,
+  "id": "ax-58",
+  "generator": "甲"
+ },
+ {
+  "n": 23,
+  "id": "ax-76",
+  "generator": "乙"
+ },
+ {
+  "n": 24,
+  "id": "ax-82",
+  "generator": "乙"
+ },
+ {
+  "n": 25,
+  "id": "ax-88",
+  "generator": "乙"
+ },
+ {
+  "n": 26,
+  "id": "ax-90",
+  "generator": "乙"
+ },
+ {
+  "n": 27,
+  "id": "ax-94",
+  "generator": "乙"
+ },
+ {
+  "n": 28,
+  "id": "ax-97",
+  "generator": "甲"
+ },
+ {
+  "n": 29,
+  "id": "ax-106",
+  "generator": "乙"
+ },
+ {
+  "n": 30,
+  "id": "ax-113",
+  "generator": "甲"
+ },
+ {
+  "n": 31,
+  "id": "ax-114",
+  "generator": "乙"
+ },
+ {
+  "n": 32,
+  "id": "ax-115",
+  "generator": "乙"
+ },
+ {
+  "n": 33,
+  "id": "ax-120",
+  "generator": "甲"
+ },
+ {
+  "n": 34,
+  "id": "ax-130",
+  "generator": "乙"
+ },
+ {
+  "n": 35,
+  "id": "ax-136",
+  "generator": "甲"
+ },
+ {
+  "n": 36,
+  "id": "ax-141",
+  "generator": "甲"
+ },
+ {
+  "n": 37,
+  "id": "ax-148",
+  "generator": "甲"
+ },
+ {
+  "n": 38,
+  "id": "ax-151",
+  "generator": "乙"
+ },
+ {
+  "n": 39,
+  "id": "ax-152",
+  "generator": "乙"
+ },
+ {
+  "n": 40,
+  "id": "ax-154",
+  "generator": "甲"
+ },
+ {
+  "n": 41,
+  "id": "ax-159",
+  "generator": "乙"
+ },
+ {
+  "n": 42,
+  "id": "ax-167",
+  "generator": "乙"
+ },
+ {
+  "n": 43,
+  "id": "ax-172",
+  "generator": "甲"
+ }
+]
