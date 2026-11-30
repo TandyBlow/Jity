@@ -64,6 +64,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--epochs', type=int, default=6)
     ap.add_argument('--lr', type=float, default=5e-4)
+    ap.add_argument('--tag', default='')
     args = ap.parse_args()
     rows = [json.loads(l) for l in open(DATA, encoding='utf8') if l.strip()]
     train = [r for r in rows if r['split'] == 'train']
@@ -84,11 +85,12 @@ def main():
             total += float(loss)
         print('epoch', epoch + 1, 'loss', round(total / len(loader), 4), flush=True)
     ft_out, ft = evaluate(model, tok, test)
-    (HERE / 'base-preds.jsonl').write_text(''.join(json.dumps(x, ensure_ascii=False) + '\n' for x in base_out), encoding='utf8')
-    (HERE / 'ft-preds.jsonl').write_text(''.join(json.dumps(x, ensure_ascii=False) + '\n' for x in ft_out), encoding='utf8')
+    suffix = f'-{args.tag}' if args.tag else ''
+    (HERE / f'base-preds{suffix}.jsonl').write_text(''.join(json.dumps(x, ensure_ascii=False) + '\n' for x in base_out), encoding='utf8')
+    (HERE / f'ft-preds{suffix}.jsonl').write_text(''.join(json.dumps(x, ensure_ascii=False) + '\n' for x in ft_out), encoding='utf8')
     metrics = {'trainRows': len(train), 'testRows': len(test), 'epochs': args.epochs,
                'lr': args.lr, 'base': base, 'ft': ft}
-    (HERE / 'metrics.json').write_text(json.dumps(metrics, ensure_ascii=False, indent=1), encoding='utf8')
+    (HERE / f'metrics{suffix}.json').write_text(json.dumps(metrics, ensure_ascii=False, indent=1), encoding='utf8')
     print(json.dumps(metrics, ensure_ascii=False))
 
 

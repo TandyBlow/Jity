@@ -1,0 +1,18 @@
+{
+ "trainRows": 21,
+ "testRows": 19,
+ "epochs": 10,
+ "lr": 0.0005,
+ "base": {
+  "n": 19,
+  "charF1": 0.281,
+  "lenMean": 20.2,
+  "inBand": 0
+ },
+ "ft": {
+  "n": 19,
+  "charF1": 0.454,
+  "lenMean": 73.1,
+  "inBand": 4
+ }
+}

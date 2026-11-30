@@ -13,10 +13,12 @@ T100–T102 failed on?
 | arm | charF1 | mean len | in 85–100 |
 | --- | --- | --- | --- |
 | base | 0.281 | 20.2 | 0/19 |
-| fine-tuned | **0.433** | **66.0** | 1/19 |
+| 6 epochs | 0.433 | 66.0 | 1/19 |
+| **10 epochs** | **0.454** | **73.1** | **4/19** |
+| 15 epochs | 0.409 | 105.2 | 5/19 |
 
-- Runtime fine-tuning lifts charF1 by 15 points and length from 20 to 66, but
-  still short of 85 and only 1/19 in band.
+- Runtime fine-tuning lifts charF1 by ~17 points and length from 20 to ~73 at 10
+  epochs; 15 epochs overgenerates (mean 105) and drops charF1.
 - The gain is smaller than T66's (0.265→0.599 with 30 train rows); runtime
   references include state blocks and only 21 training pairs are available.
 - Directionally: the runtime gap is trainable, not fundamental; it needs more
