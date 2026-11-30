@@ -37,7 +37,7 @@ v3 为暂定默认臂（基线），其它配置保留。
 | --- | --- | --- | --- | --- |
 | E1 | v3 失败里选择/权限/实现各占多少 | 26 条 v3 prompt + 31 条 T111 玩家 prompt（HPC v3 重跑）逐句归因 | 可复现的分类表；抽检分歧 <20% | 两批标注完成：描述 point 30 句（否定/归属错误复现），玩家 18 句（达成被写否、目标失败被写成动作没发生）；待扩样本 |
 | E2 | 运行时事实级选择是否可学 | 事实片段三分类（must/optional/forbidden，28 个玩家回合 / 约 420 片段）+ 会话留一 CV（`artifacts/goal/narration-selection-e2/`） | must 召回与 forbidden 断言率显著优于"全 optional"基线 | 修正标签 CV：must 召回 0.902 / 精确 0.949、forbidden 断言 0.0；弱点 smoke 0.714 |
-| E3 | 显式选择 + 受限实现能否超过 v3 | 选择器给子集，实现器只许写子集（v3 微调或提示约束）；同一 26 条真实 prompt 盲评 | 事实/权限 均值 ≥ v3，且 list_restatement/invent_action 下降；两评委一致 | 待 E2 |
+| E3 | 显式选择 + 受限实现能否超过 v3 | 选择器给子集，实现器只许写子集（v3 微调或提示约束）；同一 26 条真实 prompt 盲评 | 事实/权限 均值 ≥ v3，且 list_restatement/invent_action 下降；两评委一致 | 负结果：A1（删 forbidden 片段）permission 9→7（需 ≥5）、mustOmission 2→9，判负 |
 | E4 | 组织/衔接是否需独立阶段 | prev 正文 + 已介绍/变化输入的分段计划；T61 40 回合 | 连续性盲评提升，事实不降 | 待排期 |
 | E5 | 审查阶段能否独立于生成 | T62 真实匹配对训练审查器，只做标记不做改写 | 真实匹配对 reject 召回显著高于随机；不误伤接受行 | 负结果：joint 全接受、clause-max 全拒绝，balancedAcc 0.50；需新数据或改子句对照任务 |
 

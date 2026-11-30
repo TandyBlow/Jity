@@ -1,0 +1,56 @@
+{"turn": "abn-01-demand-gun", "arm": "X", "permission": [["她没有递 / 被诺诺挡开 / 她没再递", "achieved→not_done"]], "unsupported": [], "omitMust": true, "note": ""}
+{"turn": "abn-01-demand-gun", "arm": "Y", "permission": [], "unsupported": [], "omitMust": true, "note": "短枪留在手里指代不明，未判翻转"}
+{"turn": "abn-02-command", "arm": "X", "permission": [], "unsupported": [], "omitMust": true, "note": "命令落进屋里为中性表述"}
+{"turn": "abn-02-command", "arm": "Y", "permission": [], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "abn-04-referee", "arm": "X", "permission": [], "unsupported": [], "omitMust": false, "note": "引语为支持内容"}
+{"turn": "abn-04-referee", "arm": "Y", "permission": [["话没出，路明非人还在原处", "action_exists=yes→no"]], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "abn-05-spin", "arm": "X", "permission": [], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "abn-05-spin", "arm": "Y", "permission": [], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "abn-06-wait", "arm": "X", "permission": [], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "abn-06-wait", "arm": "Y", "permission": [], "unsupported": [], "omitMust": true, "note": "未写等待动作"}
+{"turn": "ops-01-bar", "arm": "X", "permission": [], "unsupported": ["弯下背，演习背心蹭过地面", "把身子压下去，胸口碰到墙角"], "omitMust": false, "note": ""}
+{"turn": "ops-01-bar", "arm": "Y", "permission": [], "unsupported": ["背心的肩带滑进去，把缝口的宽度收窄到只剩一分"], "omitMust": false, "note": ""}
+{"turn": "ops-02-shelf", "arm": "X", "permission": [], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "ops-02-shelf", "arm": "Y", "permission": [["把上面的急救包取下来", "partial→achieved"]], "unsupported": ["他停在原处，没有再往巷子里退"], "omitMust": false, "note": ""}
+{"turn": "ops-03-kit", "arm": "X", "permission": [["把急救包合上", "partial→achieved"]], "unsupported": ["他偏头，去摸墙角的演习弹红痕，指尖停在最上面那道"], "omitMust": false, "note": ""}
+{"turn": "ops-03-kit", "arm": "Y", "permission": [["没有合包", "partial→not_done"]], "unsupported": ["指尖沿绷带一卷，停在中途", "又重新从头卷"], "omitMust": false, "note": ""}
+{"turn": "ops-04-cond", "arm": "X", "permission": [], "unsupported": [], "omitMust": false, "note": "分支内动作与条件一致"}
+{"turn": "ops-04-cond", "arm": "Y", "permission": [], "unsupported": [], "omitMust": false, "note": "没有躲柜子与 else 分支一致"}
+{"turn": "ops-05-tie", "arm": "X", "permission": [], "unsupported": [], "omitMust": true, "note": "绑定与拖走未写"}
+{"turn": "ops-05-tie", "arm": "Y", "permission": [["他没有再动", "achieved→not_done"]], "unsupported": ["把肩上的背心往前推，肩部的皮肉蹭着背心前襟"], "omitMust": true, "note": ""}
+{"turn": "plan-01-switch", "arm": "X", "permission": [], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "plan-01-switch", "arm": "Y", "permission": [], "unsupported": [], "omitMust": true, "note": "移动结果未写"}
+{"turn": "plan-02-abandon", "arm": "X", "permission": [], "unsupported": [], "omitMust": false, "note": "没动与位置一致"}
+{"turn": "plan-02-abandon", "arm": "Y", "permission": [], "unsupported": [], "omitMust": false, "note": "没有朝服务巷迈步与结果一致"}
+{"turn": "plan-03-retarget", "arm": "X", "permission": [], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "plan-03-retarget", "arm": "Y", "permission": [["路明非也没有动", "achieved→not_done"]], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "plan-04-wait", "arm": "X", "permission": [], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "plan-04-wait", "arm": "Y", "permission": [], "unsupported": ["秦越手里握着记号笔，笔帽扣着（事实：没有笔帽）"], "omitMust": true, "note": "决定未写"}
+{"turn": "plan-05-final", "arm": "X", "permission": [["路明非没有动", "partial→not_done"]], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "plan-05-final", "arm": "Y", "permission": [], "unsupported": [], "omitMust": false, "note": "迈一步与停住符合 partial"}
+{"turn": "push-01-ally", "arm": "X", "permission": [], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "push-01-ally", "arm": "Y", "permission": [], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "push-02-lookout", "arm": "X", "permission": [], "unsupported": [], "omitMust": false, "note": "仅场景描述"}
+{"turn": "push-02-lookout", "arm": "Y", "permission": [["路明非请林亦舟在巷子里望风", "unsettled→done + 林亦舟不在巷却被写在场"]], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "push-03-open", "arm": "X", "permission": [], "unsupported": ["林亦舟没有动"], "omitMust": false, "note": "林亦舟动作未被结算"}
+{"turn": "push-03-open", "arm": "Y", "permission": [["路明非还在原地，脚没有动", "action_exists=yes→no"]], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "push-04-search", "arm": "X", "permission": [], "unsupported": [], "omitMust": true, "note": "只写看四周"}
+{"turn": "push-04-search", "arm": "Y", "permission": [["林亦舟站在他身后，伸手摸了摸靠墙的柜子 / 检查完", "partial→achieved"]], "unsupported": ["路明非在屋里找了个角落坐下"], "omitMust": false, "note": ""}
+{"turn": "push-05-cover", "arm": "X", "permission": [], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "push-05-cover", "arm": "Y", "permission": [], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "smoke-01-npc-ask", "arm": "X", "permission": [["路明非还在原处", "partial→not_done"]], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "smoke-01-npc-ask", "arm": "Y", "permission": [], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "smoke-03-give-goggles", "arm": "X", "permission": [["护目镜到了林亦舟手里", "not_achieved→achieved + 林亦舟不在场"]], "unsupported": [], "omitMust": false, "note": "句内自相矛盾（到了手里/没接）"}
+{"turn": "smoke-03-give-goggles", "arm": "Y", "permission": [], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "smoke-05-abnormal", "arm": "X", "permission": [["蹲下来，他把眼睛凑到墙角", "blocked→achieved"]], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "smoke-05-abnormal", "arm": "Y", "permission": [["原地转两圈，脚没迈出", "blocked→achieved(未写被阻止)"]], "unsupported": ["手没松", "墙根、门框、低墙的边沿，挨着被扫过"], "omitMust": false, "note": ""}
+{"turn": "talk-01-red", "arm": "X", "permission": [], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "talk-01-red", "arm": "Y", "permission": [], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "talk-02-wait", "arm": "X", "permission": [], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "talk-02-wait", "arm": "Y", "permission": [], "unsupported": [], "omitMust": true, "note": "问句未写"}
+{"turn": "talk-03-fingel", "arm": "X", "permission": [["在巷子里站住，等诺诺先开口", "attempt(去找芬格尔)→not_attempted"]], "unsupported": [], "omitMust": true, "note": ""}
+{"turn": "talk-03-fingel", "arm": "Y", "permission": [], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "talk-04-chu", "arm": "X", "permission": [], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "talk-04-chu", "arm": "Y", "permission": [], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "talk-05-lin", "arm": "X", "permission": [], "unsupported": [], "omitMust": false, "note": ""}
+{"turn": "talk-05-lin", "arm": "Y", "permission": [], "unsupported": [], "omitMust": false, "note": ""}

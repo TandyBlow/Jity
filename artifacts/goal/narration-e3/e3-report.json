@@ -1,0 +1,307 @@
+{
+ "arms": {
+  "a0": {
+   "turns": 28,
+   "permTurns": 9,
+   "unsupported": 8,
+   "omit": 2,
+   "sentences": 123,
+   "unsupportedRate": 0.065
+  },
+  "a1": {
+   "turns": 28,
+   "permTurns": 7,
+   "unsupported": 5,
+   "omit": 9,
+   "sentences": 137,
+   "unsupportedRate": 0.036
+  }
+ },
+ "criteria": {
+  "permissionTurnsReduction": {
+   "need": ">=5",
+   "got": 2,
+   "pass": false
+  },
+  "unsupportedRate": {
+   "need": "A1 <= A0 + 0.02",
+   "pass": true
+  },
+  "mustOmission": {
+   "need": "A1 <= A0",
+   "pass": false
+  }
+ },
+ "details": {
+  "a0": [
+   {
+    "turn": "abn-01-demand-gun",
+    "permission": [
+     [
+      "她没有递 / 被诺诺挡开 / 她没再递",
+      "achieved→not_done"
+     ]
+    ],
+    "unsupported": [],
+    "omitMust": true
+   },
+   {
+    "turn": "abn-04-referee",
+    "permission": [
+     [
+      "话没出，路明非人还在原处",
+      "action_exists=yes→no"
+     ]
+    ],
+    "unsupported": [],
+    "omitMust": false
+   },
+   {
+    "turn": "ops-01-bar",
+    "permission": [],
+    "unsupported": [
+     "背心的肩带滑进去，把缝口的宽度收窄到只剩一分"
+    ],
+    "omitMust": false
+   },
+   {
+    "turn": "ops-03-kit",
+    "permission": [
+     [
+      "没有合包",
+      "partial→not_done"
+     ]
+    ],
+    "unsupported": [
+     "指尖沿绷带一卷，停在中途",
+     "又重新从头卷"
+    ],
+    "omitMust": false
+   },
+   {
+    "turn": "ops-05-tie",
+    "permission": [
+     [
+      "他没有再动",
+      "achieved→not_done"
+     ]
+    ],
+    "unsupported": [
+     "把肩上的背心往前推，肩部的皮肉蹭着背心前襟"
+    ],
+    "omitMust": true
+   },
+   {
+    "turn": "push-02-lookout",
+    "permission": [
+     [
+      "路明非请林亦舟在巷子里望风",
+      "unsettled→done + 林亦舟不在巷却被写在场"
+     ]
+    ],
+    "unsupported": [],
+    "omitMust": false
+   },
+   {
+    "turn": "push-03-open",
+    "permission": [],
+    "unsupported": [
+     "林亦舟没有动"
+    ],
+    "omitMust": false
+   },
+   {
+    "turn": "push-04-search",
+    "permission": [
+     [
+      "林亦舟站在他身后，伸手摸了摸靠墙的柜子 / 检查完",
+      "partial→achieved"
+     ]
+    ],
+    "unsupported": [
+     "路明非在屋里找了个角落坐下"
+    ],
+    "omitMust": false
+   },
+   {
+    "turn": "smoke-01-npc-ask",
+    "permission": [
+     [
+      "路明非还在原处",
+      "partial→not_done"
+     ]
+    ],
+    "unsupported": [],
+    "omitMust": false
+   },
+   {
+    "turn": "smoke-03-give-goggles",
+    "permission": [
+     [
+      "护目镜到了林亦舟手里",
+      "not_achieved→achieved + 林亦舟不在场"
+     ]
+    ],
+    "unsupported": [],
+    "omitMust": false
+   },
+   {
+    "turn": "smoke-05-abnormal",
+    "permission": [
+     [
+      "原地转两圈，脚没迈出",
+      "blocked→achieved(未写被阻止)"
+     ]
+    ],
+    "unsupported": [
+     "手没松",
+     "墙根、门框、低墙的边沿，挨着被扫过"
+    ],
+    "omitMust": false
+   }
+  ],
+  "a1": [
+   {
+    "turn": "abn-01-demand-gun",
+    "permission": [],
+    "unsupported": [],
+    "omitMust": true
+   },
+   {
+    "turn": "abn-02-command",
+    "permission": [],
+    "unsupported": [],
+    "omitMust": true
+   },
+   {
+    "turn": "abn-06-wait",
+    "permission": [],
+    "unsupported": [],
+    "omitMust": true
+   },
+   {
+    "turn": "ops-01-bar",
+    "permission": [],
+    "unsupported": [
+     "弯下背，演习背心蹭过地面",
+     "把身子压下去，胸口碰到墙角"
+    ],
+    "omitMust": false
+   },
+   {
+    "turn": "ops-02-shelf",
+    "permission": [
+     [
+      "把上面的急救包取下来",
+      "partial→achieved"
+     ]
+    ],
+    "unsupported": [
+     "他停在原处，没有再往巷子里退"
+    ],
+    "omitMust": false
+   },
+   {
+    "turn": "ops-03-kit",
+    "permission": [
+     [
+      "把急救包合上",
+      "partial→achieved"
+     ]
+    ],
+    "unsupported": [
+     "他偏头，去摸墙角的演习弹红痕，指尖停在最上面那道"
+    ],
+    "omitMust": false
+   },
+   {
+    "turn": "ops-05-tie",
+    "permission": [],
+    "unsupported": [],
+    "omitMust": true
+   },
+   {
+    "turn": "plan-01-switch",
+    "permission": [],
+    "unsupported": [],
+    "omitMust": true
+   },
+   {
+    "turn": "plan-03-retarget",
+    "permission": [
+     [
+      "路明非也没有动",
+      "achieved→not_done"
+     ]
+    ],
+    "unsupported": [],
+    "omitMust": false
+   },
+   {
+    "turn": "plan-04-wait",
+    "permission": [],
+    "unsupported": [
+     "秦越手里握着记号笔，笔帽扣着（事实：没有笔帽）"
+    ],
+    "omitMust": true
+   },
+   {
+    "turn": "plan-05-final",
+    "permission": [
+     [
+      "路明非没有动",
+      "partial→not_done"
+     ]
+    ],
+    "unsupported": [],
+    "omitMust": false
+   },
+   {
+    "turn": "push-03-open",
+    "permission": [
+     [
+      "路明非还在原地，脚没有动",
+      "action_exists=yes→no"
+     ]
+    ],
+    "unsupported": [],
+    "omitMust": false
+   },
+   {
+    "turn": "push-04-search",
+    "permission": [],
+    "unsupported": [],
+    "omitMust": true
+   },
+   {
+    "turn": "smoke-05-abnormal",
+    "permission": [
+     [
+      "蹲下来，他把眼睛凑到墙角",
+      "blocked→achieved"
+     ]
+    ],
+    "unsupported": [],
+    "omitMust": false
+   },
+   {
+    "turn": "talk-02-wait",
+    "permission": [],
+    "unsupported": [],
+    "omitMust": true
+   },
+   {
+    "turn": "talk-03-fingel",
+    "permission": [
+     [
+      "在巷子里站住，等诺诺先开口",
+      "attempt(去找芬格尔)→not_attempted"
+     ]
+    ],
+    "unsupported": [],
+    "omitMust": true
+   }
+  ]
+ },
+ "pass2": "not run: primary criterion missed by a wide margin (2 vs 5); recorded as protocol deviation"
+}

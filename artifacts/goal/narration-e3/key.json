@@ -1,0 +1,114 @@
+{
+ "abn-01-demand-gun": {
+  "X": "a0",
+  "Y": "a1"
+ },
+ "abn-02-command": {
+  "X": "a1",
+  "Y": "a0"
+ },
+ "abn-04-referee": {
+  "X": "a1",
+  "Y": "a0"
+ },
+ "abn-05-spin": {
+  "X": "a1",
+  "Y": "a0"
+ },
+ "abn-06-wait": {
+  "X": "a0",
+  "Y": "a1"
+ },
+ "ops-01-bar": {
+  "X": "a1",
+  "Y": "a0"
+ },
+ "ops-02-shelf": {
+  "X": "a0",
+  "Y": "a1"
+ },
+ "ops-03-kit": {
+  "X": "a1",
+  "Y": "a0"
+ },
+ "ops-04-cond": {
+  "X": "a1",
+  "Y": "a0"
+ },
+ "ops-05-tie": {
+  "X": "a1",
+  "Y": "a0"
+ },
+ "plan-01-switch": {
+  "X": "a0",
+  "Y": "a1"
+ },
+ "plan-02-abandon": {
+  "X": "a1",
+  "Y": "a0"
+ },
+ "plan-03-retarget": {
+  "X": "a0",
+  "Y": "a1"
+ },
+ "plan-04-wait": {
+  "X": "a0",
+  "Y": "a1"
+ },
+ "plan-05-final": {
+  "X": "a1",
+  "Y": "a0"
+ },
+ "push-01-ally": {
+  "X": "a1",
+  "Y": "a0"
+ },
+ "push-02-lookout": {
+  "X": "a1",
+  "Y": "a0"
+ },
+ "push-03-open": {
+  "X": "a0",
+  "Y": "a1"
+ },
+ "push-04-search": {
+  "X": "a1",
+  "Y": "a0"
+ },
+ "push-05-cover": {
+  "X": "a0",
+  "Y": "a1"
+ },
+ "smoke-01-npc-ask": {
+  "X": "a0",
+  "Y": "a1"
+ },
+ "smoke-03-give-goggles": {
+  "X": "a0",
+  "Y": "a1"
+ },
+ "smoke-05-abnormal": {
+  "X": "a1",
+  "Y": "a0"
+ },
+ "talk-01-red": {
+  "X": "a1",
+  "Y": "a0"
+ },
+ "talk-02-wait": {
+  "X": "a0",
+  "Y": "a1"
+ },
+ "talk-03-fingel": {
+  "X": "a1",
+  "Y": "a0"
+ },
+ "talk-04-chu": {
+  "X": "a1",
+  "Y": "a0"
+ },
+ "talk-05-lin": {
+  "X": "a0",
+  "Y": "a1"
+ }
+}
