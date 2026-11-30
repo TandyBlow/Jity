@@ -1,0 +1,37 @@
+{
+ "train": {
+  "rows": 58,
+  "countAccuracy": 0.983,
+  "spanTol1": 1.0
+ },
+ "dev": {
+  "rows": 20,
+  "countAccuracy": 0.8,
+  "spanTol1": 0.583
+ },
+ "t111-train": {
+  "rows": 90,
+  "countAccuracy": 0.711,
+  "spanTol1": 0.797
+ },
+ "talk-dev": {
+  "rows": 5,
+  "countAccuracy": 1.0,
+  "spanTol1": 1.0
+ },
+ "plan-dev": {
+  "rows": 3,
+  "countAccuracy": 1.0,
+  "spanTol1": 0.5
+ },
+ "test": {
+  "rows": 12,
+  "countAccuracy": 1.0,
+  "spanTol1": 1.0
+ },
+ "unseen": {
+  "rows": 10,
+  "countAccuracy": 0.6,
+  "spanTol1": 0.65
+ }
+}

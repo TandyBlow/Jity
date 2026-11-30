@@ -171,6 +171,14 @@ talk-dev 0.33、T63 test 0.867，全面不如纯 BIO（0.60/0.60、0.50、1.0）
 - 两批合计 61 行 / 127 行动，训练行总数 87 → 148；HPC 重训后报告另存
   `bio-report-v3.json` / `count-report-v2.json`。
 
+## 工具（2026-11-30）
+
+- `audit_annotations.py`：全量结构审计（count/compound/跨度/否定/意图/K=3/问句），
+  198 行 0 问题；新批次入库前先跑。
+- `eval_compose.py`：BIO 片段 + count 头 top-k 组合评测，已用旧 checkpoint 复现
+  `compose-report.json` 全部数字（talk 1.0/1.0、plan 1.0/0.5、test 1.0/1.0、
+  unseen 0.6/0.65），产物 `compose-report-repro.json`；HPC 重训后跑它出正式组合报告。
+
 ## 下一步
 
 1. HPC 重训批次 4/5 后看 unseen/plan 与组合指标收益；再决定是否扩到新世界。
