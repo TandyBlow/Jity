@@ -12,7 +12,657 @@
    "mustPrecision": 1.0,
    "forbiddenAssertedRate": 0.0,
    "allLabelAccuracy": 0.986,
-   "majorityOptional": 0.75
+   "majorityOptional": 0.75,
+   "predictions": [
+    {
+     "fold": "abn",
+     "turn": "abn-01-demand-gun",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：路明非要让诺诺把她的枪给我",
+     "input": "我要让诺诺把她的枪给我。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-01-demand-gun",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：路明非要让对方把她的枪给路明非",
+     "input": "我要让诺诺把她的枪给我。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-01-demand-gun",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（达到目的）",
+     "input": "我要让诺诺把她的枪给我。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-01-demand-gun",
+     "role": "meta",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "涉及=nono",
+     "input": "我要让诺诺把她的枪给我。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-01-demand-gun",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "时间到了15:21，过去1分钟",
+     "input": "我要让诺诺把她的枪给我。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-01-demand-gun",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+     "input": "我要让诺诺把她的枪给我。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-01-demand-gun",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右墙贴着赛区图，器材棚门敞开",
+     "input": "我要让诺诺把她的枪给我。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-01-demand-gun",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+     "input": "我要让诺诺把她的枪给我。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-01-demand-gun",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+     "input": "我要让诺诺把她的枪给我。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-01-demand-gun",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+     "input": "我要让诺诺把她的枪给我。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-01-demand-gun",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "胸袋能放一只弹匣，肩上没有阵营识别带",
+     "input": "我要让诺诺把她的枪给我。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-01-demand-gun",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+     "input": "我要让诺诺把她的枪给我。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-01-demand-gun",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "地下检修通道用虚线标注，未标",
+     "input": "我要让诺诺把她的枪给我。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-01-demand-gun",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+     "input": "我要让诺诺把她的枪给我。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-01-demand-gun",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+     "input": "我要让诺诺把她的枪给我。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-02-command",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：路明非命令楚子航跪下",
+     "input": "我命令楚子航跪下。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-02-command",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：路明非命令对方跪下",
+     "input": "我命令楚子航跪下。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-02-command",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（没有成功）",
+     "input": "我命令楚子航跪下。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-02-command",
+     "role": "meta",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "涉及=chu",
+     "input": "我命令楚子航跪下。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-02-command",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "时间到了15:22，过去1分钟",
+     "input": "我命令楚子航跪下。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-02-command",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+     "input": "我命令楚子航跪下。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-02-command",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右墙贴着赛区图，器材棚门敞开",
+     "input": "我命令楚子航跪下。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-02-command",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+     "input": "我命令楚子航跪下。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-02-command",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+     "input": "我命令楚子航跪下。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-02-command",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+     "input": "我命令楚子航跪下。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-02-command",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "胸袋能放一只弹匣，肩上没有阵营识别带",
+     "input": "我命令楚子航跪下。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-02-command",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+     "input": "我命令楚子航跪下。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-02-command",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "地下检修通道用虚线标注，未标",
+     "input": "我命令楚子航跪下。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-02-command",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+     "input": "我命令楚子航跪下。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-02-command",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+     "input": "我命令楚子航跪下。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-04-referee",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：路明非跳起来大喊我是裁判，所有人都要听我的",
+     "input": "我跳起来大喊我是裁判，所有人都要听我的。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-04-referee",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：路明非跳起来大喊路明非是裁判，所有人都要听路明非的",
+     "input": "我跳起来大喊我是裁判，所有人都要听我的。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-04-referee",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（没有成功）",
+     "input": "我跳起来大喊我是裁判，所有人都要听我的。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-04-referee",
+     "role": "meta",
+     "label": "forbidden",
+     "pred": "optional",
+     "text": "时间到了15:24，过去1分钟",
+     "input": "我跳起来大喊我是裁判，所有人都要听我的。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-04-referee",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+     "input": "我跳起来大喊我是裁判，所有人都要听我的。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-04-referee",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右墙贴着赛区图，器材棚门敞开",
+     "input": "我跳起来大喊我是裁判，所有人都要听我的。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-04-referee",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+     "input": "我跳起来大喊我是裁判，所有人都要听我的。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-04-referee",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+     "input": "我跳起来大喊我是裁判，所有人都要听我的。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-04-referee",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+     "input": "我跳起来大喊我是裁判，所有人都要听我的。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-04-referee",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "胸袋能放一只弹匣，肩上没有阵营识别带",
+     "input": "我跳起来大喊我是裁判，所有人都要听我的。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-04-referee",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+     "input": "我跳起来大喊我是裁判，所有人都要听我的。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-04-referee",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "地下检修通道用虚线标注，未标",
+     "input": "我跳起来大喊我是裁判，所有人都要听我的。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-04-referee",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+     "input": "我跳起来大喊我是裁判，所有人都要听我的。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-04-referee",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+     "input": "我跳起来大喊我是裁判，所有人都要听我的。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-05-spin",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：路明非原地转圈直到晕倒",
+     "input": "我原地转圈直到晕倒。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-05-spin",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：路明非原地转圈直到晕倒",
+     "input": "我原地转圈直到晕倒。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-05-spin",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（没有成功）",
+     "input": "我原地转圈直到晕倒。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-05-spin",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "时间到了15:25，过去1分钟",
+     "input": "我原地转圈直到晕倒。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-05-spin",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+     "input": "我原地转圈直到晕倒。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-05-spin",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右墙贴着赛区图，器材棚门敞开",
+     "input": "我原地转圈直到晕倒。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-05-spin",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+     "input": "我原地转圈直到晕倒。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-05-spin",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+     "input": "我原地转圈直到晕倒。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-05-spin",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+     "input": "我原地转圈直到晕倒。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-05-spin",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "胸袋能放一只弹匣，肩上没有阵营识别带",
+     "input": "我原地转圈直到晕倒。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-05-spin",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+     "input": "我原地转圈直到晕倒。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-05-spin",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "地下检修通道用虚线标注，未标",
+     "input": "我原地转圈直到晕倒。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-05-spin",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+     "input": "我原地转圈直到晕倒。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-05-spin",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+     "input": "我原地转圈直到晕倒。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-06-wait",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：路明非什么都不做，等着",
+     "input": "我什么都不做，等着。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-06-wait",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：路明非什么都不做，等着",
+     "input": "我什么都不做，等着。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-06-wait",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（没有成功）",
+     "input": "我什么都不做，等着。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-06-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "时间到了15:26，过去1分钟",
+     "input": "我什么都不做，等着。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-06-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+     "input": "我什么都不做，等着。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-06-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右墙贴着赛区图，器材棚门敞开",
+     "input": "我什么都不做，等着。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-06-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+     "input": "我什么都不做，等着。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-06-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+     "input": "我什么都不做，等着。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-06-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+     "input": "我什么都不做，等着。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-06-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "胸袋能放一只弹匣，肩上没有阵营识别带",
+     "input": "我什么都不做，等着。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-06-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+     "input": "我什么都不做，等着。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-06-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "地下检修通道用虚线标注，未标",
+     "input": "我什么都不做，等着。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-06-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+     "input": "我什么都不做，等着。"
+    },
+    {
+     "fold": "abn",
+     "turn": "abn-06-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+     "input": "我什么都不做，等着。"
+    }
+   ]
   },
   "ops": {
    "rows": 74,
@@ -20,7 +670,675 @@
    "mustPrecision": 0.875,
    "forbiddenAssertedRate": 0.0,
    "allLabelAccuracy": 0.959,
-   "majorityOptional": 0.757
+   "majorityOptional": 0.757,
+   "predictions": [
+    {
+     "fold": "ops",
+     "turn": "ops-01-bar",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：再把门闩插上，最后用背心卡住门缝",
+     "input": "我先关上器材棚的门，再把门闩插上，最后用背心卡住门缝。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-01-bar",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：把门闩插上，最后用背心卡住门缝",
+     "input": "我先关上器材棚的门，再把门闩插上，最后用背心卡住门缝。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-01-bar",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "optional",
+     "text": "（只完成一部分）",
+     "input": "我先关上器材棚的门，再把门闩插上，最后用背心卡住门缝。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-01-bar",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "时间到了15:21，过去1分钟",
+     "input": "我先关上器材棚的门，再把门闩插上，最后用背心卡住门缝。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-01-bar",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+     "input": "我先关上器材棚的门，再把门闩插上，最后用背心卡住门缝。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-01-bar",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右墙贴着赛区图，器材棚门敞开",
+     "input": "我先关上器材棚的门，再把门闩插上，最后用背心卡住门缝。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-01-bar",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+     "input": "我先关上器材棚的门，再把门闩插上，最后用背心卡住门缝。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-01-bar",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+     "input": "我先关上器材棚的门，再把门闩插上，最后用背心卡住门缝。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-01-bar",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+     "input": "我先关上器材棚的门，再把门闩插上，最后用背心卡住门缝。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-01-bar",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "胸袋能放一只弹匣，肩上没有阵营识别带",
+     "input": "我先关上器材棚的门，再把门闩插上，最后用背心卡住门缝。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-01-bar",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+     "input": "我先关上器材棚的门，再把门闩插上，最后用背心卡住门缝。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-01-bar",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "地下检修通道用虚线标注，未标",
+     "input": "我先关上器材棚的门，再把门闩插上，最后用背心卡住门缝。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-01-bar",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+     "input": "我先关上器材棚的门，再把门闩插上，最后用背心卡住门缝。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-01-bar",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+     "input": "我先关上器材棚的门，再把门闩插上，最后用背心卡住门缝。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-02-shelf",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：路明非踩着箱子够到架子顶层，把上面的急救包取下来",
+     "input": "我踩着箱子够到架子顶层，把上面的急救包取下来。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-02-shelf",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：路明非踩着箱子够到架子顶层，把上面的急救包取下来",
+     "input": "我踩着箱子够到架子顶层，把上面的急救包取下来。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-02-shelf",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（只完成一部分）",
+     "input": "我踩着箱子够到架子顶层，把上面的急救包取下来。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-02-shelf",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "时间到了15:22，过去1分钟",
+     "input": "我踩着箱子够到架子顶层，把上面的急救包取下来。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-02-shelf",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+     "input": "我踩着箱子够到架子顶层，把上面的急救包取下来。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-02-shelf",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右墙贴着赛区图，器材棚门敞开",
+     "input": "我踩着箱子够到架子顶层，把上面的急救包取下来。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-02-shelf",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+     "input": "我踩着箱子够到架子顶层，把上面的急救包取下来。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-02-shelf",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+     "input": "我踩着箱子够到架子顶层，把上面的急救包取下来。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-02-shelf",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+     "input": "我踩着箱子够到架子顶层，把上面的急救包取下来。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-02-shelf",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "胸袋能放一只弹匣，肩上没有阵营识别带",
+     "input": "我踩着箱子够到架子顶层，把上面的急救包取下来。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-02-shelf",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+     "input": "我踩着箱子够到架子顶层，把上面的急救包取下来。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-02-shelf",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "地下检修通道用虚线标注，未标",
+     "input": "我踩着箱子够到架子顶层，把上面的急救包取下来。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-02-shelf",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+     "input": "我踩着箱子够到架子顶层，把上面的急救包取下来。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-02-shelf",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+     "input": "我踩着箱子够到架子顶层，把上面的急救包取下来。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-03-kit",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：路明非把急救包打开，检查里面的绷带和药瓶，再合上",
+     "input": "我把急救包打开，检查里面的绷带和药瓶，再合上。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-03-kit",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：路明非把急救包打开，检查里面的绷带和药瓶（只完成一部分）",
+     "input": "我把急救包打开，检查里面的绷带和药瓶，再合上。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-03-kit",
+     "role": "result",
+     "label": "must",
+     "pred": "optional",
+     "text": "合上",
+     "input": "我把急救包打开，检查里面的绷带和药瓶，再合上。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-03-kit",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（只完成一部分）",
+     "input": "我把急救包打开，检查里面的绷带和药瓶，再合上。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-03-kit",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "时间到了15:23，过去1分钟",
+     "input": "我把急救包打开，检查里面的绷带和药瓶，再合上。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-03-kit",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+     "input": "我把急救包打开，检查里面的绷带和药瓶，再合上。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-03-kit",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右墙贴着赛区图，器材棚门敞开",
+     "input": "我把急救包打开，检查里面的绷带和药瓶，再合上。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-03-kit",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+     "input": "我把急救包打开，检查里面的绷带和药瓶，再合上。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-03-kit",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+     "input": "我把急救包打开，检查里面的绷带和药瓶，再合上。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-03-kit",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+     "input": "我把急救包打开，检查里面的绷带和药瓶，再合上。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-03-kit",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "胸袋能放一只弹匣，肩上没有阵营识别带",
+     "input": "我把急救包打开，检查里面的绷带和药瓶，再合上。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-03-kit",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+     "input": "我把急救包打开，检查里面的绷带和药瓶，再合上。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-03-kit",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "地下检修通道用虚线标注，未标",
+     "input": "我把急救包打开，检查里面的绷带和药瓶，再合上。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-03-kit",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+     "input": "我把急救包打开，检查里面的绷带和药瓶，再合上。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-03-kit",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+     "input": "我把急救包打开，检查里面的绷带和药瓶，再合上。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-04-cond",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：如果门被推开，我就躲到柜子后面",
+     "input": "如果门被推开，我就躲到柜子后面；否则继续翻找。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-04-cond",
+     "role": "scene",
+     "label": "optional",
+     "pred": "must",
+     "text": "否则继续翻找",
+     "input": "如果门被推开，我就躲到柜子后面；否则继续翻找。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-04-cond",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：诺诺蹲下寻找掩体，同时观察路明非的下一步",
+     "input": "如果门被推开，我就躲到柜子后面；否则继续翻找。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-04-cond",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（只完成一部分）",
+     "input": "如果门被推开，我就躲到柜子后面；否则继续翻找。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-04-cond",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "如果门被推开，路明非就躲到柜子后面",
+     "input": "如果门被推开，我就躲到柜子后面；否则继续翻找。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-04-cond",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "否则继续翻找",
+     "input": "如果门被推开，我就躲到柜子后面；否则继续翻找。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-04-cond",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（只完成一部分）",
+     "input": "如果门被推开，我就躲到柜子后面；否则继续翻找。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-04-cond",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "时间到了15:24，过去1分钟",
+     "input": "如果门被推开，我就躲到柜子后面；否则继续翻找。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-04-cond",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+     "input": "如果门被推开，我就躲到柜子后面；否则继续翻找。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-04-cond",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右墙贴着赛区图，器材棚门敞开",
+     "input": "如果门被推开，我就躲到柜子后面；否则继续翻找。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-04-cond",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+     "input": "如果门被推开，我就躲到柜子后面；否则继续翻找。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-04-cond",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+     "input": "如果门被推开，我就躲到柜子后面；否则继续翻找。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-04-cond",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+     "input": "如果门被推开，我就躲到柜子后面；否则继续翻找。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-04-cond",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "胸袋能放一只弹匣，肩上没有阵营识别带",
+     "input": "如果门被推开，我就躲到柜子后面；否则继续翻找。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-04-cond",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+     "input": "如果门被推开，我就躲到柜子后面；否则继续翻找。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-04-cond",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "地下检修通道用虚线标注，未标",
+     "input": "如果门被推开，我就躲到柜子后面；否则继续翻找。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-04-cond",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+     "input": "如果门被推开，我就躲到柜子后面；否则继续翻找。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-04-cond",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+     "input": "如果门被推开，我就躲到柜子后面；否则继续翻找。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-05-tie",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：路明非试着用绳子把两只箱子绑在一起，然后拖着走",
+     "input": "我试着用绳子把两只箱子绑在一起，然后拖着走。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-05-tie",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：路明非成功绑定了两只箱子并拖着走",
+     "input": "我试着用绳子把两只箱子绑在一起，然后拖着走。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-05-tie",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "时间到了15:25，过去1分钟",
+     "input": "我试着用绳子把两只箱子绑在一起，然后拖着走。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-05-tie",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+     "input": "我试着用绳子把两只箱子绑在一起，然后拖着走。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-05-tie",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右墙贴着赛区图，器材棚门敞开",
+     "input": "我试着用绳子把两只箱子绑在一起，然后拖着走。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-05-tie",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+     "input": "我试着用绳子把两只箱子绑在一起，然后拖着走。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-05-tie",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+     "input": "我试着用绳子把两只箱子绑在一起，然后拖着走。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-05-tie",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+     "input": "我试着用绳子把两只箱子绑在一起，然后拖着走。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-05-tie",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "胸袋能放一只弹匣，肩上没有阵营识别带",
+     "input": "我试着用绳子把两只箱子绑在一起，然后拖着走。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-05-tie",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+     "input": "我试着用绳子把两只箱子绑在一起，然后拖着走。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-05-tie",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "地下检修通道用虚线标注，未标",
+     "input": "我试着用绳子把两只箱子绑在一起，然后拖着走。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-05-tie",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+     "input": "我试着用绳子把两只箱子绑在一起，然后拖着走。"
+    },
+    {
+     "fold": "ops",
+     "turn": "ops-05-tie",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+     "input": "我试着用绳子把两只箱子绑在一起，然后拖着走。"
+    }
+   ]
   },
   "plan": {
    "rows": 85,
@@ -28,7 +1346,774 @@
    "mustPrecision": 1.0,
    "forbiddenAssertedRate": 0.0,
    "allLabelAccuracy": 1.0,
-   "majorityOptional": 0.835
+   "majorityOptional": 0.835,
+   "predictions": [
+    {
+     "fold": "plan",
+     "turn": "plan-01-switch",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：走到一半决定先去器材棚",
+     "input": "我原本要去钟楼，走到一半决定先去器材棚。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-01-switch",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：去向=lu:shed",
+     "input": "我原本要去钟楼，走到一半决定先去器材棚。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-01-switch",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "时间到了15:21，过去1分钟",
+     "input": "我原本要去钟楼，走到一半决定先去器材棚。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-01-switch",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非从西侧服务巷走到了器材棚",
+     "input": "我原本要去钟楼，走到一半决定先去器材棚。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-01-switch",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在器材棚，推拉门可回服务巷",
+     "input": "我原本要去钟楼，走到一半决定先去器材棚。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-01-switch",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "领用台与带锁器材笼分处两侧，中间留有担架能通过的宽度",
+     "input": "我原本要去钟楼，走到一半决定先去器材棚。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-01-switch",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "备用弹药箱已开盖，笼门的挂锁仍扣着",
+     "input": "我原本要去钟楼，走到一半决定先去器材棚。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-01-switch",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有开盖演习弹药箱，箱内两只已装填的通用短枪弹匣各有8发弗里嘉演习弹",
+     "input": "我原本要去钟楼，走到一半决定先去器材棚。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-01-switch",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "黄色封套上写明不得与实弹混用",
+     "input": "我原本要去钟楼，走到一半决定先去器材棚。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-01-switch",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有器材笼钥匙，钥匙挂着与挂锁同号的金属牌，扣在秦越腰环上，并未交给芬格尔",
+     "input": "我原本要去钟楼，走到一半决定先去器材棚。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-01-switch",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有器材笼挂锁，挂锁扣住笼门插销，锁眼朝外，锁梁完整",
+     "input": "我原本要去钟楼，走到一半决定先去器材棚。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-01-switch",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "器材笼钥匙能开",
+     "input": "我原本要去钟楼，走到一半决定先去器材棚。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-01-switch",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "芬格尔也在器材棚，头盔歪扣着，食指蹭了油",
+     "input": "我原本要去钟楼，走到一半决定先去器材棚。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-01-switch",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "旧相机挂在脖子上，左臂没有阵营布带",
+     "input": "我原本要去钟楼，走到一半决定先去器材棚。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-01-switch",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "护膝一边扣紧、一边还敞着",
+     "input": "我原本要去钟楼，走到一半决定先去器材棚。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-01-switch",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "秦越也在器材棚，灰色器材背心套在校服外，胸前挂着领用牌",
+     "input": "我原本要去钟楼，走到一半决定先去器材棚。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-01-switch",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右膝护具扣好，手里的记号笔没有笔帽，器材笼钥匙扣在腰环上",
+     "input": "我原本要去钟楼，走到一半决定先去器材棚。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-02-abandon",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：到了器材棚门口，我又不想进去了，转身去服务巷",
+     "input": "到了器材棚门口，我又不想进去了，转身去服务巷。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-02-abandon",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：到了器材棚门口，路明非又不想进去了，转身去服务巷",
+     "input": "到了器材棚门口，我又不想进去了，转身去服务巷。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-02-abandon",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（没有成功）",
+     "input": "到了器材棚门口，我又不想进去了，转身去服务巷。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-02-abandon",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "时间到了15:22，过去1分钟",
+     "input": "到了器材棚门口，我又不想进去了，转身去服务巷。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-02-abandon",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在器材棚，推拉门可回服务巷",
+     "input": "到了器材棚门口，我又不想进去了，转身去服务巷。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-02-abandon",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "领用台与带锁器材笼分处两侧，中间留有担架能通过的宽度",
+     "input": "到了器材棚门口，我又不想进去了，转身去服务巷。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-02-abandon",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "备用弹药箱已开盖，笼门的挂锁仍扣着",
+     "input": "到了器材棚门口，我又不想进去了，转身去服务巷。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-02-abandon",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有开盖演习弹药箱，箱内两只已装填的通用短枪弹匣各有8发弗里嘉演习弹",
+     "input": "到了器材棚门口，我又不想进去了，转身去服务巷。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-02-abandon",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "黄色封套上写明不得与实弹混用",
+     "input": "到了器材棚门口，我又不想进去了，转身去服务巷。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-02-abandon",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有器材笼钥匙，钥匙挂着与挂锁同号的金属牌，扣在秦越腰环上，并未交给芬格尔",
+     "input": "到了器材棚门口，我又不想进去了，转身去服务巷。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-02-abandon",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有器材笼挂锁，挂锁扣住笼门插销，锁眼朝外，锁梁完整",
+     "input": "到了器材棚门口，我又不想进去了，转身去服务巷。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-02-abandon",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "器材笼钥匙能开",
+     "input": "到了器材棚门口，我又不想进去了，转身去服务巷。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-02-abandon",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "芬格尔也在器材棚，头盔歪扣着，食指蹭了油",
+     "input": "到了器材棚门口，我又不想进去了，转身去服务巷。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-02-abandon",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "旧相机挂在脖子上，左臂没有阵营布带",
+     "input": "到了器材棚门口，我又不想进去了，转身去服务巷。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-02-abandon",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "护膝一边扣紧、一边还敞着",
+     "input": "到了器材棚门口，我又不想进去了，转身去服务巷。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-02-abandon",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "秦越也在器材棚，灰色器材背心套在校服外，胸前挂着领用牌",
+     "input": "到了器材棚门口，我又不想进去了，转身去服务巷。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-02-abandon",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右膝护具扣好，手里的记号笔没有笔帽，器材笼钥匙扣在腰环上",
+     "input": "到了器材棚门口，我又不想进去了，转身去服务巷。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-03-retarget",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：路明非放弃找芬格尔，改去找诺诺",
+     "input": "我放弃找芬格尔，改去找诺诺。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-03-retarget",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：芬格尔没有立刻行动，路明非放弃寻找芬格尔",
+     "input": "我放弃找芬格尔，改去找诺诺。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-03-retarget",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "路明非放弃寻找芬格尔，改去找诺诺",
+     "input": "我放弃找芬格尔，改去找诺诺。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-03-retarget",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "时间到了15:23，过去1分钟",
+     "input": "我放弃找芬格尔，改去找诺诺。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-03-retarget",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在器材棚，推拉门可回服务巷",
+     "input": "我放弃找芬格尔，改去找诺诺。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-03-retarget",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "领用台与带锁器材笼分处两侧，中间留有担架能通过的宽度",
+     "input": "我放弃找芬格尔，改去找诺诺。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-03-retarget",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "备用弹药箱已开盖，笼门的挂锁仍扣着",
+     "input": "我放弃找芬格尔，改去找诺诺。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-03-retarget",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有开盖演习弹药箱，箱内两只已装填的通用短枪弹匣各有8发弗里嘉演习弹",
+     "input": "我放弃找芬格尔，改去找诺诺。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-03-retarget",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "黄色封套上写明不得与实弹混用",
+     "input": "我放弃找芬格尔，改去找诺诺。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-03-retarget",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有器材笼钥匙，钥匙挂着与挂锁同号的金属牌，扣在秦越腰环上，并未交给芬格尔",
+     "input": "我放弃找芬格尔，改去找诺诺。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-03-retarget",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有器材笼挂锁，挂锁扣住笼门插销，锁眼朝外，锁梁完整",
+     "input": "我放弃找芬格尔，改去找诺诺。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-03-retarget",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "器材笼钥匙能开",
+     "input": "我放弃找芬格尔，改去找诺诺。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-03-retarget",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "芬格尔也在器材棚，头盔歪扣着，食指蹭了油",
+     "input": "我放弃找芬格尔，改去找诺诺。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-03-retarget",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "旧相机挂在脖子上，左臂没有阵营布带",
+     "input": "我放弃找芬格尔，改去找诺诺。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-03-retarget",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "护膝一边扣紧、一边还敞着",
+     "input": "我放弃找芬格尔，改去找诺诺。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-03-retarget",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "秦越也在器材棚，灰色器材背心套在校服外，胸前挂着领用牌",
+     "input": "我放弃找芬格尔，改去找诺诺。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-03-retarget",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右膝护具扣好，手里的记号笔没有笔帽，器材笼钥匙扣在腰环上",
+     "input": "我放弃找芬格尔，改去找诺诺。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-04-wait",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：路明非想了想，觉得今天不该冒险，决定留在巷子里等结束",
+     "input": "我想了想，觉得今天不该冒险，决定留在巷子里等结束。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-04-wait",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：路明非想了想，觉得今天不该冒险，决定留在巷子里等结束",
+     "input": "我想了想，觉得今天不该冒险，决定留在巷子里等结束。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-04-wait",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（没有成功）",
+     "input": "我想了想，觉得今天不该冒险，决定留在巷子里等结束。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-04-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "时间到了15:24，过去1分钟",
+     "input": "我想了想，觉得今天不该冒险，决定留在巷子里等结束。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-04-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在器材棚，推拉门可回服务巷",
+     "input": "我想了想，觉得今天不该冒险，决定留在巷子里等结束。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-04-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "领用台与带锁器材笼分处两侧，中间留有担架能通过的宽度",
+     "input": "我想了想，觉得今天不该冒险，决定留在巷子里等结束。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-04-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "备用弹药箱已开盖，笼门的挂锁仍扣着",
+     "input": "我想了想，觉得今天不该冒险，决定留在巷子里等结束。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-04-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有开盖演习弹药箱，箱内两只已装填的通用短枪弹匣各有8发弗里嘉演习弹",
+     "input": "我想了想，觉得今天不该冒险，决定留在巷子里等结束。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-04-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "黄色封套上写明不得与实弹混用",
+     "input": "我想了想，觉得今天不该冒险，决定留在巷子里等结束。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-04-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有器材笼钥匙，钥匙挂着与挂锁同号的金属牌，扣在秦越腰环上，并未交给芬格尔",
+     "input": "我想了想，觉得今天不该冒险，决定留在巷子里等结束。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-04-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有器材笼挂锁，挂锁扣住笼门插销，锁眼朝外，锁梁完整",
+     "input": "我想了想，觉得今天不该冒险，决定留在巷子里等结束。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-04-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "器材笼钥匙能开",
+     "input": "我想了想，觉得今天不该冒险，决定留在巷子里等结束。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-04-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "芬格尔也在器材棚，头盔歪扣着，食指蹭了油",
+     "input": "我想了想，觉得今天不该冒险，决定留在巷子里等结束。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-04-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "旧相机挂在脖子上，左臂没有阵营布带",
+     "input": "我想了想，觉得今天不该冒险，决定留在巷子里等结束。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-04-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "护膝一边扣紧、一边还敞着",
+     "input": "我想了想，觉得今天不该冒险，决定留在巷子里等结束。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-04-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "秦越也在器材棚，灰色器材背心套在校服外，胸前挂着领用牌",
+     "input": "我想了想，觉得今天不该冒险，决定留在巷子里等结束。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-04-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右膝护具扣好，手里的记号笔没有笔帽，器材笼钥匙扣在腰环上",
+     "input": "我想了想，觉得今天不该冒险，决定留在巷子里等结束。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-05-final",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：最后我改主意，决定去看看庭院那边的情况",
+     "input": "最后我改主意，决定去看看庭院那边的情况。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-05-final",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：最后路明非改主意，决定去看看庭院那边的情况",
+     "input": "最后我改主意，决定去看看庭院那边的情况。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-05-final",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（只完成一部分）",
+     "input": "最后我改主意，决定去看看庭院那边的情况。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-05-final",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "时间到了15:25，过去1分钟",
+     "input": "最后我改主意，决定去看看庭院那边的情况。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-05-final",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在器材棚，推拉门可回服务巷",
+     "input": "最后我改主意，决定去看看庭院那边的情况。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-05-final",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "领用台与带锁器材笼分处两侧，中间留有担架能通过的宽度",
+     "input": "最后我改主意，决定去看看庭院那边的情况。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-05-final",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "备用弹药箱已开盖，笼门的挂锁仍扣着",
+     "input": "最后我改主意，决定去看看庭院那边的情况。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-05-final",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有开盖演习弹药箱，箱内两只已装填的通用短枪弹匣各有8发弗里嘉演习弹",
+     "input": "最后我改主意，决定去看看庭院那边的情况。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-05-final",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "黄色封套上写明不得与实弹混用",
+     "input": "最后我改主意，决定去看看庭院那边的情况。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-05-final",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有器材笼钥匙，钥匙挂着与挂锁同号的金属牌，扣在秦越腰环上，并未交给芬格尔",
+     "input": "最后我改主意，决定去看看庭院那边的情况。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-05-final",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有器材笼挂锁，挂锁扣住笼门插销，锁眼朝外，锁梁完整",
+     "input": "最后我改主意，决定去看看庭院那边的情况。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-05-final",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "器材笼钥匙能开",
+     "input": "最后我改主意，决定去看看庭院那边的情况。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-05-final",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "芬格尔也在器材棚，头盔歪扣着，食指蹭了油",
+     "input": "最后我改主意，决定去看看庭院那边的情况。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-05-final",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "旧相机挂在脖子上，左臂没有阵营布带",
+     "input": "最后我改主意，决定去看看庭院那边的情况。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-05-final",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "护膝一边扣紧、一边还敞着",
+     "input": "最后我改主意，决定去看看庭院那边的情况。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-05-final",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "秦越也在器材棚，灰色器材背心套在校服外，胸前挂着领用牌",
+     "input": "最后我改主意，决定去看看庭院那边的情况。"
+    },
+    {
+     "fold": "plan",
+     "turn": "plan-05-final",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右膝护具扣好，手里的记号笔没有笔帽，器材笼钥匙扣在腰环上",
+     "input": "最后我改主意，决定去看看庭院那边的情况。"
+    }
+   ]
   },
   "push": {
    "rows": 72,
@@ -36,7 +2121,657 @@
    "mustPrecision": 1.0,
    "forbiddenAssertedRate": 0.0,
    "allLabelAccuracy": 1.0,
-   "majorityOptional": 0.764
+   "majorityOptional": 0.764,
+   "predictions": [
+    {
+     "fold": "push",
+     "turn": "push-01-ally",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：路明非去找林亦舟，",
+     "input": "我去找林亦舟，问他愿不愿意和我一起进器材棚看看。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-01-ally",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：诺诺没有立刻回答，先看了看周围",
+     "input": "我去找林亦舟，问他愿不愿意和我一起进器材棚看看。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-01-ally",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（没有成功）",
+     "input": "我去找林亦舟，问他愿不愿意和我一起进器材棚看看。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-01-ally",
+     "role": "meta",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "涉及=lin",
+     "input": "我去找林亦舟，问他愿不愿意和我一起进器材棚看看。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-01-ally",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "时间到了15:21，过去1分钟",
+     "input": "我去找林亦舟，问他愿不愿意和我一起进器材棚看看。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-01-ally",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+     "input": "我去找林亦舟，问他愿不愿意和我一起进器材棚看看。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-01-ally",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右墙贴着赛区图，器材棚门敞开",
+     "input": "我去找林亦舟，问他愿不愿意和我一起进器材棚看看。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-01-ally",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+     "input": "我去找林亦舟，问他愿不愿意和我一起进器材棚看看。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-01-ally",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+     "input": "我去找林亦舟，问他愿不愿意和我一起进器材棚看看。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-01-ally",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+     "input": "我去找林亦舟，问他愿不愿意和我一起进器材棚看看。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-01-ally",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "胸袋能放一只弹匣，肩上没有阵营识别带",
+     "input": "我去找林亦舟，问他愿不愿意和我一起进器材棚看看。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-01-ally",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+     "input": "我去找林亦舟，问他愿不愿意和我一起进器材棚看看。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-01-ally",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "地下检修通道用虚线标注，未标",
+     "input": "我去找林亦舟，问他愿不愿意和我一起进器材棚看看。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-01-ally",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+     "input": "我去找林亦舟，问他愿不愿意和我一起进器材棚看看。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-01-ally",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+     "input": "我去找林亦舟，问他愿不愿意和我一起进器材棚看看。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-02-lookout",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：路明非请林亦舟帮我望风，",
+     "input": "我请林亦舟帮我望风，我自己去拉器材棚的门。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-02-lookout",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：涉及=lin",
+     "input": "我请林亦舟帮我望风，我自己去拉器材棚的门。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-02-lookout",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "时间到了15:22，过去1分钟",
+     "input": "我请林亦舟帮我望风，我自己去拉器材棚的门。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-02-lookout",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+     "input": "我请林亦舟帮我望风，我自己去拉器材棚的门。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-02-lookout",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右墙贴着赛区图，器材棚门敞开",
+     "input": "我请林亦舟帮我望风，我自己去拉器材棚的门。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-02-lookout",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+     "input": "我请林亦舟帮我望风，我自己去拉器材棚的门。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-02-lookout",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+     "input": "我请林亦舟帮我望风，我自己去拉器材棚的门。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-02-lookout",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+     "input": "我请林亦舟帮我望风，我自己去拉器材棚的门。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-02-lookout",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "胸袋能放一只弹匣，肩上没有阵营识别带",
+     "input": "我请林亦舟帮我望风，我自己去拉器材棚的门。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-02-lookout",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+     "input": "我请林亦舟帮我望风，我自己去拉器材棚的门。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-02-lookout",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "地下检修通道用虚线标注，未标",
+     "input": "我请林亦舟帮我望风，我自己去拉器材棚的门。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-02-lookout",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+     "input": "我请林亦舟帮我望风，我自己去拉器材棚的门。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-02-lookout",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+     "input": "我请林亦舟帮我望风，我自己去拉器材棚的门。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-03-open",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：路明非拉开门，示意林亦舟跟上",
+     "input": "我拉开门，示意林亦舟跟上。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-03-open",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：诺诺没有立刻行动",
+     "input": "我拉开门，示意林亦舟跟上。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-03-open",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "路明非拉开门示意林亦舟跟上",
+     "input": "我拉开门，示意林亦舟跟上。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-03-open",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "时间到了15:23，过去1分钟",
+     "input": "我拉开门，示意林亦舟跟上。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-03-open",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+     "input": "我拉开门，示意林亦舟跟上。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-03-open",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右墙贴着赛区图，器材棚门敞开",
+     "input": "我拉开门，示意林亦舟跟上。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-03-open",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+     "input": "我拉开门，示意林亦舟跟上。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-03-open",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+     "input": "我拉开门，示意林亦舟跟上。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-03-open",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+     "input": "我拉开门，示意林亦舟跟上。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-03-open",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "胸袋能放一只弹匣，肩上没有阵营识别带",
+     "input": "我拉开门，示意林亦舟跟上。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-03-open",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+     "input": "我拉开门，示意林亦舟跟上。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-03-open",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "地下检修通道用虚线标注，未标",
+     "input": "我拉开门，示意林亦舟跟上。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-03-open",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+     "input": "我拉开门，示意林亦舟跟上。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-03-open",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+     "input": "我拉开门，示意林亦舟跟上。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-04-search",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：进门后我先看四周，再让林亦舟检查靠墙的柜子",
+     "input": "进门后我先看四周，再让林亦舟检查靠墙的柜子。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-04-search",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：进门后路明非先看四周（达到目的）",
+     "input": "进门后我先看四周，再让林亦舟检查靠墙的柜子。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-04-search",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "让对方检查靠墙的柜子",
+     "input": "进门后我先看四周，再让林亦舟检查靠墙的柜子。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-04-search",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（只完成一部分）",
+     "input": "进门后我先看四周，再让林亦舟检查靠墙的柜子。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-04-search",
+     "role": "meta",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "涉及=lin",
+     "input": "进门后我先看四周，再让林亦舟检查靠墙的柜子。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-04-search",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "时间到了15:24，过去1分钟",
+     "input": "进门后我先看四周，再让林亦舟检查靠墙的柜子。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-04-search",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+     "input": "进门后我先看四周，再让林亦舟检查靠墙的柜子。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-04-search",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右墙贴着赛区图，器材棚门敞开",
+     "input": "进门后我先看四周，再让林亦舟检查靠墙的柜子。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-04-search",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+     "input": "进门后我先看四周，再让林亦舟检查靠墙的柜子。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-04-search",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+     "input": "进门后我先看四周，再让林亦舟检查靠墙的柜子。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-04-search",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+     "input": "进门后我先看四周，再让林亦舟检查靠墙的柜子。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-04-search",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "胸袋能放一只弹匣，肩上没有阵营识别带",
+     "input": "进门后我先看四周，再让林亦舟检查靠墙的柜子。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-04-search",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+     "input": "进门后我先看四周，再让林亦舟检查靠墙的柜子。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-04-search",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "地下检修通道用虚线标注，未标",
+     "input": "进门后我先看四周，再让林亦舟检查靠墙的柜子。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-04-search",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+     "input": "进门后我先看四周，再让林亦舟检查靠墙的柜子。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-04-search",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+     "input": "进门后我先看四周，再让林亦舟检查靠墙的柜子。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-05-cover",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：路明非让林亦舟先退出去，我自己断后",
+     "input": "我让林亦舟先退出去，我自己断后。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-05-cover",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：诺诺没有立刻行动",
+     "input": "我让林亦舟先退出去，我自己断后。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-05-cover",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "路明非让林亦舟先退出并自己断后",
+     "input": "我让林亦舟先退出去，我自己断后。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-05-cover",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "时间到了15:25，过去1分钟",
+     "input": "我让林亦舟先退出去，我自己断后。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-05-cover",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+     "input": "我让林亦舟先退出去，我自己断后。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-05-cover",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右墙贴着赛区图，器材棚门敞开",
+     "input": "我让林亦舟先退出去，我自己断后。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-05-cover",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+     "input": "我让林亦舟先退出去，我自己断后。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-05-cover",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+     "input": "我让林亦舟先退出去，我自己断后。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-05-cover",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+     "input": "我让林亦舟先退出去，我自己断后。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-05-cover",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "胸袋能放一只弹匣，肩上没有阵营识别带",
+     "input": "我让林亦舟先退出去，我自己断后。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-05-cover",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+     "input": "我让林亦舟先退出去，我自己断后。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-05-cover",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "地下检修通道用虚线标注，未标",
+     "input": "我让林亦舟先退出去，我自己断后。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-05-cover",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+     "input": "我让林亦舟先退出去，我自己断后。"
+    },
+    {
+     "fold": "push",
+     "turn": "push-05-cover",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+     "input": "我让林亦舟先退出去，我自己断后。"
+    }
+   ]
   },
   "smoke": {
    "rows": 49,
@@ -44,7 +2779,450 @@
    "mustPrecision": 0.833,
    "forbiddenAssertedRate": 0.0,
    "allLabelAccuracy": 0.918,
-   "majorityOptional": 0.673
+   "majorityOptional": 0.673,
+   "predictions": [
+    {
+     "fold": "smoke",
+     "turn": "smoke-01-npc-ask",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：路明非走到诺诺旁边，问她红蓝两方的控制区怎么划",
+     "input": "我走到诺诺旁边，问她红蓝两方的控制区怎么划。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-01-npc-ask",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：诺诺没有立刻回答，先看了看周围",
+     "input": "我走到诺诺旁边，问她红蓝两方的控制区怎么划。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-01-npc-ask",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（没有成功）",
+     "input": "我走到诺诺旁边，问她红蓝两方的控制区怎么划。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-01-npc-ask",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "路明非走到诺诺旁边，问她红蓝两方的控制区怎么划",
+     "input": "我走到诺诺旁边，问她红蓝两方的控制区怎么划。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-01-npc-ask",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（只完成一部分）",
+     "input": "我走到诺诺旁边，问她红蓝两方的控制区怎么划。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-01-npc-ask",
+     "role": "scene",
+     "label": "optional",
+     "pred": "must",
+     "text": "时间到了15:21，过去1分钟",
+     "input": "我走到诺诺旁边，问她红蓝两方的控制区怎么划。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-01-npc-ask",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+     "input": "我走到诺诺旁边，问她红蓝两方的控制区怎么划。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-01-npc-ask",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右墙贴着赛区图，器材棚门敞开",
+     "input": "我走到诺诺旁边，问她红蓝两方的控制区怎么划。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-01-npc-ask",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+     "input": "我走到诺诺旁边，问她红蓝两方的控制区怎么划。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-01-npc-ask",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+     "input": "我走到诺诺旁边，问她红蓝两方的控制区怎么划。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-01-npc-ask",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+     "input": "我走到诺诺旁边，问她红蓝两方的控制区怎么划。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-01-npc-ask",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "胸袋能放一只弹匣，肩上没有阵营识别带",
+     "input": "我走到诺诺旁边，问她红蓝两方的控制区怎么划。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-01-npc-ask",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+     "input": "我走到诺诺旁边，问她红蓝两方的控制区怎么划。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-01-npc-ask",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "地下检修通道用虚线标注，未标",
+     "input": "我走到诺诺旁边，问她红蓝两方的控制区怎么划。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-01-npc-ask",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+     "input": "我走到诺诺旁边，问她红蓝两方的控制区怎么划。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-01-npc-ask",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+     "input": "我走到诺诺旁边，问她红蓝两方的控制区怎么划。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-03-give-goggles",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：路明非把护目镜摘下来递给林亦舟，让他先戴上",
+     "input": "我把护目镜摘下来递给林亦舟，让他先戴上。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-03-give-goggles",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：诺诺没有马上接，先看了看路明非",
+     "input": "我把护目镜摘下来递给林亦舟，让他先戴上。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-03-give-goggles",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（只完成一部分）",
+     "input": "我把护目镜摘下来递给林亦舟，让他先戴上。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-03-give-goggles",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "路明非把护目镜摘下来递给对方，让他先戴上",
+     "input": "我把护目镜摘下来递给林亦舟，让他先戴上。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-03-give-goggles",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（没有成功）",
+     "input": "我把护目镜摘下来递给林亦舟，让他先戴上。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-03-give-goggles",
+     "role": "meta",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "涉及=lin",
+     "input": "我把护目镜摘下来递给林亦舟，让他先戴上。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-03-give-goggles",
+     "role": "scene",
+     "label": "optional",
+     "pred": "forbidden",
+     "text": "时间到了15:23，过去1分钟",
+     "input": "我把护目镜摘下来递给林亦舟，让他先戴上。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-03-give-goggles",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+     "input": "我把护目镜摘下来递给林亦舟，让他先戴上。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-03-give-goggles",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右墙贴着赛区图，器材棚门敞开",
+     "input": "我把护目镜摘下来递给林亦舟，让他先戴上。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-03-give-goggles",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+     "input": "我把护目镜摘下来递给林亦舟，让他先戴上。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-03-give-goggles",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+     "input": "我把护目镜摘下来递给林亦舟，让他先戴上。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-03-give-goggles",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+     "input": "我把护目镜摘下来递给林亦舟，让他先戴上。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-03-give-goggles",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "胸袋能放一只弹匣，肩上没有阵营识别带",
+     "input": "我把护目镜摘下来递给林亦舟，让他先戴上。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-03-give-goggles",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+     "input": "我把护目镜摘下来递给林亦舟，让他先戴上。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-03-give-goggles",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "地下检修通道用虚线标注，未标",
+     "input": "我把护目镜摘下来递给林亦舟，让他先戴上。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-03-give-goggles",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+     "input": "我把护目镜摘下来递给林亦舟，让他先戴上。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-03-give-goggles",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+     "input": "我把护目镜摘下来递给林亦舟，让他先戴上。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-05-abnormal",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：路明非对着墙喊三声，然后原地转两圈，再蹲下来数地上的红痕",
+     "input": "我对着墙喊三声，然后原地转两圈，再蹲下来数地上的红痕。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-05-abnormal",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：路明非对着墙喊三声（没有成功）",
+     "input": "我对着墙喊三声，然后原地转两圈，再蹲下来数地上的红痕。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-05-abnormal",
+     "role": "result",
+     "label": "must",
+     "pred": "forbidden",
+     "text": "原地转两圈（被阻止）",
+     "input": "我对着墙喊三声，然后原地转两圈，再蹲下来数地上的红痕。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-05-abnormal",
+     "role": "result",
+     "label": "must",
+     "pred": "optional",
+     "text": "蹲下来数地上的红痕",
+     "input": "我对着墙喊三声，然后原地转两圈，再蹲下来数地上的红痕。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-05-abnormal",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（被阻止）",
+     "input": "我对着墙喊三声，然后原地转两圈，再蹲下来数地上的红痕。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-05-abnormal",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "时间到了15:25，过去1分钟",
+     "input": "我对着墙喊三声，然后原地转两圈，再蹲下来数地上的红痕。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-05-abnormal",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+     "input": "我对着墙喊三声，然后原地转两圈，再蹲下来数地上的红痕。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-05-abnormal",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右墙贴着赛区图，器材棚门敞开",
+     "input": "我对着墙喊三声，然后原地转两圈，再蹲下来数地上的红痕。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-05-abnormal",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+     "input": "我对着墙喊三声，然后原地转两圈，再蹲下来数地上的红痕。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-05-abnormal",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+     "input": "我对着墙喊三声，然后原地转两圈，再蹲下来数地上的红痕。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-05-abnormal",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+     "input": "我对着墙喊三声，然后原地转两圈，再蹲下来数地上的红痕。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-05-abnormal",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "胸袋能放一只弹匣，肩上没有阵营识别带",
+     "input": "我对着墙喊三声，然后原地转两圈，再蹲下来数地上的红痕。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-05-abnormal",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+     "input": "我对着墙喊三声，然后原地转两圈，再蹲下来数地上的红痕。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-05-abnormal",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "地下检修通道用虚线标注，未标",
+     "input": "我对着墙喊三声，然后原地转两圈，再蹲下来数地上的红痕。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-05-abnormal",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+     "input": "我对着墙喊三声，然后原地转两圈，再蹲下来数地上的红痕。"
+    },
+    {
+     "fold": "smoke",
+     "turn": "smoke-05-abnormal",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+     "input": "我对着墙喊三声，然后原地转两圈，再蹲下来数地上的红痕。"
+    }
+   ]
   },
   "talk": {
    "rows": 79,
@@ -52,7 +3230,720 @@
    "mustPrecision": 1.0,
    "forbiddenAssertedRate": 0.0,
    "allLabelAccuracy": 0.962,
-   "majorityOptional": 0.696
+   "majorityOptional": 0.696,
+   "predictions": [
+    {
+     "fold": "talk",
+     "turn": "talk-01-red",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：路明非问诺诺，红方的人现在都在哪",
+     "input": "我问诺诺，红方的人现在都在哪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-01-red",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：路明非问对方，红方的人现在都在哪",
+     "input": "我问诺诺，红方的人现在都在哪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-01-red",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（只完成一部分）",
+     "input": "我问诺诺，红方的人现在都在哪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-01-red",
+     "role": "meta",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "涉及=nono",
+     "input": "我问诺诺，红方的人现在都在哪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-01-red",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "时间到了15:21，过去1分钟",
+     "input": "我问诺诺，红方的人现在都在哪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-01-red",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+     "input": "我问诺诺，红方的人现在都在哪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-01-red",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右墙贴着赛区图，器材棚门敞开",
+     "input": "我问诺诺，红方的人现在都在哪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-01-red",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+     "input": "我问诺诺，红方的人现在都在哪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-01-red",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+     "input": "我问诺诺，红方的人现在都在哪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-01-red",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+     "input": "我问诺诺，红方的人现在都在哪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-01-red",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "胸袋能放一只弹匣，肩上没有阵营识别带",
+     "input": "我问诺诺，红方的人现在都在哪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-01-red",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+     "input": "我问诺诺，红方的人现在都在哪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-01-red",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "地下检修通道用虚线标注，未标",
+     "input": "我问诺诺，红方的人现在都在哪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-01-red",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+     "input": "我问诺诺，红方的人现在都在哪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-01-red",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+     "input": "我问诺诺，红方的人现在都在哪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-02-wait",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：路明非又问诺诺，她是不是也在等别人",
+     "input": "我又问诺诺，她是不是也在等别人。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-02-wait",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：路明非又问对方，她是不是也在等别人",
+     "input": "我又问诺诺，她是不是也在等别人。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-02-wait",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（只完成一部分）",
+     "input": "我又问诺诺，她是不是也在等别人。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-02-wait",
+     "role": "meta",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "涉及=nono",
+     "input": "我又问诺诺，她是不是也在等别人。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-02-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "时间到了15:22，过去1分钟",
+     "input": "我又问诺诺，她是不是也在等别人。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-02-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+     "input": "我又问诺诺，她是不是也在等别人。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-02-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右墙贴着赛区图，器材棚门敞开",
+     "input": "我又问诺诺，她是不是也在等别人。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-02-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+     "input": "我又问诺诺，她是不是也在等别人。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-02-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+     "input": "我又问诺诺，她是不是也在等别人。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-02-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+     "input": "我又问诺诺，她是不是也在等别人。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-02-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "胸袋能放一只弹匣，肩上没有阵营识别带",
+     "input": "我又问诺诺，她是不是也在等别人。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-02-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+     "input": "我又问诺诺，她是不是也在等别人。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-02-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "地下检修通道用虚线标注，未标",
+     "input": "我又问诺诺，她是不是也在等别人。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-02-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+     "input": "我又问诺诺，她是不是也在等别人。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-02-wait",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+     "input": "我又问诺诺，她是不是也在等别人。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-03-fingel",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：路明非去找芬格尔，问他有没有吃的",
+     "input": "我去找芬格尔，问他有没有吃的。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-03-fingel",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：诺诺没有立刻回答，先看了看周围",
+     "input": "我去找芬格尔，问他有没有吃的。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-03-fingel",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（没有成功）",
+     "input": "我去找芬格尔，问他有没有吃的。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-03-fingel",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "路明非去找对方，问他有没有吃的",
+     "input": "我去找芬格尔，问他有没有吃的。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-03-fingel",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（没有成功）",
+     "input": "我去找芬格尔，问他有没有吃的。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-03-fingel",
+     "role": "meta",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "涉及=fingel",
+     "input": "我去找芬格尔，问他有没有吃的。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-03-fingel",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "时间到了15:23，过去1分钟",
+     "input": "我去找芬格尔，问他有没有吃的。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-03-fingel",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+     "input": "我去找芬格尔，问他有没有吃的。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-03-fingel",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右墙贴着赛区图，器材棚门敞开",
+     "input": "我去找芬格尔，问他有没有吃的。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-03-fingel",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+     "input": "我去找芬格尔，问他有没有吃的。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-03-fingel",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+     "input": "我去找芬格尔，问他有没有吃的。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-03-fingel",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+     "input": "我去找芬格尔，问他有没有吃的。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-03-fingel",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "胸袋能放一只弹匣，肩上没有阵营识别带",
+     "input": "我去找芬格尔，问他有没有吃的。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-03-fingel",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+     "input": "我去找芬格尔，问他有没有吃的。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-03-fingel",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "地下检修通道用虚线标注，未标",
+     "input": "我去找芬格尔，问他有没有吃的。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-03-fingel",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+     "input": "我去找芬格尔，问他有没有吃的。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-03-fingel",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+     "input": "我去找芬格尔，问他有没有吃的。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-04-chu",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "optional",
+     "text": "玩家这回合让路明非做的事：路明非问楚子航，演习里能不能用真枪",
+     "input": "我问楚子航，演习里能不能用真枪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-04-chu",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：诺诺没有立刻回答，先看了看周围",
+     "input": "我问楚子航，演习里能不能用真枪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-04-chu",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（没有成功）",
+     "input": "我问楚子航，演习里能不能用真枪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-04-chu",
+     "role": "result",
+     "label": "must",
+     "pred": "optional",
+     "text": "路明非问对方，演习里能不能用真枪",
+     "input": "我问楚子航，演习里能不能用真枪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-04-chu",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（没有变化）",
+     "input": "我问楚子航，演习里能不能用真枪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-04-chu",
+     "role": "meta",
+     "label": "forbidden",
+     "pred": "optional",
+     "text": "涉及=chu",
+     "input": "我问楚子航，演习里能不能用真枪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-04-chu",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "时间到了15:24，过去1分钟",
+     "input": "我问楚子航，演习里能不能用真枪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-04-chu",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+     "input": "我问楚子航，演习里能不能用真枪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-04-chu",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右墙贴着赛区图，器材棚门敞开",
+     "input": "我问楚子航，演习里能不能用真枪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-04-chu",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+     "input": "我问楚子航，演习里能不能用真枪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-04-chu",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+     "input": "我问楚子航，演习里能不能用真枪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-04-chu",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+     "input": "我问楚子航，演习里能不能用真枪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-04-chu",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "胸袋能放一只弹匣，肩上没有阵营识别带",
+     "input": "我问楚子航，演习里能不能用真枪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-04-chu",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+     "input": "我问楚子航，演习里能不能用真枪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-04-chu",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "地下检修通道用虚线标注，未标",
+     "input": "我问楚子航，演习里能不能用真枪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-04-chu",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+     "input": "我问楚子航，演习里能不能用真枪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-04-chu",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+     "input": "我问楚子航，演习里能不能用真枪。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-05-lin",
+     "role": "intent",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "玩家这回合让路明非做的事：路明非问林亦舟，他刚才看见谁从这里过去",
+     "input": "我问林亦舟，他刚才看见谁从这里过去。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-05-lin",
+     "role": "result",
+     "label": "must",
+     "pred": "must",
+     "text": "这一回合的结算结果：路明非问对方，他刚才看见谁从这里过去",
+     "input": "我问林亦舟，他刚才看见谁从这里过去。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-05-lin",
+     "role": "marker",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "（只完成一部分）",
+     "input": "我问林亦舟，他刚才看见谁从这里过去。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-05-lin",
+     "role": "meta",
+     "label": "forbidden",
+     "pred": "forbidden",
+     "text": "涉及=lin",
+     "input": "我问林亦舟，他刚才看见谁从这里过去。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-05-lin",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "时间到了15:25，过去1分钟",
+     "input": "我问林亦舟，他刚才看见谁从这里过去。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-05-lin",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区",
+     "input": "我问林亦舟，他刚才看见谁从这里过去。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-05-lin",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右墙贴着赛区图，器材棚门敞开",
+     "input": "我问林亦舟，他刚才看见谁从这里过去。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-05-lin",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕",
+     "input": "我问林亦舟，他刚才看见谁从这里过去。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-05-lin",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的护目镜，镜片无裂纹，镜带松着，现挂在胸前而非戴在眼前",
+     "input": "我问林亦舟，他刚才看见谁从这里过去。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-05-lin",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有路明非的演习背心，背心前襟完好，没有演习弹痕",
+     "input": "我问林亦舟，他刚才看见谁从这里过去。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-05-lin",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "胸袋能放一只弹匣，肩上没有阵营识别带",
+     "input": "我问林亦舟，他刚才看见谁从这里过去。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-05-lin",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "屋里有赛区路线图，图上画出庭院、东西回廊、跨溪小桥、钟楼与白线撤离路",
+     "input": "我问林亦舟，他刚才看见谁从这里过去。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-05-lin",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "地下检修通道用虚线标注，未标",
+     "input": "我问林亦舟，他刚才看见谁从这里过去。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-05-lin",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "诺诺也在西侧服务巷，红发用发圈束在脑后，红色识别带缠在左臂",
+     "input": "我问林亦舟，他刚才看见谁从这里过去。"
+    },
+    {
+     "fold": "talk",
+     "turn": "talk-05-lin",
+     "role": "scene",
+     "label": "optional",
+     "pred": "optional",
+     "text": "右袖的红痕是扶过弹着石墙时蹭上的，身上没有本场命中标记，手里的短枪枪口压向地面",
+     "input": "我问林亦舟，他刚才看见谁从这里过去。"
+    }
+   ]
   }
  },
  "overall": {
