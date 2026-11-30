@@ -1,0 +1,35 @@
+{
+ "trainPairs": 300,
+ "positive": 18,
+ "splits": {
+  "train": {
+   "rows": 30,
+   "moveRows": 18,
+   "negativeRows": 12,
+   "pairAccuracy": 0.973,
+   "rowTop1": 0.889,
+   "echoCurrentRate": 0.444,
+   "negativesAbstained": "11/12"
+  },
+  "dev": {
+   "rows": 27,
+   "moveRows": 17,
+   "negativeRows": 10,
+   "pairAccuracy": 0.946,
+   "rowTop1": 0.647,
+   "echoCurrentRate": 0.235,
+   "negativesAbstained": "7/10",
+   "alwaysCurrentRowTop1": 0.294
+  },
+  "test-only": {
+   "rows": 3,
+   "moveRows": 3,
+   "negativeRows": 0,
+   "pairAccuracy": 0.979,
+   "rowTop1": 0.333,
+   "echoCurrentRate": 0.0,
+   "negativesAbstained": "0/0",
+   "alwaysCurrentRowTop1": 0.0
+  }
+ }
+}
