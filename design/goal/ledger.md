@@ -523,3 +523,4 @@ G1 之后新增：
 - 当前构建 8 场景门禁（2026-12-01）：`.next` 第三次损坏（MODULE_NOT_FOUND/500）按流程删除重建；首次重建因半损坏状态失败，清空后完整重跑成功。当前构建（含今晚全部页面改动、默认路径不变）跑冻结 8 场景：**8/8 COMPLETED、0 failures、逐回合 problems=none**；firstReadable 2.3–9.6 s、等待 38.4–48.1 s（全部 ≤60 s）、deadline stops 0；summarize 逐回合 OK/OK。证据 `results/product/evidence/scenarios-20261201.json` + `artifacts/goal/acceptance/summary.json`。
 - NPC 真实捕获（2026-12-01）：根因=harness 在 dump 前 reload 清空 window 全局；改为 sessionStorage 持久化+页面回填+harness 兜底后，两回合捕获 26 条真实 BehaviorGenerator 输入（13 NPC×2，S47 形状，4 条带 recentEvents），存 `runtime-inputs.jsonl`。全量 vitest 1661 passed / 17 skipped；证据 `smoke-behaviorgen-record3-20261201.json`。下一步：对这 26 条手写提案与理由，形成真实格式开发集。
 - NPC 真实提案（2026-12-01）：前 13 条真实输入（第一回合全 NPC）手写 29 条有序提案，`author_real.py` 校验全过（两条目标照抄返修）；`runtime-proposals.jsonl` 13 行。第二回合 13 条待补。
+- NPC 真实提案完成（2026-12-01）：26 条捕获输入全部有手写提案（55 条，全过结构校验），`runtime-proposals.jsonl`；NPC 线第一批真实格式开发集就绪。下一步再捕获 2–3 会话扩到 ~80 行并做留一会话可学性验证。

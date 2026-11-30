@@ -69,6 +69,58 @@ BATCH = {
   ('周映蹲下试了试白旗锁扣，看往哪边能松开', '检查', 'observe', {'objectId': 'white_flag'}, 'confirm', '弄错方向会扯坏旗杆'),
   ('周映把安全绳在旗杆上绕好，确认受力点', '加固', 'use', {'objectId': 'flag_rope'}, 'support', '守旗台先保绳子'),
  ],
+ 'npc-real-014': [
+  ('凯撒把红方旗展开检查旗面有没有折痕', '检查', 'use', {'objectId': 'red_flag'}, 'support', '登台前旗子要完好'),
+  ('凯撒按下短讯机，试着接通红方频道', '呼叫', 'use', {'objectId': 'radio_caesar'}, 'coordinate', '先恢复联络'),
+ ],
+ 'npc-real-015': [
+  ('楚子航沿钟楼楼梯下到检修门旁，检查门闩是否插紧', '检查', 'observe', {'locationId': 'hatch'}, 'confirm', '地下路线不能留漏洞'),
+  ('楚子航举起蓝色短讯机，确认频道仍通', '测试', 'use', {'objectId': 'blue_radio'}, 'confirm', '守旗台要先能联络'),
+ ],
+ 'npc-real-016': [
+  ('顾岚把冷敷包从冷藏格取出，放在空床边的托盘上', '准备', 'assist', {'objectId': 'cold_pack'}, 'support', '有人扭伤就要立刻处置'),
+  ('顾岚翻开分诊夹，核对退出者的名单', '核对', 'observe', {'objectId': 'triage_clipboard'}, 'confirm', '退出者不能带枪回来'),
+ ],
+ 'npc-real-017': [
+  ('芬格尔问路明非刚才有没有人从领用台这边过去', '打听', 'communicate', {'targetId': 'lu'}, 'confirm', '来往的人都是素材'),
+  ('芬格尔把相机电池换进机身，对着领用台试拍', '试拍', 'use', {'objectId': 'camera_battery'}, 'support', '电池是拍照的前提'),
+ ],
+ 'npc-real-018': [
+  ('林亦舟朝曼施坦因说明自己是实际扭伤，不是演习弹蹭的', '说明', 'communicate', {'targetId': 'manstein'}, 'confirm', '先把真伤说清楚'),
+  ('林亦舟把演习枪推到墙根，请曼施坦因帮忙叫担架', '求助', 'communicate', {'targetId': 'manstein', 'objectId': 'lin_gun'}, 'delegate', '枪不能挡路，人也搬不动'),
+ ],
+ 'npc-real-019': [
+  ('曼施坦因问林亦舟脚踝还能不能承重', '询问', 'communicate', {'targetId': 'lin'}, 'confirm', '先核实伤情'),
+  ('曼施坦因在事件记录单上记下西回廊的伤情与时间', '记录', 'other', {'objectId': 'incident_form'}, 'confirm', '记录要能核对'),
+ ],
+ 'npc-real-020': [
+  ('诺诺检查短讯机的电池盖，确认触点有没有松', '检查', 'use', {'objectId': 'radio_nono'}, 'confirm', '恢复联络是她的任务'),
+  ('诺诺把路线图折好塞回腰间，走到巷口听动静', '观察', 'observe', {'locationId': 'lane', 'objectId': 'map'}, 'approach', '先摸清外面的情况'),
+ ],
+ 'npc-real-021': [
+  ('秦越把领用簿翻到新的一页，记下刚发出的电池', '记录', 'other', {'objectId': 'checkout_book'}, 'confirm', '发放要能追溯'),
+  ('秦越问芬格尔电池是不是从器材笼里领的', '询问', 'communicate', {'targetId': 'fingel'}, 'confirm', '两种电池容易拿错'),
+ ],
+ 'npc-real-022': [
+  ('沈澄把毯子往床边挪，给过道让出位置', '整理', 'assist', {'objectId': 'blanket'}, 'support', '通道不能堆东西'),
+  ('沈澄问富山雅史外面有没有新的伤员送进来', '询问', 'communicate', {'targetId': 'tomiyama'}, 'confirm', '先问清再决定帮什么'),
+ ],
+ 'npc-real-023': [
+  ('苏茜检查低窗软垫有没有被踢开', '检查', 'observe', {'objectId': 'window_pad'}, 'confirm', '退路不能被堵'),
+  ('苏茜朝曼施坦因报告蓝方频道没有回应', '报告', 'communicate', {'targetId': 'manstein'}, 'coordinate', '联络不上要让人知道'),
+ ],
+ 'npc-real-024': [
+  ('唐骁卸下空弹匣，换上满弹匣', '换弹匣', 'use', {'objectId': 'tang_magazine'}, 'support', '探身前先把枪备好'),
+  ('唐骁贴着长椅边缘探头，记下钟楼正门的人数', '观察', 'observe', {'objectId': 'bench_cover'}, 'confirm', '掩护要靠确认过的位置'),
+ ],
+ 'npc-real-025': [
+  ('富山雅史把毯子叠好，放到空床尾', '整理', 'assist', {'objectId': 'blanket'}, 'support', '通道不能堆东西'),
+  ('富山雅史问沈澄要不要喝水', '询问', 'communicate', {'targetId': 'shen'}, 'support', '退出者也要照顾'),
+ ],
+ 'npc-real-026': [
+  ('周映试着松开白旗锁扣，看旗杆会不会晃', '检查', 'observe', {'objectId': 'white_flag'}, 'confirm', '弄错方向会扯坏旗杆'),
+  ('周映把安全绳绕在旗杆上，拉紧确认', '加固', 'use', {'objectId': 'flag_rope'}, 'support', '守旗台先保绳子'),
+ ],
 }
 
 
