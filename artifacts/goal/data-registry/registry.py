@@ -219,6 +219,8 @@ ENTRIES = [
      'train 40 / dev 38 / test-only 4', 'S55 port-shape rows; assistant labels, committed state never a label'),
     ('item-position-seed-pairs', 'artifacts/goal/item-positions/pairs.jsonl', 'semantic', 'authored+dragon',
      'pairs align to rows', '1140 (item, container) pairs / 57 positive; pair/gate/pointer probes only'),
+    ('unknown-objects-rows', 'artifacts/goal/unknown-objects/rows.jsonl', 'semantic', 'dragon+tower',
+     'seed (task definition)', '16 rows: 12 blocked, 1 partial, 3 counterexamples; assistant labels'),
     ('semantic-micro-bench', 'artifacts/goal/semantic-micro/bench-v1.jsonl', 'semantic', 'dragon',
      'eval-only', '120-row goal-task benchmark inputs with verdicts'),
     ('semantic-micro-real-inputs', 'artifacts/goal/semantic-micro/real-inputs.v1.jsonl', 'semantic', 'dragon',

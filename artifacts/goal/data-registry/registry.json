@@ -1134,6 +1134,17 @@
    "note": "1140 (item, container) pairs / 57 positive; pair/gate/pointer probes only"
   },
   {
+   "name": "unknown-objects-rows",
+   "path": "artifacts/goal/unknown-objects/rows.jsonl",
+   "task": "semantic",
+   "world": "dragon+tower",
+   "split": "seed (task definition)",
+   "rows": 16,
+   "bytes": 4929,
+   "sha256": "002b556a5eb612bfa2b7d2ebe98829a27de7bfef2fcc4f977758f4b31a87fc70",
+   "note": "16 rows: 12 blocked, 1 partial, 3 counterexamples; assistant labels"
+  },
+  {
    "name": "semantic-micro-bench",
    "path": "artifacts/goal/semantic-micro/bench-v1.jsonl",
    "task": "semantic",
