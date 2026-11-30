@@ -524,3 +524,4 @@ G1 之后新增：
 - NPC 真实捕获（2026-12-01）：根因=harness 在 dump 前 reload 清空 window 全局；改为 sessionStorage 持久化+页面回填+harness 兜底后，两回合捕获 26 条真实 BehaviorGenerator 输入（13 NPC×2，S47 形状，4 条带 recentEvents），存 `runtime-inputs.jsonl`。全量 vitest 1661 passed / 17 skipped；证据 `smoke-behaviorgen-record3-20261201.json`。下一步：对这 26 条手写提案与理由，形成真实格式开发集。
 - NPC 真实提案（2026-12-01）：前 13 条真实输入（第一回合全 NPC）手写 29 条有序提案，`author_real.py` 校验全过（两条目标照抄返修）；`runtime-proposals.jsonl` 13 行。第二回合 13 条待补。
 - NPC 真实提案完成（2026-12-01）：26 条捕获输入全部有手写提案（55 条，全过结构校验），`runtime-proposals.jsonl`；NPC 线第一批真实格式开发集就绪。下一步再捕获 2–3 会话扩到 ~80 行并做留一会话可学性验证。
+- NPC 第二会话（2026-12-01）：再捕获 25 条（总 51，13 NPC×4 左右）；19 条状态完全一致直接复用提案，6 条新状态手写；`runtime-proposals.jsonl` 51 行 / 107 提案全过校验。距 ~80 行还差一会话。

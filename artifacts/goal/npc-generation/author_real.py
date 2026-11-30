@@ -121,6 +121,30 @@ BATCH = {
   ('周映试着松开白旗锁扣，看旗杆会不会晃', '检查', 'observe', {'objectId': 'white_flag'}, 'confirm', '弄错方向会扯坏旗杆'),
   ('周映把安全绳绕在旗杆上，拉紧确认', '加固', 'use', {'objectId': 'flag_rope'}, 'support', '守旗台先保绳子'),
  ],
+ 'npc-real-030': [
+  ('芬格尔把相机电池换进机身，试拍领用台', '试拍', 'use', {'objectId': 'camera_battery'}, 'support', '电池是拍照的前提'),
+  ('芬格尔问秦越备用蓝色识别带是谁交回来的', '打听', 'communicate', {'targetId': 'qin'}, 'confirm', '登记信息可以换拍摄机会'),
+ ],
+ 'npc-real-033': [
+  ('诺诺把路线图摊开，核对去钟楼的走法', '对照', 'observe', {'objectId': 'map'}, 'coordinate', '见面时要把路线说清楚'),
+  ('诺诺检查短讯机电池盖有没有扣紧', '检查', 'use', {'objectId': 'radio_nono'}, 'confirm', '恢复联络是她的任务'),
+ ],
+ 'npc-real-034': [
+  ('秦越把领用簿摊开，核对备用识别带的登记', '核对', 'other', {'objectId': 'checkout_book'}, 'confirm', '发放要能追溯'),
+  ('秦越问芬格尔备用蓝色识别带是替谁领的', '询问', 'communicate', {'targetId': 'fingel'}, 'confirm', '登记信息要对得上人'),
+ ],
+ 'npc-real-041': [
+  ('楚子航问诺诺红方现在控制哪几个方向', '询问', 'communicate', {'targetId': 'nono'}, 'confirm', '守旗台要先知己知彼'),
+  ('楚子航把演习枪背到身后，先看钟楼门口的动静', '观察', 'observe', {'objectId': 'rifle_chu', 'locationId': 'tower'}, 'confirm', '门口安静才敢换位'),
+ ],
+ 'npc-real-045': [
+  ('诺诺问楚子航钟楼还能不能守住', '询问', 'communicate', {'targetId': 'chu'}, 'confirm', '先确认蓝方的打算'),
+  ('诺诺把短枪的保险合上，压住枪口', '检查', 'use', {'objectId': 'pistol_nono'}, 'hold', '巷子里先别走火'),
+ ],
+ 'npc-real-046': [
+  ('秦越把领用簿翻到新页，记下刚发的护目镜', '记录', 'other', {'objectId': 'checkout_book'}, 'confirm', '发放要能追溯'),
+  ('秦越问芬格尔电池是不是从器材笼里领的', '询问', 'communicate', {'targetId': 'fingel'}, 'confirm', '两种电池容易拿错'),
+ ],
 }
 
 
