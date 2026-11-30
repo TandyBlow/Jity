@@ -28,6 +28,19 @@ describe('instruct narration input', () => {
     expect(prompt).toContain('只有结算结果里实际发生的动作才算发生');
   });
 
+  it('maps environment and involved-entity ids to names in the brief', () => {
+    const state = buildInitialState(structuredClone(SHORT_STATE.initial) as unknown as InitialState);
+    const { brief } = instructNarrationInput(
+      null, {}, state, 'person_c',
+      '我把盒子打开。',
+      '周宁：把盒子打开。（达到目的）；环境=box:盒盖已经被彻底打开；涉及=person_a',
+    );
+    expect(brief).not.toContain('环境=box');
+    expect(brief).not.toContain('涉及=person_a');
+    expect(brief).toContain('盒子：盒盖已经被彻底打开');
+    expect(brief).toContain('涉及：林川');
+  });
+
   it('carries settled location changes into the brief', () => {
     const state = buildInitialState(structuredClone(SHORT_STATE.initial) as unknown as InitialState);
     const { brief } = instructNarrationInput(

@@ -242,6 +242,22 @@ export function instructNarrationInput(before: WorldState | null, delta: { timeA
       const clause = info[2].trim().replace(/^[^：:，。]{1,8}[：:]/u, '');
       return `看清了${item}上的内容：${clause}`;
     })
+    // 环境/涉及 markers carry raw ids; map them to display names.
+    .map((part) => {
+      const env = /^环境[=＝]([^:：]+)[:：](.+)$/u.exec(part);
+      if (!env) return part;
+      const entity = after.initial.items[env[1]]?.name ?? after.initial.locations[env[1]]?.name
+        ?? after.initial.characters[env[1]]?.name ?? env[1];
+      return `${entity}：${env[2].trim()}`;
+    })
+    .map((part) => {
+      const involved = /^涉及[=＝](.+)$/u.exec(part);
+      if (!involved) return part;
+      const ids = involved[1].split(/[,，、]/u).map((raw) => raw.trim()).filter(Boolean)
+        .map((id) => after.initial.characters[id]?.name ?? after.initial.items[id]?.name
+          ?? after.initial.locations[id]?.name ?? id);
+      return `涉及：${ids.join('、')}`;
+    })
     .filter((part) => part && !/(骰点|骰子|判定|检定|资格|无法反应|未成功|未达成|未被|未获得|未能|因此)/u.test(part))
     .filter((part) => !/^去向[=＝]/u.test(part))
     .filter((part) => !(part.includes(name) && namesElsewhere(part)))
