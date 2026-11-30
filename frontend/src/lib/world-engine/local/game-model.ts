@@ -657,7 +657,7 @@ export class LocalGameModel implements WorldModelPort {
       `候选地点：${candidates}`,
       ...(named.length === 1 ? [`玩家这一句只点名了一个地点：${named[0]}。只回答他去没去那里。`] : []),
       ...(named.length ? [`玩家句子里点名的地点：${named.join('、')}。句子点名它就是要走过去，除非结果明确写他被拦住没走成。`] : []),
-      '输出：{"moved":true,"toLocationId":"地点id"} 或 {"moved":false,"toLocationId":null}。toLocationId 只能从候选地点里选，不能等于主角当前地点。',
+      '输出 {"moved":true|false,"toLocationId":地点 id 或 null}。toLocationId 只能从候选地点里选，不能等于主角当前地点。',
     ].join(String.fromCharCode(10));
     try {
       const raw = await this.engine.complete(prompt, {

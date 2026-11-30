@@ -144,7 +144,7 @@ function localPositionPrompt(state: WorldState, entityId: Id, factText: string):
     '你是中文跑团游戏的位置结算器。只输出 JSON。',
     `实体：${name}（id=${entityId}）当前：${current?.containerId ?? '?'}/${current?.slotId ?? '-'}`,
     `本组事实：${factText}`,
-    '只判断这个实体本轮是否改变位置。没有变化输出 {"changes":[]}；有变化输出 {"changes":[{"entityId":"' + entityId + '","containerId":"地点id"}]}，进入槽位再加 "slotId"（必须是该地点的槽位 id）。不要新增实体。',
+    '只判断这个实体本轮是否改变位置。没有变化输出 {"changes":[]}；有变化时 changes 的每项写 entityId（就用上面给出的 id）和 containerId（从下面地点列表里取一个 id，不要照抄格式说明），进入槽位再加 slotId（必须是该地点的槽位 id）。不要新增实体。',
     `地点：${locations}`,
     ...(named.length ? ['相关槽位：', ...named] : []),
   ].join(String.fromCharCode(10));

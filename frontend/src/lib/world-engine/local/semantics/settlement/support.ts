@@ -517,6 +517,7 @@ const ID_PLACEHOLDERS = new Set([
   'id', '<id>', 'entityid', 'targetid', 'characterid', 'taskid', 'memberid',
   'parenttaskid', 'containerid', '人物id', '成员id', '目标id', '任务id',
   '父任务id', '实体id', '人物ID', '成员ID', '目标ID', '任务ID',
+  '地点id', '地点ID', 'locationid',
 ]);
 
 /** A model may keep the shape's brackets around a real id ("<lu>"). With one

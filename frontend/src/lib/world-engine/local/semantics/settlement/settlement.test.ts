@@ -1728,6 +1728,8 @@ describe('six-stage updates', () => {
     const positionPrompt = engine.prompts[0];
     expect(positionPrompt).toContain('甲沿着走廊往远处走');
     expect(positionPrompt).toContain('乙没有掀开袖口');
+    // A quoted "地点id" example got copied verbatim by the 0.6B (T111).
+    expect(positionPrompt).not.toContain('地点id');
     const detail = outcome.evidence.detail as { taskCoverageIds: string[] };
     expect(detail.taskCoverageIds).toEqual(['a', 'b', 'c', 'off']);
   });
