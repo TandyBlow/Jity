@@ -1,0 +1,44 @@
+{
+ "rows": 77,
+ "task": "v2 hard-negative matching",
+ "sessions": [
+  "nb2",
+  "nb3",
+  "uk"
+ ],
+ "folds": {
+  "nb2": {
+   "testRows": 25,
+   "positives": 52,
+   "negatives": 202,
+   "auc": 0.844,
+   "aucHard": 0.869,
+   "aucEasy": 0.835,
+   "top1": 0.84,
+   "randomTop1": 0.204,
+   "firstProposalTop1": 0.36
+  },
+  "nb3": {
+   "testRows": 26,
+   "positives": 54,
+   "negatives": 210,
+   "auc": 0.991,
+   "aucHard": 1.0,
+   "aucEasy": 0.988,
+   "top1": 0.962,
+   "randomTop1": 0.204,
+   "firstProposalTop1": 0.385
+  },
+  "uk": {
+   "testRows": 26,
+   "positives": 55,
+   "negatives": 211,
+   "auc": 0.988,
+   "aucHard": 0.988,
+   "aucEasy": 0.988,
+   "top1": 1.0,
+   "randomTop1": 0.206,
+   "firstProposalTop1": 0.385
+  }
+ }
+}
