@@ -60,7 +60,7 @@ LABELS = {
     ('rescue', 'danger_known'): ('adjust', '已知交火，先借掩护与支援', '先沿墙借掩护靠近，喊一声支援再拉人。'),
     ('rescue', 'prove'): ('accept', '救人正是证明自己的机会', None),
     ('rescue', 'ready'): ('accept', '准备就绪，直接救人', None),
-    ('give', 'no_gear'): ('adjust', '把护目镜送人就等于空手进区', '先戴上护目镜，别把自己的护具送出去。'),
+    ('give', 'no_gear'): ('refuse', '不把自己的护目镜送出去', None),
     ('give', 'injured'): ('adjust', '有人受伤，先顾伤员', '先把护目镜递给倒地的同伴，再去看诺诺。'),
     ('give', 'danger_known'): ('adjust', '进交火前护具不能离身', '先戴好护目镜，再决定是否递给诺诺。'),
     ('give', 'prove'): ('accept', '先帮诺诺再进场符合动机', None),

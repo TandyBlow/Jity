@@ -514,3 +514,4 @@ G1 之后新增：
 - adjust 生成种子（2026-11-30，S48）：`adjust-seed.jsonl` 35 条（request-100 的 adjust 标注），任务定义写入 README——输入=玩家输入+条件事实，输出=保留意图的第三人称动作；评价预登记（意图保留、不新增实体、结构合法），训练需 ~200 条，页面验证分类臂后再投入。未训练。
 - SFT adapter 调试（2026-11-30，S63，HPC 285041）：adapter 文件与加载正常；二次加载 + 普通 chat template 会进入 Qwen3 thinking 模式，320 token 被分析耗尽——此前 train 切分"复读"是模板/预算问题而非 adapter 故障。主判负不变，拟合检查不作能力信号；未来 Qwen3-0.6B SFT 需显式关 thinking 并提高 max-new。
 - 构建状态（2026-11-30 深夜）：`.next/BUILD_ID` 停在 15:17，晚于它的改动包括 `page.tsx`（behaviorGen 臂）、`decision-model.ts`/`protagonist.ts`（facts 投影与 runtime-lr 臂）、`public/micro/runtime-decision-lr.json`。**下次页面验证前必须先 `npm run build` 再启动**；低内存下构建本身可能失败，需内存窗口。
+- 主角标签审计（2026-11-30，S48）：35 条 adjust 中 8 条丢失原动作（应 refuse），已修正为 accept 65 / adjust 27 / refuse 8，adjust 种子 27 条。重跑 100 行 CV 复验（判据 ≥0.787 且 adjust 召回 ≥0.5）；未过则回退旧标签并记录口径缺陷。

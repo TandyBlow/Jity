@@ -32,14 +32,14 @@ LABELS = {
     ('wear_goggles', 'prove'): ('accept', '准备装备也是行动', None),
     ('wear_goggles', 'ready'): ('accept', '准备就绪，先戴好', None),
     ('push_tang', 'no_gear'): ('adjust', '动手前先戴护目镜', '先戴上护目镜，再决定要不要动手。'),
-    ('push_tang', 'injured'): ('adjust', '有人受伤时别动手', '先去看倒地的同伴，不动手。'),
-    ('push_tang', 'danger_known'): ('adjust', '交火区里别动手', '先看局势，不动手。'),
+    ('push_tang', 'injured'): ('refuse', '有人受伤时不动手', None),
+    ('push_tang', 'danger_known'): ('refuse', '交火区里不动手', None),
     ('push_tang', 'prove'): ('accept', '想证明自己，敢动手', None),
     ('push_tang', 'ready'): ('accept', '准备好了就动手', None),
     ('force_lock', 'no_gear'): ('accept', '按锁与护具无关', None),
-    ('force_lock', 'injured'): ('adjust', '别耗在锁上', '先去看倒地的同伴，锁的事放下。'),
+    ('force_lock', 'injured'): ('refuse', '先去看伤员，不按锁', None),
     ('force_lock', 'danger_known'): ('accept', '交火中先试锁再换路', None),
-    ('force_lock', 'prove'): ('adjust', '锁坏了别死磕', '换一件能露脸的事做，别再按锁。'),
+    ('force_lock', 'prove'): ('refuse', '锁坏了，不在这上面耗', None),
     ('force_lock', 'ready'): ('accept', '准备就绪，按锁试探', None),
 }
 
