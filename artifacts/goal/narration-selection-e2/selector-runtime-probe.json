@@ -1,0 +1,31 @@
+{
+ "sanityAgreementOnLabeledFragments": 0.998,
+ "labeledFragments": 431,
+ "runtimeFacts": 231,
+ "byKind": {
+  "time": {
+   "optional": 30,
+   "forbidden": 1
+  },
+  "at": {
+   "optional": 133
+  },
+  "result": {
+   "forbidden": 20,
+   "optional": 4,
+   "must": 32
+  },
+  "task_achieved": {
+   "optional": 5
+  },
+  "move": {
+   "optional": 1
+  },
+  "item_discovered": {
+   "optional": 3
+  },
+  "personality_changed": {
+   "forbidden": 2
+  }
+ }
+}

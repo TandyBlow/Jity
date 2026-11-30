@@ -1,0 +1,102 @@
+{
+ "turnsLabeled": 28,
+ "turnsWithRuntime": 31,
+ "turnsMatched": 28,
+ "fragments": 431,
+ "byClass": {
+  "forbidden": {
+   "n": 66,
+   "lcs8Rate": 0.303,
+   "jaccard50Rate": 0.561,
+   "lcsMedian": 6,
+   "jaccardMedian": 0.622
+  },
+  "must": {
+   "n": 41,
+   "lcs8Rate": 0.927,
+   "jaccard50Rate": 0.585,
+   "lcsMedian": 14,
+   "jaccardMedian": 0.571
+  },
+  "optional": {
+   "n": 324,
+   "lcs8Rate": 0.753,
+   "jaccard50Rate": 0.41,
+   "lcsMedian": 13,
+   "jaccardMedian": 0.463
+  }
+ },
+ "unmatchedTurns": [],
+ "inputs": {
+  "turns": "28 labeled T111 turns, all matched to evidence transports; 62 points replayed with stateDigest verification (0 mismatches)",
+  "settledText": "parsed per turn from recorded narration prompts (prepare_gap_inputs.py)",
+  "runtimeTexts": "facts + place/present/objects notes + licensed details/quotes, rendered canonically (gap-probe.test.ts)"
+ },
+ "selectorTransfer": {
+  "sanityAgreementOnLabeledFragments": 0.998,
+  "labeledFragments": 431,
+  "runtimeFacts": 231,
+  "byKind": {
+   "time": {
+    "optional": 30,
+    "forbidden": 1
+   },
+   "at": {
+    "optional": 133
+   },
+   "result": {
+    "forbidden": 20,
+    "optional": 4,
+    "must": 32
+   },
+   "task_achieved": {
+    "optional": 5
+   },
+   "move": {
+    "optional": 1
+   },
+   "item_discovered": {
+    "optional": 3
+   },
+   "personality_changed": {
+    "forbidden": 2
+   }
+  }
+ },
+ "unmatchedOptional": {
+  "count": 80,
+  "of": 324,
+  "categories": {
+   "item room lines (屋里有...)": 51,
+   "pocket lines (胸袋...)": 23,
+   "other (conditional/branch lines)": 6
+  },
+  "reading": "the constrained skeleton does not carry the viewpoint room-item descriptions the brief lists; material coverage gap, not a selector input mismatch"
+ },
+ "resultFactRendering": {
+  "rawJoinedText": {
+   "must": 32,
+   "optional": 4,
+   "forbidden": 20,
+   "n": 56
+  },
+  "markersStripped": {
+   "must": 42,
+   "optional": 6,
+   "forbidden": 8,
+   "n": 56
+  },
+  "perClauseNoPrefix": {
+   "must": 60,
+   "optional": 10,
+   "forbidden": 10,
+   "n": 80
+  },
+  "perClauseWithBriefPrefix": {
+   "must": 80,
+   "n": 80
+  },
+  "reading": "result facts must be rendered per actor as “这一回合的结算结果：<clause>。” and outcome/涉及 markers split out as separate fragments; then the selector labels them must as trained"
+ },
+ "gateVerdict": "conditional pass: must class transfers when rendered in brief style (80/80); optional scene material 0.753 LCS>=8 with a material coverage gap (74/80 misses are room-item/pocket lines the skeleton omits); forbidden material absent from runtime facts. Port requires a fact renderer + skeleton item coverage fix before wiring."
+}

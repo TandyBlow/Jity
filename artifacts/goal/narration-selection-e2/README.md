@@ -83,3 +83,31 @@ optional 误选为 must 2、forbidden 误选 0。
   （`selector-export-report.json`）；ONNX 文件在 `.local/selector-final/`（不入库）。
 - 运行时端口设计见 `port-design.md`：约束的是 constrained 管线的 per-beat 许可清单，
   表示缺口（brief 片段 vs SceneFact）先量化再实现。
+
+## 表示缺口量化（2026-12-01，离线，端口门槛）
+
+- 数据：28 个带结算段的 T111 真实回合全部对齐到证据 transport；从初始态重放 62 个点，
+  与记录的 `stateDigest` 全部一致（0 错）；结算文本从录制的叙事 prompt 中逐字解析。
+- 用 constrained 投影 + beat 规划生成运行时文本池（facts + place/present/objects +
+  licensed details/quotes），与 431 个 brief 片段做重叠（LCS≥8 / bigram Jaccard≥0.5）：
+
+| 类别 | n | LCS≥8 | Jaccard≥0.5 |
+| --- | --- | --- | --- |
+| must（结算结果） | 41 | **0.927** | 0.585 |
+| optional（场景/物品） | 324 | **0.753** | 0.41 |
+| forbidden（意图/标记/元数据） | 66 | 0.303 | 0.561（与结果共享行动措辞，非泄漏） |
+
+- 选择器本体（int8 ONNX）在 431 条标注片段上复现 0.998，再对 231 个运行时事实分类：
+  - result 原始拼接文本：must 32 / optional 4 / **forbidden 20**——`；涉及=` 与结果标记
+    让整段被判 forbidden；
+  - 去掉标记并按演员拆句后、加 brief 前缀「这一回合的结算结果：」：**must 80/80**；
+  - 不加前缀：must 60/80——选择器依赖 brief 的句式线索，端口必须按 brief 风格渲染事实。
+- optional 未命中的 80 条中，51 条「屋里有…」物品描写、23 条「胸袋…」：constrained
+  skeleton 不携带视角房间物品描写——**材料覆盖缺口，不是选择器输入错配**。
+- 结论（门槛：条件性通过）：must 传输可靠（按 brief 渲染 80/80）；optional 0.753，
+  缺口集中在 skeleton 物品覆盖；forbidden 材料在运行时事实中不存在。端口接线前置：
+  ①事实渲染器（结果句 + 标记分离 + 前缀）；②skeleton 物品覆盖补齐（同室物品与描写）。
+  两项都不需要重新训练选择器。
+- 工具：`gap-probe.test.ts`（`GAP_PROBE=1` 才运行）、`prepare_gap_inputs.py`、
+  `measure_gap.py`、`run_selector_on_runtime.py`；报告 `representation-gap-report.json`、
+  `selector-runtime-probe.json`。
