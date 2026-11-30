@@ -145,6 +145,14 @@ BATCH = {
   ('秦越把领用簿翻到新页，记下刚发的护目镜', '记录', 'other', {'objectId': 'checkout_book'}, 'confirm', '发放要能追溯'),
   ('秦越问芬格尔电池是不是从器材笼里领的', '询问', 'communicate', {'targetId': 'fingel'}, 'confirm', '两种电池容易拿错'),
  ],
+ 'npc-real-068': [
+  ('芬格尔把相机电池换进机身，对着领口试拍', '试拍', 'use', {'objectId': 'camera_battery'}, 'support', '电池是拍照的前提'),
+  ('芬格尔问秦越备用蓝色识别带还有没有登记', '打听', 'communicate', {'targetId': 'qin'}, 'confirm', '登记信息可以换拍摄机会'),
+ ],
+ 'npc-real-072': [
+  ('秦越把领用簿摊平，核对备用识别带的去向', '核对', 'other', {'objectId': 'checkout_book'}, 'confirm', '发放要能追溯'),
+  ('秦越问芬格尔备用蓝色识别带是谁在用', '询问', 'communicate', {'targetId': 'fingel'}, 'confirm', '登记信息要对得上人'),
+ ],
 }
 
 
