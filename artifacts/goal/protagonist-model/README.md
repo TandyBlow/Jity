@@ -175,3 +175,10 @@ numpy 多项 LR（800 epochs、L2 1e-4）；request-40 三个运行时投影变�
 学到？**做法**：留一输入 CV（8 折），三个文本变体（input / input+facts / +理智）。
 **判据**：任一变体 CV 准确率 > 多数类基线 0.625 才值得扩标注；否则先改表示（T69 标签），
 不加行数。产物 `request40-cv-report.json`（HPC）。
+
+## 80 行 CV（预登记，2026-11-30）
+
+40 行 input+facts CV 0.775 > 基线 0.625，按预登记进入扩标注：新增 8 个真实输入 ×
+5 条件（`request-80.jsonl`，accept 52 / adjust 28，多数类 0.65）。
+**判据**：留一输入 CV 在 input+facts 变体上 > 0.70（基线 +0.05）且 held-out adjust
+召回 > 0.25，才认为格式与训练方法成立并进入 HPC 训练/端口；否则停在这条数据线。

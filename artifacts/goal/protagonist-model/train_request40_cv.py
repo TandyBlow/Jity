@@ -77,7 +77,10 @@ def texts(row, variant):
 
 
 def main():
-    rows = [json.loads(l) for l in (HERE / 'request-40.jsonl').read_text(encoding='utf-8').splitlines() if l.strip()]
+    import sys
+    rows_path = Path(sys.argv[sys.argv.index('--rows') + 1]) if '--rows' in sys.argv else HERE / 'request-40.jsonl'
+    out_path = Path(sys.argv[sys.argv.index('--out') + 1]) if '--out' in sys.argv else HERE / 'request40-cv-report.json'
+    rows = [json.loads(l) for l in rows_path.read_text(encoding='utf-8').splitlines() if l.strip()]
     inputs = sorted({row['input'] for row in rows})
     labels = [row['label'] for row in rows]
     majority = Counter(labels).most_common(1)[0][1] / len(labels)
@@ -100,7 +103,7 @@ def main():
         report['variants'][variant] = {'cvAccuracy': round(hits / len(rows), 3),
                                        'perInput': per_fold,
                                        'pass': hits / len(rows) > majority}
-    (HERE / 'request40-cv-report.json').write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
+    out_path.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
     print(json.dumps(report, ensure_ascii=False, indent=1))
 
 
