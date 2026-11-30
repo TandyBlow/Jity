@@ -683,6 +683,50 @@
    "note": "45 points, 3 new worlds, 86-94 chars; checker 24/45 result_unbound; blind 15/15 after fixes"
   },
   {
+   "name": "t66-sft-narration",
+   "path": "artifacts/goal/new-scene-narration/sft-t66.jsonl",
+   "task": "narration",
+   "world": "new-3worlds",
+   "split": "train 30 / dev-market 15 (unseen world)",
+   "rows": 45,
+   "bytes": 62669,
+   "sha256": "238a13e1cb0adbf54bd0c6cdf330592f0ba22886ca27435d7a82d97e815e1986",
+   "note": "T66 SFT pairs; T104 charF1 0.265->0.599; T106 source ablation"
+  },
+  {
+   "name": "runtime-sft-narration",
+   "path": "artifacts/goal/t5-runtime/sft-runtime.jsonl",
+   "task": "narration",
+   "world": "runtime",
+   "split": "train 21 / test 19 (by session n1/n2/n4 vs n5/n6/n7)",
+   "rows": 40,
+   "bytes": 60207,
+   "sha256": "275f30b6f761d019c3c618da0a643285387b99ea08c0a4dd8cbc4112cdfd7fd9",
+   "note": "T61 facts -> authored prose; T105/T106 runtime SFT"
+  },
+  {
+   "name": "real-prose-sft",
+   "path": "artifacts/goal/t5-real-prose/sft-real.jsonl",
+   "task": "narration",
+   "world": "runtime",
+   "split": "train 49 variants / 20 turns (n1/n2/n4)",
+   "rows": 49,
+   "bytes": 72126,
+   "sha256": "eb36d9156a0de8a8c7e13ae87b6d6b085900cc3c400d7578c52066753aa6a1eb",
+   "note": "committed runtime prose as targets; T107"
+  },
+  {
+   "name": "real-prose-test",
+   "path": "artifacts/goal/t5-real-prose/test-real.jsonl",
+   "task": "narration",
+   "world": "runtime",
+   "split": "test-only; never train",
+   "rows": 19,
+   "bytes": 37137,
+   "sha256": "1788ffbb1c8a1ad380d67b60e576b7e9870e7e87b451f8586d0afbb70207949c",
+   "note": "T105 19 held-out prompts + 16 turns with real variants; T107"
+  },
+  {
    "name": "rainforest-holdout-rows",
    "path": "artifacts/goal/rainforest-holdout/rainforest.jsonl",
    "task": "narration",

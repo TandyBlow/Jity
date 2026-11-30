@@ -1,0 +1,56 @@
+{
+ "majority": 0.833,
+ "authored-to-real": {
+  "n": 12,
+  "acc": 0.167,
+  "compoundF1": 0.286,
+  "predPos": 12,
+  "goldPos": 2
+ },
+ "real-to-real": {
+  "n": 12,
+  "acc": 0.667,
+  "compoundF1": 0.333,
+  "predPos": 4,
+  "goldPos": 2
+ },
+ "both-to-real": {
+  "n": 12,
+  "acc": 0.583,
+  "compoundF1": 0.286,
+  "predPos": 5,
+  "goldPos": 2
+ },
+ "authored-dev": {
+  "n": 20,
+  "acc": 0.75,
+  "compoundF1": 0.839,
+  "predPos": 16,
+  "goldPos": 15
+ },
+ "authored-to-real50": {
+  "n": 50,
+  "acc": 0.44,
+  "compoundF1": 0.611,
+  "predPos": 50,
+  "goldPos": 22
+ },
+ "real-to-authored": {
+  "n": 20,
+  "acc": 0.8,
+  "compoundF1": 0.875,
+  "predPos": 17,
+  "goldPos": 15
+ },
+ "real50-to-authored": {
+  "n": 20,
+  "acc": 0.7,
+  "compoundF1": 0.8,
+  "predPos": 15,
+  "goldPos": 15
+ },
+ "real-5fold": {
+  "acc": 0.82,
+  "compoundF1": 0.8
+ }
+}
