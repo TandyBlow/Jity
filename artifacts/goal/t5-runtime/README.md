@@ -26,11 +26,11 @@ T100–T102 failed on?
 
 ## Blind check (mixed base vs FT)
 
-One judge scored base and FT outputs mixed on the same 19 held-out rows:
-**base 4/19 accept, FT 5/19**; FT puts 4/19 in the length band vs 0 for base.
-Under a shared judge the quality gain is ~1 row (within noise), unlike the
-charF1 jump; the charF1/length improvement is mostly overlap/format. A second
-judge pass is pending.
+Two independent judges scored base and FT outputs mixed on the same 19 held-out
+rows and **agree 38/38**: **base 4/19 accept, FT 5/19**; FT puts 4/19 in the
+length band vs 0 for base. Under shared judges the quality gain is ~1 row
+(within noise), unlike the charF1 jump; the charF1/length improvement is mostly
+overlap/format.
 
 ## Reading
 

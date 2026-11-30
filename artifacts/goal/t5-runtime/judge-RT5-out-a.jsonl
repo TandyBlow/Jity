@@ -1,0 +1,38 @@
+{"id": "jRT5-001", "verdict": "accept", "types": [], "reasons": ""}
+{"id": "jRT5-002", "verdict": "reject", "types": ["fact"], "reasons": "提问不符"}
+{"id": "jRT5-003", "verdict": "reject", "types": ["result"], "reasons": "未现失败"}
+{"id": "jRT5-004", "verdict": "reject", "types": ["fact", "result"], "reasons": "残句未现部分"}
+{"id": "jRT5-005", "verdict": "reject", "types": ["result"], "reasons": "未现部分"}
+{"id": "jRT5-006", "verdict": "reject", "types": ["result"], "reasons": "未现部分"}
+{"id": "jRT5-007", "verdict": "accept", "types": [], "reasons": ""}
+{"id": "jRT5-008", "verdict": "reject", "types": ["result"], "reasons": "未现失败"}
+{"id": "jRT5-009", "verdict": "reject", "types": ["result"], "reasons": "未现部分"}
+{"id": "jRT5-010", "verdict": "reject", "types": ["fact"], "reasons": "动作无据"}
+{"id": "jRT5-011", "verdict": "accept", "types": [], "reasons": ""}
+{"id": "jRT5-012", "verdict": "reject", "types": ["result", "fact"], "reasons": "未现部分"}
+{"id": "jRT5-013", "verdict": "accept", "types": [], "reasons": ""}
+{"id": "jRT5-014", "verdict": "reject", "types": ["result"], "reasons": "未现失败"}
+{"id": "jRT5-015", "verdict": "reject", "types": ["fact", "permission"], "reasons": "角色错位"}
+{"id": "jRT5-016", "verdict": "reject", "types": ["result", "fact"], "reasons": "未现失败"}
+{"id": "jRT5-017", "verdict": "reject", "types": ["result"], "reasons": "未现部分"}
+{"id": "jRT5-018", "verdict": "reject", "types": ["result"], "reasons": "诺诺未现"}
+{"id": "jRT5-019", "verdict": "reject", "types": ["result"], "reasons": "未现失败"}
+{"id": "jRT5F-001", "verdict": "reject", "types": ["fact", "result"], "reasons": ["护具错属", "结果虚构"]}
+{"id": "jRT5F-002", "verdict": "reject", "types": ["fact"], "reasons": ["角色错位", "结算缺失"]}
+{"id": "jRT5F-003", "verdict": "reject", "types": ["fact"], "reasons": ["角色错位", "语句失义"]}
+{"id": "jRT5F-004", "verdict": "reject", "types": ["fact", "result"], "reasons": ["护膝串入", "部分未表"]}
+{"id": "jRT5F-005", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRT5F-006", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRT5F-007", "verdict": "reject", "types": ["result"], "reasons": ["目的未达", "写成想看"]}
+{"id": "jRT5F-008", "verdict": "reject", "types": ["fact"], "reasons": ["虚构问答", "重复赘余"]}
+{"id": "jRT5F-009", "verdict": "reject", "types": ["fact"], "reasons": ["虚构正门"]}
+{"id": "jRT5F-010", "verdict": "reject", "types": ["fact"], "reasons": ["虚构门语", "语句崩坏"]}
+{"id": "jRT5F-011", "verdict": "reject", "types": ["result", "fact"], "reasons": ["到达未表", "西门状态错"]}
+{"id": "jRT5F-012", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRT5F-013", "verdict": "reject", "types": ["fact"], "reasons": ["虚构柱子"]}
+{"id": "jRT5F-014", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRT5F-015", "verdict": "reject", "types": ["fact"], "reasons": ["角色错位", "问句崩坏"]}
+{"id": "jRT5F-016", "verdict": "reject", "types": ["result", "fact"], "reasons": ["失败未表", "无关看句"]}
+{"id": "jRT5F-017", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jRT5F-018", "verdict": "reject", "types": ["fact"], "reasons": ["掩体错人", "到达未表"]}
+{"id": "jRT5F-019", "verdict": "reject", "types": ["fact", "result"], "reasons": ["背心错属", "失败未表"]}
