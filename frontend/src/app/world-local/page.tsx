@@ -10,6 +10,7 @@ import { WebLlmInferenceEngine } from '@/lib/world-engine/runtime/webllm-engine'
 import type { InferenceEngine } from '@/lib/world-engine/runtime/engine';
 import { LocalGameModel } from '@/lib/world-engine/local/game-model';
 import { createMicroTargets } from '@/lib/world-engine/local/micro/targets';
+import { createItemPairModel } from '@/lib/world-engine/local/micro/item-pair';
 import { createMicroResults } from '@/lib/world-engine/local/micro/results';
 import { createMicroExistence } from '@/lib/world-engine/local/micro/existence';
 import { createMicroExtraction } from '@/lib/world-engine/local/micro/extraction';
@@ -632,12 +633,14 @@ export default function WorldLocalPage() {
   // 2026-11-27, D-121); `?micro=0` opts out for the LLM lane.
   const [microParam] = useState(() => typeof window === 'undefined'
     || new URLSearchParams(window.location.search).get('micro') !== '0');
-  // S55 arm: the item-position model port. Measured 2026-11-30: the 0.6B echoes
-  // current containers or emits display lines, so every answer is rejected and
-  // the calls only cost latency. Off by default until a model passes the item
-  // fixture; `?itemEffect=1` runs the arm.
-  const [itemEffectArm] = useState(() => typeof window === 'undefined'
-    || new URLSearchParams(window.location.search).get('itemEffect') === '1');
+  // S55 arms: `?itemEffect=pair` uses the MiniRBT pair head; `?itemEffect=1`
+  // keeps the semantic-engine port. Measured 2026-11-30: the 0.6B echoes the
+  // current container, so it stays off the default path until it passes.
+  const [itemEffectMode] = useState<'off' | 'llm' | 'pair'>(() => {
+    if (typeof window === 'undefined') return 'off';
+    const value = new URLSearchParams(window.location.search).get('itemEffect');
+    return value === 'pair' ? 'pair' : value === '1' || value === 'llm' ? 'llm' : 'off';
+  });
   // A/B arms: off keeps the earlier micro workflow; rule executes the label
   // rules directly (no encoder); heads is the micro model.
   const [microContinuationMode] = useState<'off' | 'rule' | 'heads'>(() => {
@@ -1321,7 +1324,10 @@ export default function WorldLocalPage() {
           ...(microGoalTasks ? { microGoalTasks } : {}),
           ...(microSubtasks ? { microSubtasks } : {}),
           ...(microEnabled ? { structuredActions: true, programScene: true, localPosition: true } : {}),
-          ...(microEnabled && itemEffectArm ? { itemEffectDefault: true } : {}),
+          ...(microEnabled && itemEffectMode === 'llm' ? { itemEffectDefault: true } : {}),
+          ...(microEnabled && itemEffectMode === 'pair'
+            ? { itemEffectModel: createItemPairModel({ onStats: (record) => recordMicro('item-pair', record) }) }
+            : {}),
           narrationEngine: narration ?? undefined,
           // The static world names the player's character; the first point of
           // a player round holds only that character so its settlement can
