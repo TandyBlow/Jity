@@ -1,0 +1,16 @@
+{
+ "trainRows": 30,
+ "devRows": 15,
+ "base": {
+  "n": 15,
+  "charF1": 0.265,
+  "lenMean": 18.1,
+  "inBand": 0
+ },
+ "ft": {
+  "n": 15,
+  "charF1": 0.508,
+  "lenMean": 72.5,
+  "inBand": 0
+ }
+}
