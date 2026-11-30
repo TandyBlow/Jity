@@ -59,5 +59,11 @@
   "eval": 1,
   "trainRows": 158,
   "evalRows": 43
+ },
+ "ruleArmAuxiliary": {
+  "note": "structural comparison only; not the blinded preference test",
+  "riskGate": "program arm adjusts only for RISK verbs (踹|砸|撞|硬闯|冲进|强行|拉开|推开|跳下|翻越|开枪|射击); 6/43 eval inputs match",
+  "ruleTexts": "for those 6, program adjust texts are fixed templates that drop the player action with preservesIntent:false (frontend/src/lib/world-engine/local/micro/protagonist.ts:152-167)",
+  "coverage": "37/43 eval inputs get accept/hesitate from the program arm and never an adjust text"
  }
 }

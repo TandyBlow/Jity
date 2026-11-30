@@ -318,5 +318,8 @@ numpy 多项 LR（800 epochs、L2 1e-4）；request-40 三个运行时投影变�
   （18 行）常套 danger/gear 模板；③模板化开头明显；④exactMatch train 19/158、
   eval 1/43，非记忆式过拟合。
 - 报告：`adjust-gen-report.json`；预测留档 `.local/adjust-gen/preds-{eval,train}.json`。
+- 程序回退臂（结构性对照，非盲评）：规则臂只对 RISK 动词调整（43 条 eval 中 6 条命中，
+  `protagonist.ts:152-167`），其 adjust 文本是固定模板且明确丢玩家动作
+  （`preservesIntent:false`）；其余 37 条规则臂给 accept/hesitate、根本不进 adjust。
 - 下一步：盲评需在页面捕获程序回退臂动作（等内存窗口）；prove 补数据；通过后才做
   GGUF 导出与端口接线。

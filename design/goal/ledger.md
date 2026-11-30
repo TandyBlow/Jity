@@ -538,3 +538,4 @@ G1 之后新增：
 - adjust 数据达标（2026-12-01，S48）：从 `results/product/evidence/` 与 `.local` 证据再收 54 个第一人称真实输入，批次 6–12 扩至 **201 条 / 126 个不同输入**（injured 106 / no_gear 48 / danger_known 29 / prove 18），结构化检查全过；数据门槛达到，下一步 HPC 训练生成器。
 - adjust 生成器训练登记（2026-12-01）：`make_adjust_train.py` 按输入分组切分 train 158 行（101 输入）/ eval 43 行（25 输入）；HPC 285075（Qwen3-0.6B LoRA，lr 2e-5，max_len 4096，epochs 5，thinking 关闭，贪心解码）已提交。
 - adjust 生成器首跑结果（2026-12-01，HPC 285075）：留出输入 43 行——意图保留 32/43=0.744（门槛 0.7，单评审）、新增实体违规 1/43（"过往车辆"）、结构合法 1.0（门槛 0.95）→ 判据 1–3 过；盲评判据缺程序回退臂动作数据未评 → **partial，不判通过、不接产品**。失败类型：高利害输入失真（开枪示警→枪口对准自己）、prove 条件套错模板、模板化开头；exactMatch train 12% / eval 2%，非记忆过拟合。
+- adjust 规则臂对照（2026-12-01，结构性）：程序臂只对 RISK 动词做条件调整（eval 43 条中 6 条），其 adjust 文本为固定模板且丢玩家动作（`preservesIntent:false`）；其余 37 条根本不进 adjust。盲评判据仍需页面捕获回退臂动作。
