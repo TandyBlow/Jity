@@ -26,9 +26,9 @@
 
 ## Blind check（同一评委、base/FT 混合）
 
-15 条 dev-market 混合盲评：**微调 6/15 接受，base 0/15**（微调 fact 8、result 8；
-base result 15、fact 14）。因此 charF1 提升在这个未见世界上确实是质量提升，不只是
-重叠。第二名评委待回，方向已明确。
+15 条 dev-market 混合盲评，两名评委 **30/30 一致**：**微调 6/15 接受，base 0/15**
+（微调 fact 7、result 5；base result 15、fact 14、permission 6）。charF1 提升在这个
+未见世界上确实是质量提升，不只是重叠。
 
 ## Observation
 

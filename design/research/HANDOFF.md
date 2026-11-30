@@ -76,7 +76,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Runtime clause split (T101) | `artifacts/goal/pipeline-runtime/` | Split the runtime segment on `；` into 48 prompts: accept **11/11** under the original judges but **8/35** under a second pair — range 8–11, overlapping T100's 9–10. Only permission 3→0 and length 31/35 are stable. Prompt surgery exhausted; training/stronger model next. |
 | Runtime verifier selection (T102) | `artifacts/goal/selector-runtime/` | Verifier trained on 144 authored outputs (LODO 0.53–0.67), best-of-3 over temp 0.2/0.7/1.0 runtime candidates: accept **6–14/35** across judges (A 7, B 6, replacement pair 14), overlapping split (8–11) and single (9–10). Judge variance dominates; selection cannot be ranked without a fixed panel or human eval. |
 | Injury attribution add-data (T103) | `artifacts/goal/injury-extra/` | 60 authored rows (role 16, temporal 16, negation 14, pretense 14; 40 train / 20 dev). Full audit 8/12, all convention violations; 19 labels fixed by T47 rules (self=no→severity none; past/healed→self no). Char probe T47+40 on T55: self 0.717→0.750, other 0.217→0.183, severity 0.650→0.650. No material cross-world gain; convention/representation is the bottleneck. |
-| Local T5 fine-tune (T104) | `artifacts/goal/t5-narration/` | 77M T5 on T66 (30 train), unseen dev-market (15): charF1 0.265 → **0.599** (6 epochs), length 18.1 → 89.6, 4/15 in band; mixed blind **FT 6/15 vs base 0/15**. A real quality gain; 1.7B LoRA remains the HPC plan. |
+| Local T5 fine-tune (T104) | `artifacts/goal/t5-narration/` | 77M T5 on T66 (30 train), unseen dev-market (15): charF1 0.265 → **0.599** (6 epochs), length 18.1 → 89.6, 4/15 in band; mixed blind **FT 6/15 vs base 0/15**, two judges agree 30/30. A real quality gain; 1.7B LoRA remains the HPC plan. |
 | Runtime T5 fine-tune (T105) | `artifacts/goal/t5-runtime/` | 21 runtime pairs train, 19 held-out sessions: charF1 0.281 → **0.454** (10 epochs), length 20.2 → 73.1, 4/19 in band; mixed blind **FT 5/19 vs base 4/19**, two judges agree 38/38. charF1 gain is mostly overlap/format; runtime quality still low. |
 
 ## 2026-11-29 parallel batches (T46–T54)
@@ -238,7 +238,8 @@ modified. Each item names the code, the evidence, and the acceptance check.
   No material cross-world gain.
 - **Local T5 fine-tune** (T104): `t5-narration/` — 77M T5 on T66 (30 train), unseen
   dev-market (15): charF1 0.265 → **0.599** (6 epochs), length 18.1 → 89.6; mixed
-  blind **FT 6/15 vs base 0/15**. A real quality gain; 1.7B LoRA is still the HPC plan.
+  blind **FT 6/15 vs base 0/15**, two judges 30/30. A real quality gain; 1.7B LoRA is
+  still the HPC plan.
 - **Runtime T5 fine-tune** (T105): `t5-runtime/` — 21 runtime pairs train, 19 held-out
   sessions: charF1 0.281 → **0.454**, length 20.2 → 73.1, 4/19 in band; mixed blind
   **FT 5/19 vs base 4/19**, two judges 38/38. charF1 gain is mostly overlap/format.

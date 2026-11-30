@@ -25,10 +25,10 @@ T5 on T66 SFT (30 train: sea+station) and test on the unseen dev-market world
 
 ## Blind check (mixed base vs FT)
 
-One judge scored base and FT outputs mixed on the same 15 dev-market rows:
-**FT 6/15 accept, base 0/15** (fact 8 / result 8 for FT; base rejected for result
-15 / fact 14). The charF1 gain is therefore a quality gain on this unseen world,
-not just overlap. A second judge pass is pending; the direction is clear.
+Two independent judges scored base and FT outputs mixed on the same 15 dev-market
+rows and **agree 30/30**: **FT 6/15 accept, base 0/15** (FT: fact 7 / result 5
+rejects; base: result 15 / fact 14 / permission 6). The charF1 gain is a quality
+gain on this unseen world, not just overlap.
 
 ## Reading
 

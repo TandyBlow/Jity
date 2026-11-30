@@ -1,0 +1,30 @@
+{"id": "jA5-001", "verdict": "reject", "types": ["fact", "permission", "result"], "reasons": ["阿碧抱起铁夹", "问询结算缺失"]}
+{"id": "jA5-002", "verdict": "reject", "types": ["fact", "permission", "result"], "reasons": ["屋里拖行虚构", "拖痕结算缺失"]}
+{"id": "jA5-003", "verdict": "reject", "types": ["fact", "permission", "result"], "reasons": ["钥匙动作错人", "门缝摸出虚构", "看窗结算缺失"]}
+{"id": "jA5-004", "verdict": "reject", "types": ["fact", "permission", "result"], "reasons": ["推箱人虚构", "说不清未写"]}
+{"id": "jA5-005", "verdict": "reject", "types": ["fact", "result"], "reasons": ["袖口感觉虚构", "找箱结算缺失"]}
+{"id": "jA5-006", "verdict": "reject", "types": ["fact", "result"], "reasons": ["盐沫虚构", "两项结算缺失"]}
+{"id": "jA5-007", "verdict": "reject", "types": ["result"], "reasons": ["撬箱结算缺失"]}
+{"id": "jA5-008", "verdict": "reject", "types": ["fact", "result"], "reasons": ["盐沫虚构", "账本结算缺失"]}
+{"id": "jA5-009", "verdict": "reject", "types": ["fact", "permission", "result"], "reasons": ["进货句错乱", "蹭台动作虚构", "翻账结算缺失"]}
+{"id": "jA5-010", "verdict": "reject", "types": ["fact", "permission", "result"], "reasons": ["伸手按住虚构", "摔地结果缺失"]}
+{"id": "jA5-011", "verdict": "reject", "types": ["fact", "result"], "reasons": ["伸进纸箱错", "袖口蹭皮错", "卡臂结果缺失"]}
+{"id": "jA5-012", "verdict": "reject", "types": ["fact", "result"], "reasons": ["一叠错为一张", "浸透字糊缺失", "沈禾核对缺失"]}
+{"id": "jA5-013", "verdict": "reject", "types": ["fact", "result"], "reasons": ["巡夜人错位", "起止点矛盾", "看清路线缺失"]}
+{"id": "jA5-014", "verdict": "reject", "types": ["fact", "result"], "reasons": ["方向写反", "中途歇缺失", "磕白印缺失"]}
+{"id": "jA5-015", "verdict": "reject", "types": ["fact", "result"], "reasons": ["盖布错人", "锁扣缺失", "压砖缺失"]}
+{"id": "jA5F-001", "verdict": "reject", "types": ["fact", "result"], "reasons": ["阿碧自问", "铁夹代货箱", "问询结算缺失"]}
+{"id": "jA5F-002", "verdict": "reject", "types": ["result"], "reasons": ["缺看见拖痕"]}
+{"id": "jA5F-003", "verdict": "reject", "types": ["fact"], "reasons": ["钥匙动作错人", "老周看窗虚构"]}
+{"id": "jA5F-004", "verdict": "reject", "types": ["fact"], "reasons": ["阿顺自问", "小凳陈设错位"]}
+{"id": "jA5F-005", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jA5F-006", "verdict": "reject", "types": ["result"], "reasons": ["两项结算缺失"]}
+{"id": "jA5F-007", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jA5F-008", "verdict": "reject", "types": ["fact"], "reasons": ["账本结果错人", "阿碧自指"]}
+{"id": "jA5F-009", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jA5F-010", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jA5F-011", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jA5F-012", "verdict": "reject", "types": ["fact", "result"], "reasons": ["单据错人", "沈禾核对缺失"]}
+{"id": "jA5F-013", "verdict": "accept", "types": [], "reasons": []}
+{"id": "jA5F-014", "verdict": "reject", "types": ["fact"], "reasons": ["沈禾结算错人", "滑手白印错人"]}
+{"id": "jA5F-015", "verdict": "reject", "types": ["fact", "result"], "reasons": ["拖箱段错人", "压砖结果缺失"]}
