@@ -23,3 +23,9 @@
 - 该模型只做解析生成；行动选择/结算生成（状态变化、NPC 行动、多步计划）按 S61 计划依次做，判定器保留为对照。
 
 **Artifacts.** `artifacts/goal/action-gen/{build_data.py,train_seq2seq.py,train.jsonl,test-real.jsonl,test-authored.jsonl,report.json}`。
+
+## 运行状态（2026-11-30）
+
+- 训练到 epoch 17/40，loss 44.28→4.12，被系统低内存保护终止；**没有保存 checkpoint、没有 report.json**，不得引用任何指标。
+- 按内存 guard 要求未自行重启；数据/脚本已提交（`badf488b`）。内存当前约 5.9 GB，用户明确要求时可重跑（可缩短输出上限或分批）。
+- 首个可引用的评价应在 real test 12 上给出 valid JSON、compound、字段 exact 与 charF1，并与程序基线并列。
