@@ -233,6 +233,8 @@ ENTRIES = [
      'test-only', '10 T111 inputs hand-annotated; never train'),
     ('results-sft-seed', 'artifacts/goal/results-sft/records.jsonl', 'semantic', 'dragon',
      'seed (real prompts + corrected targets)', '3 records: 1 unknown-object correction, 2 positive examples'),
+    ('prose-review-bench', 'artifacts/goal/prose-review-bench/rows.jsonl', 'narration', 'dragon',
+     'T62 split + E1v3 test-only', '135 sentence rows; supported/defect review benchmark'),
     ('semantic-micro-bench', 'artifacts/goal/semantic-micro/bench-v1.jsonl', 'semantic', 'dragon',
      'eval-only', '120-row goal-task benchmark inputs with verdicts'),
     ('semantic-micro-real-inputs', 'artifacts/goal/semantic-micro/real-inputs.v1.jsonl', 'semantic', 'dragon',

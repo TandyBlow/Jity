@@ -1211,6 +1211,17 @@
    "note": "3 records: 1 unknown-object correction, 2 positive examples"
   },
   {
+   "name": "prose-review-bench",
+   "path": "artifacts/goal/prose-review-bench/rows.jsonl",
+   "task": "narration",
+   "world": "dragon",
+   "split": "T62 split + E1v3 test-only",
+   "rows": 135,
+   "bytes": 179246,
+   "sha256": "ab17dfb10c6d71eb7fc2881ce75db6f86da12ccddadc5090fbbaf95a3c44b8f9",
+   "note": "135 sentence rows; supported/defect review benchmark"
+  },
+  {
    "name": "semantic-micro-bench",
    "path": "artifacts/goal/semantic-micro/bench-v1.jsonl",
    "task": "semantic",
