@@ -1022,6 +1022,127 @@
    "bytes": 64573,
    "sha256": "b9fe6a5e798961774a20bb8af2142e1925faa982b3b7cdb4f1f747ead1c6ebf9",
    "note": "120 rows, 30 scenes x4 proposals; blind label/update 32/32"
+  },
+  {
+   "name": "action-gen-train",
+   "path": "artifacts/goal/action-gen/train.jsonl",
+   "task": "semantic",
+   "world": "mixed",
+   "split": "train (97 authored + 38 real)",
+   "rows": 135,
+   "bytes": 85747,
+   "sha256": "811712b31bdc394644973a0fddbc53509305a7e2f8aa62b50f482034d509eea3",
+   "note": "S61 text->ActionStructure compact JSON targets"
+  },
+  {
+   "name": "action-gen-test-real",
+   "path": "artifacts/goal/action-gen/test-real.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "test-only (real inputs)",
+   "rows": 12,
+   "bytes": 6289,
+   "sha256": "6ebc890ea6e8135a3bccc33b8921c64c47249e18226ee24a6f2ffa11e628d580",
+   "note": "S61 real-input test split; never train"
+  },
+  {
+   "name": "action-gen-test-authored",
+   "path": "artifacts/goal/action-gen/test-authored.jsonl",
+   "task": "semantic",
+   "world": "authored",
+   "split": "test-only (authored)",
+   "rows": 23,
+   "bytes": 13595,
+   "sha256": "b23aef92454c954b36e2c0654abcee1ea6203c16cc002524f5ceda99b2d194a8",
+   "note": "S61 authored test split; never train"
+  },
+  {
+   "name": "action-value-v1-rows",
+   "path": "artifacts/goal/action-value-v1/action-value-v1.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "train/eval (pair labels)",
+   "rows": 1242,
+   "bytes": 972566,
+   "sha256": "20b4dc5f75d45011c7e70d52b1cf52e17ac3cc6338409b16d9d698b736ba1cf5",
+   "note": "S30b action-value pairs from real runs"
+  },
+  {
+   "name": "parse-v1-annotations",
+   "path": "artifacts/goal/parse-v1/parse-annotations.v1.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "annotated sheet (natural inputs)",
+   "rows": 50,
+   "bytes": 22345,
+   "sha256": "48ea575a4fb870de3d25a0ef09db3051155858b85d7a09c8e38f3d02c20a8dc5",
+   "note": "50-row natural parse annotations; not rule gold"
+  },
+  {
+   "name": "delegation-decision-seed",
+   "path": "artifacts/goal/delegation-decision/inputs.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "unlabeled seed",
+   "rows": 46,
+   "bytes": 122623,
+   "sha256": "d74fbb87406f0ff287b9eff7e2443744c896bc98fe97d9ac3228c5920b7b1a7f",
+   "note": "S59 46 rows (4 real x single-condition variants); drop source/variant when labeling"
+  },
+  {
+   "name": "injury-v0-rows",
+   "path": "artifacts/goal/injury-v0/injury-v0.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "probe seed",
+   "rows": 76,
+   "bytes": 14913,
+   "sha256": "544e8d2eaf9b74acd54ab3317ceed8fc007db798363f982e79c9710ca29b64d4",
+   "note": "injury attribution slice rows; labels not gold"
+  },
+  {
+   "name": "item-positions-runtime",
+   "path": "artifacts/goal/item-positions/runtime-inputs.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "unlabeled runtime inputs",
+   "rows": 5,
+   "bytes": 70949,
+   "sha256": "8f34a2c6e2ff3e8c489457b9b0e6ad57484be23a43cece655c6b8c6f85dc62a1",
+   "note": "S55 five real item turns; committed state is the wrong output, never a label"
+  },
+  {
+   "name": "semantic-micro-bench",
+   "path": "artifacts/goal/semantic-micro/bench-v1.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "eval-only",
+   "rows": 120,
+   "bytes": 47587,
+   "sha256": "97f370778181949623b696342a805388e2e698edca533cb1df4008a3cd553fa0",
+   "note": "120-row goal-task benchmark inputs with verdicts"
+  },
+  {
+   "name": "semantic-micro-real-inputs",
+   "path": "artifacts/goal/semantic-micro/real-inputs.v1.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "input pool (frozen flags)",
+   "rows": 394,
+   "bytes": 102296,
+   "sha256": "a648e3425ea9e50e814f4ee4b65b141fbcd046589fba56a9bab2ff3c17151c98",
+   "note": "394 real inputs with frozen-scenario flags"
+  },
+  {
+   "name": "real-run-eval-prompts",
+   "path": "artifacts/goal/real-runs/real-eval.jsonl",
+   "task": "narration",
+   "world": "dragon",
+   "split": "eval-only",
+   "rows": 26,
+   "bytes": 53357,
+   "sha256": "af9f8c2c9af2c334ccd08a039cb5f05914f6fe712e0089462f0186a2545d498a",
+   "note": "26 real product narration prompts; arms real-{base,v3,v8,v9}.json"
   }
  ],
  "checks": [
