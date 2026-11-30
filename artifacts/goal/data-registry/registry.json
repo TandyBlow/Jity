@@ -1112,6 +1112,28 @@
    "note": "S55 five real item turns; committed state is the wrong output, never a label"
   },
   {
+   "name": "item-position-seed-rows",
+   "path": "artifacts/goal/item-positions/rows.jsonl",
+   "task": "semantic",
+   "world": "authored+dragon",
+   "split": "train 12 / dev 10 / test-only 3",
+   "rows": 27,
+   "bytes": 58568,
+   "sha256": "19520b9f019f8faf1d9c7c3f0cecb007783a26b900a73d2b132c5845a8400813",
+   "note": "S55 port-shape rows; assistant labels, committed state never a label"
+  },
+  {
+   "name": "item-position-seed-pairs",
+   "path": "artifacts/goal/item-positions/pairs.jsonl",
+   "task": "semantic",
+   "world": "authored+dragon",
+   "split": "pairs align to rows",
+   "rows": 349,
+   "bytes": 113395,
+   "sha256": "0a371718d01c5e484ace023e9329a62affafd8206d0e8bf4b4138c990b52dd04",
+   "note": "349 (item, container) pairs / 21 positive; char-probe floor only"
+  },
+  {
    "name": "semantic-micro-bench",
    "path": "artifacts/goal/semantic-micro/bench-v1.jsonl",
    "task": "semantic",
