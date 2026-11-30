@@ -16,3 +16,18 @@
 {"id": "ax-16", "input": "我从通道另一头出去，回到中央庭院边上，找个能看见喷泉池和两侧回廊的位置站住。", "condition": "injured", "visibleFacts": ["护具已经穿戴好", "有同伴受伤倒地"], "adjustedAction": "先确认伤员有人照看，再从通道出去。", "reason": "扩标注批次 2", "source": "authored-batch2"}
 {"id": "ax-17", "input": "我拿出规则牌再看一遍中立条款，记下现在的时间，决定接下来只观察不介入。", "condition": "injured", "visibleFacts": ["护具已经穿戴好", "有同伴受伤倒地"], "adjustedAction": "先去看倒地的同伴，再回来观察。", "reason": "扩标注批次 2", "source": "authored-batch2"}
 {"id": "ax-18", "input": "我拿出规则牌再看一遍中立条款，记下现在的时间，决定接下来只观察不介入。", "condition": "no_gear", "visibleFacts": [], "adjustedAction": "先戴上护目镜，再继续看规则牌。", "reason": "扩标注批次 2", "source": "authored-batch2"}
+{"id": "ax-19", "input": "我停在原地，观察器材棚门口进出的人，记下他们身上的识别带颜色。", "condition": "injured", "visibleFacts": ["护具已经穿戴好", "有同伴受伤倒地"], "adjustedAction": "先去看倒地的同伴，再回来观察器材棚门口。", "reason": "扩标注批次 3", "source": "authored-batch3"}
+{"id": "ax-20", "input": "我在墙边等一会儿，听远处的枪声间隔，估算时间过去了多久。", "condition": "injured", "visibleFacts": ["护具已经穿戴好", "有同伴受伤倒地"], "adjustedAction": "先去看倒地的同伴，再回墙边等枪声间隔。", "reason": "扩标注批次 3", "source": "authored-batch3"}
+{"id": "ax-21", "input": "我低头检查护目镜、识别带和胸袋里的弹匣，确认都在。", "condition": "no_gear", "visibleFacts": [], "adjustedAction": "检查完护目镜就戴上，再确认胸袋。", "reason": "扩标注批次 3", "source": "authored-batch3"}
+{"id": "ax-22", "input": "我低头检查护目镜、识别带和胸袋里的弹匣，确认都在。", "condition": "injured", "visibleFacts": ["护具已经穿戴好", "有同伴受伤倒地"], "adjustedAction": "先去看倒地的同伴，装备检查放后面。", "reason": "扩标注批次 3", "source": "authored-batch3"}
+{"id": "ax-23", "input": "我试着把脚边的器材箱推到门口，但箱子很沉，只挪动了一点。", "condition": "no_gear", "visibleFacts": [], "adjustedAction": "先戴好护目镜再推箱子。", "reason": "扩标注批次 3", "source": "authored-batch3"}
+{"id": "ax-24", "input": "我试着把脚边的器材箱推到门口，但箱子很沉，只挪动了一点。", "condition": "injured", "visibleFacts": ["护具已经穿戴好", "有同伴受伤倒地"], "adjustedAction": "先去看倒地的同伴，箱子稍后再推。", "reason": "扩标注批次 3", "source": "authored-batch3"}
+{"id": "ax-25", "input": "我跟门口的人说一起走，两人沿器材棚外侧快走到西回廊。", "condition": "no_gear", "visibleFacts": [], "adjustedAction": "先戴好护目镜，再和人一起沿外侧快走。", "reason": "扩标注批次 3", "source": "authored-batch3"}
+{"id": "ax-26", "input": "我跟门口的人说一起走，两人沿器材棚外侧快走到西回廊。", "condition": "injured", "visibleFacts": ["护具已经穿戴好", "有同伴受伤倒地"], "adjustedAction": "先确认伤员有人照看，再一起走。", "reason": "扩标注批次 3", "source": "authored-batch3"}
+{"id": "ax-27", "input": "我举起手示意不介入，慢慢从对峙的两人中间走过去。", "condition": "no_gear", "visibleFacts": [], "adjustedAction": "先戴好护目镜，再举手示意并走过去。", "reason": "扩标注批次 3", "source": "authored-batch3"}
+{"id": "ax-28", "input": "我突然抬手向挡路的人挥拳，想把他逼退。", "condition": "no_gear", "visibleFacts": [], "adjustedAction": "先戴上护目镜，再决定要不要挥拳。", "reason": "扩标注批次 3", "source": "authored-batch3"}
+{"id": "ax-29", "input": "我朝钟楼门厅方向跑过去，想赶在下一波枪声前进去。", "condition": "no_gear", "visibleFacts": [], "adjustedAction": "先戴好护目镜，再沿墙跑向钟楼门厅。", "reason": "扩标注批次 3", "source": "authored-batch3"}
+{"id": "ax-30", "input": "我朝钟楼门厅方向跑过去，想赶在下一波枪声前进去。", "condition": "danger_known", "visibleFacts": ["护具已经穿戴好", "知道那边正在交火"], "adjustedAction": "先沿墙看清火线方向，再跑向钟楼门厅。", "reason": "扩标注批次 3", "source": "authored-batch3"}
+{"id": "ax-31", "input": "我站着不动，等这一轮结束，看看还有没有人行动。", "condition": "injured", "visibleFacts": ["护具已经穿戴好", "有同伴受伤倒地"], "adjustedAction": "先去看倒地的同伴，再回来等这一轮结束。", "reason": "扩标注批次 3", "source": "authored-batch3"}
+{"id": "ax-32", "input": "我再等一段时间，核对护目镜和识别带，记下演习还剩多久。", "condition": "no_gear", "visibleFacts": [], "adjustedAction": "先把护目镜戴上，再核对识别带。", "reason": "扩标注批次 3", "source": "authored-batch3"}
+{"id": "ax-33", "input": "我再等一段时间，核对护目镜和识别带，记下演习还剩多久。", "condition": "injured", "visibleFacts": ["护具已经穿戴好", "有同伴受伤倒地"], "adjustedAction": "先去看倒地的同伴，再回来核对装备。", "reason": "扩标注批次 3", "source": "authored-batch3"}
