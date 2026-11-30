@@ -70,8 +70,10 @@ export interface DriverOptions {
    * continuation boundary, the round is cancelled visibly instead of starting
    * another automatic round the page deadline would cut anyway. */
   turnBudgetMs?: number;
-  /** D-024 evaluation arm: force a program handback at the continuation
-   * boundary instead of calling the model. Default off. */
+  /** D-024 product default on for the page (2026-11-30 user decision):
+   * force a program handback at the continuation boundary instead of calling
+   * the model. Direct controller callers still default off; the page passes
+   * true and `?schedHandback=off` keeps the model arm as the control. */
   forceHandback?: boolean;
 }
 

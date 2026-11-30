@@ -796,7 +796,9 @@ export default function WorldLocalPage() {
     const nbatch = Number.isInteger(nbParam) && nbParam >= 64 && nbParam <= 2048 ? nbParam : undefined;
     const fewShot = q.get('narrationFewShot') === '1' ? true : undefined;
     const projection = q.get('narrationProjection') === 'compact' ? 'compact' as const : undefined;
-    const schedHandback = q.get('schedHandback') === 'player' ? true : undefined;
+    // D-024 product decision (2026-11-30): early handback is the default;
+    // ?schedHandback=off keeps the model handback as the comparison control.
+    const schedHandback = q.get('schedHandback') === 'off' ? false : true;
     const settlementUnknownRule = q.get('settlementUnknownRule') === '1' ? true : undefined;
     const compactSettlement = q.get('compactSettlement') === '1' ? true : undefined;
     const settlementUnknownExample = q.get('settlementUnknownExample') === '1' ? true : undefined;
@@ -819,7 +821,7 @@ export default function WorldLocalPage() {
       ...(temperature !== undefined ? { temperature } : {}),
       ...(fewShot ? { fewShot } : {}),
       ...(projection ? { projection } : {}),
-      ...(schedHandback ? { schedHandback } : {}),
+      ...(schedHandback !== undefined ? { schedHandback } : {}),
       ...(settlementUnknownRule ? { settlementUnknownRule } : {}),
       ...(compactSettlement ? { compactSettlement } : {}),
       ...(settlementUnknownExample ? { settlementUnknownExample } : {}),
@@ -1102,7 +1104,7 @@ export default function WorldLocalPage() {
           narrationTemperature: arm.temperature ?? null,
           narrationFewShot: arm.fewShot ?? null,
           narrationProjection: arm.projection ?? null,
-          schedHandback: arm.schedHandback ? 'player' : null,
+          schedHandback: arm.schedHandback ? 'player' : 'model',
           settlementUnknownRule: arm.settlementUnknownRule ?? null,
           compactSettlement: arm.compactSettlement ?? null,
           settlementUnknownExample: arm.settlementUnknownExample ?? null,
@@ -1237,6 +1239,7 @@ export default function WorldLocalPage() {
             armInfo.microOnly = microOnly;
             armInfo.semanticEngine = microOnly ? 'absent' : 'present';
             armInfo.semanticArm = semanticArm;
+            armInfo.schedHandback = arm.schedHandback ? 'player' : 'model';
           }
         }
         // ?record=1 captures every semantic (prompt, raw) pair for task-model
@@ -1566,7 +1569,7 @@ export default function WorldLocalPage() {
             microTaskProposer ? (ledger) => microTaskProposer.importLedger(ledger) : undefined,
             microGoalTasks ? () => microGoalTasks.exportLedger() ?? undefined : undefined,
             microGoalTasks ? (ledger) => microGoalTasks.importLedger(ledger) : undefined,
-            arm.schedHandback ?? false, 20, seededRoll);
+            arm.schedHandback ?? true, 20, seededRoll);
           (window as unknown as { __worldLease?: unknown }).__worldLease = { blocked: false, at: Date.now() };
           // A save can carry an advance left open by a failed turn. The next
           // submit would be refused as turn_in_progress (2603 run: ready, then

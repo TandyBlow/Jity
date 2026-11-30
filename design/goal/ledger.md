@@ -317,3 +317,4 @@ G1 之后新增：
 - 请求表构建器（2026-11-29）：action-value `build_blind_sheet.py`（120 行，16 run/13 actor，40/40/40，无未 join 行）、parse `build_data_request.py`（180 行，四切片各 45，context+requiredFields，无标签）与 `parse-transfer-status.json` 提交；README 记录抽样/盲标协议。数据 Agent 可直接标注。
 - 委派种子（2026-11-29）：46 行（4 真实委派 × 11–12 单条件变体），无标签；标注视图必须去掉 source/variant（42 行是受控变体）；fromRole/perceivedEvents 缺失，depth 假 0；g1/g3 依赖未入库的 09-acceptance.json（哈希记录）。路径 `artifacts/goal/delegation-decision/`。
 - 任务 deadline（2026-11-29，S60）：`Task.deadline?: WorldTime`；`normalizeTask` 校验；`applyPoint` 用点后时间比较，过期 `tasksAchieved` 不写入（保持 pending），按时写入；单测晚/准时与子任务 deadline 通过（state.test 36）。抽取 deadline 仍属模型/数据；静态世界未带。
+- D-024 默认切换（2026-11-30，用户裁决）：产品页默认早交还（玩家点结算+叙事完成即交还），`?schedHandback=off` 保留模型交还对照；`__worldArm` 与 armInfo 记录 player/model；移动 ≤60 s 需按新默认重测，质量/自动链对照重跑。
