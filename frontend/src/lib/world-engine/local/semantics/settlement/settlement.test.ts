@@ -1057,6 +1057,349 @@ describe('common-group results', () => {
     expect(detail.stageDetail?.taskScope?.defaultedUnchanged ?? []).toContain('b');
   });
 
+  it('micro-only results returns a conservative no-change answer without an engine call', async () => {
+    const engine = new ScriptedEngine([]);
+    const outcome = await createSettlementHandlers({ engine, options: { microOnly: true } }).results('group_micro_only', {
+      groupId: 'group_micro_only',
+      members: [{ memberId: 'a', actionText: '甲把工具拿到手。', rollRefs: [{ targetId: 'a', rollId: 'r1', result: 10, eligible: true, admitted: true }] }],
+      workingState: world(),
+    } as unknown as Json);
+    expect(engine.prompts).toHaveLength(0);
+    expect(outcome.value?.a).toContain('没有变化');
+  });
+
+  it('micro-only updates does not call the engine for tasks/personality/sanity', async () => {
+    const engine = new ScriptedEngine([]);
+    const outcome = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('group_1#tasks', {
+      groupId: 'group_1', mode: 'group', stage: 'tasks', priorStages: [], appliedDelta: {},
+      results: { a: '甲把工具拿到手（达到目的）。' }, workingState: world(),
+    } as unknown as Json);
+    expect(engine.prompts).toHaveLength(0);
+    const detail = outcome.evidence.detail as { stageDetail?: { skipped?: string } };
+    expect(detail.stageDetail?.skipped).toBe('micro_only_no_change');
+  });
+
+  it('micro-only sanity does not move on an ordinary failed outcome', async () => {
+    const engine = new ScriptedEngine([]);
+    const state = world();
+    const outcome = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('group_1#sanity', {
+      groupId: 'group_1', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: '甲把工具拿到手（没有成功）。' }, workingState: state,
+    } as unknown as Json);
+    expect(engine.prompts).toHaveLength(0);
+    const call = outcome.value as UpdatesCall;
+    expect(call.stage).toBe('sanity');
+    expect(call.changes.a?.sanitySet).toBeUndefined();
+    // A failure inside an expected danger is a real event: -1 (S37).
+    const danger = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('group_2#sanity', {
+      groupId: 'group_2', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: '甲冲进交火区（没有成功）。' }, workingState: state,
+    } as unknown as Json);
+    expect((danger.value as UpdatesCall).changes.a?.sanitySet).toBe(Math.max(0, state.characters.a.sanity - 1));
+  });
+
+  it('micro-only sanity ignores an ordinary partial result', async () => {
+    const engine = new ScriptedEngine([]);
+    const state = world();
+    const outcome = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('group_partial#sanity', {
+      groupId: 'group_partial', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: '甲把工具拿到手（只完成一部分）。' }, workingState: state,
+    } as unknown as Json);
+    expect((outcome.value as UpdatesCall).changes.a?.sanitySet).toBeUndefined();
+    const danger = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('group_partial2#sanity', {
+      groupId: 'group_partial2', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: '甲冲进交火区（只完成一部分）。' }, workingState: world(),
+    } as unknown as Json);
+    expect((danger.value as UpdatesCall).changes.a?.sanitySet).toBe(Math.max(0, state.characters.a.sanity - 1));
+  });
+
+  it('micro-only sanity rises on relief, not on routine care, and clamps at 100', async () => {
+    const engine = new ScriptedEngine([]);
+    const state = world();
+    const before = state.characters.a.sanity;
+    const care = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('care#sanity', {
+      groupId: 'care', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: '甲扶起乙并包扎（达到目的）。' }, workingState: state,
+    } as unknown as Json);
+    expect((care.value as UpdatesCall).changes.a?.sanitySet).toBeUndefined();
+    const lifted = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('group_1#sanity', {
+      groupId: 'group_1', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: '甲把乙从火场里背出来，两人脱险（达到目的）。' }, workingState: state,
+    } as unknown as Json);
+    expect((lifted.value as UpdatesCall).changes.a?.sanitySet).toBe(Math.min(100, before + 3));
+    const full = world();
+    full.characters.a.sanity = 98;
+    const capped = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('group_2#sanity', {
+      groupId: 'group_2', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: '甲把乙从火场里背出来，两人脱险（达到目的）。' }, workingState: full,
+    } as unknown as Json);
+    expect((capped.value as UpdatesCall).changes.a?.sanitySet).toBe(100);
+  });
+
+  it('micro-only sanity scales with severity and appraisal', async () => {
+    const engine = new ScriptedEngine([]);
+    const state = world();
+    const before = state.characters.a.sanity;
+    const sudden = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('sudden#sanity', {
+      groupId: 'sudden', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: '甲突然撞见交火，枪声贴着耳边（只完成一部分）。' }, workingState: state,
+    } as unknown as Json);
+    expect((sudden.value as UpdatesCall).changes.a?.sanitySet).toBe(Math.max(0, before - 5));
+    const death = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('death#sanity', {
+      groupId: 'death', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: '甲看见乙倒下，没了呼吸（没有成功）。' }, workingState: state,
+    } as unknown as Json);
+    expect((death.value as UpdatesCall).changes.a?.sanitySet).toBe(Math.max(0, before - 10));
+    // Cautious trait: one extra point on the same threat.
+    const cautious = world();
+    cautious.characters.a.personalityChanges = [{
+      id: 'change_1', text: '遇事先退半步', supersedes: [], sourcePointId: 'p0', sourceSequence: 1, active: true,
+    }];
+    const amplified = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('caution#sanity', {
+      groupId: 'caution', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: '甲突然撞见交火，枪声贴着耳边（只完成一部分）。' }, workingState: cautious,
+    } as unknown as Json);
+    expect((amplified.value as UpdatesCall).changes.a?.sanitySet).toBe(Math.max(0, before - 6));
+  });
+
+  it('micro-only sanity uses the model port and falls back on an invalid delta', async () => {
+    const engine = new ScriptedEngine([]);
+    const state = world();
+    const before = state.characters.a.sanity;
+    const answered = await createSettlementHandlers({
+      engine,
+      options: { microOnly: true, sanityModel: () => ({ delta: -3, reason: 'test' }) },
+    }).updates('model_sanity#sanity', {
+      groupId: 'model_sanity', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: '甲把工具拿到手（达到目的）。' }, workingState: state,
+    } as unknown as Json);
+    expect((answered.value as UpdatesCall).changes.a?.sanitySet).toBe(before - 3);
+    const invalid = await createSettlementHandlers({
+      engine,
+      options: { microOnly: true, sanityModel: () => ({ delta: 99 }) },
+    }).updates('model_invalid#sanity', {
+      groupId: 'model_invalid', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: '甲冲进交火区（没有成功）。' }, workingState: world(),
+    } as unknown as Json);
+    expect((invalid.value as UpdatesCall).changes.a?.sanitySet).toBe(Math.max(0, before - 1));
+  });
+
+  it('sanity update gate: no means no change, yes leaves the magnitude to the policy (S49)', async () => {
+    const engine = new ScriptedEngine([]);
+    const fact = '甲冲进交火区（没有成功）。';
+    const state = world();
+    const before = state.characters.a.sanity;
+    const blocked = await createSettlementHandlers({
+      engine,
+      options: { microOnly: true, sanityModel: () => ({ update: 'no', reason: 'test' }) },
+    }).updates('gate_no#sanity', {
+      groupId: 'gate_no', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: fact }, workingState: state,
+    } as unknown as Json);
+    expect((blocked.value as UpdatesCall).changes.a?.sanitySet).toBeUndefined();
+    const blockedDetail = (blocked.evidence.detail as { stageDetail?: { events?: Record<string, string[]>; modelOwners?: string[] } }).stageDetail;
+    expect(blockedDetail?.events?.a).toContain('model:no_update');
+    expect(blockedDetail?.modelOwners).toEqual(['a']);
+    const allowed = await createSettlementHandlers({
+      engine,
+      options: { microOnly: true, sanityModel: () => ({ update: 'yes', reason: 'test' }) },
+    }).updates('gate_yes#sanity', {
+      groupId: 'gate_yes', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: { a: fact }, workingState: world(),
+    } as unknown as Json);
+    // The program severity policy still decides the number for a model yes.
+    expect((allowed.value as UpdatesCall).changes.a?.sanitySet).toBe(Math.max(0, before - 1));
+    const allowedDetail = (allowed.evidence.detail as { stageDetail?: { source?: string; modelAllowed?: string[] } }).stageDetail;
+    expect(allowedDetail?.source).toBe('model_gate_with_program_severity');
+    expect(allowedDetail?.modelAllowed).toEqual(['a']);
+  });
+
+  it('micro-only sanity recovers one point on an idle time scan', async () => {
+    const engine = new ScriptedEngine([]);
+    const state = world();
+    const outcome = await createSettlementHandlers({ engine, options: { microOnly: true } }).updates('time_scan_1', {
+      mode: 'time_scan', workingState: state, results: {},
+    } as unknown as Json);
+    const calls = outcome.value as UpdatesCall[];
+    const sanity = calls.find((call) => call.stage === 'sanity')!;
+    expect(sanity.changes.a?.sanitySet).toBe(state.characters.a.sanity + 1);
+    expect(sanity.changes.c?.sanitySet).toBe(state.characters.c.sanity + 1);
+  });
+
+  it('micro-only personality uses the model port and falls back when it abstains', async () => {
+    const engine = new ScriptedEngine([]);
+    const state = world();
+    const care = { a: '甲扶起乙并包扎（达到目的）。' };
+    const modeled = await createSettlementHandlers({
+      engine,
+      options: { microOnly: true, personalityModel: () => ({ changes: [{ op: 'add', text: '愿意照护同伴' }] }) },
+    }).updates('model_personality#personality', {
+      groupId: 'model_personality', mode: 'group', stage: 'personality', priorStages: [], appliedDelta: {},
+      results: care, workingState: state,
+    } as unknown as Json);
+    expect((modeled.value as UpdatesCall).changes.a?.personalityChanges?.[0]?.text).toBe('愿意照护同伴');
+    const fallback = await createSettlementHandlers({
+      engine,
+      options: { microOnly: true, personalityModel: () => null },
+    }).updates('fallback_personality#personality', {
+      groupId: 'fallback_personality', mode: 'group', stage: 'personality', priorStages: [], appliedDelta: {},
+      results: care, workingState: state,
+    } as unknown as Json);
+    // The program ledger needs three points; one point alone changes nothing.
+    expect((fallback.value as UpdatesCall).changes).toEqual({});
+  });
+
+  it('micro-only personality rejects a model removal of an unknown record', async () => {
+    const engine = new ScriptedEngine([]);
+    const outcome = await createSettlementHandlers({
+      engine,
+      options: { microOnly: true, personalityModel: () => ({ changes: [{ op: 'remove', recordId: 'ghost' }] }) },
+    }).updates('bad_remove#personality', {
+      groupId: 'bad_remove', mode: 'group', stage: 'personality', priorStages: [], appliedDelta: {},
+      results: { a: '甲扶起乙并包扎（达到目的）。' }, workingState: world(),
+    } as unknown as Json);
+    expect((outcome.value as UpdatesCall).changes).toEqual({});
+  });
+
+  it('micro-only environment model adds appearance text and rejects unknown entities', async () => {
+    const engine = new ScriptedEngine([]);
+    const state = world();
+    const modeled = await createSettlementHandlers({
+      engine,
+      options: { microOnly: true, environmentModel: () => ({ changes: [{ entityId: 'a', text: '手上沾了灰' }] }) },
+    }).updates('model_env#appearance', {
+      groupId: 'model_env', mode: 'group', stage: 'appearance', priorStages: [], appliedDelta: {},
+      results: { a: '甲把工具擦净（达到目的）。' }, workingState: state,
+    } as unknown as Json);
+    expect((modeled.value as UpdatesCall).changes.a?.appearanceChanges?.[0]?.text).toBe('手上沾了灰');
+    const rejected = await createSettlementHandlers({
+      engine,
+      options: { microOnly: true, environmentModel: () => ({ changes: [{ entityId: 'ghost', text: '不存在' }] }) },
+    }).updates('bad_env#appearance', {
+      groupId: 'bad_env', mode: 'group', stage: 'appearance', priorStages: [], appliedDelta: {},
+      results: { a: '甲把工具擦净（达到目的）。' }, workingState: world(),
+    } as unknown as Json);
+    expect((rejected.value as UpdatesCall).changes).toEqual({});
+  });
+
+  // Each settlement point has its own clock; the personality ledger counts
+  // points, not group stage calls.
+  const atMinute = (state: WorldState, minute: number): WorldState => ({
+    ...state, time: { ...state.time, dateTime: `2026-11-09T12:${String(minute).padStart(2, '0')}:00` },
+  });
+
+  it('micro-only personality adds a care trait after three points and pairs it with sanity', async () => {
+    const engine = new ScriptedEngine([]);
+    const handlers = createSettlementHandlers({ engine, options: { microOnly: true } });
+    const care = { a: '甲扶起乙并包扎（达到目的）。' };
+    const state = world();
+    const personality = (group: string, minute: number) => handlers.updates(`${group}#personality`, {
+      groupId: group, mode: 'group', stage: 'personality', priorStages: [], appliedDelta: {},
+      results: care, workingState: atMinute(state, minute),
+    } as unknown as Json);
+    const first = (await personality('g1', 1)).value as UpdatesCall;
+    expect(first.changes).toEqual({});
+    const second = (await personality('g2', 2)).value as UpdatesCall;
+    expect(second.changes).toEqual({});
+    const third = (await personality('g3', 3)).value as UpdatesCall;
+    expect(third.changes.a?.personalityChanges?.map((change) => change.text)).toEqual(['愿意照护同伴']);
+    expect(engine.prompts).toHaveLength(0);
+    // Routine care no longer moves sanity (S37); the trait's point still carries
+    // the pairing with the current value.
+    const sanity = (await handlers.updates('g3#sanity', {
+      groupId: 'g3', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: care, workingState: atMinute(state, 3),
+    } as unknown as Json)).value as UpdatesCall;
+    expect(sanity.changes.a?.sanitySet).toBe(state.characters.a.sanity);
+  });
+
+  it('micro-only personality does not add a trait from three groups of one point', async () => {
+    const engine = new ScriptedEngine([]);
+    const handlers = createSettlementHandlers({ engine, options: { microOnly: true } });
+    const care = { a: '甲扶起乙并包扎（达到目的）。' };
+    const state = world();
+    for (const group of ['g1', 'g2', 'g3']) {
+      const outcome = (await handlers.updates(`${group}#personality`, {
+        groupId: group, mode: 'group', stage: 'personality', priorStages: [], appliedDelta: {},
+        results: care, workingState: atMinute(state, 4),
+      } as unknown as Json)).value as UpdatesCall;
+      expect(outcome.changes).toEqual({});
+    }
+    // Each later point adds one piece of evidence; the third one earns the trait.
+    for (const [group, minute] of [['g4', 5], ['g5', 6]] as [string, number][]) {
+      const outcome = (await handlers.updates(`${group}#personality`, {
+        groupId: group, mode: 'group', stage: 'personality', priorStages: [], appliedDelta: {},
+        results: care, workingState: atMinute(state, minute),
+      } as unknown as Json)).value as UpdatesCall;
+      if (minute === 5) expect(outcome.changes).toEqual({});
+      else expect(outcome.changes.a?.personalityChanges?.map((change) => change.text)).toEqual(['愿意照护同伴']);
+    }
+  });
+
+  it('micro-only personality keeps the sanity pair when the value is clamped', async () => {
+    const engine = new ScriptedEngine([]);
+    const handlers = createSettlementHandlers({ engine, options: { microOnly: true } });
+    const state = world();
+    state.characters.a.sanity = 100;
+    const care = { a: '甲扶起乙并包扎（达到目的）。' };
+    const minutes: Record<string, number> = { g1: 1, g2: 2, g3: 3 };
+    for (const group of ['g1', 'g2']) {
+      await handlers.updates(`${group}#personality`, {
+        groupId: group, mode: 'group', stage: 'personality', priorStages: [], appliedDelta: {},
+        results: care, workingState: atMinute(state, minutes[group]),
+      } as unknown as Json);
+    }
+    const third = (await handlers.updates('g3#personality', {
+      groupId: 'g3', mode: 'group', stage: 'personality', priorStages: [], appliedDelta: {},
+      results: care, workingState: atMinute(state, 3),
+    } as unknown as Json)).value as UpdatesCall;
+    expect(third.changes.a?.personalityChanges?.[0]?.text).toBe('愿意照护同伴');
+    const sanity = (await handlers.updates('g3#sanity', {
+      groupId: 'g3', mode: 'group', stage: 'sanity', priorStages: [], appliedDelta: {},
+      results: care, workingState: atMinute(state, 3),
+    } as unknown as Json)).value as UpdatesCall;
+    // No emotional change at the cap, but the pair must still carry the value.
+    expect(sanity.changes.a?.sanitySet).toBe(100);
+  });
+
+  it('commits a goal-level task decision without any engine call', async () => {
+    const engine = new ScriptedEngine([]);
+    const outcome = await createSettlementHandlers({
+      engine,
+      options: {
+        microGoalTasks: ({ facts }) => ({
+          achieved: [{ characterId: 'a', taskId: 'a1', basis: facts[0]?.id ?? 'f1', score: 0.9 }],
+          scored: [{ characterId: 'a', taskId: 'a1', basis: facts[0]?.id ?? 'f1', score: 0.9 }],
+          source: 'micro',
+        }),
+      },
+    }).updates('group_1#tasks', {
+      groupId: 'group_1', mode: 'group', stage: 'tasks', priorStages: [], appliedDelta: {},
+      results: { a: '甲把工具拿到手，放进自己的口袋。' }, workingState: world(),
+    } as unknown as Json);
+    const detail = outcome.evidence.detail as {
+      stageDetail?: { newlyAchievedTaskIds?: string[]; source?: string; taskScope?: { supports?: { taskId: string }[] } };
+    };
+    expect(engine.prompts).toHaveLength(0);
+    expect(detail.stageDetail?.newlyAchievedTaskIds).toEqual(['a1']);
+    expect(detail.stageDetail?.source).toBe('micro_goal_tasks');
+    expect(detail.stageDetail?.taskScope?.supports?.map((row) => row.taskId)).toEqual(['a1']);
+  });
+
+  it('returns an explicit no-change goal decision without falling back to the LLM', async () => {
+    const engine = new ScriptedEngine([]);
+    const outcome = await createSettlementHandlers({
+      engine,
+      options: { microGoalTasks: () => ({ achieved: [], scored: [], source: 'micro' }) },
+    }).updates('group_1#tasks', {
+      groupId: 'group_1', mode: 'group', stage: 'tasks', priorStages: [], appliedDelta: {},
+      results: { a: '甲站在原地。' }, workingState: world(),
+    } as unknown as Json);
+    const detail = outcome.evidence.detail as { stageDetail?: { newlyAchievedTaskIds?: string[] } };
+    expect(engine.prompts).toHaveLength(0);
+    expect(detail.stageDetail?.newlyAchievedTaskIds ?? []).toEqual([]);
+  });
+
   it('refuses an achievement credited to another member fact unless it names them', async () => {
     // Real 0.6B probe 2026-11-11: with the 'achieved' contract the model marked
     // caesar's bridge task achieved on lu's goggles fact, and the verifier said
@@ -1475,6 +1818,44 @@ describe('six-stage updates', () => {
     expect(engine.prompts).toHaveLength(0);
   });
 
+  it('applies item positions from the model port and rejects bad containers (S55)', async () => {
+    const engine = new ScriptedEngine([]);
+    const captured: { input?: import('./types').ItemEffectInput } = {};
+    const handlers = createSettlementHandlers({
+      engine,
+      options: {
+        microUpdates: () => ({ positions: [] }),
+        itemEffectModel: (input) => {
+          captured.input = input;
+          return { positions: [{ entityId: 'tool', containerId: 'b' }] };
+        },
+      },
+    });
+    const outcome = await handlers.updates('g_item_model#position', {
+      groupId: 'g_item_model', stage: 'position',
+      results: { a: '甲把工具拿到手（达到目的）。' }, workingState: world(),
+    } as unknown as Json);
+    expect((outcome.value as UpdatesCall).changes.tool?.positionSet?.containerId).toBe('b');
+    expect(captured.input?.items.map((row) => row.id)).toContain('tool');
+    expect(captured.input?.containers.some((row) => row.id === 'b' && row.kind === 'character')).toBe(true);
+    expect(engine.prompts).toHaveLength(0);
+
+    const invalid = createSettlementHandlers({
+      engine: new ScriptedEngine([]),
+      options: {
+        microUpdates: () => ({ positions: [] }),
+        itemEffectModel: () => ({ positions: [{ entityId: 'tool', containerId: 'nowhere' }] }),
+      },
+    });
+    const rejected = await invalid.updates('g_item_bad#position', {
+      groupId: 'g_item_bad', stage: 'position',
+      results: { a: '甲把工具拿到手（达到目的）。' }, workingState: world(),
+    } as unknown as Json);
+    expect((rejected.value as UpdatesCall).changes.tool).toBeUndefined();
+    const detail = rejected.evidence.detail as { stageDetail?: { itemEffects?: { rejected?: string[] } } };
+    expect(detail.stageDetail?.itemEffects?.rejected).toEqual(['tool']);
+  });
+
   it('rejects a subtask that restates its parent goal', async () => {
     const engine = new ScriptedEngine([JSON.stringify({ subtasks: [{ parentTaskId: 'a1', goal: '拿到工具' }] })]);
     const handlers = createSettlementHandlers({ engine });
@@ -1784,6 +2165,27 @@ describe('six-stage updates', () => {
     };
     expect(detail.stages?.find((row) => row.stage === 'personality')?.rejectedPersonality ?? [])
       .toEqual([{ entityId: 'a', reason: 'personality_names_entity' }]);
+  });
+
+  it('drops a personality text that keeps template angle brackets', async () => {
+    // 09-turns20-pi g8-t2 actually committed "<自信且喜欢让计划听起来…>" as a trait.
+    const engine = new ScriptedEngine([
+      JSON.stringify({ changes: [] }),
+      JSON.stringify({ operations: [] }),
+      JSON.stringify({ achieved: [{ characterId: 'a', tasks: [{ taskId: 't1', basis: 'f1' }] }], subtasks: [] }),
+      JSON.stringify({ judgments: [{ characterId: 'a', taskId: 'a1', satisfied: 'yes', reason: '目标已达成。' }] }),
+      JSON.stringify({ subtasks: [] }),
+      JSON.stringify({ changes: [{ entityId: 'a', op: 'add', recordIds: [], text: '<自信且喜欢让计划听起来毫不费力>' }] }),
+    ]);
+    const outcome = await createSettlementHandlers({ engine, options: { requireTaskSupport: true } })
+      .updates('g1', updatesInput());
+    const calls = outcome.value as UpdatesCall[];
+    expect(Object.keys(calls.find((call) => call.stage === 'personality')!.changes)).toEqual([]);
+    const detail = outcome.evidence.detail as {
+      stages?: { stage: string; rejectedPersonality?: { reason: string }[] }[];
+    };
+    expect(detail.stages?.find((row) => row.stage === 'personality')?.rejectedPersonality ?? [])
+      .toEqual([{ entityId: 'a', reason: 'personality_placeholder_text' }]);
   });
 
   it('does not ask the subtask stage on a time-scan point with no settled fact', async () => {

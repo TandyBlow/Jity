@@ -27,12 +27,16 @@ import {
 export interface NarrationSourceNote { source: 'model' | 'mixed' | 'program' | 'draft'; note?: string }
 
 import type { TaskLedgerSnapshot } from './micro/task-proposer';
+import type { GoalTaskLedgerSnapshot } from './micro/goal-verifier';
+import { rebuildKnowledge, knowledgeView as buildKnowledgeView, type KnowledgeFact, type KnowledgeView } from './micro/knowledge';
 
 export interface LocalGameSnapshot {
   transport: ReturnType<LocalWorldTransport['snapshot']>;
   commands: string[];
   /** Cross-turn task-condition evidence; opaque to the transport. */
   taskLedger?: TaskLedgerSnapshot;
+  /** Strict goal-task condition ledger (S06); optional for older saves. */
+  goalTaskLedger?: GoalTaskLedgerSnapshot;
   /** Resume hint: the model plan for the open round. Validated against the
    * transport record on restore; never a second source of game facts. */
   checkpoint?: LocalSchedulerCheckpoint;
@@ -44,6 +48,10 @@ export interface LocalGameSnapshot {
   /** Command index → committed player point id (null when that command never
    * committed). Optional for older saves; history falls back to counting. */
   commandPointIds?: (string | null)[];
+  /** S58: told/read/heard notes that cannot be rebuilt from the points. Opaque
+   * to the transport and server; dropped on restore when their point is absent
+   * or after the head. */
+  knowledgeNotes?: KnowledgeFact[];
 }
 
 export type LocalPersistenceState = 'off' | 'saving' | 'saved' | 'error' | 'conflict' | 'lease_lost';
@@ -80,8 +88,9 @@ export interface LocalGameOptions {
   /** Stop the automatic chain at this wall-clock budget (default 240 s), so a
    * judge-policy turn hands back inside the 300 s cap. */
   turnBudgetMs?: number;
-  /** D-024 evaluation arm: force a program handback at the continuation
-   * boundary instead of calling the model (URL switch only). */
+  /** D-024 product default on for the page (2026-11-30 user decision):
+   * force a program handback at the continuation boundary instead of calling
+   * the model. The page passes true; `?schedHandback=off` keeps the model arm. */
   forceHandback?: boolean;
   /** Evidence sink for the exact commit_point request (see ControllerIo). */
   onCommit?: (event: { phase: 'attempt' | 'committed'; request: unknown; response?: unknown; error?: unknown }) => void;
@@ -93,6 +102,12 @@ export interface LocalGameOptions {
   taskLedgerOf?: () => TaskLedgerSnapshot | undefined;
   /** Restore the ledger from a loaded snapshot (null on a new world). */
   onRestoreTaskLedger?: (ledger: TaskLedgerSnapshot | null) => void;
+  /** Strict goal-task condition ledger (S06), saved beside the proposer ledger. */
+  goalTaskLedgerOf?: () => GoalTaskLedgerSnapshot | undefined;
+  onRestoreGoalTaskLedger?: (ledger: GoalTaskLedgerSnapshot | null) => void;
+  /** S58: told/read/heard notes produced by the settlement/task ports. */
+  knowledgeNotesOf?: () => KnowledgeFact[] | undefined;
+  onRestoreKnowledgeNotes?: (notes: KnowledgeFact[] | null) => void;
 }
 
 interface ResolvedOptions extends LocalGameOptions {
@@ -174,6 +189,10 @@ export class LocalGameSession {
   /** Provenance loaded from the saved snapshot; merged with the live source ref. */
   private restoredSources: Record<string, NarrationSourceNote> = {};
   private restoredNarrationInputs: Record<string, { playerInput: string; resultsText: string }> = {};
+  /** S57: one-subject read-only knowledge view cache, keyed by the head point. */
+  private knowledgeCache: { headPointId: Id; subjectId: Id; view: KnowledgeView } | null = null;
+  /** S58: notes restored from the saved snapshot; the live options add new ones. */
+  private knowledgeNotes: KnowledgeFact[] = [];
 
   private constructor(transport: LocalWorldTransport, model: WorldModelPort, initial: InitialTemplate | null,
     commands: string[], options: ResolvedOptions, state?: ResumeServedState, memory?: ControllerMemory) {
@@ -232,6 +251,7 @@ export class LocalGameSession {
     }
     session = new LocalGameSession(transport, model, initial ?? null, commands, { ...options, worldId, sessionId });
     options.onRestoreTaskLedger?.(null);
+    options.onRestoreGoalTaskLedger?.(null);
     await session.persistInitial();
     return session;
   }
@@ -299,7 +319,14 @@ export class LocalGameSession {
       // in-memory source ref is empty on a fresh page.
       session.restoredSources = restoredSources;
       session.restoredNarrationInputs = restoredInputs;
+      const restoredRecord = transport.snapshot();
+      const pointIds = new Set(Object.keys(restoredRecord.points ?? {}));
+      const headSequence = restoredRecord.points?.[restoredRecord.headPointId]?.sequence ?? 0;
+      session.knowledgeNotes = (snapshot.knowledgeNotes ?? []).filter((note) =>
+        (note.pointId === 'initial' || pointIds.has(note.pointId)) && note.sequence <= headSequence);
+      options.onRestoreKnowledgeNotes?.(snapshot.knowledgeNotes ? session.knowledgeNotes : null);
       options.onRestoreTaskLedger?.(snapshot.taskLedger ?? null);
+      options.onRestoreGoalTaskLedger?.(snapshot.goalTaskLedger ?? null);
       const savedIds = snapshot.commandPointIds;
       if (Array.isArray(savedIds) && savedIds.length === session.commands.length) {
         session.commandPointIds = savedIds.map((id) => (typeof id === 'string' ? id : null));
@@ -363,8 +390,26 @@ export class LocalGameSession {
     if (Object.keys(inputs).length) snapshot.narrationInputs = inputs;
     const ledger = this.options.taskLedgerOf?.();
     if (ledger) snapshot.taskLedger = ledger;
+    const goalLedger = this.options.goalTaskLedgerOf?.();
+    if (goalLedger) snapshot.goalTaskLedger = goalLedger;
+    const notes = [...this.knowledgeNotes, ...(this.options.knowledgeNotesOf?.() ?? [])];
+    if (notes.length) snapshot.knowledgeNotes = notes;
     if (this.commandPointIds.length === this.commands.length) snapshot.commandPointIds = [...this.commandPointIds];
     return snapshot;
+  }
+
+  /** S57: replay committed points into a read-only knowledge view. It never
+   * participates in apply/merge/commit/digest, narration or persistence; the
+   * caller may use it to project known entities or to validate choices. */
+  knowledgeView(subjectId: Id): KnowledgeView {
+    const record = this.transport.snapshot();
+    const cache = this.knowledgeCache;
+    if (cache && cache.headPointId === record.headPointId && cache.subjectId === subjectId) return cache.view;
+    const notes = [...this.knowledgeNotes, ...(this.options.knowledgeNotesOf?.() ?? [])];
+    const ledger = rebuildKnowledge(record.initial, Object.values(record.points ?? {}), notes);
+    const view = buildKnowledgeView(ledger, subjectId);
+    this.knowledgeCache = { headPointId: record.headPointId, subjectId, view };
+    return view;
   }
 
   /** Delete and regenerate one committed point's narration. The claim wipes
@@ -537,6 +582,8 @@ export class LocalGameSession {
     if (Object.keys(inputs).length) snapshot.narrationInputs = inputs;
     const ledger = this.options.taskLedgerOf?.();
     if (ledger) snapshot.taskLedger = ledger;
+    const goalLedger = this.options.goalTaskLedgerOf?.();
+    if (goalLedger) snapshot.goalTaskLedger = goalLedger;
     if (this.commandPointIds.length === this.commands.length) snapshot.commandPointIds = [...this.commandPointIds];
     return snapshot;
   }

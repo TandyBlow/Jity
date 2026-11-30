@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { SHORT_STATE } from '../runtime/b3-short-samples';
 import type { InitialState } from '../types';
-import { instructNarrationInput } from './prompt';
+import { factVisibleToPov, instructNarrationInput } from './prompt';
 import { buildInitialState } from './state';
 
 describe('instruct narration input', () => {
@@ -40,4 +40,28 @@ describe('instruct narration input', () => {
     // No dangling comma from the dropped clause.
     expect(brief).not.toMatch(/[，,]。。/u);
   });
+
+  it('carries the protagonist decision into the brief (S32)', () => {
+    const state = buildInitialState(structuredClone(SHORT_STATE.initial) as unknown as InitialState);
+    const { brief } = instructNarrationInput(
+      null, {}, state, 'person_c', '我直接冲进书房。', '', '', 'scene', false,
+      { decision: 'hesitate', reason: '没有护具', preservesIntent: false },
+    );
+    expect(brief).toContain('主角本回合的决定：hesitate');
+    expect(brief).toContain('本回合没有行动');
+    expect(brief).toContain('改变了行动意图');
+  });
+
+  it('hides a settled fact whose actor is in another room (S38)', () => {
+    const state = buildInitialState(structuredClone(SHORT_STATE.initial) as unknown as InitialState);
+    expect(factVisibleToPov(state, { actorId: 'person_a' }, 'person_c')).toBe(true);
+    const moved = {
+      ...state,
+      characters: { ...state.characters, person_a: { ...state.characters.person_a, position: { containerId: 'hall' } } },
+    };
+    expect(factVisibleToPov(moved, { actorId: 'person_a' }, 'person_c')).toBe(false);
+    expect(factVisibleToPov(moved, { actorId: 'person_a', targetId: 'person_c' }, 'person_c')).toBe(true);
+    expect(factVisibleToPov(moved, { actorId: 'person_c' }, 'person_c')).toBe(true);
+  });
 });
+

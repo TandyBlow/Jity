@@ -31,7 +31,8 @@ describe('micro targets rules', () => {
   });
   it('abstains on negation instead of guessing the addressee', () => {
     expect(resolveRuleTargets('我没有把水递给阿宁。', scene, 2)).toBeNull();
-    expect(resolveRuleTargets('我没有犹豫，把钥匙递给阿宁。', scene, 2)).toBeNull();
+    // 否定的是「犹豫」，递水本身是肯定动作，阿宁仍是收件人
+    expect(resolveRuleTargets('我没有犹豫，把钥匙递给阿宁。', scene, 2)).toEqual(['ally']);
   });
   it('keeps the named addressee of a compound action', () => {
     expect(resolveRuleTargets('我把钥匙交给阿宁，又拿了回来。', scene, 2)).toEqual(['ally']);

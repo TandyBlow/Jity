@@ -381,6 +381,21 @@ describe('normal point: group cycle (T01/T02 shapes)', () => {
     const candidates = (stage.request as unknown as { candidates: Record<string, unknown> }).candidates;
     expect(candidates).toMatchObject({ actorIds: ['person_a'], tasksAchieved: { person_a: ['t1'] }, positions: {}, taskCoverageIds: ['person_a'], personalityCoverageIds: ['person_a'] });
   });
+  test('S36: a personality change without an achieved task declares roster coverage', () => {
+    const { w, c, wk, m } = spine({
+      work: { phase: 'settle_group', pendingGroup: { groupId: 'g1', sourceId: 'person_a', memberIds: ['person_a'], targetIds: [], frontierIds: [], closed: true } },
+      memory: { workingState: { key: workingStateKey(pointWork()), state: workingState() }, lastResults: { person_a: 'x' } },
+    });
+    m.lastModel = {
+      task: 'updates', key: 'g1', output: [
+        { stage: 'personality', changes: { person_a: { personalityChanges: [{ id: 'ch9', text: '愿意照护同伴', supersedes: [] }] } } },
+        { stage: 'sanity', changes: { person_a: { sanitySet: 60 } } },
+      ] as unknown as Json,
+    };
+    const stage = expectTransport(next(w, c, wk, m), 'checkpoint_stage_unit') as Extract<Decision, { kind: 'transport' }>;
+    const candidates = (stage.request as unknown as { candidates: Record<string, unknown> }).candidates;
+    expect(candidates).toMatchObject({ personalities: { person_a: [{ id: 'ch9', text: '愿意照护同伴', supersedes: [] }] }, sanities: { person_a: 60 }, taskCoverageIds: ['person_a'], personalityCoverageIds: ['person_a'] });
+  });
   test('uncovered slots are judged in frozen order; later-covered slots are deferred (T01/T02 P1)', () => {
     // T01：计划只覆盖 person_a——a 的组 stage 后，b 必须被询问，不能由程序补记跳过。
     const { w, c, wk, m } = spine({ work: { working: { cursor: 1, actedIds: ['person_a'], visitedIds: ['person_a'], settledUnitIds: ['u1'], intentStatus: 'consumed' } }, memory: { groupActors: ['person_a'], staged: [stagedUnit()] } });

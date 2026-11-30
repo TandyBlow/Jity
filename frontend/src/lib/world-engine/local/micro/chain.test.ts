@@ -3,6 +3,7 @@ import type { WorldState } from '../../types';
 import { destinationHint, programEnvAllowed, programMoveAllowed, settledDestination } from './results';
 import { environmentHint, environmentPhrase, readEnvironments } from '../semantics/settlement/fact-environments';
 import { readDestinations } from './updates';
+import { destinationsMatchState, type DestinationConflict } from '../semantics/settlement/fact-destinations';
 
 const state = {
   initial: {
@@ -10,6 +11,8 @@ const state = {
     items: { water: { name: '水壶' }, goggles: { name: '护目镜' } },
     locations: { yard: { name: '庭院' } },
   },
+  characters: { lu: { position: { containerId: 'yard' } }, nono: { position: { containerId: 'yard' } } },
+  items: { water: { position: { containerId: 'yard' } }, goggles: { position: { containerId: 'yard' } } },
 } as unknown as WorldState;
 
 describe('micro results -> updates chain', () => {
@@ -18,6 +21,11 @@ describe('micro results -> updates chain', () => {
   });
   it('turns a walk into a structured destination', () => {
     expect(destinationHint('路明非走进庭院', state, 'lu')).toBe('lu:yard');
+  });
+  it('turns a toward-walk into a structured destination', () => {
+    expect(destinationHint('路明非贴着矮墙往庭院走', state, 'lu')).toBe('lu:yard');
+    expect(destinationHint('路明非往远处走', state, 'lu')).toBeNull();
+    expect(destinationHint('路明非往庭院方向走', state, 'lu')).toBeNull();
   });
   it('declines an unregistered item', () => {
     expect(destinationHint('路明非把外套递给诺诺', state, 'lu')).toBeNull();
@@ -32,6 +40,19 @@ describe('micro results -> updates chain', () => {
   });
   it('ignores facts without a hint', () => {
     expect(readDestinations(['路明非蹲在墙角（没有变化）']).size).toBe(0);
+  });
+  it('rejects a destination the committed state did not take', () => {
+    expect(destinationsMatchState(state, '路明非走进庭院（达到目的）；去向=lu:yard')).toBe(true);
+    expect(destinationsMatchState(state, '路明非走向远处（达到目的）；去向=lu:far')).toBe(false);
+    expect(destinationsMatchState(state, '路明非把水壶递给诺诺（达到目的）；去向=water:yard')).toBe(true);
+    expect(destinationsMatchState(state, '路明非把水壶递给诺诺；去向=water:nono')).toBe(false);
+    expect(destinationsMatchState(state, '路明非站在原地。')).toBe(true);
+  });
+  it('keeps the first destination and records a same-group conflict', () => {
+    const conflicts: DestinationConflict[] = [];
+    const map = readDestinations(['去向=lu:yard', '去向=lu:far'], conflicts);
+    expect(map.get('lu')?.containerId).toBe('yard');
+    expect(conflicts).toEqual([{ entityId: 'lu', kept: { containerId: 'yard', slotId: null }, dropped: { containerId: 'far', slotId: null } }]);
   });
   it('asserts the destination only for an achieved action', () => {
     const dest = { entityId: 'water', containerId: 'nono', slotId: null };
@@ -145,6 +166,15 @@ describe('program move gate', () => {
   });
   it('does not confirm an obstructed walk', () => {
     expect(programMoveAllowed({ ...base, text: '我走进庭院，但被拦住了。' })).toBe(false);
+    expect(programMoveAllowed({ ...base, text: '我往庭院走，停在门外。' })).toBe(false);
+    expect(programMoveAllowed({ ...base, text: '我往庭院走，但不进庭院。' })).toBe(false);
+    expect(programMoveAllowed({ ...base, text: '我没有走进庭院，只在门外等。' })).toBe(false);
+  });
+  it('does not read a question about people as an obstruction', () => {
+    expect(programMoveAllowed({ ...base, text: '我走进庭院，看看有没有人。' })).toBe(true);
+  });
+  it('still confirms an arrival that stops at the destination', () => {
+    expect(programMoveAllowed({ ...base, text: '我快步走到庭院，贴着廊柱停住。' })).toBe(true);
   });
   it('does not confirm a non-location destination', () => {
     expect(programMoveAllowed({ ...base, isLocation: false })).toBe(false);

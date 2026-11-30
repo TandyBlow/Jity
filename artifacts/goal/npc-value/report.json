@@ -1,0 +1,51 @@
+{
+ "data": {
+  "source": "D:\\others\\Jity\\artifacts\\goal\\npc-value\\rows.jsonl",
+  "sha256": "456ff0be7380cd90158219ab2bd4310ee51daf0e8d40d116ccae5e3ad7ade01f",
+  "rows": 100,
+  "train": 79,
+  "test": 21,
+  "candidates": 400
+ },
+ "model": {
+  "kind": "char-1-3 tfidf + binary logistic regression",
+  "vocabulary": 19657,
+  "parameters": 19658
+ },
+ "test": {
+  "choice_accuracy": 0.714,
+  "random": 0.25,
+  "misses": [
+   {
+    "id": "nv-016",
+    "choice": "把帆布钉在船底裂口上再全速进湾",
+    "pick": "全员轮流抽水，保持航向慢慢进湾"
+   },
+   {
+    "id": "nv-020",
+    "choice": "带三人从左侧陡坡绕后夹击",
+    "pick": "用马驮伤员先撤，自己带人断后"
+   },
+   {
+    "id": "nv-036",
+    "choice": "把底账拆成两份，让伙计先送一份出城",
+    "pick": "拿账目当面质问总管"
+   },
+   {
+    "id": "nv-040",
+    "choice": "烧掉全部炭，锻一条新铰链箍",
+    "pick": "用黏土炉低温焊裂缝"
+   },
+   {
+    "id": "nv-074",
+    "choice": "带师弟在窄石阶结阵，卡住唯一通路",
+    "pick": "拿寺粮换马匪退兵"
+   },
+   {
+    "id": "nv-090",
+    "choice": "天亮时举白旗骑马直出城门",
+    "pick": "夜里从城墙排水沟爬出去"
+   }
+  ]
+ }
+}

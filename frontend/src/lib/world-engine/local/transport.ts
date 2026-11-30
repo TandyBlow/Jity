@@ -124,16 +124,20 @@ function validateUnit(record: PersistedRecord, unit: SettlementGroup): void {
   if (new Set(unit.taskCoverageIds).size !== characters.size || ![...characters].every((id) => unit.taskCoverageIds.includes(id))) {
     refuse('request_malformed', 'task coverage must list the full character set');
   }
-  const expectedPersonality = Object.values(unit.tasksAchieved).some((list) => list.length > 0) ? [...characters].sort() : [];
+  // S36: a program trait is earned by repeated settled evidence, not by a task
+  // achievement, so a personality change needs no achieved task of its own.
+  const expectedPersonality = Object.values(unit.tasksAchieved).some((list) => list.length > 0)
+    || Object.keys(unit.personalities).length > 0
+    ? [...characters].sort()
+    : [];
   if (new Set(unit.personalityCoverageIds).size !== expectedPersonality.length
     || !expectedPersonality.every((id) => unit.personalityCoverageIds.includes(id))) {
-    refuse('request_malformed', 'personality coverage must be empty without achieved tasks, else the full cast');
+    refuse('request_malformed', 'personality coverage must be empty without a personality scan, else the full cast');
   }
-  if (same(Object.keys(unit.sanities).sort(), Object.keys(unit.personalities).sort()) === false) {
-    refuse('request_malformed', 'personality changes and sanity recalculation must pair');
-  }
-  if (Object.keys(unit.personalities).length && !Object.values(unit.tasksAchieved).some((list) => list.length > 0)) {
-    refuse('request_malformed', 'personality stage requires newly achieved tasks');
+  // A personality change still requires its paired sanity recalculation, but
+  // sanity may now move alone for temporary emotion / outcome effects (S35).
+  if (!Object.keys(unit.personalities).every((id) => id in unit.sanities)) {
+    refuse('request_malformed', 'personality changes must carry their sanity recalculation');
   }
   for (const id of Object.keys(unit.personalities)) {
     if (!unit.personalityCoverageIds.includes(id)) refuse('request_malformed', `personality change ${id} falls outside the declared coverage`);
@@ -651,7 +655,9 @@ async function handlePreview(record: PersistedRecord, request: RequestMap['previ
     trigger: record.round.trigger, linkedFromPointId: work.kind === 'normal' ? null : work.baseline.headPointId,
     timeAdvance: clone(work.timeAdvance), entityDeltas: {},
   });
-  const merged = pointEntityDeltas(request.settlementGroups.map(normalizeSettlementGroup), null);
+  const conflicts: import('./state').PositionConflict[] = [];
+  const merged = pointEntityDeltas(request.settlementGroups.map(normalizeSettlementGroup), null, conflicts);
+  if (conflicts.length) console.warn(`[world-local conflict] ${JSON.stringify(conflicts.map((row) => ({ entity: row.entityId, kept: row.kept, dropped: row.dropped })))}`);
   const projection = { ...point, entityDeltas: clone(merged) };
   const working = applyPoint(record.state, projection);
   return { pointId: request.pointId, pointProjection: projection, mergedEntityDeltas: clone(merged),
@@ -722,7 +728,9 @@ async function handleCommitPoint(record: PersistedRecord, request: RequestMap['c
     }
   }
   validateCommitGroups(record, groups);
-  const merged = pointEntityDeltas(groups, work.timeScan);
+  const commitConflicts: import('./state').PositionConflict[] = [];
+  const merged = pointEntityDeltas(groups, work.timeScan, commitConflicts);
+  if (commitConflicts.length) console.warn(`[world-local conflict] ${JSON.stringify(commitConflicts.map((row) => ({ entity: row.entityId, kept: row.kept, dropped: row.dropped })))}`);
   if (!same(point.entityDeltas, merged)) refuse('request_malformed', 'point deltas differ from the merged settlement');
   const newState = applyPoint(record.state, point);
   record.state = newState;

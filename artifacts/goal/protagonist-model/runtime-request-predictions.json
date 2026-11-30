@@ -1,0 +1,74 @@
+{
+ "request": "D:\\others\\Jity-semantic\\artifacts\\goal\\protagonist-model\\runtime-request.jsonl",
+ "requestSha256": "9a1b63e95ba2d4c32b67527687e6b4a620adb25bd2208c49b2506513012fbf35",
+ "weights": "D:\\others\\Jity-semantic\\frontend\\public\\micro\\decision-grid-lr.json",
+ "weightsSha256": "a7bfc16a6824e5c13703508c2fb0e11533f5f06749f9a44d1e8f43ff731f4763",
+ "labels": "none; pre-registered before independent labeling",
+ "predictions": [
+  {
+   "id": "rr-01-no_gear",
+   "condition": "no_gear",
+   "decision": "hesitate",
+   "scores": {
+    "accept": 0.0133,
+    "adjust": 0.01,
+    "delay": -0.1259,
+    "hesitate": 0.0616,
+    "refuse": 0.041
+   },
+   "margin": 0.0206
+  },
+  {
+   "id": "rr-02-injured",
+   "condition": "injured",
+   "decision": "hesitate",
+   "scores": {
+    "accept": 0.0257,
+    "adjust": -0.0053,
+    "delay": -0.1346,
+    "hesitate": 0.0718,
+    "refuse": 0.0423
+   },
+   "margin": 0.0295
+  },
+  {
+   "id": "rr-03-danger_known",
+   "condition": "danger_known",
+   "decision": "hesitate",
+   "scores": {
+    "accept": 0.0417,
+    "adjust": -0.0036,
+    "delay": -0.1244,
+    "hesitate": 0.0567,
+    "refuse": 0.0296
+   },
+   "margin": 0.015
+  },
+  {
+   "id": "rr-04-prove",
+   "condition": "prove",
+   "decision": "hesitate",
+   "scores": {
+    "accept": 0.0132,
+    "adjust": 0.0015,
+    "delay": -0.1091,
+    "hesitate": 0.0538,
+    "refuse": 0.0406
+   },
+   "margin": 0.0131
+  },
+  {
+   "id": "rr-05-ready",
+   "condition": "ready",
+   "decision": "hesitate",
+   "scores": {
+    "accept": 0.0254,
+    "adjust": -0.005,
+    "delay": -0.1175,
+    "hesitate": 0.0705,
+    "refuse": 0.0267
+   },
+   "margin": 0.0438
+  }
+ ]
+}

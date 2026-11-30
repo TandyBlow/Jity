@@ -5,7 +5,7 @@ import type { WorldState } from '../../types';
 import { roomOf } from '../prompt';
 import { environmentHint, environmentPhrase } from '../semantics/settlement/fact-environments';
 import { decideInformation, informationHint, type InformationDecider } from '../semantics/settlement/fact-informations';
-import { matchLocation } from '../semantics/settlement/fact-destinations';
+import { matchLocation, TOWARD_MOVE } from '../semantics/settlement/fact-destinations';
 import { getMicroTokenizer } from './shared';
 import { createMicroRuntime } from './runtime';
 import type { MicroExistenceScores } from './existence';
@@ -15,7 +15,13 @@ const PHRASE: Record<string, string> = {
   achieved: '达到目的', partial: '只完成一部分', not_achieved: '没有成功', blocked: '被阻止', no_change: '没有变化',
 };
 const OBSTRUCTION = ['被阻止', '拦住', '拦下', '被挡住', '锁', '关着', '紧闭', '无法', '没有', '不能', '失败',
-  '拉不开', '打不开', '推不开', '掀不开', '卡住', '卡死', '纹丝不动'];
+  '拉不开', '打不开', '推不开', '掀不开', '卡住', '卡死', '纹丝不动', '不进', '没进', '未进'];
+// 移动专用：裸「没有」会误伤「有没有人」这类问句，只拦否定移动本身。
+const MOVE_BLOCKERS = ['被阻止', '拦住', '拦下', '被挡住', '锁', '关着', '紧闭', '无法', '不能', '失败',
+  '拉不开', '打不开', '推不开', '掀不开', '卡住', '卡死', '纹丝不动', '不进', '没进', '未进'];
+const MOVE_NEGATED = /没有[^，。；,！？]{0,4}(?:进|走|到|动)|没[^，。；,！？]{0,3}(?:进|走|到)|进不去|去不了|走不动/u;
+const ARRIVAL = /走进|走入|走到|走向|进入|来到|回到|退回|退到|跑到|冲向|赶到|爬上|走下|走上|上楼|下楼|穿过/u;
+const STOP_BEFORE = /停在|停住/u;
 /** A declared walk is program-confirmed only when nothing in its text
  * obstructs it, the destination is a registered location, and the actor is the
  * protagonist. Prior failed sub-actions are checked by the caller. */
@@ -28,7 +34,9 @@ export function programMoveAllowed(input: {
     && input.memberId === input.protagonistId
     && input.isLocation
     && input.currentContainer !== input.destination.containerId
-    && !OBSTRUCTION.some((word) => input.text.includes(word));
+    && !MOVE_BLOCKERS.some((word) => input.text.includes(word))
+    && !MOVE_NEGATED.test(input.text)
+    && !(STOP_BEFORE.test(input.text) && !ARRIVAL.test(input.text));
 }
 
 export function programEnvAllowed(input: {
@@ -66,6 +74,8 @@ export function programTransferAllowed(input: {
   const targetItem = input.state.initial.items[input.destination.containerId];
   if (!item || (!targetCharacter && !targetItem)) return false;
   if (item.position.containerId === input.destination.containerId) return false;
+  // An item held by another character is not takeable from the room.
+  if (input.state.characters[item.position.containerId] && item.position.containerId !== input.memberId) return false;
   const heldByActor = item.position.containerId === input.memberId;
   const sourceRoom = roomOf(input.state, item.position.containerId);
   const actorRoom = roomOf(input.state, input.memberId);
@@ -109,12 +119,20 @@ export function destinationHint(action: string, state: MicroResultsRequest['stat
   if (transfer) {
     const item = byName(transfer[1]);
     const person = byName(transfer[2]);
-    if (item && person && state.initial.items[item]) return `${item}:${person}`;
+    if (item && person && state.initial.items[item]) {
+      const holder = state.items?.[item]?.position?.containerId;
+      // 物品在别人手里时，文本不能凭空把它转走。
+      if (!holder || !state.characters?.[holder] || holder === memberId) return `${item}:${person}`;
+    }
   }
   const walk = /(?:走进|走入|走到|走向|进入|来到|回到|退回|退到|跑到|冲向|赶到|爬上|走下)([^。；，,！？]+)/u.exec(action);
   if (walk) {
     const location = byName(walk[1]);
     if (location && state.initial.locations[location]) return `${memberId}:${location}`;
+  }
+  if (TOWARD_MOVE.test(action)) {
+    const matched = matchLocation(state, action);
+    if (matched && state.initial.locations[matched.id]) return `${memberId}:${matched.id}`;
   }
   return null;
 }
@@ -169,9 +187,9 @@ export function createMicroResults(options: MicroResultsOptions = {}): MicroResu
       const name = request.state.initial.characters[member.memberId]?.name ?? member.memberId;
       const roll = member.rolls[0];
       const rollText = `骰点：${roll ? roll.result : '?'}；资格：${roll ? String(roll.eligible) : '?'}；准入：${roll ? String(roll.admitted) : '?'}`;
-      const subActions = member.structured?.subActions?.length
+      const subActions: import('../semantics/actions/structure').SubAction[] = member.structured?.subActions?.length
         ? member.structured.subActions
-        : [{ id: 'sa1', text: member.actionText, category: member.structured?.category ?? 'other', itemIds: member.structured?.itemIds ?? [], destination: member.structured?.destination ?? null, order: 1, dependsOn: [] as string[] }];
+        : [{ id: 'sa1', text: member.actionText, category: member.structured?.category ?? 'other', targetIds: [], itemIds: member.structured?.itemIds ?? [], destination: member.structured?.destination ?? null, order: 1, dependsOn: [] as string[] }];
       const labels: string[] = [];
       const visibleNames = Object.entries(request.state.characters)
         .filter(([id]) => id !== member.memberId && roomOf(request.state, id) === roomOf(request.state, member.memberId))
@@ -217,7 +235,10 @@ export function createMicroResults(options: MicroResultsOptions = {}): MicroResu
           return null;
         } else {
           const { tok, session } = model;
-          const input = `角色：${name}；子动作：${subAction.text.slice(0, 80)}；${prior}${rollText}`;
+          const condition = subAction.condition ? `；条件：${subAction.condition.state}` : '';
+          const negatedObjects = subAction.negatedObjects ?? [];
+          const negated = negatedObjects.length ? `；否定：${negatedObjects.join(',')}` : '';
+          const input = `角色：${name}；子动作：${subAction.text.slice(0, 80)}${condition}${negated}；${prior}${rollText}`;
           const ids = tok.encode(input, 64);
           const data = BigInt64Array.from(ids, (value) => BigInt(value));
           const mask = BigInt64Array.from(ids, () => 1n);

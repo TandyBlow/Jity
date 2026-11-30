@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { WorldState } from '../../../types';
-import type { ActionScene } from './scene';
+import { buildTestWorld, withPosition } from './fixtures';
+import { buildScene, type ActionScene } from './scene';
 import { buildActionStructure, matchItems } from './structure';
 
 const state = {
@@ -38,6 +39,16 @@ describe('action structure', () => {
     const s = buildActionStructure('路明非走进庭院。', scene, state, 2);
     expect(s.category).toBe('move');
     expect(s.destination).toEqual({ entityId: 'lu', containerId: 'yard', slotId: null });
+  });
+  it('reads 往/朝/向 + 地点 + 走 as a move even when observation words follow', () => {
+    const s = buildActionStructure('我贴着服务巷的低墙往庭院走，进门后先看有没有人。', scene, state, 2);
+    expect(s.subActions[0].category).toBe('move');
+    expect(s.subActions[0].destination).toEqual({ entityId: 'lu', containerId: 'yard', slotId: null });
+  });
+  it('keeps 往…方向走 as a heading, not an arrival', () => {
+    const s = buildActionStructure('我沿着服务巷的墙根往庭院方向走，脚步放轻。', scene, state, 2);
+    expect(s.category).not.toBe('move');
+    expect(s.destination).toBeNull();
   });
   it('reads an observation-seat walk inside a compound action', () => {
     const withControl = {
@@ -106,6 +117,16 @@ describe('action structure', () => {
   it('does not pick a target from a negated action', () => {
     const s = buildActionStructure('路明非没有把休息区饮水杯递给诺诺。', scene, state, 2);
     expect(s.targetIds).toEqual([]);
+  });
+  it('does not transfer an item held by another character', () => {
+    const world = withPosition(buildTestWorld(), 'torch', { containerId: 'ally' });
+    const heroScene = buildScene(world, 'hero');
+    const s = buildActionStructure('路明非把手电递给阿宁。', heroScene, world, 2);
+    expect(s.destination).toBeNull();
+    const held = withPosition(buildTestWorld(), 'torch', { containerId: 'hero' });
+    const heldScene = buildScene(held, 'hero');
+    expect(buildActionStructure('路明非把手电递给阿宁。', heldScene, held, 2).destination)
+      .toEqual({ entityId: 'torch', containerId: 'ally', slotId: null });
   });
 });
 

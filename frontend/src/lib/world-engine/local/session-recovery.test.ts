@@ -8,6 +8,7 @@ import type { InitialTemplate, Json } from '../types';
 import { SHORT_STATE } from '../runtime/b3-short-samples';
 import { LocalGameSession, type LocalSessionEvent } from './session';
 import type { TaskLedgerSnapshot } from './micro/task-proposer';
+import type { GoalTaskLedgerSnapshot } from './micro/goal-verifier';
 import {
   createLocalProgressStore, LEGACY_SNAPSHOT_KEY, MemoryProgressBackend, migrateLegacySnapshot, ProgressConflictError,
   SessionLeaseHeldError, type LegacyStorageLike, type LocalProgressStore,
@@ -192,6 +193,32 @@ describe('local progress store', () => {
 });
 
 describe('LocalGameSession durability', () => {
+  it('exposes a read-only knowledge view over committed points (S57)', async () => {
+    const session = await LocalGameSession.create(template(), scriptedModel([]), { roll: () => 13 });
+    const view = session.knowledgeView('person_a');
+    expect(view.knowsLocation('corridor')).toBe(true);
+    expect(view.knowsCharacter('person_c')).toBe(true);
+    expect(view.knowsItem('box')).toBe(true);
+    expect(view.knows('task', 'task_watch')).toBe(true);
+    expect(view.knowsLocation('hall')).toBe(false);
+    expect(session.snapshot.commands).toEqual([]);
+  });
+
+  it('persists told knowledge notes across restore and drops stale ones (S58)', async () => {
+    const session = await LocalGameSession.create(template(), scriptedModel([]), { roll: () => 13 });
+    const base = session.snapshot;
+    const note = {
+      id: 'location:person_a:hall', subjectId: 'person_a', kind: 'location' as const,
+      objectId: 'hall', role: 'told' as const, confidence: 0.8,
+      pointId: 'initial', sequence: 0, time: '2026-11-09T12:00:00',
+    };
+    const restored = await LocalGameSession.restore({ ...base, knowledgeNotes: [note] }, scriptedModel([]), { roll: () => 13 });
+    expect(restored.knowledgeView('person_a').knowsLocation('hall')).toBe(true);
+    const stale = { ...note, pointId: 'missing_point', sequence: 999 };
+    const dropped = await LocalGameSession.restore({ ...base, knowledgeNotes: [stale] }, scriptedModel([]), { roll: () => 13 });
+    expect(dropped.knowledgeView('person_a').knowsLocation('hall')).toBe(false);
+  });
+
   it('keeps playing after a failed save and catches up on the next checkpoint', async () => {
     const backend = new MemoryProgressBackend();
     const store = createLocalProgressStore(backend);
@@ -281,6 +308,25 @@ describe('LocalGameSession durability', () => {
     expect(Object.keys(legacySession.snapshot.transport.rolls)).toEqual(rollKeys);
     expect(legacySession.snapshot.transport.rolls[rollKeys[0]].rollId).toBe(rollBefore.rollId);
     expect(legacySession.snapshot.transport.version).toBe(1);
+  });
+
+  it('carries the strict goal-task ledger through save and restore', async () => {
+    const goalLedger: GoalTaskLedgerSnapshot = {
+      version: 1, worldId: 'w',
+      entries: [{ taskId: 't1', ownerId: 'hero', goal: '找到手电', labels: ['物品=手电'], covered: [{ condition: '物品=手电', factId: 'f1', factText: '路明非找到手电。' }] }],
+    };
+    const seen: Array<GoalTaskLedgerSnapshot | null> = [];
+    const session = await LocalGameSession.create(template(), scriptedModel([]), {
+      leaseHeartbeat: false, roll: () => 13, goalTaskLedgerOf: () => goalLedger,
+      onRestoreGoalTaskLedger: (value) => seen.push(value),
+    });
+    await session.start();
+    expect(session.snapshot.goalTaskLedger).toEqual(goalLedger);
+    expect(seen).toEqual([null]);
+    await LocalGameSession.restore(session.snapshot, scriptedModel([]), {
+      leaseHeartbeat: false, onRestoreGoalTaskLedger: (value) => seen.push(value),
+    });
+    expect(seen.at(-1)).toEqual(goalLedger);
   });
 
   it('carries the task ledger through save and restore', async () => {

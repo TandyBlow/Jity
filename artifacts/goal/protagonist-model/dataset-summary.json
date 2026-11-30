@@ -1,0 +1,75 @@
+{
+  "dataset": "protagonist-micro-v0",
+  "path": "artifacts/goal/protagonist-model/dataset.jsonl",
+  "sha256": "0b6390f6df83a4f8584e2a6a3ce4029c3cee17dd394ab71f9321f50629c30c95",
+  "bytes": 17391954,
+  "rows": 13832,
+  "humanLabels": false,
+  "generator": "artifacts/goal/protagonist-model/generate.py",
+  "grid": {
+    "intents": 36,
+    "personalities": 4,
+    "sanities": [
+      60,
+      40,
+      39,
+      25
+    ],
+    "dangerScenes": 2,
+    "tasks": [
+      "none",
+      "task_lu_kit",
+      "task_lu_choice",
+      "task_lu_match"
+    ],
+    "outcomes": [
+      "none",
+      "same_target_failure",
+      "unrelated_success"
+    ],
+    "permutationGroups": 386,
+    "s33AnchorRows": 8
+  },
+  "programDecisionCounts": {
+    "accept": 8164,
+    "adjust": 2884,
+    "hesitate": 2784
+  },
+  "preferredDecisionCounts": {
+    "accept": 6616,
+    "adjust": 3136,
+    "hesitate": 3972,
+    "refuse": 108
+  },
+  "programTemplateCounts": {
+    "null": 10948,
+    "adjust.lock_check": 1828,
+    "adjust.observe_danger": 1056
+  },
+  "preferredTemplateCounts": {
+    "null": 10588,
+    "adjust.lock_check": 1251,
+    "adjust.observe_danger": 1056,
+    "adjust.box_latch_check": 289,
+    "adjust.window_latch_check": 288,
+    "adjust.task_guard": 252,
+    "refuse.live_fire": 108
+  },
+  "taskConflictCounts": {
+    "none": 3464,
+    "compatible": 6624,
+    "conflict": 2784,
+    "critical": 960
+  },
+  "policyGap": {
+    "decisionChangedRows": 1548,
+    "decisionChangedRate": 0.1119,
+    "adjustTemplateChangedRows": 577,
+    "lockCheckRows": 1828,
+    "lockCheckOnNonDoorRows": 577
+  },
+  "checks": {
+    "schemaFlagsMatchPolicyRegexes": true,
+    "s33AnchorsReplayed": true
+  }
+}

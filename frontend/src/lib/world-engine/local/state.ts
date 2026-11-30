@@ -10,7 +10,7 @@
 import { canonicalDigest, canonicalJson } from './canonical';
 import type {
   Change, EntityDelta, Id, InitialState, Position, SettlementGroup, StoredChange, Task,
-  TimeAdvance, TimelinePoint, WorldState,
+  TimeAdvance, TimelinePoint, WorldState, WorldTime,
 } from '../types';
 
 export class KernelViolation extends Error {
@@ -256,17 +256,19 @@ function normalizeChanges(value: unknown, field: string): Change[] {
 
 function normalizeTask(value: unknown, field: string): Task {
   const task = recordOf(value, field);
-  keysOf(task, ['id', 'ownerId', 'parentTaskId', 'goal', 'status'], field);
+  keysOf(task, ['id', 'ownerId', 'parentTaskId', 'goal', 'status', 'deadline'], field);
   const status = task.status;
   if (status !== 'pending' && status !== 'achieved') {
     refuse('semantic_invalid', `${field}.status is not a contract status`);
   }
+  const deadline = task.deadline == null ? undefined : normalizeTimeOf(task.deadline, `${field}.deadline`);
   return {
     id: idOf(task.id, `${field}.id`),
     ownerId: idOf(task.ownerId, `${field}.ownerId`),
     parentTaskId: task.parentTaskId == null ? null : idOf(task.parentTaskId, `${field}.parentTaskId`),
     goal: textOf(task.goal, `${field}.goal`),
     status,
+    ...(deadline ? { deadline } : {}),
   };
 }
 
@@ -885,12 +887,16 @@ function extendChanges(existing: StoredChange[], changes: Change[] | undefined, 
   return stored;
 }
 
-function applyTasks(tasks: Record<Id, Task>, delta: EntityDelta, entityId: Id): Record<Id, Task> {
+function applyTasks(tasks: Record<Id, Task>, delta: EntityDelta, entityId: Id, nextTime: WorldTime): Record<Id, Task> {
   const merged = Object.fromEntries(Object.entries(tasks).map(([key, task]) => [key, clone(task)]));
   for (const taskId of delta.tasksAchieved ?? []) {
     const task = merged[taskId];
     if (!task) throw new KernelViolation('id_unresolved', `${entityId} has no task ${taskId}`);
     if (task.status !== 'pending') throw new KernelViolation('semantic_invalid', `task ${taskId} is already achieved`);
+    // S60: a structured deadline is a game rule; a late achievement does not
+    // commit and the task stays pending. Extracting deadlines from task prose
+    // is a model duty; this check only executes a deadline the state carries.
+    if (task.deadline && Date.parse(nextTime.dateTime) > Date.parse(task.deadline.dateTime)) continue;
     merged[taskId] = { ...task, status: 'achieved' };
   }
   const added = new Set((delta.subtasksAdded ?? []).map((task) => task.id));
@@ -905,6 +911,7 @@ function applyTasks(tasks: Record<Id, Task>, delta: EntityDelta, entityId: Id): 
 
 export function applyPoint(state: WorldState, point: TimelinePoint): WorldState {
   const normalizedPoint = normalizeTimelinePoint(point);
+  const nextTime = advanceTime(state.time, normalizedPoint.timeAdvance);
   const locations = Object.fromEntries(Object.entries(state.locations).map(([key, value]) => [key, clone(value)]));
   const items = Object.fromEntries(Object.entries(state.items).map(([key, value]) => [key, clone(value)]));
   const characters = Object.fromEntries(Object.entries(state.characters).map(([key, value]) => [key, clone(value)]));
@@ -931,7 +938,7 @@ export function applyPoint(state: WorldState, point: TimelinePoint): WorldState 
       const character = characters[entityId];
       character.personalityChanges = extendChanges(character.personalityChanges, delta.personalityChanges, point, entityId);
       if (delta.sanitySet != null) character.sanity = delta.sanitySet;
-      character.tasks = applyTasks(character.tasks, delta, entityId);
+      character.tasks = applyTasks(character.tasks, delta, entityId, nextTime);
     } else if ((delta.personalityChanges?.length ?? 0) || delta.sanitySet != null
       || (delta.tasksAchieved?.length ?? 0) || (delta.subtasksAdded?.length ?? 0)) {
       throw new KernelViolation('semantic_invalid', `item ${entityId} only accepts position and appearance changes`);
@@ -939,7 +946,7 @@ export function applyPoint(state: WorldState, point: TimelinePoint): WorldState 
   }
   return {
     ...state,
-    time: advanceTime(state.time, normalizedPoint.timeAdvance),
+    time: nextTime,
     locations,
     items,
     characters,
@@ -959,7 +966,13 @@ export function replayWorld(start: WorldState, points: TimelinePoint[]): WorldSt
  * time-scan unit) exactly as the Python `point_entity_deltas`: collapse
  * added-and-achieved task ids, reject conflicting positions/sanity and emit
  * the normalized `EntityDelta` projection used by the point digest. */
-export function pointEntityDeltas(groups: SettlementGroup[], timeScan: SettlementGroup | null): Record<Id, EntityDelta> {
+export interface PositionConflict {
+  entityId: Id;
+  kept: Position;
+  dropped: Position;
+}
+
+export function pointEntityDeltas(groups: SettlementGroup[], timeScan: SettlementGroup | null, conflicts?: PositionConflict[]): Record<Id, EntityDelta> {
   const units = (timeScan ? [...groups, timeScan] : [...groups]).map(normalizeSettlementGroup);
   const entityIds: Id[] = [];
   for (const unit of units) {
@@ -979,7 +992,9 @@ export function pointEntityDeltas(groups: SettlementGroup[], timeScan: Settlemen
       const unitPosition = unit.positions[entityId];
       if (unitPosition) {
         if (position && !positionsEqual(position, unitPosition)) {
-          throw new KernelViolation('position_invalid', `${entityId} receives conflicting positions in one point`);
+          // 同点内同一实体只能有一个位置：先到者生效，后来者丢弃并记录冲突。
+          conflicts?.push({ entityId, kept: position, dropped: unitPosition });
+          continue;
         }
         position = unitPosition;
       }

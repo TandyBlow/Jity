@@ -9,15 +9,16 @@
 import type { Id, WorldState } from '../../types';
 import type { MicroTaskVerdict, MicroTaskVerifierFn } from '../semantics/settlement/types';
 import { matchLocation } from '../semantics/settlement/fact-destinations';
-import { matchItems } from '../semantics/actions/structure';
+import { rankItems } from '../semantics/actions/structure';
 import { getMicroTokenizer } from './shared';
 import { createMicroRuntime } from './runtime';
 
 export const CONFIRM = ['确认', '报告', '说明', '告知', '问清', '核实', '看见', '检查', '证明', '登记', '回答', '听清', '核对'];
 const TIME = /\d{1,2}:\d{2}|停赛前|结束前|午夜|天亮|天黑|明天|次日|黄昏|清晨|小时后|分钟后|入夜/u;
 const ACTION = ['前往', '走向', '走进', '进入', '赶到', '回到', '退到', '离开', '登上', '走到',
-  '守住', '护住', '挡住', '拦住', '守', '递给', '交给', '戴上', '戴好', '拿起', '开笼', '放出',
-  '发布', '扣好', '恢复', '更换', '换上', '打开', '使用', '到达'];
+  '守住', '护住', '挡住', '拦住', '守', '递给', '交给', '戴上', '戴好', '拿起', '拿到', '取得',
+  '获取', '开笼', '放出', '发布', '扣好', '恢复', '更换', '换上', '打开', '使用', '到达',
+  '安排', '询问', '查明', '保留', '让出', '拖到', '推到', '拍', '搬', '移', '摆', '叠', '挂'];
 
 export interface TaskConditions {
   goal: string;
@@ -75,9 +76,12 @@ export function taskConditions(goal: string, state: WorldState, ownerName: strin
 
 export function decomposeTask(goal: string, state: WorldState, ownerName: string): TaskConditions {
   const items = Object.entries(state.initial.items).map(([id, item]) => ({ id, name: item.name ?? id }));
-  // The generic matcher accepts a 2-char overlap; a task condition needs the
-  // item itself (or its core name) in the goal, not a shared faction word.
-  const itemId = matchItems(goal, items, ownerName).find((id) => {
+  // A precondition ("在进入交火区前…") names an action that must NOT count as the
+  // goal's own action; strip those clauses before matching verbs.
+  const actionText = goal.replace(/在[^，。；]*?[前后]/gu, '');
+  // The matcher's single best item can be an unregistered mention such as
+  // «备用护目镜»; try every ranked candidate against the goal's own wording.
+  const itemId = rankItems(goal, items).map((row) => row.id).find((id) => {
     const name = state.initial.items[id]?.name ?? id;
     const core = name.replace(/^.+?的/u, '');
     return goal.includes(core) && (core.length >= 3 || goal.includes(name));
@@ -89,7 +93,18 @@ export function decomposeTask(goal: string, state: WorldState, ownerName: string
   const location = decision ? null : matchLocation(state, goal)?.name ?? null;
   const time = TIME.exec(goal)?.[0] ?? null;
   const confirmation = CONFIRM.find((word) => goal.includes(word)) ?? null;
-  const action = ACTION.find((word) => goal.includes(word)) ?? null;
+  // The first verb in the sentence is the goal's own action; later verbs are
+  // usually objects or purpose clauses (安排旗台的持守与撤退信号).
+  let action: string | null = null;
+  let actionAt = Number.POSITIVE_INFINITY;
+  for (const word of ACTION) {
+    const at = actionText.indexOf(word);
+    if (at < 0) continue;
+    if (at < actionAt || (at === actionAt && action !== null && word.length > action.length)) {
+      action = word;
+      actionAt = at;
+    }
+  }
   const conditions = [
     time ? `时间=${time}` : '',
     location ? `地点=${location}` : '',
@@ -135,10 +150,48 @@ export function outcomeGate(factText: string): 'partial' | 'no' | null {
   return null;
 }
 
-/** How many of the decomposed goal conditions the fact names. A `yes` from the
- * pair model is downgraded to partial unless every named condition is covered. */
-export function conditionCoverage(conditions: TaskConditions, factText: string): { matched: number; total: number; missing: string[] } {
+/** All condition labels for a decomposed goal, in the same order as hits. */
+export function taskConditionLabels(conditions: TaskConditions): string[] {
+  return [
+    conditions.time ? `时间=${conditions.time}` : '',
+    conditions.location ? `地点=${conditions.location}` : '',
+    conditions.item ? `物品=${conditions.item}` : '',
+    conditions.target ? `对象=${conditions.target}` : '',
+    conditions.decision ? `决策=${conditions.decision}` : '',
+    conditions.confirmation ? `确认=${conditions.confirmation}` : '',
+    conditions.action ? `动作=${conditions.action}` : '',
+  ].filter(Boolean);
+}
+
+/** Strict per-condition hits for the task ledger (S06): the condition's own
+ * action/confirmation word must appear, not just any verb from the lexicon.
+ * One fact need not cover the whole goal; the ledger accumulates. */
+export function strictConditionHits(conditions: TaskConditions, factText: string): string[] {
+  // 「戴好」类目标动作允许同根的完成说法（戴上/戴完/戴住）。
+  const completes = conditions.action?.endsWith('好') ? conditions.action.slice(0, -1) : null;
+  const actionHit = Boolean(conditions.action) && (factText.includes(conditions.action!)
+    || (completes != null && ['上', '完', '住'].some((tail) => factText.includes(completes + tail))));
   const checks: Array<[string, boolean]> = [
+    ...(conditions.time ? [[`时间=${conditions.time}`, factText.includes(conditions.time)] as [string, boolean]] : []),
+    ...(conditions.location ? [[`地点=${conditions.location}`, factText.includes(conditions.location)] as [string, boolean]] : []),
+    ...(conditions.item ? [[`物品=${conditions.item}`, factText.includes(conditions.item) || factText.includes(conditions.item.replace(/^.+?的/u, ''))] as [string, boolean]] : []),
+    ...(conditions.target ? [[`对象=${conditions.target}`, factText.includes(conditions.target)] as [string, boolean]] : []),
+    ...(conditions.decision ? [[`决策=${conditions.decision}`, /决定|选择|选定|选了|就走|走这/u.test(factText)] as [string, boolean]] : []),
+    ...(conditions.confirmation ? [[`确认=${conditions.confirmation}`, factText.includes(conditions.confirmation)] as [string, boolean]] : []),
+    ...(conditions.action ? [[`动作=${conditions.action}`, actionHit] as [string, boolean]] : []),
+  ];
+  return checks.filter(([, hit]) => hit).map(([label]) => label);
+}
+
+/** Which decomposed goal conditions this fact names, as condition labels. The
+ * task stage accumulates these across facts/turns; one fact need not cover the
+ * whole goal. */
+export function conditionHits(conditions: TaskConditions, factText: string): string[] {
+  return conditionChecks(conditions, factText).filter(([, hit]) => hit).map(([label]) => label);
+}
+
+function conditionChecks(conditions: TaskConditions, factText: string): Array<[string, boolean]> {
+  return [
     ...(conditions.time ? [[`时间=${conditions.time}`, factText.includes(conditions.time)] as [string, boolean]] : []),
     ...(conditions.location ? [[`地点=${conditions.location}`, factText.includes(conditions.location)] as [string, boolean]] : []),
     ...(conditions.item ? [[`物品=${conditions.item}`, factText.includes(conditions.item)] as [string, boolean]] : []),
@@ -147,6 +200,12 @@ export function conditionCoverage(conditions: TaskConditions, factText: string):
     ...(conditions.confirmation ? [[`确认=${conditions.confirmation}`, CONFIRM.some((word) => factText.includes(word))] as [string, boolean]] : []),
     ...(conditions.action ? [[`动作=${conditions.action}`, ACTION.some((word) => factText.includes(word))] as [string, boolean]] : []),
   ];
+}
+
+/** How many of the decomposed goal conditions the fact names. A `yes` from the
+ * pair model is downgraded to partial unless every named condition is covered. */
+export function conditionCoverage(conditions: TaskConditions, factText: string): { matched: number; total: number; missing: string[] } {
+  const checks = conditionChecks(conditions, factText);
   const missing = checks.filter(([, hit]) => !hit).map(([label]) => label);
   return { matched: checks.length - missing.length, total: checks.length, missing };
 }

@@ -1,0 +1,299 @@
+{
+ "rows": 33,
+ "labels": {
+  "yes": 1,
+  "no": 32
+ },
+ "predicted": {
+  "yes": 24,
+  "no": 9
+ },
+ "confusion": {
+  "tp": 1,
+  "fp": 23,
+  "fn": 0,
+  "tn": 9
+ },
+ "accuracy": 0.303,
+ "neutralPYes": {
+  "min": 0.003,
+  "max": 0.998,
+  "mean": 0.722
+ },
+ "positives": [
+  {
+   "id": "sanity-003",
+   "split": "test-scenario",
+   "label": "yes",
+   "predict": "yes",
+   "pYes": 0.99,
+   "delta": -2
+  }
+ ],
+ "results": [
+  {
+   "id": "sanity-001",
+   "split": "test-scenario",
+   "label": "no",
+   "predict": "yes",
+   "pYes": 0.998,
+   "delta": 0
+  },
+  {
+   "id": "sanity-002",
+   "split": "test-scenario",
+   "label": "no",
+   "predict": "yes",
+   "pYes": 0.992,
+   "delta": 0
+  },
+  {
+   "id": "sanity-003",
+   "split": "test-scenario",
+   "label": "yes",
+   "predict": "yes",
+   "pYes": 0.99,
+   "delta": -2
+  },
+  {
+   "id": "sanity-004",
+   "split": "test-scenario",
+   "label": "no",
+   "predict": "yes",
+   "pYes": 0.995,
+   "delta": 0
+  },
+  {
+   "id": "sanity-005",
+   "split": "test-scenario",
+   "label": "no",
+   "predict": "yes",
+   "pYes": 0.993,
+   "delta": 0
+  },
+  {
+   "id": "sanity-006",
+   "split": "test-scenario",
+   "label": "no",
+   "predict": "yes",
+   "pYes": 0.993,
+   "delta": 0
+  },
+  {
+   "id": "sanity-007",
+   "split": "train-run",
+   "label": "no",
+   "predict": "no",
+   "pYes": 0.003,
+   "delta": 0
+  },
+  {
+   "id": "sanity-008",
+   "split": "train-run",
+   "label": "no",
+   "predict": "yes",
+   "pYes": 0.951,
+   "delta": 0
+  },
+  {
+   "id": "sanity-009",
+   "split": "train-run",
+   "label": "no",
+   "predict": "no",
+   "pYes": 0.072,
+   "delta": 0
+  },
+  {
+   "id": "sanity-010",
+   "split": "train-run",
+   "label": "no",
+   "predict": "yes",
+   "pYes": 0.993,
+   "delta": 0
+  },
+  {
+   "id": "sanity-011",
+   "split": "train-run",
+   "label": "no",
+   "predict": "yes",
+   "pYes": 0.994,
+   "delta": 0
+  },
+  {
+   "id": "sanity-012",
+   "split": "train-run",
+   "label": "no",
+   "predict": "yes",
+   "pYes": 0.998,
+   "delta": 0
+  },
+  {
+   "id": "sanity-013",
+   "split": "train-run",
+   "label": "no",
+   "predict": "no",
+   "pYes": 0.019,
+   "delta": 0
+  },
+  {
+   "id": "sanity-014",
+   "split": "train-run",
+   "label": "no",
+   "predict": "no",
+   "pYes": 0.126,
+   "delta": 0
+  },
+  {
+   "id": "sanity-015",
+   "split": "train-run",
+   "label": "no",
+   "predict": "yes",
+   "pYes": 0.987,
+   "delta": 0
+  },
+  {
+   "id": "sanity-016",
+   "split": "train-run",
+   "label": "no",
+   "predict": "yes",
+   "pYes": 0.966,
+   "delta": 0
+  },
+  {
+   "id": "sanity-017",
+   "split": "train-run",
+   "label": "no",
+   "predict": "yes",
+   "pYes": 0.987,
+   "delta": 0
+  },
+  {
+   "id": "sanity-018",
+   "split": "train-run",
+   "label": "no",
+   "predict": "yes",
+   "pYes": 0.994,
+   "delta": 0
+  },
+  {
+   "id": "sanity-019",
+   "split": "train-run",
+   "label": "no",
+   "predict": "yes",
+   "pYes": 0.994,
+   "delta": 0
+  },
+  {
+   "id": "sanity-020",
+   "split": "train-run",
+   "label": "no",
+   "predict": "yes",
+   "pYes": 0.994,
+   "delta": 0
+  },
+  {
+   "id": "sanity-021",
+   "split": "train-run",
+   "label": "no",
+   "predict": "no",
+   "pYes": 0.124,
+   "delta": 0
+  },
+  {
+   "id": "sanity-022",
+   "split": "train-run",
+   "label": "no",
+   "predict": "no",
+   "pYes": 0.01,
+   "delta": 0
+  },
+  {
+   "id": "sanity-023",
+   "split": "train-run",
+   "label": "no",
+   "predict": "yes",
+   "pYes": 0.622,
+   "delta": 0
+  },
+  {
+   "id": "sanity-024",
+   "split": "train-run",
+   "label": "no",
+   "predict": "no",
+   "pYes": 0.347,
+   "delta": 0
+  },
+  {
+   "id": "sanity-025",
+   "split": "train-run",
+   "label": "no",
+   "predict": "yes",
+   "pYes": 0.995,
+   "delta": 0
+  },
+  {
+   "id": "sanity-026",
+   "split": "train-run",
+   "label": "no",
+   "predict": "yes",
+   "pYes": 0.995,
+   "delta": 0
+  },
+  {
+   "id": "sanity-027",
+   "split": "train-run",
+   "label": "no",
+   "predict": "yes",
+   "pYes": 0.992,
+   "delta": 0
+  },
+  {
+   "id": "sanity-028",
+   "split": "train-run",
+   "label": "no",
+   "predict": "yes",
+   "pYes": 0.89,
+   "delta": 0
+  },
+  {
+   "id": "sanity-029",
+   "split": "train-run",
+   "label": "no",
+   "predict": "yes",
+   "pYes": 0.992,
+   "delta": 0
+  },
+  {
+   "id": "sanity-030",
+   "split": "train-run",
+   "label": "no",
+   "predict": "yes",
+   "pYes": 0.993,
+   "delta": 0
+  },
+  {
+   "id": "sanity-031",
+   "split": "train-run",
+   "label": "no",
+   "predict": "yes",
+   "pYes": 0.992,
+   "delta": 0
+  },
+  {
+   "id": "sanity-032",
+   "split": "train-run",
+   "label": "no",
+   "predict": "no",
+   "pYes": 0.099,
+   "delta": 0
+  },
+  {
+   "id": "sanity-033",
+   "split": "train-run",
+   "label": "no",
+   "predict": "no",
+   "pYes": 0.011,
+   "delta": 0
+  }
+ ]
+}

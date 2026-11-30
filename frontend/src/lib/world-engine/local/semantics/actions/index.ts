@@ -34,6 +34,12 @@ import { buildScene, characterView, type ActionScene, type SceneCharacter } from
 import { buildActionStructure, type ActionStructure } from './structure';
 import { behaviorCandidates } from './candidates';
 import { judgeContext } from '../../micro/judges';
+import { resolveRuleTargets } from '../../micro/targets';
+import { structuredActionCandidates } from '../../micro/action-space';
+import { rankStructuredActions } from '../../micro/action-policy';
+import { decideProtagonistAction, buildProtagonistDecisionInput, readProtagonistVerdict } from '../../micro/protagonist';
+import type { ProtagonistVerdict } from '../../micro/protagonist';
+import { readActionStructure } from '../../micro/action-parse';
 import { checkActionText, checkReactionText, checkTargets, type CheckOptions } from './checks';
 import { longestSharedSpan } from './text';
 import { readActionCall, readReactionCall, readTargetsCall } from './inputs';
@@ -51,6 +57,29 @@ export { buildScene, findMentions, nameTable, positionLabel, roomChain, sceneMen
 export { actionPrompt, reactionPrompt, targetsPrompt } from './prompts';
 
 const DEFAULT_TOKENS: Record<ActionTask, number> = { action: 96, targets: 96, reaction: 128 };
+
+/** S48: the autonomy decision comes from the model port when it answers
+ * validly; the regex arm is the recorded control and the fallback. */
+async function decideProtagonist(input: {
+  text: string; scene: ActionScene; state: WorldState; options: ActionHandlerOptions;
+}): Promise<ProtagonistVerdict & { source: 'model' | 'program' }> {
+  const { text, scene, state, options } = input;
+  if (options.protagonistDecisionModel) {
+    try {
+      const answer = await options.protagonistDecisionModel(
+        buildProtagonistDecisionInput({ text, scene, conditions: options.protagonistConditions }));
+      const verdict = readProtagonistVerdict(answer);
+      if (verdict) return { ...verdict, source: 'model' };
+    } catch {
+      // fall through to the program control
+    }
+    console.info('[world-local protagonist] source=program fallback model');
+  }
+  return {
+    ...decideProtagonistAction({ text, scene, state, conditions: options.protagonistConditions }),
+    source: 'program',
+  };
+}
 
 const TARGETS_SCHEMA = {
   type: 'object', additionalProperties: false, required: ['targets'],
@@ -223,12 +252,36 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
     const events = judgeOffscreen
       ? []
       : (options.recentEvents?.() ?? []).filter((event) => !isNpc || !call.inputText || longestSharedSpan(event, call.inputText).length < 8);
+    // Delegations are addressed to a specific actor; deliver them even when the
+    // actor is off-screen for the player's scene.
+    const targeted = options.eventsFor?.(call.actor) ?? [];
     const scene = buildScene(call.state, call.actor, {
       playerInput: judgeOffscreen ? null : call.inputText,
       intentStatus: call.intentStatus,
-      events,
+      events: [...events, ...targeted],
       aliases: options.aliases,
     });
+
+    // S43: the open parser is a model port; the program structure is the
+    // control arm. A model answer is validated against world ids before use.
+    const structureFor = async (text: string): Promise<ActionStructure> => {
+      const parser = options.actionParser;
+      if (parser) {
+        try {
+          const parsed = await parser({ text, state: call.state, actorId: scene.actorId });
+          const checked = parsed ? readActionStructure(parsed, call.state, scene.actorId) : null;
+          if (checked) {
+            console.info(`[world-local parse] source=model subActions=${checked.subActions.length}`);
+            return checked;
+          }
+          console.info('[world-local parse] source=model invalid');
+        } catch {
+          console.info('[world-local parse] source=model error');
+        }
+        console.info('[world-local parse] source=program fallback');
+      }
+      return buildActionStructure(text, scene, call.state, checkOptions.maxTargets);
+    };
 
     // The player's own pending command is the frozen action: no model may
     // rewrite it, and no name/interaction keyword decides whether it counts.
@@ -237,11 +290,44 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
         issues.push({ code: 'protagonist_no_input', severity: 'info', message: '主角没有待处理输入，本回合不行动' });
         return evidence('action', key, { kind: 'skip' }, 'program', started, issues, [], '');
       }
+      if (options.protagonistAutonomy) {
+        const override = options.protagonistPersonalityOverride || options.protagonistSanityOverride !== undefined;
+        const decisionScene = override
+          ? {
+            ...scene,
+            actor: {
+              ...scene.actor,
+              personality: options.protagonistPersonalityOverride ? [options.protagonistPersonalityOverride] : scene.actor.personality,
+              sanity: options.protagonistSanityOverride ?? scene.actor.sanity,
+            },
+          }
+          : scene;
+        const verdict = await decideProtagonist({ text: call.inputText, scene: decisionScene, state: call.state, options });
+        options.onProtagonistDecision?.(verdict);
+        console.info(`[world-local protagonist] source=${verdict.source} decision=${verdict.decision} reason=${verdict.reason}`
+          + `${verdict.preservesIntent === undefined ? '' : ` preservesIntent=${verdict.preservesIntent}`}`);
+        issues.push({
+          code: 'protagonist_autonomy', severity: 'info',
+          message: `主角自主决定：${verdict.decision}${verdict.reason ? `（${verdict.reason}）` : ''}`
+            + `${verdict.preservesIntent === false ? '；意图被转向' : ''}`,
+        });
+        if (verdict.decision === 'adjust' && verdict.text) {
+          return evidence('action', key, {
+            kind: 'act', text: verdict.text,
+            ...(options.structuredActions
+              ? { structured: asJson(await structureFor(verdict.text)) }
+              : {}),
+          }, 'program', started, issues, [], '');
+        }
+        if (verdict.decision !== 'accept') {
+          return evidence('action', key, { kind: 'skip' }, 'program', started, issues, [], '');
+        }
+      }
       issues.push({ code: 'protagonist_command', severity: 'info', message: '主角的待处理命令原样作为冻结行动' });
       return evidence('action', key, {
         kind: 'act', text: call.inputText,
         ...(options.structuredActions
-          ? { structured: asJson(buildActionStructure(call.inputText, scene, call.state, checkOptions.maxTargets)) }
+          ? { structured: asJson(await structureFor(call.inputText)) }
           : {}),
       }, 'program', started, issues, [], '');
     }
@@ -273,6 +359,140 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
           : '主角没有新的输入；本机会不行动',
       });
       return evidence('action', key, { kind: 'skip' }, 'program', started, issues, [], '');
+    }
+
+    // W1 experiment arm: enumerate structured NPC candidates over the scene
+    // and pick the best legal one by task relevance + recent-action novelty.
+    if (options.actionSpace) {
+      const history = options.actionHistory;
+      const recentRows = history?.get(scene.actorId) ?? [];
+      const rows = structuredActionCandidates(scene, call.state, recentRows.map((row) => row.text));
+      const nameOf = (id: string): string => call.state.initial.characters[id]?.name
+        ?? call.state.initial.items[id]?.name ?? call.state.initial.locations[id]?.name ?? id;
+      let ranked = rankStructuredActions(rows, recentRows, nameOf, scene.actor.personality, scene.recentEvents);
+      // S47: when a model proposer is present its ordered proposals replace the
+      // template candidates; templates remain the recorded control fallback.
+      if (options.behaviorGenerator) {
+        const generated = await options.behaviorGenerator({
+          actorId: scene.actorId, actorName: scene.actorName,
+          personality: scene.actor.personality, sanity: scene.actor.sanity,
+          tasks: scene.actor.tasks.map((task) => ({ id: task.id, goal: task.goal, status: task.status })),
+          visible: scene.visible.map((row) => ({ id: row.id, name: row.name })),
+          items: scene.items.map((row) => ({ id: row.id, name: row.name })),
+          held: scene.actor.held.map((row) => ({ id: row.id, name: row.name })),
+          recentEvents: [...scene.recentEvents], history: recentRows.map((row) => row.text),
+        });
+        const valid = (generated ?? []).slice(0, 6).filter((proposal) => {
+          if (!proposal.text.trim()) return false;
+          if (proposal.targetId && !scene.visible.some((row) => row.id === proposal.targetId)
+            && !scene.absent.some((row) => row.id === proposal.targetId)) return false;
+          if (proposal.objectId && !call.state.items[proposal.objectId]
+            && !scene.actor.held.some((row) => row.id === proposal.objectId)
+            && !scene.items.some((row) => row.id === proposal.objectId)) return false;
+          if (proposal.locationId && !call.state.locations[proposal.locationId]) return false;
+          return true;
+        });
+        if (valid.length) {
+          ranked = valid.map((proposal, index) => {
+            const task = proposal.taskId ? scene.actor.tasks.find((row) => row.id === proposal.taskId) : undefined;
+            const row: import('../../micro/action-space').StructuredAction = {
+              id: `gen${index + 1}`, text: proposal.text.trim(), verb: proposal.verb ?? '行动',
+              category: proposal.category ?? 'other', taskId: task?.id ?? null, taskGoal: task?.goal ?? null,
+              ...(proposal.targetId ? { targetId: proposal.targetId } : {}),
+              ...(proposal.objectId ? { objectId: proposal.objectId } : {}),
+              ...(proposal.locationId ? { locationId: proposal.locationId } : {}),
+              ...(proposal.planStage ? { planStage: proposal.planStage } : {}),
+            };
+            return { row, score: 100 - index, reasons: ['model'] };
+          });
+          console.info(`[world-local behavior-model] ${scene.actorId} n=${valid.length}`);
+        } else {
+          console.info('[world-local behavior-model] fallback to templates');
+        }
+      }
+      // S56: without a model proposer, the S50 candidate ranker orders the
+      // program's legal structured candidates — including delegated ones.
+      if (!options.behaviorGenerator && options.behaviorRanker && ranked.length > 1) {
+        try {
+          const answer = await options.behaviorRanker({
+            actorId: scene.actorId, actorName: scene.actorName,
+            personality: scene.actor.personality, sanity: scene.actor.sanity,
+            tasks: scene.actor.tasks.map((task) => ({ id: task.id, goal: task.goal, status: task.status })),
+            visible: scene.visible.map((row) => ({ id: row.id, name: row.name })),
+            items: scene.items.map((row) => ({ id: row.id, name: row.name })),
+            held: scene.actor.held.map((row) => ({ id: row.id, name: row.name })),
+            recentEvents: [...scene.recentEvents],
+            worldId: call.state.worldId, roomName: scene.roomName,
+            candidates: ranked.map(({ row }) => ({
+              id: row.id, text: row.text, category: row.category, taskGoal: row.taskGoal,
+            })),
+          });
+          const order = answer?.order ?? [];
+          if (order.length) {
+            const rank = new Map(order.map((id, index) => [id, index]));
+            ranked = [...ranked].sort((left, right) =>
+              (rank.get(left.row.id) ?? Number.MAX_SAFE_INTEGER) - (rank.get(right.row.id) ?? Number.MAX_SAFE_INTEGER));
+            console.info(`[world-local space-ranker] ${scene.actorId} n=${ranked.length} top=${ranked[0]?.row.id ?? '-'} model=${order[0] ?? '-'}`);
+          }
+        } catch {
+          console.info('[world-local space-ranker] error fallback');
+        }
+      }
+      // S30b follow-up: keep the unselected candidates and their scores so the
+      // action-value data is not limited to the chosen action. Compact format:
+      // verb/task/stage/location/object/target/delegated/score per row.
+      if (ranked.length) {
+        const summary = ranked.slice(0, 5).map(({ row, score }) => [
+          row.verb, row.taskId ?? '-', row.planStage ?? '-', row.locationId ?? '-',
+          row.objectId ?? '-', row.targetId ?? '-', row.delegated ? 'D' : '-', Math.round(score * 100) / 100,
+        ].join('/')).join('|');
+        console.info(`[world-local space-candidates] ${scene.actorId} n=${Math.min(5, ranked.length)} ${summary}`);
+      }
+      // S30b exploration arm: with probability epsilon pick a non-top legal
+      // candidate so unselected actions get real settlement outcomes.
+      const epsilon = options.exploreEpsilon ?? 0;
+      let ordered = ranked;
+      let exploredEntry: (typeof ranked)[number] | null = null;
+      if (epsilon > 0 && ranked.length > 1) {
+        const roll = (options.exploreRandom ?? Math.random)();
+        if (roll < epsilon) {
+          const pick = 1 + Math.floor((options.exploreRandom ?? Math.random)() * (ranked.length - 1));
+          exploredEntry = ranked[Math.min(pick, ranked.length - 1)];
+          ordered = [exploredEntry, ...ranked.filter((entry) => entry !== exploredEntry)];
+          console.info(`[world-local space-explore] ${scene.actorId} epsilon=${epsilon} pick=${pick} verb=${exploredEntry.row.verb}`);
+        }
+      }
+      for (const entry of ordered) {
+        const checked = checkActionText(entry.row.text, scene, call.state, checkOptions);
+        if (checked.issues.some((issue) => issue.severity === 'error')) continue;
+        history?.push(scene.actorId, entry.row);
+        options.onActionChosen?.({
+          actorId: scene.actorId, text: checked.value, verb: entry.row.verb,
+          ...(entry.row.targetId ? { targetId: entry.row.targetId } : {}),
+          ...(entry.row.locationId ? { locationId: entry.row.locationId } : {}),
+          ...(entry.row.delegated ? { delegated: true } : {}),
+        });
+        console.info(`[world-local space] ${scene.actorId} task=${entry.row.taskId ?? '-'}`
+          + ` verb=${entry.row.verb}${entry.row.objectId ? ` object=${entry.row.objectId}` : ''}`
+          + `${entry.row.targetId ? ` target=${entry.row.targetId}` : ''}`
+          + `${entry.row.locationId ? ` location=${entry.row.locationId}` : ''}`
+          + ` explored=${entry === exploredEntry ? '1' : '0'}`
+          + ` reasons=${entry.reasons.join('+') || 'base'}`);
+        issues.push({
+          code: 'space_action', severity: 'info',
+          message: `${scene.actorName}由结构化候选打分器选中（${entry.reasons.join('+') || 'base'}）；`
+            + `task=${entry.row.taskId ?? '-'}；verb=${entry.row.verb}`
+            + `${entry.row.objectId ? `；object=${entry.row.objectId}` : ''}`
+            + `${entry.row.targetId ? `；target=${entry.row.targetId}` : ''}`
+            + `${entry.row.locationId ? `；location=${entry.row.locationId}` : ''}`,
+        });
+        return evidence('action', key, {
+          kind: 'act', text: checked.value,
+          ...(options.structuredActions
+            ? { structured: asJson(await structureFor(checked.value)) }
+            : {}),
+        }, 'program', started, issues, [], '');
+      }
     }
 
     // Reuse the judge's ranked candidates as the task-goal fallback: the first
@@ -309,7 +529,7 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
               judgedFallback = {
                 kind: 'act', text: fallback.checked.value,
                 ...(options.structuredActions
-                  ? { structured: buildActionStructure(fallback.checked.value, scene, call.state, checkOptions.maxTargets) }
+                  ? { structured: await structureFor(fallback.checked.value) }
                   : {}),
               };
             }
@@ -322,7 +542,7 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
               return evidence('action', key, {
                 kind: 'act', text: checked.value,
                 ...(options.structuredActions
-                  ? { structured: asJson(buildActionStructure(checked.value, scene, call.state, checkOptions.maxTargets)) }
+                  ? { structured: asJson(await structureFor(checked.value)) }
                   : {}),
               }, 'micro', started, issues, [], '');
             }
@@ -330,6 +550,46 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
         }
       } catch {
         // A judge failure falls through to the next arm.
+      }
+    }
+    // S50: a model orders the legal template candidates; the template order is
+    // the control fallback when the port abstains or fails.
+    if (options.behaviorRanker) {
+      try {
+        const rows = behaviorCandidates(scene, call.state)
+          .filter((row) => !checkActionText(row.text, scene, call.state, checkOptions).issues
+            .some((issue) => issue.severity === 'error'));
+        if (rows.length) {
+          const answer = await options.behaviorRanker({
+            actorId: scene.actorId, actorName: scene.actorName,
+            personality: scene.actor.personality, sanity: scene.actor.sanity,
+            tasks: scene.actor.tasks.map((task) => ({ id: task.id, goal: task.goal, status: task.status })),
+            visible: scene.visible.map((row) => ({ id: row.id, name: row.name })),
+            items: scene.items.map((row) => ({ id: row.id, name: row.name })),
+            held: scene.actor.held.map((row) => ({ id: row.id, name: row.name })),
+            recentEvents: [...scene.recentEvents],
+            worldId: call.state.worldId, roomName: scene.roomName,
+            candidates: rows.map((row) => ({ id: row.id, text: row.text, category: row.category, taskGoal: row.taskGoal })),
+          });
+          const order = answer?.order ?? [];
+          if (order.length) {
+            const rank = new Map(order.map((id, index) => [id, index]));
+            const sorted = [...rows].sort((left, right) =>
+              (rank.get(left.id) ?? Number.MAX_SAFE_INTEGER) - (rank.get(right.id) ?? Number.MAX_SAFE_INTEGER));
+            const chosen = checkActionText(sorted[0].text, scene, call.state, checkOptions);
+            console.info(`[world-local behavior-ranker] ${scene.actorId} top=${sorted[0].id} model=${order[0] ?? '-'}`);
+            issues.push({ code: 'template_action', severity: 'info', message: `${scene.actorName}由候选排序模型选中行动` });
+            return evidence('action', key, {
+              kind: 'act', text: chosen.value,
+              ...(options.structuredActions
+                ? { structured: asJson(await structureFor(chosen.value)) }
+                : {}),
+            }, 'micro', started, issues, [], '');
+          }
+          console.info('[world-local behavior-ranker] abstain');
+        }
+      } catch {
+        console.info('[world-local behavior-ranker] error fallback');
       }
     }
     if (options.behavior) {
@@ -347,7 +607,7 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
             return evidence('action', key, {
               kind: 'act', text: checked.value,
               ...(options.structuredActions
-                ? { structured: asJson(buildActionStructure(checked.value, scene, call.state, checkOptions.maxTargets)) }
+                ? { structured: asJson(await structureFor(checked.value)) }
                 : {}),
             }, 'micro', started, issues, [], '');
           }
@@ -373,6 +633,14 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
       }
       return null;
     })());
+    if (options.templateOnly) {
+      if (templateFallback) {
+        issues.push({ code: 'template_action', severity: 'info', message: `${scene.actorName}由已校验模板行动（template-only 臂）` });
+        return evidence('action', key, asJson(templateFallback), 'micro', started, issues, [], '');
+      }
+      issues.push({ code: 'action_abstained', severity: 'info', message: '模板臂没有可用行动，按不行动' });
+      return evidence('action', key, { kind: 'skip' }, 'fallback', started, issues, [], '');
+    }
     const generated = await generate<{ kind: 'act'; text?: string; structured?: ActionStructure } | { kind: 'skip' }>({
       task: 'action', key, prompt: actionPrompt(scene), maxTokens: tokens('action'),
       repairPrompt: (attemptIssues) => (attemptIssues.some((issue) => issue.code === 'action_is_task_goal')
@@ -455,6 +723,19 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
       }
     }
 
+    if (options.targetsNoLlm) {
+      const rule = resolveRuleTargets(call.actionText, scene, checkOptions.maxTargets);
+      if (rule && rule.length) {
+        const kept: TargetsValue = { targets: rule.map((id) => ({ targetId: id })) };
+        const checked = checkTargets(kept, scene, call.state, call.actionText, checkOptions);
+        if (!checked.issues.some((item) => item.severity === 'error')) {
+          issues.push({ code: 'rule_targets_kept', severity: 'info', message: '微型打分器未确认，规则臂保留点名的在场目标' });
+          return evidence('targets', key, asJson(checked.value), 'program', started, [...issues, ...checked.issues], [], '');
+        }
+      }
+      issues.push({ code: 'targets_capped', severity: 'info', message: '规则臂弃权，按无目标继续（不调用 LLM）' });
+      return evidence('targets', key, { targets: [] }, 'fallback', started, issues, [], '');
+    }
     const generated = await generate<TargetsValue>({
       task: 'targets', key, prompt: targetsPrompt(scene, call.actionText, checkOptions.maxTargets),
       maxTokens: tokens('targets'), schema: TARGETS_SCHEMA,
@@ -511,6 +792,11 @@ export function createActionHandlers(deps: ActionHandlerDeps): ActionHandlers {
       }
     }
 
+    if (options.microOnly) {
+      const text = `${scene.actorName}没有立刻作出反应。`;
+      issues.push({ code: 'micro_reaction', severity: 'info', message: 'micro-only 中性反应模板' });
+      return evidence('reaction', key, asJson(text), 'program', started, issues, [], '');
+    }
     const generated = await generate<string>({
       task: 'reaction', key, prompt: reactionPrompt(scene, source, call.sourceActionText), maxTokens: tokens('reaction'),
       decode: (raw) => decodeTaskOutput('reaction', raw) as string,

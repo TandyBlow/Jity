@@ -263,7 +263,7 @@ try {
   page.on('pageerror', (error) => noteFailure('page', `pageerror: ${error.message}`));
   page.on('response', (response) => {
     const url = response.url();
-    if (/\/models\/.*\.(gguf|bin|json)/.test(url) || /api\/.*(progress|save|session)/.test(url)) {
+    if (/\/models\/.*\.(gguf|bin|json)/.test(url) || /\/micro\/.*\.onnx/.test(url) || /api\/.*(progress|save|session)/.test(url)) {
       evidence.modelRequests.push({
         url,
         status: response.status(),
@@ -1375,9 +1375,21 @@ try {
     resetButton: await page.evaluate(() => [...document.querySelectorAll('button')].some((node) => /重新开始/.test(node.textContent ?? ''))),
     historyVisible: await page.evaluate(() => /已行动：\d+/.test(document.body.innerText)),
   };
+  // micro-only contract: the 0.6B semantic GGUF is never requested and the
+  // semantic engine is never constructed.
+  if (/semanticArm=micro-only/.test(query)) {
+    const semanticGets = evidence.modelRequests.filter((request) => /qwen3[^/]*0[._]6b/i.test(request.url));
+    evidence.semanticBlock = {
+      engine: evidence.arm?.semanticEngine ?? null,
+      requests: semanticGets.map((request) => request.url),
+    };
+    if (semanticGets.length) noteFailure('semantic', `0.6B model was requested: ${semanticGets.map((request) => request.url).join(', ')}`);
+    if (evidence.arm?.semanticEngine !== 'absent') noteFailure('semantic', `semantic engine is not absent: ${evidence.arm?.semanticEngine ?? 'missing'}`);
+  }
   evidence.network = {
     persistenceRequests: evidence.modelRequests.filter((request) => /api\//.test(request.url)),
     modelRequests: evidence.modelRequests.filter((request) => /\/models\/.*\.gguf/.test(request.url)),
+    microAssets: evidence.modelRequests.filter((request) => /\/micro\/.*\.onnx/.test(request.url)),
   };
   if (!evidence.controls.cancelButtonDuringTurn && !evidence.controls.cancelButton) noteFailure('controls', 'no visible cancel/stop control while a turn was running');
 

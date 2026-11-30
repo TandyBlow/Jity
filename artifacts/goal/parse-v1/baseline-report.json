@@ -1,0 +1,115 @@
+{
+  "coverage_before": {
+    "labeled": 8,
+    "total": 50,
+    "per_stratum": {
+      "negation": "3/8",
+      "condition": "0/3",
+      "request": "3/5",
+      "sequence": "2/8",
+      "plain": "0/26"
+    }
+  },
+  "v0_fields_missing": {
+    "intent": 42,
+    "intentChange": 42,
+    "cause": 50,
+    "action": 42,
+    "object": 42,
+    "interactor": 44,
+    "request": 46,
+    "negation": 49,
+    "condition": 50,
+    "sequence": 42,
+    "locationChange": 42
+  },
+  "phenomena_in_50": {
+    "negation": {
+      "rows": 15,
+      "labeled_before": 6
+    },
+    "condition": {
+      "rows": 0,
+      "labeled_before": 0
+    },
+    "intent_change": {
+      "rows": 0,
+      "labeled_before": 0
+    },
+    "request": {
+      "rows": 6,
+      "labeled_before": 4
+    },
+    "pronoun": {
+      "rows": 6,
+      "labeled_before": 3
+    },
+    "explicit_goal": {
+      "rows": 2,
+      "labeled_before": 0
+    },
+    "compound": {
+      "rows": 34,
+      "labeled_before": 7
+    }
+  },
+  "nonempty_after": {
+    "intent": 50,
+    "intentChange": 0,
+    "cause": 0,
+    "action": 50,
+    "object": 47,
+    "interactor": 15,
+    "request": 6,
+    "negation": 1,
+    "condition": 0,
+    "sequence": 50,
+    "locationChange": 11
+  },
+  "heuristic_exact_match": {
+    "intentChange": "50/50",
+    "cause": "50/50",
+    "action": "46/50",
+    "object": "33/50",
+    "interactor": "49/50",
+    "request": "45/50",
+    "negation": "50/50",
+    "condition": "50/50",
+    "sequence": "0/50",
+    "locationChange": "50/50"
+  },
+  "sequence_exact": "0/50",
+  "sequence_mean_jaccard": 0.131,
+  "supervised_loo": {
+    "compound": {
+      "loo_accuracy": 0.74,
+      "majority": 0.68,
+      "positives": 34,
+      "heuristic_accuracy": 0.9
+    },
+    "has_interactor": {
+      "loo_accuracy": 0.96,
+      "majority": 0.7,
+      "positives": 15,
+      "heuristic_accuracy": 0.98
+    },
+    "has_request": {
+      "loo_accuracy": 0.92,
+      "majority": 0.88,
+      "positives": 6,
+      "heuristic_accuracy": 1.0
+    },
+    "has_location": {
+      "loo_accuracy": 0.9,
+      "majority": 0.78,
+      "positives": 11,
+      "heuristic_accuracy": 1.0
+    },
+    "has_negation": {
+      "loo_accuracy": 0.98,
+      "majority": 0.98,
+      "positives": 1,
+      "heuristic_accuracy": 1.0
+    }
+  }
+}

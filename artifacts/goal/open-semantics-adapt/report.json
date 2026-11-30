@@ -1,0 +1,91 @@
+{
+  "train_rows": 60,
+  "v2": {
+    "model": {
+      "negation": {
+        "accuracy": 0.875,
+        "positives": 2,
+        "predicted": 1
+      },
+      "condition": {
+        "accuracy": 0.75,
+        "positives": 8,
+        "predicted": 2
+      },
+      "reference": {
+        "skipped": true
+      },
+      "compound": {
+        "accuracy": 0.042,
+        "positives": 24,
+        "predicted": 1
+      }
+    },
+    "program": {
+      "negation": {
+        "accuracy": 0.875,
+        "positives": 2,
+        "predicted": 5
+      },
+      "condition": {
+        "accuracy": 1.0,
+        "positives": 8,
+        "predicted": 8
+      },
+      "reference": {
+        "accuracy": 0.875,
+        "positives": 0,
+        "predicted": 3
+      },
+      "compound": {
+        "accuracy": 0.0,
+        "positives": 24,
+        "predicted": 0
+      }
+    }
+  },
+  "v1": {
+    "model": {
+      "negation": {
+        "accuracy": 1.0,
+        "positives": 1,
+        "predicted": 1
+      },
+      "condition": {
+        "accuracy": 1.0,
+        "positives": 0,
+        "predicted": 0
+      },
+      "reference": {
+        "skipped": true
+      },
+      "compound": {
+        "accuracy": 0.38,
+        "positives": 34,
+        "predicted": 3
+      }
+    },
+    "program": {
+      "negation": {
+        "accuracy": 0.72,
+        "positives": 1,
+        "predicted": 15
+      },
+      "condition": {
+        "accuracy": 1.0,
+        "positives": 0,
+        "predicted": 0
+      },
+      "reference": {
+        "accuracy": 0.96,
+        "positives": 0,
+        "predicted": 2
+      },
+      "compound": {
+        "accuracy": 0.44,
+        "positives": 34,
+        "predicted": 6
+      }
+    }
+  }
+}

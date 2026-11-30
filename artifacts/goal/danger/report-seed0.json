@@ -1,0 +1,24 @@
+{
+ "data": {
+  "source": "D:/others/Jity/artifacts/goal/danger/rows.jsonl",
+  "rows": 160,
+  "train": 131,
+  "test": 29,
+  "testDanger": {"high": 9, "low": 7, "moderate": 5, "none": 5, "imminent": 3}
+ },
+ "charBaseline": {
+  "fiveClassAcc": 0.345,
+  "fiveClassAdjacent": 0.724,
+  "threatAcc": 0.759,
+  "highPlusAcc": 0.724
+ },
+ "minirbtSeed20261129": {
+  "fiveClassAcc": 0.345,
+  "fiveClassAdjacent": 0.793,
+  "pred": {"moderate": 12, "imminent": 6, "none": 5, "low": 3, "high": 3},
+  "threat": {"acc": 0.724, "precision": 0.714, "recall": 0.882},
+  "highPlus": {"acc": 0.69, "precision": 0.667, "recall": 0.5},
+  "targetAcc": 0.552
+ },
+ "note": "Three-seed run was stopped by the memory guard; this report is the evaluated seed-0 checkpoint. Exact severity and target are not usable; the binary threat cut only supports a presence gate."
+}

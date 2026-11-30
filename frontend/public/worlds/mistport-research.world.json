@@ -1,0 +1,469 @@
+{
+  "engineVersion": "world-engine-v1",
+  "schemaVersion": 1,
+  "worldId": "world_mistport_research",
+  "protagonistId": "shenyan",
+  "time": {
+    "calendar": "gregorian",
+    "dateTime": "2026-11-30T06:20:00",
+    "instantOrdinal": 0
+  },
+  "initial": {
+    "engineVersion": "world-engine-v1",
+    "schemaVersion": 1,
+    "worldId": "world_mistport_research",
+    "protagonistId": "shenyan",
+    "initialTime": {
+      "calendar": "gregorian",
+      "dateTime": "2026-11-30T06:20:00",
+      "instantOrdinal": 0
+    },
+    "locations": {
+      "pier": {
+        "id": "pier",
+        "name": "北码头",
+        "parentLocationId": null,
+        "initialAppearance": "晨雾还没散，木栈桥湿滑，系船柱上缠着旧缆绳。",
+        "slots": []
+      },
+      "warehouse": {
+        "id": "warehouse",
+        "name": "仓库",
+        "parentLocationId": "pier",
+        "initialAppearance": "仓库门半开，里面堆着盐袋和旧木箱，账台靠窗。",
+        "slots": []
+      },
+      "jetty": {
+        "id": "jetty",
+        "name": "东栈桥",
+        "parentLocationId": "pier",
+        "initialAppearance": "东侧栈桥比码头低一截，渔网晾在栏杆上，脚下能看见退潮的礁石。",
+        "slots": []
+      },
+      "lighthouse": {
+        "id": "lighthouse",
+        "name": "灯塔",
+        "parentLocationId": "pier",
+        "initialAppearance": "灯塔石阶盘旋向上，灯室的铜门关着，门缝里有齿轮的轻响。",
+        "slots": []
+      }
+    },
+    "items": {
+      "manifest": {
+        "id": "manifest",
+        "name": "测绘清单",
+        "initialPosition": {
+          "containerId": "pier",
+          "slotId": null,
+          "relativeTo": null
+        },
+        "initialAppearance": "防水纸折成四折，写着灯位角度和潮时。",
+        "slots": []
+      },
+      "tide_key": {
+        "id": "tide_key",
+        "name": "潮汐钥匙",
+        "initialPosition": {
+          "containerId": "warehouse",
+          "slotId": null,
+          "relativeTo": null
+        },
+        "initialAppearance": "铜柄钥匙，齿口沾着盐渍。",
+        "slots": []
+      },
+      "lantern_core": {
+        "id": "lantern_core",
+        "name": "灯芯箱",
+        "initialPosition": {
+          "containerId": "lighthouse",
+          "slotId": null,
+          "relativeTo": null
+        },
+        "initialAppearance": "木箱上写着“备用灯芯，勿受潮”。",
+        "slots": []
+      },
+      "net": {
+        "id": "net",
+        "name": "渔网",
+        "initialPosition": {
+          "containerId": "jetty",
+          "slotId": null,
+          "relativeTo": null
+        },
+        "initialAppearance": "网眼破了几处，还挂在栏杆上。",
+        "slots": []
+      },
+      "ledger": {
+        "id": "ledger",
+        "name": "旧账本",
+        "initialPosition": {
+          "containerId": "warehouse",
+          "slotId": null,
+          "relativeTo": null
+        },
+        "initialAppearance": "封皮磨白，边角被海风卷起。",
+        "slots": []
+      }
+    },
+    "characters": {
+      "shenyan": {
+        "id": "shenyan",
+        "name": "沈砚",
+        "initialPosition": {
+          "containerId": "pier",
+          "slotId": null,
+          "relativeTo": null
+        },
+        "initialAppearance": "背着测绘包，裤脚沾着泥，手里捏着折好的清单。",
+        "slots": [
+          {
+            "id": "slot_left_hand",
+            "label": "左手"
+          },
+          {
+            "id": "slot_right_hand",
+            "label": "右手"
+          },
+          {
+            "id": "slot_body",
+            "label": "身上"
+          },
+          {
+            "id": "slot_pocket",
+            "label": "衣袋"
+          }
+        ],
+        "initialPersonality": "外来测绘学徒，做事谨慎，先量再动；很想证明自己能独立完成灯位校准，不喜欢被人当成帮工。",
+        "initialSanity": 62,
+        "tasks": {
+          "task_shenyan_survey": {
+            "id": "task_shenyan_survey",
+            "ownerId": "shenyan",
+            "parentTaskId": null,
+            "goal": "登上灯塔校准灯位角度，记录潮时",
+            "status": "pending"
+          },
+          "task_shenyan_report": {
+            "id": "task_shenyan_report",
+            "ownerId": "shenyan",
+            "parentTaskId": null,
+            "goal": "先向守塔人阿莉亚报到，说明来意",
+            "status": "pending"
+          }
+        }
+      },
+      "aria": {
+        "id": "aria",
+        "name": "阿莉亚",
+        "initialPosition": {
+          "containerId": "lighthouse",
+          "slotId": null,
+          "relativeTo": null
+        },
+        "initialAppearance": "深色外套，袖口有灯油味，腰间挂着一串铜钥匙。",
+        "slots": [
+          {
+            "id": "slot_body",
+            "label": "身上"
+          },
+          {
+            "id": "slot_waist",
+            "label": "腰间"
+          }
+        ],
+        "initialPersonality": "守塔人，寡言，按潮时办事；不轻信生人，但尊重肯动手的人。",
+        "initialSanity": 70,
+        "tasks": {
+          "task_aria_lamp": {
+            "id": "task_aria_lamp",
+            "ownerId": "aria",
+            "parentTaskId": null,
+            "goal": "检查灯室齿轮，确认今夜能正常转灯",
+            "status": "pending"
+          }
+        }
+      },
+      "borin": {
+        "id": "borin",
+        "name": "博林",
+        "initialPosition": {
+          "containerId": "warehouse",
+          "slotId": null,
+          "relativeTo": null
+        },
+        "initialAppearance": "围裙上沾着盐霜，手指粗，账台边放着一盏冷茶。",
+        "slots": [
+          {
+            "id": "slot_body",
+            "label": "身上"
+          }
+        ],
+        "initialPersonality": "仓库管事，认账不认人；与阿莉亚因旧账不合，说话直。",
+        "initialSanity": 58,
+        "tasks": {
+          "task_borin_ledger": {
+            "id": "task_borin_ledger",
+            "ownerId": "borin",
+            "parentTaskId": null,
+            "goal": "核对旧账本里灯油和灯芯的去向",
+            "status": "pending"
+          }
+        }
+      },
+      "cass": {
+        "id": "cass",
+        "name": "卡斯",
+        "initialPosition": {
+          "containerId": "jetty",
+          "slotId": null,
+          "relativeTo": null
+        },
+        "initialAppearance": "赤脚，裤腿卷到膝盖，肩上搭着湿渔网。",
+        "slots": [
+          {
+            "id": "slot_body",
+            "label": "身上"
+          },
+          {
+            "id": "slot_left_hand",
+            "label": "左手"
+          }
+        ],
+        "initialPersonality": "码头帮工，热心但毛躁；祖母温婆婆让他别多管闲事，他总忍不住。",
+        "initialSanity": 66,
+        "tasks": {
+          "task_cass_net": {
+            "id": "task_cass_net",
+            "ownerId": "cass",
+            "parentTaskId": null,
+            "goal": "把晾着的渔网收好，别被潮水卷走",
+            "status": "pending"
+          },
+          "task_cass_key": {
+            "id": "task_cass_key",
+            "ownerId": "cass",
+            "parentTaskId": null,
+            "goal": "把潮汐钥匙送到灯塔交给阿莉亚",
+            "status": "pending"
+          }
+        }
+      },
+      "wen": {
+        "id": "wen",
+        "name": "温婆婆",
+        "initialPosition": {
+          "containerId": "pier",
+          "slotId": null,
+          "relativeTo": null
+        },
+        "initialAppearance": "坐在系船柱旁补网，银发用木簪挽着，脚边放着线团。",
+        "slots": [
+          {
+            "id": "slot_body",
+            "label": "身上"
+          },
+          {
+            "id": "slot_left_hand",
+            "label": "左手"
+          },
+          {
+            "id": "slot_right_hand",
+            "label": "右手"
+          }
+        ],
+        "initialPersonality": "渔网修补匠，嘴硬心软；不喜欢外人碰卡斯的活，也不肯欠人情。",
+        "initialSanity": 74,
+        "tasks": {
+          "task_wen_net": {
+            "id": "task_wen_net",
+            "ownerId": "wen",
+            "parentTaskId": null,
+            "goal": "把卡斯的破网补好，别让他下礁石",
+            "status": "pending"
+          }
+        }
+      }
+    }
+  },
+  "locations": {
+    "pier": {
+      "id": "pier",
+      "appearanceChanges": []
+    },
+    "warehouse": {
+      "id": "warehouse",
+      "appearanceChanges": []
+    },
+    "jetty": {
+      "id": "jetty",
+      "appearanceChanges": []
+    },
+    "lighthouse": {
+      "id": "lighthouse",
+      "appearanceChanges": []
+    }
+  },
+  "items": {
+    "manifest": {
+      "id": "manifest",
+      "position": {
+        "containerId": "pier",
+        "slotId": null,
+        "relativeTo": null
+      },
+      "appearanceChanges": []
+    },
+    "tide_key": {
+      "id": "tide_key",
+      "position": {
+        "containerId": "warehouse",
+        "slotId": null,
+        "relativeTo": null
+      },
+      "appearanceChanges": []
+    },
+    "lantern_core": {
+      "id": "lantern_core",
+      "position": {
+        "containerId": "lighthouse",
+        "slotId": null,
+        "relativeTo": null
+      },
+      "appearanceChanges": []
+    },
+    "net": {
+      "id": "net",
+      "position": {
+        "containerId": "jetty",
+        "slotId": null,
+        "relativeTo": null
+      },
+      "appearanceChanges": []
+    },
+    "ledger": {
+      "id": "ledger",
+      "position": {
+        "containerId": "warehouse",
+        "slotId": null,
+        "relativeTo": null
+      },
+      "appearanceChanges": []
+    }
+  },
+  "characters": {
+    "shenyan": {
+      "id": "shenyan",
+      "position": {
+        "containerId": "pier",
+        "slotId": null,
+        "relativeTo": null
+      },
+      "appearanceChanges": [],
+      "personalityChanges": [],
+      "sanity": 62,
+      "tasks": {
+        "task_shenyan_survey": {
+          "id": "task_shenyan_survey",
+          "ownerId": "shenyan",
+          "parentTaskId": null,
+          "goal": "登上灯塔校准灯位角度，记录潮时",
+          "status": "pending"
+        },
+        "task_shenyan_report": {
+          "id": "task_shenyan_report",
+          "ownerId": "shenyan",
+          "parentTaskId": null,
+          "goal": "先向守塔人阿莉亚报到，说明来意",
+          "status": "pending"
+        }
+      }
+    },
+    "aria": {
+      "id": "aria",
+      "position": {
+        "containerId": "lighthouse",
+        "slotId": null,
+        "relativeTo": null
+      },
+      "appearanceChanges": [],
+      "personalityChanges": [],
+      "sanity": 70,
+      "tasks": {
+        "task_aria_lamp": {
+          "id": "task_aria_lamp",
+          "ownerId": "aria",
+          "parentTaskId": null,
+          "goal": "检查灯室齿轮，确认今夜能正常转灯",
+          "status": "pending"
+        }
+      }
+    },
+    "borin": {
+      "id": "borin",
+      "position": {
+        "containerId": "warehouse",
+        "slotId": null,
+        "relativeTo": null
+      },
+      "appearanceChanges": [],
+      "personalityChanges": [],
+      "sanity": 58,
+      "tasks": {
+        "task_borin_ledger": {
+          "id": "task_borin_ledger",
+          "ownerId": "borin",
+          "parentTaskId": null,
+          "goal": "核对旧账本里灯油和灯芯的去向",
+          "status": "pending"
+        }
+      }
+    },
+    "cass": {
+      "id": "cass",
+      "position": {
+        "containerId": "jetty",
+        "slotId": null,
+        "relativeTo": null
+      },
+      "appearanceChanges": [],
+      "personalityChanges": [],
+      "sanity": 66,
+      "tasks": {
+        "task_cass_net": {
+          "id": "task_cass_net",
+          "ownerId": "cass",
+          "parentTaskId": null,
+          "goal": "把晾着的渔网收好，别被潮水卷走",
+          "status": "pending"
+        },
+        "task_cass_key": {
+          "id": "task_cass_key",
+          "ownerId": "cass",
+          "parentTaskId": null,
+          "goal": "把潮汐钥匙送到灯塔交给阿莉亚",
+          "status": "pending"
+        }
+      }
+    },
+    "wen": {
+      "id": "wen",
+      "position": {
+        "containerId": "pier",
+        "slotId": null,
+        "relativeTo": null
+      },
+      "appearanceChanges": [],
+      "personalityChanges": [],
+      "sanity": 74,
+      "tasks": {
+        "task_wen_net": {
+          "id": "task_wen_net",
+          "ownerId": "wen",
+          "parentTaskId": null,
+          "goal": "把卡斯的破网补好，别让他下礁石",
+          "status": "pending"
+        }
+      }
+    }
+  }
+}

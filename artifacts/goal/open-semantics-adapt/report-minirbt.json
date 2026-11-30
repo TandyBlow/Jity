@@ -1,0 +1,68 @@
+{
+  "train_rows": 60,
+  "model": "MiniRBT-H256 + 4-logit BCE, 24 epochs, lr 2e-5",
+  "t38_train": {
+    "negation": {
+      "accuracy": 0.8,
+      "positives": 12,
+      "predicted": 0
+    },
+    "condition": {
+      "accuracy": 1.0,
+      "positives": 12,
+      "predicted": 12
+    },
+    "reference": {
+      "accuracy": 1.0,
+      "positives": 12,
+      "predicted": 12
+    },
+    "compound": {
+      "accuracy": 1.0,
+      "positives": 12,
+      "predicted": 12
+    }
+  },
+  "v2": {
+    "negation": {
+      "accuracy": 0.917,
+      "positives": 2,
+      "predicted": 0
+    },
+    "condition": {
+      "accuracy": 0.75,
+      "positives": 8,
+      "predicted": 2
+    },
+    "reference": {
+      "skipped": true
+    },
+    "compound": {
+      "accuracy": 0.0,
+      "positives": 24,
+      "predicted": 0
+    }
+  },
+  "v1": {
+    "negation": {
+      "accuracy": 0.98,
+      "positives": 1,
+      "predicted": 0
+    },
+    "condition": {
+      "accuracy": 1.0,
+      "positives": 0,
+      "predicted": 0
+    },
+    "reference": {
+      "accuracy": 0.98,
+      "positives": 0,
+      "predicted": 1
+    },
+    "compound": {
+      "accuracy": 0.34,
+      "positives": 34,
+      "predicted": 1
+    }
+  }
+}

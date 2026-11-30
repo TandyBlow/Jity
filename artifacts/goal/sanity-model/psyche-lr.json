@@ -1,0 +1,72 @@
+{
+ "rows": {
+  "train": 110,
+  "test": 60
+ },
+ "test_majority_update": 0.6,
+ "test_majority_severity": 0.6,
+ "update": {
+  "acc": 0.633,
+  "macro_f1": 0.623,
+  "pred": {
+   "yes": 46,
+   "no": 14
+  },
+  "true": {
+   "yes": 24,
+   "no": 36
+  },
+  "confusion": {
+   "no": {
+    "no": 14,
+    "yes": 22
+   },
+   "yes": {
+    "no": 0,
+    "yes": 24
+   }
+  }
+ },
+ "severity": {
+  "acc": 0.733,
+  "macro_f1": 0.567,
+  "pred": {
+   "death": 7,
+   "zero": 35,
+   "positive": 10,
+   "severe": 8
+  },
+  "true": {
+   "severe": 7,
+   "death": 2,
+   "zero": 36,
+   "positive": 15
+  },
+  "confusion": {
+   "death": {
+    "death": 1,
+    "positive": 0,
+    "severe": 0,
+    "zero": 1
+   },
+   "positive": {
+    "death": 2,
+    "positive": 10,
+    "severe": 1,
+    "zero": 2
+   },
+   "severe": {
+    "death": 2,
+    "positive": 0,
+    "severe": 3,
+    "zero": 2
+   },
+   "zero": {
+    "death": 2,
+    "positive": 0,
+    "severe": 4,
+    "zero": 30
+   }
+  }
+ }
+}

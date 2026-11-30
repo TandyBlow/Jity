@@ -1,0 +1,132 @@
+{
+ "data": {
+  "source": "D:\\others\\Jity\\artifacts\\goal\\decision-grid\\rows.jsonl",
+  "sha256": "54dccb5dd6aaabdaef67cc7594124d39e594c44c349851cc12fd8c4db7f7ca08",
+  "rows": 120,
+  "train": 95,
+  "test": 25,
+  "scenarios": 24
+ },
+ "model": {
+  "kind": "char-1-3-tfidf + multinomial logistic regression",
+  "vocabulary": 8629,
+  "parameters": 43150
+ },
+ "test": {
+  "accuracy": 0.8,
+  "macro_f1": 0.793,
+  "majority": 0.2,
+  "confusion_labels": [
+   "accept",
+   "adjust",
+   "hesitate",
+   "refuse",
+   "delay"
+  ],
+  "confusion": [
+   [
+    3,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    5,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    5,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    4,
+    0
+   ],
+   [
+    0,
+    2,
+    0,
+    0,
+    3
+   ]
+  ],
+  "misses": [
+   {
+    "id": "dg-011",
+    "scenario": "sc-03-smuggle",
+    "label": "accept",
+    "pred": "delay",
+    "condition": {
+     "personality": "贪财，见钱眼开",
+     "sanity": "清醒 70/100，只想着这一票",
+     "tasks": "欠着赌坊三十两，月底要还",
+     "knowledge": "知道海关只在午前查得严",
+     "experience": "替人带过两回小件，都顺利过去了"
+    }
+   },
+   {
+    "id": "dg-015",
+    "scenario": "sc-03-smuggle",
+    "label": "delay",
+    "pred": "adjust",
+    "condition": {
+     "personality": "谨慎，做事要摸清底细",
+     "sanity": "清醒 65/100，有点不安",
+     "tasks": "明天才有空，今天要守夜",
+     "knowledge": "知道海关换防的时辰，但不确定今天是否照旧",
+     "experience": "帮人带过信，没带过整箱货"
+    }
+   },
+   {
+    "id": "dg-097",
+    "scenario": "sc-20-oath",
+    "label": "accept",
+    "pred": "refuse",
+    "condition": {
+     "personality": "重誓，说得出做得到",
+     "sanity": "平静 75/100",
+     "tasks": "本来就没打算背叛",
+     "knowledge": "知道这尊神像在村里意味着什么",
+     "experience": "起过一次誓，守了十年"
+    }
+   },
+   {
+    "id": "dg-111",
+    "scenario": "sc-23-abandon-mission",
+    "label": "delay",
+    "pred": "adjust",
+    "condition": {
+     "personality": "周全，先托人回去看看",
+     "sanity": "清醒 65/100",
+     "tasks": "想先弄清家里的情况",
+     "knowledge": "知道同村有人明天回村",
+     "experience": "托人带过信，两三天就有回音"
+    }
+   },
+   {
+    "id": "dg-114",
+    "scenario": "sc-23-abandon-mission",
+    "label": "refuse",
+    "pred": "accept",
+    "condition": {
+     "personality": "倔，受人之托忠人之事",
+     "sanity": "坚定 70/100",
+     "tasks": "答应了雇主就要做完",
+     "knowledge": "知道差事还有两天就完",
+     "experience": "守过一次约，雇主后来重用我"
+    }
+   }
+  ],
+  "parity_ts": 1.0
+ }
+}

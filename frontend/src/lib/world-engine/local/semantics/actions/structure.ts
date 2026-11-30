@@ -7,7 +7,7 @@
 import type { Id, WorldState } from '../../../types';
 import type { ActionScene } from './scene';
 import { resolveRuleTargets } from '../../micro/targets';
-import { matchLocation } from '../settlement/fact-destinations';
+import { matchLocation, TOWARD_MOVE } from '../settlement/fact-destinations';
 
 export type ActionCategory = 'move' | 'observe' | 'communicate' | 'assist' | 'guard' | 'hide' | 'use' | 'wait' | 'other';
 
@@ -15,6 +15,11 @@ export interface ActionDestination {
   entityId: Id;
   containerId: Id;
   slotId: Id | null;
+}
+
+export interface ActionCondition {
+  placeId: Id | null;
+  state: string;
 }
 
 export interface SubAction {
@@ -26,6 +31,13 @@ export interface SubAction {
   destination: ActionDestination | null;
   order: number;
   dependsOn: string[];
+  /** Model-produced open-parse fields (S43). The engine consumes ids and
+   * dependencies; the condition is evidence for the results model. */
+  condition?: ActionCondition | null;
+  negatedObjects?: Id[];
+  reference?: { pronoun: string; antecedentId: Id } | null;
+  intentChange?: 'none' | 'abandon' | 'switch';
+  implicitGoal?: string | null;
 }
 
 export interface ActionStructure {
@@ -64,13 +76,14 @@ function coreName(name: string): string {
   return core.length >= 2 ? core : name;
 }
 
-/** Registered items whose name overlaps the mention; an ambiguous top score
- * returns nothing instead of guessing. */
-export function matchItems(text: string, names: Array<{ id: Id; name: string }>, owner?: string): Id[] {
+/** Registered items whose name overlaps the mention, ranked. Callers that can
+ * try several candidates (task condition extraction) must not be limited to the
+ * single best match. */
+export function rankItems(text: string, names: Array<{ id: Id; name: string }>): Array<{ id: Id; name: string; score: number }> {
   // 口语里的「倒放的长椅」和登记名「倒放长椅」只差一个「的」；去掉后再比最长重叠。
   const strip = (value: string) => value.replace(/的/gu, '');
   const target = strip(text);
-  const scored = names
+  return names
     .map((item) => {
       const plainName = strip(item.name);
       const overlap = Math.max(longestOverlap(strip(coreName(item.name)), target), longestOverlap(plainName, target));
@@ -81,6 +94,12 @@ export function matchItems(text: string, names: Array<{ id: Id; name: string }>,
     })
     .filter((row) => row.score >= 2)
     .sort((left, right) => right.score - left.score);
+}
+
+/** Registered items whose name overlaps the mention; an ambiguous top score
+ * returns nothing instead of guessing. */
+export function matchItems(text: string, names: Array<{ id: Id; name: string }>, owner?: string): Id[] {
+  const scored = rankItems(text, names);
   if (!scored.length) return [];
   if (scored.length > 1 && scored[1].score === scored[0].score) {
     // A tie is resolved only by ownership: 路明非的护目镜 beats 备用护目镜.
@@ -91,6 +110,7 @@ export function matchItems(text: string, names: Array<{ id: Id; name: string }>,
 }
 
 function categoryOf(text: string): ActionCategory {
+  if (TOWARD_MOVE.test(text)) return 'move';
   for (const [category, words] of CATEGORY_RULES) {
     if (words.some((word) => text.includes(word))) return category;
   }
@@ -138,7 +158,10 @@ function fieldsFor(text: string, scene: ActionScene, state: WorldState, maxTarge
   if (transfer) {
     const item = matchItems(transfer[1], items, owner)[0];
     const person = visible.find((character) => character.name === transfer[2].trim())?.id;
-    if (item && person) destination = { entityId: item, containerId: person, slotId: null };
+    const holder = item ? state.items?.[item]?.position?.containerId : null;
+    // 物品在别人手里时，文本不能把它转走（S26）。
+    const foreign = Boolean(holder && state.characters?.[holder] && holder !== scene.actorId);
+    if (item && person && !foreign) destination = { entityId: item, containerId: person, slotId: null };
   }
   if (!destination) {
     const placement = /(?:塞进|放进|放到|放在|装进|插进|收进)(.+?)(?:[。；，,！？]|$)/u.exec(text);
@@ -150,7 +173,7 @@ function fieldsFor(text: string, scene: ActionScene, state: WorldState, maxTarge
   }
   if (!destination) {
     const matched = matchLocation(state, text);
-    const moves = CATEGORY_RULES[0][1].some((word) => text.includes(word));
+    const moves = TOWARD_MOVE.test(text) || CATEGORY_RULES[0][1].some((word) => text.includes(word));
     if (matched && moves) {
       destination = { entityId: scene.actorId, containerId: matched.id, slotId: slotFor(state, matched.id, text) };
     }

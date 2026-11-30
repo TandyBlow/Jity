@@ -13,7 +13,7 @@ import type { InferenceEngine } from '../../../runtime/engine';
 import type { UpdatesCall, UpdatesStage } from '../../../schedule';
 import { callJson, JsonCallError, joinedMs, joinedRaw } from './engine-call';
 import { filterSubtasksByAccepted, verifyTaskAchievements, type VerifierVerdict } from './task-verifier';
-import type { ModelCallEvidence, SettlementEvidence, SettlementOptions, SettlementOutcome } from './types';
+import type { ModelCallEvidence, SanityModelAnswer, SettlementEvidence, SettlementOptions, SettlementOutcome } from './types';
 import {
   SETTLEMENT_STAGES, activeChangeIds, activeRecords, allEntityIds, allKnownTaskIds, allTasks,
   appearanceLine, asInteger, asRecord, asString, currentAchieved, errorText,
@@ -21,7 +21,8 @@ import {
   positionFromRow, projectStage, referenceError, repeatsText, resolveCharacterId, resolveEntityId, resultFacts, roster, sameChangeText, taskIndex, taskKeyIndex, taskLine, toJson, unwrapIdBrackets,
 } from './support';
 import { isGlobalFact, projectPoint, type PointProjection } from './projection';
-import { APPEARANCE_WORDS, FAILURE_WORDS, MOVEMENT_WORDS, matchLocation, readDestinations } from './fact-destinations';
+import { PersonalityLedger } from '../../micro/personality-ledger';
+import { APPEARANCE_WORDS, FAILURE_WORDS, MOVEMENT_WORDS, matchLocation, readDestinations, type DestinationConflict } from './fact-destinations';
 import { readEnvironments } from './fact-environments';
 import type { SettlementStage } from './support';
 
@@ -40,7 +41,9 @@ interface UpdatesInput {
 function programScenePositions(state: WorldState, results: Record<Id, string>, scanned: Id[]): Array<{ entityId: Id; containerId: Id; slotId: Id | null }> | null {
   const facts = resultFacts(results);
   if (facts.some((fact) => APPEARANCE_WORDS.some((word) => fact.text.includes(word)))) return null;
-  const hints = readDestinations(facts.map((fact) => fact.text));
+  const destinationConflicts: DestinationConflict[] = [];
+  const hints = readDestinations(facts.map((fact) => fact.text), destinationConflicts);
+  if (destinationConflicts.length) console.warn(`[world-local conflict] ${JSON.stringify(destinationConflicts)}`);
   if (!hints.size) return null;
   const scannedSet = new Set(scanned);
   const rows: Array<{ entityId: Id; containerId: Id; slotId: Id | null }> = [];
@@ -157,6 +160,8 @@ interface StageContext {
   recoveredAchieved: Set<Id>;
   personalityOwners: Set<Id>;
   allocator: LocalIdAllocator;
+  /** Cross-point tendency counts for the micro-only personality path. */
+  ledger: PersonalityLedger;
   options: SettlementOptions;
   /** State before this updates batch, used to diff direct changes when the
    * projection is built. */
@@ -376,11 +381,13 @@ const SANITY_SCHEMA = {
 export class UpdatesRunner {
   private readonly batches = new Map<Id, BatchMemory>();
   private readonly allocator = new LocalIdAllocator();
+  private readonly ledger = new PersonalityLedger();
 
   constructor(private readonly engine: InferenceEngine, private readonly options: SettlementOptions = {}) {}
 
   reset(): void {
     this.batches.clear();
+    this.ledger.reset();
   }
 
   async run(key: Id, input: Json): Promise<SettlementOutcome<UpdatesCall[] | UpdatesCall>> {
@@ -473,6 +480,7 @@ export class UpdatesRunner {
       recoveredAchieved: recovered,
       personalityOwners: splitPersonalityOwners,
       allocator: this.allocator,
+      ledger: this.ledger,
       options: this.options,
       baselineState: parsed.workingState,
       priorChanges: {},
@@ -812,7 +820,73 @@ function sameCurrentPosition(state: WorldState, entityId: Id, next: { containerI
     && relative(current.relativeTo, next.relativeTo);
 }
 
+/** S55: item positions come from a model port. The base position stage keeps
+ * characters and explicit hints; the model only adds item positions that are
+ * not already set. Unregistered containers are rejected by the same reader as
+ * every other position answer; abstention leaves the base outcome untouched. */
 async function stagePosition(ctx: StageContext): Promise<StageOutcome> {
+  const outcome = await stagePositionBase(ctx);
+  const model = ctx.options.itemEffectModel;
+  if (!model || !ctx.results) return outcome;
+  const scanned = Array.isArray(outcome.detail.scannedEntityIds)
+    ? (outcome.detail.scannedEntityIds as Id[]) : [];
+  const items = scanned.filter((id) => ctx.state.items[id]);
+  if (!items.length) return outcome;
+  let answer: Awaited<ReturnType<NonNullable<typeof model>>> = null;
+  try {
+    answer = await model({
+      facts: resultFacts(ctx.results).map((fact) => fact.text),
+      items: items.map((id) => {
+        const position = ctx.state.items[id]?.position;
+        return {
+          id, name: ctx.state.initial.items[id]?.name ?? id,
+          position: position ? { containerId: position.containerId, slotId: position.slotId ?? null } : null,
+        };
+      }),
+      containers: [
+        ...Object.entries(ctx.state.initial.locations).map(([id, location]) => ({
+          id, name: location.name ?? id, kind: 'location' as const,
+          slots: (location.slots ?? []).map((slot) => ({ id: slot.id, label: slot.label })),
+        })),
+        ...Object.entries(ctx.state.initial.items)
+          .filter(([, item]) => (item.slots?.length ?? 0) > 0)
+          .map(([id, item]) => ({
+            id, name: item.name ?? id, kind: 'item' as const,
+            slots: (item.slots ?? []).map((slot) => ({ id: slot.id, label: slot.label })),
+          })),
+        ...Object.entries(ctx.state.initial.characters).map(([id, character]) => ({
+          id, name: character.name ?? id, kind: 'character' as const,
+          slots: (character.slots ?? []).map((slot) => ({ id: slot.id, label: slot.label })),
+        })),
+      ],
+    });
+  } catch {
+    answer = null;
+  }
+  if (!answer) return outcome;
+  const read = readPositionChanges({ changes: answer.positions }, ctx.state, new Set(scanned));
+  const merged = { ...outcome.changes };
+  const accepted: Record<Id, Partial<EntityDelta>> = {};
+  for (const [id, change] of Object.entries(read.changes)) {
+    if (merged[id]?.positionSet) continue;
+    merged[id] = change;
+    accepted[id] = change;
+  }
+  if (Object.keys(accepted).length) projectStage(ctx.state, 'position', accepted);
+  return {
+    ...outcome,
+    changes: merged,
+    detail: {
+      ...outcome.detail,
+      itemEffects: {
+        moved: Object.keys(accepted).sort(),
+        rejected: read.rejected.map((row) => row.entityId).sort(),
+      },
+    },
+  };
+}
+
+async function stagePositionBase(ctx: StageContext): Promise<StageOutcome> {
   const projection = projectPoint(ctx.state, ctx.baselineState, ctx.results, ctx.priorChanges, ctx.mode);
   const scanned = projection.affectedMovable;
   // The appearance list is read before the call so both questions travel in one
@@ -910,6 +984,14 @@ async function stagePosition(ctx: StageContext): Promise<StageOutcome> {
       // A rejected micro answer is evidence; the LLM path answers next.
       microNote = `micro_error:${errorText(error)}`;
     }
+  }
+  if (ctx.options.microOnly) {
+    return {
+      changes: {},
+      detail: { scannedEntityIds: scanned, positionScope: scope, skipped: 'micro_only_no_change' },
+      fallback: false,
+      calls: [],
+    };
   }
   const prompt = appearanceIds.length
     ? buildScenePrompt(ctx.state, ctx.results, scanned, appearanceIds)
@@ -1039,6 +1121,58 @@ function programEnvironmentPatches(ctx: StageContext, scanned: Id[]): {
   return { changes, patches };
 }
 
+/** S46: model-decided environment/appearance text for the scanned entities. */
+async function programEnvironmentModel(ctx: StageContext, scanned: Id[]): Promise<StageOutcome | null> {
+  const model = ctx.options.environmentModel;
+  if (!model) return null;
+  const appearanceText = (id: Id): string => {
+    const records = activeRecords(ctx.state, 'appearance', id).filter((record) => record.active)
+      .map((record) => record.text ?? '').filter(Boolean);
+    const initial = ctx.state.initial.characters[id]?.initialAppearance
+      ?? ctx.state.initial.items[id]?.initialAppearance
+      ?? ctx.state.initial.locations[id]?.initialAppearance ?? '';
+    return [initial, ...records].filter(Boolean).join('；');
+  };
+  const entities = scanned.map((id) => ({
+    id,
+    kind: (ctx.state.characters[id] ? 'character' : ctx.state.items[id] ? 'item' : 'location') as 'character' | 'item' | 'location',
+    name: ctx.state.initial.characters[id]?.name ?? ctx.state.initial.items[id]?.name
+      ?? ctx.state.initial.locations[id]?.name ?? id,
+    appearance: appearanceText(id),
+  }));
+  let answer;
+  try {
+    answer = await model({ facts: resultFacts(ctx.results).map((fact) => fact.text), entities });
+  } catch {
+    return null;
+  }
+  if (!answer || !Array.isArray(answer.changes)) return null;
+  const changes: Record<Id, Partial<EntityDelta>> = {};
+  const rejected: Array<{ entityId: string; reason: string }> = [];
+  const used = activeChangeIds(ctx.state);
+  for (const raw of answer.changes.slice(0, 6)) {
+    if (!raw || typeof raw.entityId !== 'string' || !scanned.includes(raw.entityId)) {
+      rejected.push({ entityId: raw?.entityId ?? '?', reason: 'entity' });
+      continue;
+    }
+    const entityId = raw.entityId;
+    const text = normalizeChangeText(raw.text ?? '');
+    if (!text || text.length > 60) { rejected.push({ entityId, reason: 'text' }); continue; }
+    const active = activeRecords(ctx.state, 'appearance', entityId).filter((record) => record.active);
+    if (active.some((record) => sameChangeText(record.text, text))) continue;
+    if ((changes[entityId]?.appearanceChanges ?? []).some((change) => sameChangeText(change.text, text))) continue;
+    const change: Change = { id: ctx.allocator.changeId('appearance', entityId, used), text, supersedes: [] };
+    used.add(change.id);
+    changes[entityId] = { appearanceChanges: [...(changes[entityId]?.appearanceChanges ?? []), change] };
+  }
+  return {
+    changes,
+    detail: { scannedEntityIds: scanned, changedEntityIds: Object.keys(changes).sort(), source: 'model_environment', rejected },
+    fallback: false,
+    calls: [],
+  };
+}
+
 async function stageAppearance(ctx: StageContext): Promise<StageOutcome> {
   const projection = projectPoint(ctx.state, ctx.baselineState, ctx.results, ctx.priorChanges, ctx.mode);
   const scanned = projection.affectedAppearance;
@@ -1056,6 +1190,11 @@ async function stageAppearance(ctx: StageContext): Promise<StageOutcome> {
     return { changes: {}, detail: { scannedEntityIds: [], appearanceScope: scope, skipped: 'no_affected_appearance' }, fallback: false, calls: [] };
   }
   const env = programEnvironmentPatches(ctx, scanned);
+  if (ctx.options.microOnly && ctx.options.environmentModel) {
+    const modeled = await programEnvironmentModel(ctx, scanned);
+    if (modeled) return modeled;
+    console.info('[world-local appearance] model fallback to program');
+  }
   let leftover = scanned.filter((id) => !env.changes[id]);
   const pending = ctx.shared?.pendingAppearance;
   let reused: Record<Id, Partial<EntityDelta>> = {};
@@ -1088,6 +1227,30 @@ async function stageAppearance(ctx: StageContext): Promise<StageOutcome> {
   // A move can drag a new entity into view (a character walked into the room the
   // merged prompt did not list), so the leftover ids get their own small
   // question; the answer covers only those ids.
+  if (ctx.options.microOnly) {
+    // Program env patches are an experiment arm, but they must not be computed
+    // and then discarded by the micro-only skip.
+    const changes = mergeAppearanceChanges(env.changes, reused);
+    if (Object.keys(changes).length) {
+      projectStage(ctx.state, 'appearance', changes);
+      return {
+        changes,
+        detail: {
+          scannedEntityIds: scanned, changedEntityIds: Object.keys(changes).sort(),
+          appearanceScope: scope, environmentPatches: env.patches,
+          ...(pending ? { mergedWithPosition: true, leftoverIds: leftover } : {}),
+        },
+        fallback: false,
+        calls: [],
+      };
+    }
+    return {
+      changes: {},
+      detail: { scannedEntityIds: scanned, skipped: 'micro_only_no_change' },
+      fallback: false,
+      calls: [],
+    };
+  }
   const prompt = buildDescriptionPrompt(ctx.state, ctx.results, 'appearance', leftover);
   const lenientDrops: { entityId: string; op: string; droppedText: string }[] = [];
   try {
@@ -1175,6 +1338,64 @@ async function stageTasks(ctx: StageContext): Promise<StageOutcome> {
     };
   }
   let proposerEvidence: unknown = null;
+  if (ctx.options.microGoalTasks) {
+    try {
+      const proposal = await ctx.options.microGoalTasks({
+        state: ctx.state,
+        facts: resultFacts(ctx.results),
+        ownerIds: projection.affectedTaskOwners,
+      });
+      if (proposal) {
+        const allowed = proposal.achieved.filter((row) =>
+          affectedRows.some(({ task, ownerId }) => task.id === row.taskId && ownerId === row.characterId));
+        const changes: Record<Id, Partial<EntityDelta>> = {};
+        for (const row of allowed) {
+          changes[row.characterId] = {
+            tasksAchieved: [...(changes[row.characterId]?.tasksAchieved ?? []), row.taskId],
+          };
+        }
+        const newlyAchieved = [...achievedFromChanges(changes)].sort();
+        const achievedByCharacter = Object.entries(changes)
+          .map(([characterId, delta]) => ({ characterId, taskIds: (delta.tasksAchieved ?? []).slice().sort() }))
+          .filter((row) => row.taskIds.length > 0);
+        return {
+          changes,
+          detail: {
+            taskCoverageIds: characters,
+            taskScope: {
+              ...taskScope,
+              assertedUnchanged: affectedRows.length - newlyAchieved.length,
+              achievedByCharacter,
+              emptyCharacters: taskScope.affectedCharacters - achievedByCharacter.length,
+              rejectedTaskIds: [],
+              supports: allowed,
+              goalTasks: proposal,
+            },
+            decidedTaskIds: decidedIds,
+            newlyAchievedTaskIds: newlyAchieved,
+            source: 'micro_goal_tasks',
+          },
+          fallback: false,
+          calls: [],
+        };
+      }
+    } catch {
+      // A goal-stage failure is an abstain; the proposer and LLM stages run below.
+    }
+  }
+  if (ctx.options.microOnly) {
+    return {
+      changes: {},
+      detail: {
+        taskCoverageIds: characters,
+        taskScope: { ...taskScope, assertedUnchanged: affectedRows.length, achievedByCharacter: [], emptyCharacters: taskScope.affectedCharacters, rejectedTaskIds: [], supports: [] },
+        decidedTaskIds: decidedIds,
+        skipped: 'micro_only_no_change',
+      },
+      fallback: false,
+      calls: [],
+    };
+  }
   if (ctx.options.microTaskProposer) {
     try {
       const proposal = await ctx.options.microTaskProposer({ state: ctx.state, facts: resultFacts(ctx.results) });
@@ -1439,6 +1660,45 @@ async function stageSubtasks(ctx: StageContext): Promise<StageOutcome> {
       calls: [],
     };
   }
+  if (ctx.options.microSubtasks) {
+    try {
+      const proposal = await ctx.options.microSubtasks({
+        state: ctx.state,
+        facts: resultFacts(ctx.results),
+        ownerIds: projection.affectedTaskOwners,
+      });
+      if (proposal) {
+        const subtaskRejections: { parentTaskId: string; goal: string; reason: string }[] = [];
+        const changes = readSubtaskProposals(
+          { subtasks: proposal.subtasks.map((row) => ({ parentTaskId: row.parentTaskId, goal: row.goal })) },
+          ctx.state, ctx.allocator, ctx.options.maxNewTasks ?? 8,
+          { facts, rejections: subtaskRejections },
+        );
+        return {
+          changes,
+          detail: {
+            parentTaskIds: rows.map(({ task }) => task.id).sort(),
+            characterIds: characters,
+            addedTaskIds: Object.values(changes).flatMap((delta) => (delta.subtasksAdded ?? []).map((task) => task.id)).sort(),
+            rejectedSubtasks: subtaskRejections,
+            source: 'program',
+          },
+          fallback: false,
+          calls: [],
+        };
+      }
+    } catch {
+      // A program proposer failure is an abstain; the LLM subtasks stage runs below.
+    }
+  }
+  if (ctx.options.microOnly) {
+    return {
+      changes: {},
+      detail: { parentTaskIds: rows.map(({ task }) => task.id).sort(), characterIds: characters, skipped: 'micro_only_no_change' },
+      fallback: false,
+      calls: [],
+    };
+  }
   const prompt = buildSubtasksPrompt(ctx, projection.affectedTaskOwners, projection);
   try {
     const answer = await callJson(ctx.engine, prompt, {
@@ -1469,6 +1729,14 @@ async function stageSubtasks(ctx: StageContext): Promise<StageOutcome> {
 
 async function stagePersonality(ctx: StageContext): Promise<StageOutcome> {
   const characters = roster(ctx.state);
+  if (ctx.options.microOnly) {
+    if (ctx.options.personalityModel) {
+      const modeled = await programPersonalityModel(ctx, characters);
+      if (modeled) return modeled;
+      console.info('[world-local personality] model fallback to program');
+    }
+    return programPersonality(ctx, characters);
+  }
   const triggerIds = ctx.newAchieved.size > 0 ? [...ctx.newAchieved] : [...ctx.recoveredAchieved];
   if (!triggerIds.length) {
     return {
@@ -1539,7 +1807,281 @@ async function stagePersonality(ctx: StageContext): Promise<StageOutcome> {
   }
 }
 
+const FAILED_FACT = /（被阻止）|（没有成功）/u;
+const PARTIAL_FACT = /（只完成一部分）/u;
+const ACHIEVED_FACT = /（达到目的）/u;
+const DANGER_FACT = /受伤|交火|枪声|危险|倒下/u;
+const CARE_FACT = /救|扶|包扎|医护|安慰|帮|护送|守住/u;
+
+/** micro-only personality: three points of the same settled signal add one
+ * long-term trait; a trait not reinforced within the decay window is removed. */
+function programPersonality(ctx: StageContext, characters: Id[]): StageOutcome {
+  if (ctx.mode === 'time_scan') {
+    return { changes: {}, detail: { scannedCharacterIds: characters, skipped: 'time_scan_no_action' }, fallback: false, calls: [] };
+  }
+  // One point runs this stage once per group; the ledger advances on the
+  // point's own clock, so groups of one point count as one observation.
+  ctx.ledger.enter(`${ctx.state.time.dateTime}#${ctx.state.time.instantOrdinal}`);
+  const signals = new Map<Id, { care: boolean; dangerFail: boolean }>();
+  for (const fact of resultFacts(ctx.results)) {
+    if (!ctx.state.characters[fact.memberId]) continue;
+    const care = ACHIEVED_FACT.test(fact.text) && CARE_FACT.test(fact.text);
+    const dangerFail = FAILED_FACT.test(fact.text) && DANGER_FACT.test(fact.text);
+    if (!care && !dangerFail) continue;
+    const prev = signals.get(fact.memberId) ?? { care: false, dangerFail: false };
+    signals.set(fact.memberId, { care: prev.care || care, dangerFail: prev.dangerFail || dangerFail });
+  }
+  const changes: Record<Id, Partial<EntityDelta>> = {};
+  const added: Record<Id, string[]> = {};
+  const removed: Record<Id, string[]> = {};
+  const used = activeChangeIds(ctx.state);
+  for (const actor of characters) {
+    const active = activeRecords(ctx.state, 'personality', actor).filter((record) => record.active);
+    const activeTexts = new Set(active.map((record) => record.text ?? '').filter(Boolean));
+    for (const text of activeTexts) ctx.ledger.adopt(actor, text);
+    const list: Change[] = [];
+    const signal = signals.get(actor);
+    if (signal) {
+      for (const text of ctx.ledger.observe(actor, signal, activeTexts)) {
+        added[actor] = [...(added[actor] ?? []), text];
+        const change: Change = { id: ctx.allocator.changeId('personality', actor, used), text, supersedes: [] };
+        used.add(change.id);
+        list.push(change);
+      }
+    }
+    const activeRows = active.map((record) => ({ id: record.id, text: record.text ?? '' }));
+    for (const recordId of ctx.ledger.decay(actor, activeRows)) {
+      removed[actor] = [...(removed[actor] ?? []), recordId];
+      const change: Change = { id: ctx.allocator.changeId('personality', actor, used), text: null, supersedes: [recordId] };
+      used.add(change.id);
+      list.push(change);
+    }
+    if (list.length) changes[actor] = { personalityChanges: list };
+  }
+  return {
+    changes,
+    detail: { scannedCharacterIds: characters, addedTraits: added, removedTraitRecordIds: removed, source: 'program_tendency' },
+    fallback: false,
+    calls: [],
+  };
+}
+
+/** S45: the model port decides trait add/remove; any missing or malformed
+ * answer returns null so the caller records the program fallback once. */
+async function programPersonalityModel(ctx: StageContext, characters: Id[]): Promise<StageOutcome | null> {
+  const model = ctx.options.personalityModel;
+  if (!model) return null;
+  const byActor = new Map<Id, string[]>();
+  for (const fact of resultFacts(ctx.results)) {
+    if (!ctx.state.characters[fact.memberId]) continue;
+    byActor.set(fact.memberId, [...(byActor.get(fact.memberId) ?? []), fact.text]);
+  }
+  const answers = new Map<Id, NonNullable<Awaited<ReturnType<typeof model>>>>();
+  for (const [actor, texts] of byActor) {
+    const activeTraits = activeRecords(ctx.state, 'personality', actor).filter((record) => record.active)
+      .map((record) => record.text ?? '').filter(Boolean);
+    let answer;
+    try {
+      answer = await model({ personality: personalityTextFor(ctx.state, actor), activeTraits, facts: texts });
+    } catch {
+      return null;
+    }
+    if (!answer || !Array.isArray(answer.changes)) return null;
+    answers.set(actor, answer);
+  }
+  const changes: Record<Id, Partial<EntityDelta>> = {};
+  const added: Record<Id, string[]> = {};
+  const removed: Record<Id, string[]> = {};
+  const rejected: Array<{ actor: Id; reason: string }> = [];
+  const used = activeChangeIds(ctx.state);
+  for (const [actor, answer] of answers) {
+    const active = activeRecords(ctx.state, 'personality', actor).filter((record) => record.active);
+    const activeById = new Map(active.map((record) => [record.id, record] as const));
+    const activeTexts = new Set(active.map((record) => record.text ?? '').filter(Boolean));
+    const list: Change[] = [];
+    for (const raw of answer.changes.slice(0, 4)) {
+      if (raw.op === 'add') {
+        const text = normalizeChangeText(raw.text ?? '');
+        if (!text || text.length < 2 || text.length > 24) { rejected.push({ actor, reason: 'text' }); continue; }
+        if (activeTexts.has(text) || list.some((change) => change.text === text)) continue;
+        const change: Change = { id: ctx.allocator.changeId('personality', actor, used), text, supersedes: [] };
+        used.add(change.id);
+        list.push(change);
+        added[actor] = [...(added[actor] ?? []), text];
+      } else if (raw.op === 'remove') {
+        const record = typeof raw.recordId === 'string' ? activeById.get(raw.recordId) : undefined;
+        if (!record) { rejected.push({ actor, reason: 'record' }); continue; }
+        const change: Change = { id: ctx.allocator.changeId('personality', actor, used), text: null, supersedes: [record.id] };
+        used.add(change.id);
+        list.push(change);
+        removed[actor] = [...(removed[actor] ?? []), record.id];
+      } else {
+        rejected.push({ actor, reason: 'op' });
+      }
+    }
+    if (list.length) changes[actor] = { personalityChanges: list };
+  }
+  return {
+    changes,
+    detail: {
+      scannedCharacterIds: characters, source: 'model_personality',
+      changedCharacterIds: Object.keys(changes).sort(), addedTraits: added,
+      removedTraitRecordIds: removed, rejected,
+    },
+    fallback: false,
+    calls: [],
+  };
+}
+
+const DEATH_FACT = /死亡|死了|断气|阵亡|没了呼吸|不再动弹/u;
+const SUDDEN_FACT = /突然|骤然|猛地|毫无预兆|来不及|猛然/u;
+const RELIEF_FACT = /获救|脱险|安全了|解除|松了口气|危险过去/u;
+const THREAT_FACT = /受伤|交火|枪声|爆炸|危险|倒下|追捕|威胁/u;
+const CAUTION_TRAIT = /遇事先退半步/u;
+const CARE_TRAIT = /愿意照护同伴/u;
+
+interface SanityEvent { delta: number; kind: string }
+
+/** S37: sanity tracks event severity, not action success. Routine failure and
+ * routine care settle no psychological event. */
+function sanityEvent(text: string): SanityEvent {
+  if (DEATH_FACT.test(text)) return { delta: -10, kind: 'death' };
+  if (RELIEF_FACT.test(text)) return { delta: 3, kind: 'relief' };
+  if (THREAT_FACT.test(text)) {
+    if (SUDDEN_FACT.test(text)) return { delta: -5, kind: 'sudden_threat' };
+    if (FAILED_FACT.test(text) || PARTIAL_FACT.test(text)) return { delta: -1, kind: 'expected_danger' };
+    return { delta: 0, kind: 'danger_handled' };
+  }
+  return { delta: 0, kind: 'none' };
+}
+
+/** Appraisal: a cautious trait and low sanity amplify threats, a care trait
+ * amplifies a death. These are proxies, not relationship values. */
+function appraiseSanity(state: WorldState, actor: Id, event: SanityEvent): number {
+  if (event.delta >= 0) return event.delta;
+  let delta = event.delta;
+  const traits = activeRecords(state, 'personality', actor).filter((record) => record.active)
+    .map((record) => record.text ?? '').join('，');
+  if (CAUTION_TRAIT.test(traits)) delta -= 1;
+  if (CARE_TRAIT.test(traits) && event.kind === 'death') delta -= 2;
+  if (state.characters[actor].sanity < 40) delta -= 1;
+  return delta;
+}
+
+/** Personality line for a model port: initial text plus active changes. */
+function personalityTextFor(state: WorldState, actor: Id): string {
+  const initial = state.initial.characters[actor]?.initialPersonality ?? '';
+  const active = activeRecords(state, 'personality', actor).filter((record) => record.active)
+    .map((record) => record.text ?? '').filter(Boolean);
+  return [initial, ...active].filter(Boolean).join('，');
+}
+
+/** micro-only sanity: an optional model decides each actor's delta from facts
+ * and personality; without it (or on an invalid answer) the severity rule is
+ * the recorded control arm. Clamped to 0..100; idle time-scan +1 is a game rule. */
+async function programSanity(ctx: StageContext): Promise<StageOutcome> {
+  const facts = resultFacts(ctx.results);
+  if (ctx.mode === 'time_scan' && !facts.length) {
+    const changes: Record<Id, Partial<EntityDelta>> = {};
+    const values: Record<Id, number> = {};
+    for (const id of Object.keys(ctx.state.characters)) {
+      const current = ctx.state.characters[id].sanity;
+      if (current >= 100) continue;
+      const next = Math.min(100, current + 1);
+      changes[id] = { sanitySet: next };
+      values[id] = next;
+    }
+    return { changes, detail: { owners: Object.keys(values).sort(), values, source: 'program_idle_recovery' }, fallback: false, calls: [] };
+  }
+  const totals = new Map<Id, number>();
+  const events: Record<Id, string[]> = {};
+  const modelUsed = new Map<Id, string>();
+  const modelAllowed = new Set<Id>();
+  if (ctx.options.sanityModel) {
+    const byActor = new Map<Id, string[]>();
+    for (const fact of facts) {
+      if (!ctx.state.characters[fact.memberId]) continue;
+      byActor.set(fact.memberId, [...(byActor.get(fact.memberId) ?? []), fact.text]);
+    }
+    for (const [id, texts] of byActor) {
+      let answer: SanityModelAnswer | null = null;
+      try {
+        answer = await ctx.options.sanityModel({
+          currentSanity: ctx.state.characters[id].sanity,
+          personality: personalityTextFor(ctx.state, id),
+          facts: texts,
+        });
+      } catch {
+        console.info(`[world-local sanity] model error ${id}`);
+      }
+      if (answer) {
+        const delta = answer.delta;
+        if (answer.update === 'no' && delta === undefined) {
+          events[id] = [...(events[id] ?? []), 'model:no_update'];
+          modelUsed.set(id, answer.reason ?? 'model:no_update');
+          continue;
+        }
+        if (Number.isInteger(delta) && Math.abs(delta as number) <= 25
+          && (answer.update === undefined || answer.update === 'yes')) {
+          if (delta !== 0) totals.set(id, (totals.get(id) ?? 0) + (delta as number));
+          events[id] = [...(events[id] ?? []), `model:${delta}`];
+          modelUsed.set(id, answer.reason ?? 'model');
+          continue;
+        }
+        if (answer.update === 'yes') {
+          // The model owns the threshold; the numeric magnitude stays with the
+          // program policy until a magnitude head is defensible (S49).
+          modelAllowed.add(id);
+          events[id] = [...(events[id] ?? []), 'model:yes'];
+          continue;
+        }
+      }
+      console.info(`[world-local sanity] model fallback ${id}`);
+    }
+  }
+  for (const fact of facts) {
+    if (!ctx.state.characters[fact.memberId]) continue;
+    if (modelUsed.has(fact.memberId) && !modelAllowed.has(fact.memberId)) continue;
+    const event = sanityEvent(fact.text);
+    if (event.kind === 'none') continue;
+    const delta = appraiseSanity(ctx.state, fact.memberId, event);
+    if (!delta) continue;
+    totals.set(fact.memberId, (totals.get(fact.memberId) ?? 0) + delta);
+    events[fact.memberId] = [...(events[fact.memberId] ?? []), event.kind];
+  }
+  const changes: Record<Id, Partial<EntityDelta>> = {};
+  const values: Record<Id, number> = {};
+  for (const [id, delta] of totals) {
+    const current = ctx.state.characters[id].sanity;
+    const next = Math.max(0, Math.min(100, current + delta));
+    if (next === current) continue;
+    changes[id] = { sanitySet: next };
+    values[id] = next;
+  }
+  // Every personality owner must carry its sanity recalculation; the current
+  // value keeps the pair legal without inventing a psychological change.
+  for (const owner of ctx.personalityOwners) {
+    if (changes[owner] || !ctx.state.characters[owner]) continue;
+    changes[owner] = { sanitySet: ctx.state.characters[owner].sanity };
+    values[owner] = ctx.state.characters[owner].sanity;
+  }
+  return {
+    changes,
+    detail: {
+      owners: Object.keys(values).sort(), values, events,
+      source: modelAllowed.size ? 'model_gate_with_program_severity'
+        : (modelUsed.size ? 'model_with_program_fallback' : 'program_severity'),
+      modelOwners: [...modelUsed.keys()].sort(),
+      modelAllowed: [...modelAllowed].sort(),
+      modelReasons: Object.fromEntries(modelUsed),
+    },
+    fallback: false,
+    calls: [],
+  };
+}
+
 async function stageSanity(ctx: StageContext): Promise<StageOutcome> {
+  if (ctx.options.microOnly) return await programSanity(ctx);
   const owners = [...ctx.personalityOwners].filter((id) => Boolean(ctx.state.characters[id])).sort();
   if (!owners.length) {
     return { changes: {}, detail: { owners: [], skipped: 'no_personality_change' }, fallback: false, calls: [] };
@@ -2097,6 +2639,11 @@ function readDescriptionOperations(
           // character, item or place is the event again, so it is dropped. The
           // prompt already forbids names; this is the structural enforcement.
           rejections?.push({ entityId, reason: 'personality_names_entity' });
+          continue;
+        }
+        if (kind === 'personality' && op.text && /[<>]/u.test(op.text as string)) {
+          // 0.6B 曾把 "<...>" 占位符文本入库；尖括号即占位残留。
+          rejections?.push({ entityId, reason: 'personality_placeholder_text' });
           continue;
         }
         const supersedes = op.op === 'remove' || op.op === 'replace' ? [...op.recordIds] : [];

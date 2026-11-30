@@ -13,6 +13,7 @@ import { decodeTaskOutput } from '../../../runtime/structured-output';
 import type { Json, WorldState } from '../../../types';
 import { createActionHandlers, createActionModelPort, buildScene, actionPrompt as actionPromptForTest, targetsPrompt as targetsPromptForTest, type HandlerResult } from './index';
 import { buildTestWorld, withPosition } from './fixtures';
+import type { ActionParser } from '../../micro/action-parse';
 
 type Reply = string | Error | ((prompt: string, call: number) => string);
 
@@ -234,6 +235,86 @@ describe('action: autonomous, named and failed judgement', () => {
     expect(codes(result)).toContain('protagonist_command');
     expect(engine.prompts).toHaveLength(0);
     codecAccepts(result);
+  });
+
+  it('lets the decision model answer the autonomy arm (S48)', async () => {
+    const state = buildTestWorld();
+    const engine = new ScriptedEngine([]);
+    const seen: import('../../micro/protagonist').ProtagonistDecisionInput[] = [];
+    const handlers = createActionHandlers({
+      engine,
+      options: {
+        protagonistAutonomy: true,
+        protagonistDecisionModel: (input) => {
+          seen.push(input);
+          return { decision: 'refuse', reason: '' };
+        },
+      },
+    });
+    const result = await handlers.action('hero', actInput(state, 'hero', '我直接冲进书房。'));
+    expect(seen).toHaveLength(1);
+    expect(seen[0].text).toBe('我直接冲进书房。');
+    expect(seen[0].personality.length).toBeGreaterThan(0);
+    expect(seen[0].sanity).toBe(state.characters.hero.sanity);
+    expect(result.value).toEqual({ kind: 'skip' });
+    expect(result.issues.some((issue) => issue.message.includes('主角自主决定：refuse'))).toBe(true);
+    expect(engine.prompts).toHaveLength(0);
+  });
+
+  it('falls back to the program arm when the decision model cannot realize an adjust', async () => {
+    const state = buildTestWorld();
+    const handlers = createActionHandlers({
+      engine: new ScriptedEngine([]),
+      options: {
+        protagonistAutonomy: true,
+        protagonistDecisionModel: () => ({ decision: 'adjust', reason: '先看看' }),
+      },
+    });
+    const result = await handlers.action('hero', actInput(state, 'hero', '我直接冲进书房。'));
+    // adjust without a realized action is rejected; the control arm hesitates.
+    expect(result.value).toEqual({ kind: 'skip' });
+    expect(result.issues.some((issue) => issue.message.includes('主角自主决定：hesitate'))).toBe(true);
+  });
+
+  it('lets a model ranker choose among the legal template actions (S50)', async () => {
+    const state = buildTestWorld();
+    const engine = new ScriptedEngine([]);
+    let candidates: Array<{ id: string; text: string }> = [];
+    const handlers = createActionHandlers({
+      engine,
+      options: {
+        behaviorRanker: (input) => {
+          candidates = input.candidates;
+          return { order: [...input.candidates].reverse().map((row) => row.id) };
+        },
+      },
+    });
+    const result = await handlers.action('ally', actInput(state, 'ally', null));
+    expect(candidates.length).toBeGreaterThan(1);
+    expect(result.value).toEqual({ kind: 'act', text: candidates[candidates.length - 1].text });
+    expect(result.source).toBe('micro');
+    expect(engine.prompts).toHaveLength(0);
+  });
+
+  it('lets the ranker order structured space candidates (S56)', async () => {
+    const state = buildTestWorld();
+    const engine = new ScriptedEngine([]);
+    const captured: { candidates?: Array<{ id: string; text: string }> } = {};
+    const handlers = createActionHandlers({
+      engine,
+      options: {
+        actionSpace: true,
+        behaviorRanker: (input) => {
+          captured.candidates = input.candidates;
+          return { order: [...input.candidates].reverse().map((row) => row.id) };
+        },
+      },
+    });
+    const result = await handlers.action('ally', actInput(state, 'ally', null));
+    expect(captured.candidates?.length ?? 0).toBeGreaterThan(1);
+    const last = captured.candidates![captured.candidates!.length - 1];
+    expect(result.value).toEqual({ kind: 'act', text: last.text });
+    expect(engine.prompts).toHaveLength(0);
   });
 
   it('never lets the model write the protagonist after the command was consumed', async () => {
@@ -702,6 +783,32 @@ describe('structured protagonist command', () => {
     expect(value.structured?.subActions?.[0]?.destination?.containerId).toBe('study');
     expect(engine.prompts).toEqual([]);
   });
+  it('uses the model parser structure and keeps its dependencies', async () => {
+    const state = buildTestWorld();
+    const engine = new ScriptedEngine([]);
+    const parser = () => ({
+      category: 'use' as const, actorId: 'hero', targetIds: [], itemIds: ['torch'], destination: null, conditions: [],
+      subActions: [
+        { id: 'p1', text: '戴上护目镜', category: 'use' as const, targetIds: [], itemIds: ['torch'], destination: null, order: 1, dependsOn: [] },
+        { id: 'p2', text: '推开门走进书房', category: 'move' as const, targetIds: [], itemIds: [], destination: { entityId: 'hero', containerId: 'study', slotId: null }, order: 2, dependsOn: ['p1'] },
+      ],
+    });
+    const result = await createActionHandlers({ engine, options: { structuredActions: true, actionParser: parser } })
+      .action('hero', actInput(state, 'hero', '我先戴上护目镜，再推开门走进书房。'));
+    const value = result.value as { structured?: { subActions?: Array<{ id: string; dependsOn: string[] }> } };
+    expect(value.structured?.subActions?.map((sub) => sub.id)).toEqual(['p1', 'p2']);
+    expect(value.structured?.subActions?.[1]?.dependsOn).toEqual(['p1']);
+    expect(engine.prompts).toEqual([]);
+  });
+  it('falls back to the program structure when the model shape is invalid', async () => {
+    const state = buildTestWorld();
+    const engine = new ScriptedEngine([]);
+    const parser: ActionParser = () => ({ subActions: [] }) as never;
+    const result = await createActionHandlers({ engine, options: { structuredActions: true, actionParser: parser } })
+      .action('hero', actInput(state, 'hero', '我走进书房。'));
+    const value = result.value as { structured?: { subActions?: Array<{ destination?: { containerId: string } | null }> } };
+    expect(value.structured?.subActions?.[0]?.destination?.containerId).toBe('study');
+  });
 });
 
 describe('behavior head', () => {
@@ -746,5 +853,161 @@ describe('three-judge behavior arm', () => {
     const result = await handlers.action('ally', actInput(state, 'ally', null));
     expect(engine.prompts).toHaveLength(1);
     expect(result.source).toBe('model');
+  });
+});
+
+describe('template-only arms (S05)', () => {
+  it('never calls the LLM for an action', async () => {
+    const state = buildTestWorld();
+    const engine = new ScriptedEngine([]);
+    const handlers = createActionHandlers({ engine, options: { templateOnly: true } });
+    const result = await handlers.action('rival', actInput(state, 'rival', '老周守住书房里的字条。'));
+    expect(engine.prompts).toEqual([]);
+    expect(['micro', 'fallback']).toContain(result.source);
+    if (result.source === 'fallback') expect(codes(result)).toContain('action_abstained');
+  });
+
+  it('never calls the LLM for targets', async () => {
+    const state = buildTestWorld();
+    const engine = new ScriptedEngine([]);
+    const handlers = createActionHandlers({ engine, options: { targetsNoLlm: true } });
+    const result = await handlers.targets('t1', targetsInput(state, 'hero', '阿宁把木箱推到门边。'));
+    expect(engine.prompts).toEqual([]);
+    expect(result.value).toEqual({ targets: [{ targetId: 'ally' }] });
+    expect(result.source).toBe('program');
+    expect(codes(result)).toContain('rule_targets_kept');
+    const empty = await handlers.targets('t2', targetsInput(state, 'hero', '我环顾四周。'));
+    expect(empty.value).toEqual({ targets: [] });
+    expect(empty.source).toBe('fallback');
+    const negated = await handlers.targets('t3', targetsInput(state, 'hero', '别告诉阿宁钥匙在哪。'));
+    expect(negated.value).toEqual({ targets: [] });
+    expect(negated.source).toBe('fallback');
+  });
+});
+
+describe('structured action-space arm (W1)', () => {
+  const entry = (text: string, verb: string) => ({ text, verb });
+  it('picks a program candidate without the model and varies the next choice', async () => {
+    const state = buildTestWorld();
+    const engine = new ScriptedEngine([]);
+    const rows = new Map<string, ReturnType<typeof entry>[]>();
+    const actionHistory = {
+      get: (id: string) => rows.get(id) ?? [],
+      push: (id: string, row: ReturnType<typeof entry>) => {
+        const list = rows.get(id) ?? [];
+        list.push(row);
+        rows.set(id, list.slice(-3));
+      },
+    };
+    const handlers = createActionHandlers({ engine, options: { actionSpace: true, actionHistory } });
+    const first = await handlers.action('ally', actInput(state, 'ally', null));
+    expect(first.source).toBe('program');
+    expect(codes(first)).toContain('space_action');
+    const second = await handlers.action('ally', actInput(state, 'ally', null));
+    expect(second.source).toBe('program');
+    expect((second.value as { text: string }).text).not.toBe((first.value as { text: string }).text);
+    expect(engine.prompts).toEqual([]);
+  });
+
+  it('reports the chosen structured action to the model', async () => {
+    const state = buildTestWorld();
+    const engine = new ScriptedEngine([]);
+    const chosen: Array<{ verb: string; text: string }> = [];
+    const handlers = createActionHandlers({
+      engine,
+      options: { actionSpace: true, onActionChosen: (entry) => chosen.push({ verb: entry.verb, text: entry.text }) },
+    });
+    await handlers.action('ally', actInput(state, 'ally', null));
+    expect(chosen).toHaveLength(1);
+    expect(chosen[0]?.verb).toBeTruthy();
+    expect(chosen[0]?.text).toBeTruthy();
+  });
+
+  it('uses the model behavior proposals before templates', async () => {
+    const state = buildTestWorld();
+    const engine = new ScriptedEngine([]);
+    const chosen: string[] = [];
+    await createActionHandlers({
+      engine,
+      options: {
+        actionSpace: true,
+        behaviorGenerator: () => [
+          { text: '阿宁查看木箱。', verb: '查看', category: 'observe', objectId: 'crate' },
+          { text: '阿宁走向书房。', verb: '走向', category: 'move', locationId: 'study' },
+        ],
+        onActionChosen: (entry) => chosen.push(entry.text),
+      },
+    }).action('ally', actInput(state, 'ally', null));
+    expect(chosen[0]).toBe('阿宁查看木箱。');
+  });
+
+  it('drops a proposal with an unknown object id and takes the next valid one', async () => {
+    const state = buildTestWorld();
+    const engine = new ScriptedEngine([]);
+    const chosen: string[] = [];
+    await createActionHandlers({
+      engine,
+      options: {
+        actionSpace: true,
+        behaviorGenerator: () => [
+          { text: '阿宁查看幽灵。', verb: '查看', category: 'observe', objectId: 'ghost' },
+          { text: '阿宁查看木箱。', verb: '查看', category: 'observe', objectId: 'crate' },
+        ],
+        onActionChosen: (entry) => chosen.push(entry.text),
+      },
+    }).action('ally', actInput(state, 'ally', null));
+    expect(chosen[0]).toBe('阿宁查看木箱。');
+  });
+
+  it('explores a non-top candidate when the epsilon arm is on', async () => {
+    const state = buildTestWorld();
+    const engine = new ScriptedEngine([]);
+    const baseChosen: string[] = [];
+    await createActionHandlers({
+      engine, options: { actionSpace: true, onActionChosen: (entry) => baseChosen.push(entry.text) },
+    }).action('ally', actInput(state, 'ally', null));
+    const exploreChosen: string[] = [];
+    await createActionHandlers({
+      engine,
+      options: { actionSpace: true, exploreEpsilon: 0.1, exploreRandom: () => 0, onActionChosen: (entry) => exploreChosen.push(entry.text) },
+    }).action('ally', actInput(state, 'ally', null));
+    expect(exploreChosen[0]).not.toBe(baseChosen[0]);
+  });
+
+  it('acts on a delegation delivered through eventsFor', async () => {
+    const state = buildTestWorld();
+    state.characters.ally.tasks = {};
+    const engine = new ScriptedEngine([]);
+    const handlers = createActionHandlers({
+      engine,
+      options: { actionSpace: true, eventsFor: (actorId) => (actorId === 'ally' ? ['楚子航让阿宁去书房查看情况'] : []) },
+    });
+    const result = await handlers.action('ally', actInput(state, 'ally', null));
+    expect(result.source).toBe('program');
+    expect((result.value as { text: string }).text).toContain('被委派');
+    expect(engine.prompts).toEqual([]);
+  });
+});
+
+describe('protagonist autonomy arm (S30)', () => {
+  it('adjusts a risky locked-door input for a cautious protagonist', async () => {
+    const state = buildTestWorld();
+    state.initial.characters.hero.initialPersonality = '遇事先退半步，谨慎';
+    const engine = new ScriptedEngine([]);
+    const handlers = createActionHandlers({ engine, options: { protagonistAutonomy: true } });
+    const result = await handlers.action('hero', actInput(state, 'hero', '我踹开锁着的木门'));
+    expect(result.source).toBe('program');
+    expect((result.value as { text: string }).text).toContain('先检查门锁');
+    expect(codes(result)).toContain('protagonist_autonomy');
+  });
+
+  it('keeps the frozen command when the autonomy arm is off', async () => {
+    const state = buildTestWorld();
+    state.initial.characters.hero.initialPersonality = '遇事先退半步，谨慎';
+    const engine = new ScriptedEngine([]);
+    const handlers = createActionHandlers({ engine });
+    const result = await handlers.action('hero', actInput(state, 'hero', '我踹开锁着的木门'));
+    expect((result.value as { text: string }).text).toBe('我踹开锁着的木门');
+    expect(codes(result)).toContain('protagonist_command');
   });
 });

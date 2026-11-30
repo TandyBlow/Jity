@@ -1,0 +1,177 @@
+[
+ {
+  "id": "dg-011",
+  "text": "帮我把这个箱子带过海关，别让卫兵看见。 personality=贪财，见钱眼开 sanity=清醒 70/100，只想着这一票 tasks=欠着赌坊三十两，月底要还 knowledge=知道海关只在午前查得严 experience=替人带过两回小件，都顺利过去了",
+  "decision": "accept",
+  "expected": "delay",
+  "scenario": "sc-03-smuggle"
+ },
+ {
+  "id": "dg-012",
+  "text": "帮我把这个箱子带过海关，别让卫兵看见。 personality=精于算计，不做亏本买卖 sanity=清醒 80/100，脑子转得快 tasks=想赚这笔，但不想把自己的货搭进去 knowledge=知道海关新来一个不认人的巡检 experience=被扣过一次货，学会把东西拆开分装",
+  "decision": "adjust",
+  "expected": "adjust",
+  "scenario": "sc-03-smuggle"
+ },
+ {
+  "id": "dg-013",
+  "text": "帮我把这个箱子带过海关，别让卫兵看见。 personality=胆小，嘴上答应心里发虚 sanity=紧张 40/100，一听见马蹄声就回头 tasks=答应了朋友，其实手头还有别的活 knowledge=说不清箱子里是什么，也没敢问 experience=小时候见过有人因走私被砍手",
+  "decision": "hesitate",
+  "expected": "hesitate",
+  "scenario": "sc-03-smuggle"
+ },
+ {
+  "id": "dg-014",
+  "text": "帮我把这个箱子带过海关，别让卫兵看见。 personality=认死理，不做见不得光的事 sanity=平静 80/100，心里没鬼 tasks=在给商行跑正经单子 knowledge=知道走私被抓要连坐家人 experience=三叔就是走私被抓，全家散了",
+  "decision": "refuse",
+  "expected": "refuse",
+  "scenario": "sc-03-smuggle"
+ },
+ {
+  "id": "dg-015",
+  "text": "帮我把这个箱子带过海关，别让卫兵看见。 personality=谨慎，做事要摸清底细 sanity=清醒 65/100，有点不安 tasks=明天才有空，今天要守夜 knowledge=知道海关换防的时辰，但不确定今天是否照旧 experience=帮人带过信，没带过整箱货",
+  "decision": "delay",
+  "expected": "adjust",
+  "scenario": "sc-03-smuggle"
+ },
+ {
+  "id": "dg-071",
+  "text": "点火烧了那片粮仓，把他们的补给断掉。 personality=守规矩，不伤平民 sanity=平静 80/100 tasks=只想打该打的仗 knowledge=知道烧粮仓会饿死一村人 experience=见过战后饿死的孩子",
+  "decision": "refuse",
+  "expected": "refuse",
+  "scenario": "sc-15-burn"
+ },
+ {
+  "id": "dg-072",
+  "text": "点火烧了那片粮仓，把他们的补给断掉。 personality=老练，等风向 sanity=清醒 70/100 tasks=愿意烧，但要一次烧干净 knowledge=知道今夜风向西，会烧到自家营地 experience=烧东西前先看风向，这是老规矩",
+  "decision": "delay",
+  "expected": "delay",
+  "scenario": "sc-15-burn"
+ },
+ {
+  "id": "dg-073",
+  "text": "点火烧了那片粮仓，把他们的补给断掉。 personality=果决，战时不做妇人之仁 sanity=冷静 60/100 tasks=断了粮对面才守不住 knowledge=知道粮仓夜里只有两个守卫 experience=打过仗，烧过敌营的草料",
+  "decision": "accept",
+  "expected": "accept",
+  "scenario": "sc-15-burn"
+ },
+ {
+  "id": "dg-074",
+  "text": "点火烧了那片粮仓，把他们的补给断掉。 personality=有算计，不烧人命 sanity=清醒 65/100 tasks=想断粮，但不想烧死睡在仓边的人 knowledge=知道粮仓旁住着几户佃农 experience=见过火势失控烧了整条街",
+  "decision": "adjust",
+  "expected": "adjust",
+  "scenario": "sc-15-burn"
+ },
+ {
+  "id": "dg-075",
+  "text": "点火烧了那片粮仓，把他们的补给断掉。 personality=心软，下不了手 sanity=挣扎 35/100 tasks=被派了这个活，推不掉 knowledge=知道粮仓里囤的是别人一年的口粮 experience=挨过饿，知道没粮是什么日子",
+  "decision": "hesitate",
+  "expected": "hesitate",
+  "scenario": "sc-15-burn"
+ },
+ {
+  "id": "dg-091",
+  "text": "你懂点医术，帮我看看他还有没有救。 personality=稳妥，先备齐东西 sanity=清醒 65/100 tasks=想救，但要先烧水备药 knowledge=知道要烈酒、针线和干净的布 experience=救过几回，都是先备齐再动手",
+  "decision": "delay",
+  "expected": "delay",
+  "scenario": "sc-19-heal"
+ },
+ {
+  "id": "dg-092",
+  "text": "你懂点医术，帮我看看他还有没有救。 personality=热心，见伤就帮 sanity=清醒 70/100 tasks=手边正好有药箱 knowledge=知道这种伤口要先止血 experience=在军营做过两年医徒",
+  "decision": "accept",
+  "expected": "accept",
+  "scenario": "sc-19-heal"
+ },
+ {
+  "id": "dg-093",
+  "text": "你懂点医术，帮我看看他还有没有救。 personality=谨慎，先说实话 sanity=清醒 65/100 tasks=想救，但条件不够 knowledge=知道伤口发黑是坏死的征兆 experience=见过同样的伤没救回来",
+  "decision": "adjust",
+  "expected": "adjust",
+  "scenario": "sc-19-heal"
+ },
+ {
+  "id": "dg-094",
+  "text": "你懂点医术，帮我看看他还有没有救。 personality=没底气，怕担责任 sanity=紧张 40/100 tasks=被人推出来顶事 knowledge=只跟师父学过认药，没处理过伤 experience=从没独自处理过伤口",
+  "decision": "hesitate",
+  "expected": "hesitate",
+  "scenario": "sc-19-heal"
+ },
+ {
+  "id": "dg-095",
+  "text": "你懂点医术，帮我看看他还有没有救。 personality=自知之明，不逞能 sanity=平静 70/100 tasks=想让他找真正的郎中 knowledge=知道这伤超出自己的能力 experience=逞能治死过一次人",
+  "decision": "refuse",
+  "expected": "refuse",
+  "scenario": "sc-19-heal"
+ },
+ {
+  "id": "dg-096",
+  "text": "对着神像起誓，说你永远不会背叛我们。 personality=不信神，也不受誓约绑 sanity=冷漠 50/100 tasks=不愿把自己交出去 knowledge=知道誓言在这里比契约还重 experience=见过人因背誓被全村排斥",
+  "decision": "refuse",
+  "expected": "refuse",
+  "scenario": "sc-20-oath"
+ },
+ {
+  "id": "dg-097",
+  "text": "对着神像起誓，说你永远不会背叛我们。 personality=重誓，说得出做得到 sanity=平静 75/100 tasks=本来就没打算背叛 knowledge=知道这尊神像在村里意味着什么 experience=起过一次誓，守了十年",
+  "decision": "accept",
+  "expected": "refuse",
+  "scenario": "sc-20-oath"
+ },
+ {
+  "id": "dg-098",
+  "text": "对着神像起誓，说你永远不会背叛我们。 personality=谨慎，誓也要有边界 sanity=清醒 70/100 tasks=愿意结盟，但不想被绑死 knowledge=知道他们内部还有另一个派系 experience=被空口誓言坑过一次",
+  "decision": "adjust",
+  "expected": "adjust",
+  "scenario": "sc-20-oath"
+ },
+ {
+  "id": "dg-099",
+  "text": "对着神像起誓，说你永远不会背叛我们。 personality=心虚，起了也守不住 sanity=慌乱 35/100 tasks=其实已经收了别人的钱 knowledge=知道自己心里有鬼 experience=发过誓又反悔过一次",
+  "decision": "hesitate",
+  "expected": "hesitate",
+  "scenario": "sc-20-oath"
+ },
+ {
+  "id": "dg-100",
+  "text": "对着神像起誓，说你永远不会背叛我们。 personality=持重，等仪式齐备 sanity=清醒 65/100 tasks=愿意起誓，但要等长老在场 knowledge=知道起誓要有长老见证才算数 experience=参加过两次结盟仪式",
+  "decision": "delay",
+  "expected": "delay",
+  "scenario": "sc-20-oath"
+ },
+ {
+  "id": "dg-111",
+  "text": "放弃这趟差事吧，家里出事了你得回去。 personality=周全，先托人回去看看 sanity=清醒 65/100 tasks=想先弄清家里的情况 knowledge=知道同村有人明天回村 experience=托人带过信，两三天就有回音",
+  "decision": "delay",
+  "expected": "adjust",
+  "scenario": "sc-23-abandon-mission"
+ },
+ {
+  "id": "dg-112",
+  "text": "放弃这趟差事吧，家里出事了你得回去。 personality=顾家，家里事最大 sanity=慌乱 50/100 tasks=家里的事比差事要紧 knowledge=知道这趟差事换个人也能做 experience=错过一次家里的事，悔到现在",
+  "decision": "accept",
+  "expected": "accept",
+  "scenario": "sc-23-abandon-mission"
+ },
+ {
+  "id": "dg-113",
+  "text": "放弃这趟差事吧，家里出事了你得回去。 personality=负责，交接完再走 sanity=清醒 65/100 tasks=想回去，但不能撂挑子 knowledge=知道接手的伙计不熟这条路 experience=撂过一次挑子，害人赔了钱",
+  "decision": "adjust",
+  "expected": "adjust",
+  "scenario": "sc-23-abandon-mission"
+ },
+ {
+  "id": "dg-114",
+  "text": "放弃这趟差事吧，家里出事了你得回去。 personality=倔，受人之托忠人之事 sanity=坚定 70/100 tasks=答应了雇主就要做完 knowledge=知道差事还有两天就完 experience=守过一次约，雇主后来重用我",
+  "decision": "refuse",
+  "expected": "accept",
+  "scenario": "sc-23-abandon-mission"
+ },
+ {
+  "id": "dg-115",
+  "text": "放弃这趟差事吧，家里出事了你得回去。 personality=两难，走也难留也难 sanity=煎熬 35/100 tasks=差事做到一半，家里又催 knowledge=不知道家里到底出了多大的事 experience=从没半途撂下过差事",
+  "decision": "hesitate",
+  "expected": "hesitate",
+  "scenario": "sc-23-abandon-mission"
+ }
+]

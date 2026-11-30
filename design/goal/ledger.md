@@ -391,3 +391,66 @@ G1 之后新增：
 - 第 3 节 零参数叙事候选（2026-11-28）：玩家行动开场（29/54 因结算行已复述而跳过）+ 只写增量事实 + 全部结算结果 + 时间收尾；103.3 字/point、4.3 句，累计覆盖 424/424 事实与 141/141 结果标签，总字数 16,634 是现役 28,367 的 58.6%，组句 0.069 ms/point、0 参数 0 权重。现役同口径 292/424（68.9%）、6/141（4.3%）、176 字/point。剩余差距是句间合并/连接/句序，即微模型的渲染任务。N07。
 - 第 3 节 失败类型（2026-11-28）：零参数候选在 161 输入上错归属 0/97、失败与部分完成 141/141、达到目的 133/136（3 条为 q4kv 残片）、相邻同头句 0/699；现役 1.7B 错归属 8/435（1.8%）、失败标签 2/141（1.4%）、成功 12/136（8.8%）、同头句 62/3,068。现役失败是漏写不是写错；微模型任务压成合并/主语/指代三个可枚举操作。N08。
 - 第 3 节 按 point 事实评价（2026-11-28）：51 组精确输入/输出对（`product.narration`）上，现役 1.7B 事实覆盖 0.569、**结果标签覆盖 0.000**（凯撒/楚子航/顾岚/芬格尔/林亦舟的结算行从未进入正文）、否定丢失 2.4%、每 point 177 字 5 句；规则基线覆盖 0.671、结果标签 1.000、242 字 10 句；聚簇覆盖 1.000、结果标签 1.000、324 字 10 句、最长句 71 字；三臂零编造。结论：微模型的硬约束是覆盖+结果标签，长度只能是结果。N05。
+- 第 2 节 人格（2026-11-29）：S36 程序人格上线（micro-only）；按结算点计数，3 点写入特质、6 点无强化衰减、restore adopt、记录带 sourcePointId；真实页面 6/6、0 拒绝，`point_round_43_2` 中 chu/doctor 获「愿意照护同伴」并配对理智。首跑暴露旧契约「人格必须伴随新达成任务」，已放宽。S36。
+- 第 2 节 理智（2026-11-29）：S37 改为事件严重度 × 评估：普通失败/常规照护不再改理智；预期危险 −1、突发威胁 −5、死亡 −10、解除压力 +3、空闲点 +1；谨慎/照护/低理智修正。六回合 extra6 14 人全部不变（S35 同夹具 lu −6/doctor +5）；正例仅单测，未在真页触发。S37。
+- 第 2 节 知识（2026-11-29）：S38 知识账本从已提交点重放（房间/同室人物/直接物品/移动见证/任务归属），7 条测试；移动闸门曾接线后回退——space 臂出现大量「找路/打听」且任务地点无进展，因把任务已告知的目的地当成未知。下一步 POV 叙事过滤。S38。
+- 第 2 节 主角（2026-11-29）：S31c 改为结构化条件矩阵（无护具/护具+准备/同伴受伤/已知交火/证明自己），不再用外貌或事件正则推断伤情；页面参数 `protagonistGear/Ready/Injured/Danger/Prove`；S40 定义伤情能力分解、数据与规则/模型/属性三臂对照。S31b/S31c/S40。
+- 第 3 节 行动价值（2026-11-29）：精确配对 1153 条；签名留出 failed recall@P0.7 = 0.364，去身份 0；pairwise 0.82 vs 启发式 0.53。不作为排序器或否决器上线；下一步记录 top-5 候选与翻转率。S30b。
+- 第三方数据适配（2026-11-29，S41）：T07 pair 项已加入 support 训练器，本机未复现 0.53→0.90（info 9/10 持平；env baseline 13–15/16、pair w1 8–9/16 坍缩、w0.5 14/16），且 support 头无浏览器消费者；T35 已用于主角 `preservesIntent`（锁门调整保留原动作，条件转向标 false）；T38/T29/T30/T31/T39 的采用与原因见 S41。下一步 T38 跨集、T39 序列、跨回合支撑。S41。
+- 开放解析端口（2026-11-29，S43）：`ActionStructure` 扩展条件/否定/指代/意图变化/隐含目标/依赖；`readActionStructure` 只校验 id 与形状；`actionParser` 端口接入行动处理，模型结构合法即用并记录 source，程序结构器保留为对照。数据需求（300–500 条、能力切片、独立标注）与整体/共享/专用头三臂实验已列。S43。
+- 离线验收（2026-11-29）：micro-only 两回合、`--offline`、COMPLETED、0 failures、两回合均有正文（156/136 字）；页面加载后断网仍可结算与本地保存。证据 `smoke-offline-micro-20261129.json`。R16 离线项。
+- 两设备分叉（2026-11-29）：micro-only 臂 + standalone progress service（8000，sqlite），`two-device-fork.mjs` PASSED、failures=0；B2 恢复 `restored=true` 并显示 A 分支正文，保留本地分叉。证据 `two-device-20261129.json`。R16 两设备项。
+- 服务器关闭（2026-11-29）：停止 progress service 8000，网络仍在；micro-only 两回合 COMPLETED、0 failures、正文 140/193 字，游戏与本地保存不依赖保存服务。证据 `smoke-server-blocked-micro-20261129.json`。R16 服务器关闭项。
+- 移动模拟（2026-11-29）：`--cpu-throttle 4 --gpu-lite`、micro-only 两回合 COMPLETED、0 failures；首段 9.6/11.3 s，回合完成 82.0/83.6 s。300 s 门槛过，60 s 门槛仍未过；只作测量，不是验收通过。证据 `smoke-mobile-sim-20261129.json`。
+- 跨世界第二世界（2026-11-29）：新增静态世界 `mistport-research`（5 角色/4 地点/5 物品/7 任务），由 InitialTemplate 经 `buildInitialState` 生成，loader 同口径校验；页面 `?world=mistport-research` 选择，标题与存档 worldId 跟随。2 回合 COMPLETED、0 failures、刷新恢复 `overallRestored=true`；证据 `smoke-mistport2-20261129.json`。首跑暴露页标题 hydration mismatch，已改为挂载后设置。
+- 候选翻转筛查（2026-11-29，S30b）：79 次 space 决策里 60 次（75.9%）学习价值近似会改变规则 top-1，19 次同分；特征含身份、标签是结算分类器意见，不能当模型更好，但说明规则 top-1 不稳定，下一步开 ε=0.1 探索臂收集未选候选的真实结算。
+- 探索臂首跑（2026-11-29，S30b）：space 臂 + ε=0.1，6/6、0 失败；78 次决策 7 次探索，探索结果 completed 3/partial 2/blocked 1，规则 top 为 completed 18/partial 44/failed 3/blocked 1；未选候选开始获得真实结算标签，样本太小不作价值结论。证据 smoke-explore-space-extra6-20261129.json。
+- 主角决定→叙事（2026-11-29，S32）：决定写入点快照，narration prompt 新增只读行；真页 autonomy+gear=0 输入「我直接冲进庭院」得到 hesitate，prompt 含决定行，1 回合 COMPLETED、0 失败。authorizedInnerState 待叙事 Agent 确认。证据 smoke-handoff-20261129.json。
+- 理智模型端口（2026-11-29，S44）：SettlementOptions.sanityModel 接入 micro-only 理智阶段（delta −25..25，0 合法；null/越界回退并记录）；教师 33 行 LOO 探针模型 MAE 5.92 vs 程序零基线 6.85、符号准确率 0.667 vs 0.424、相关 0.535——有信号但样本太小且缺事实原文，需独立数据。证据 artifacts/goal/sanity-model/report.json。
+- 人格模型端口（2026-11-29，S45）：SettlementOptions.personalityModel 决定 add/remove，校验文本 2–24 字与有效 recordId，非法条目单条拒绝；null/异常整阶段回退 S36 程序规则并记录；模型路径不推进 S36 计数账本，理智配对仍由 sanity 阶段完成。单测 3 条。
+
+## 5. R 状态更新（2026-11-29，micro-only 臂）
+
+- R01：第二世界 mistport 通过 loader 严格校验；未登记实体仍由 loader/transport 拒绝；解析端口不改变实体合法性。
+- R02：mistport 的位置/容器/同室可见通过；POV 过滤只让同室事实进入叙事。
+- R03：S36 人格记录带 sourcePointId/历史；T39 24 序列通过内核；外貌变化仍缺结构化通道（模型任务，S42）。
+- R04：mistport 刷新恢复 overallRestored=true；龙族离线/服务器关闭两回合恢复通过。
+- R05：同点两组移动同一物品的 transport 测试 first-wins + conflict 记录；template/space 候选空间无法产生该冲突（结构性不可达），页面触发缺失记录在案。
+- R09：六阶段顺序、人格配对、理智端口测试通过；人格/理智已改为模型端口，程序规则只是对照。
+- R11：POV 叙事 6/6、12 条别处事实被过滤；主角决定行进入 prompt。
+- R12：知识账本（S38）为实验 sidecar，不作为 R12 的产品知识库；产品叙事仍只读已提交状态/POV 投影。
+- R15：两个静态世界（龙族、mistport）均严格加载。
+- R16：离线 2/2、服务器关闭 2/2、两设备分叉 PASSED、跨世界 mistport 2/2+恢复；移动模拟 82.0/83.6 s，60 s 未过。
+- 环境模型端口（2026-11-29，S46）：SettlementOptions.environmentModel 输入结算事实+扫描实体（id/kind/name/appearance），输出外貌/环境文本变更（≤6 条、entity 必须在扫描内、文本 1–60 字、去重）；null/异常回退 EFFECTS 对照并记录。位置仍由位置阶段负责。单测 2 条。
+- NPC 生成端口（2026-11-29，S47）：ActionHandlerOptions.behaviorGenerator 输入 actor 场景/任务/知识/历史，输出有序提案；target/object/location id 必须解析，文本过 checkActionText，最多 6 条；首条合法提案执行，无合法提案回退模板并记录；程序打分器只在回退臂。单测 2 条。
+- 理智探针补充（2026-11-29，S44）：加入回合行动文本后 MAE 6.18（人格+任务 5.92、零基线 6.85）、符号 0.667 持平；T22 教师提示无结算事实，该批标签不能训练事实→理智模型，改用 T56 psyche-transition。`report-with-input.json`。
+- 主角决策模型（2026-11-29，S48）：数据 Agent 决策网格 120 行（24 场景 × 5 条件，助手标注，场景分组 95/25）；char 1–3 gram TF-IDF + 多项逻辑回归 43,150 参数；留出 25 行 acc 0.800 / macro-F1 0.793（多数类 0.20），TS 打分与 Python 25/25 一致。浏览器臂 `?protagonistModel=lr`：模型决定 hesitate、`source=model`、提示行与正文一致；1 回合 COMPLETED、0 失败。真实状态投影分布外、margin 小，只作链路证据。证据 `smoke-decision-lr-20261129.json`；S48。
+- 理智更新门（2026-11-29，S49）：T56 `psyche-transition` 170 行（110/60 按角色留出）；update 多数类 0.600、char LR 0.633、MiniRBT 3 seed 0.761±0.016（no precision 0.89 / recall 0.67）；五类严重度不可用（char 0.733/0.567，MiniRBT 0.700/0.521）。端口新增 `update:'yes'|'no'`；页面臂 `?sanityUpdate=minirbt` 两回合每回合 13 次门调用、0 失败、提交状态无 sanity 变化（程序未见事件），只作链路证据。S49。
+- NPC 候选排序（2026-11-29，S50）：`npc-value` 100 组/400 候选（79/21）；char TF-IDF LR 留出 top-1 15/21=0.714（随机 0.25）；端口只排序程序合法模板候选，首条执行，abstain 回退模板顺序；页面臂 `?behaviorRank=lr` 两回合每回合 12 名 NPC 排序、刷新恢复通过；真实投影分布外、分数近零，只作链路证据。S50。
+- 物品冲突复查（2026-11-29）：复合拿起/放回 1 回合、0 失败，事实无 `去向=`、无 map 位置增量、无冲突日志；合并层 first-wins 与单测仍在，缺口在 facts 层不表达物品移动。证据 `smoke-conflict-20261129.json`。
+- 物品移动缺口（2026-11-29，S51）：真实页面「塞进胸袋/摊在领用台」事实达到目的，但 `map` 位置始终在 `lane`；行动结构只有 itemIds、无物品去向，结果模型不回物品位置，位置阶段只认 `去向=`；合并层没有增量可合并。物品移动记为未通过，页面冲突触发在上游；需要结果/位置模型与独立物品位置数据。证据 `smoke-item-move-20261129.json`。
+- 子任务有效性（2026-11-29，S52）：T59 120 行（92/28，四类各 30，助手标注）；MiniRBT 四类 0.976±0.017（char 0.750/0.752，多数类 0.25），int8 0.964、parity 28/28；程序提议器后接模型判定，confident 非 valid 丢弃并记录，null/低置信/异常保留；页面臂 `?subtaskJudge=minirbt` 两回合 COMPLETED、回合 1 提议「确认西回廊是否仍能通行」判 restatement 0.84 未写入。生成仍是程序；真实投影 OOD。S52。
+- 危险理解探针（2026-11-29，S53）：T51 160 行（131/29）；char 5 类 0.345/邻近 0.724、威胁二分类 0.759；MiniRBT seed0 5 类 0.345/邻近 0.793、威胁 0.724（P0.714/R0.882）、目标归属 0.552；严重度与归属不可用，不接线，理智幅度仍由 S37 程序策略承担；3-seed 运行被内存保护终止，未重启。S53。
+- 职责验收矩阵（2026-11-29，S54）：逐项列正/负/边界/连续/页面证据；理智幅度、物品位置、开放解析为阻塞或失败；任务时间约束未实现；早交还 60 s 已测、产品默认待用户裁决（D-024）。S54。
+- T60 运行时理智基率（2026-11-29）：数据 Agent `sanity-runtime` 33 个真实 recalc 上下文（27 train-run/6 test），助手独立标注 update yes 1/33（−2，test-scenario），train-run 27/27 no-change；程序 identity 32/33 一致。S49 页面 4/13 yes 未获运行时支持；该集只作基率/校准/负例，正例仍来自 T56/压力回合。S49/S54 已更新。
+- 物品位置端口（2026-11-29，S55）：`SettlementOptions.itemEffectModel` 输入结算事实/扫描物品/合法容器，输出物品位置；基础位置阶段后合并，`readPositionChanges` 拒绝未注册容器，abstain/异常不改状态；单测 `tool→b` 生效、`nowhere` 拒绝；默认无模型，页面物品移动仍未通过。S51 更新。
+- 物品位置种子（2026-11-29）：从真实页面证据导出 5 个物品回合（携带/放置/拿起放回）到 `artifacts/goal/item-positions/runtime-inputs.jsonl`；observedAfter 是当前系统输出不是标签；数据 Agent 按事实/初始状态补真实位置。数据请求已更新。
+- Space 候选排序（2026-11-29，S56）：`?action=space&behaviorRank=lr` 时 S50 ranker 排序结构化候选（含 delegated），此前委派候选在 ranker 前返回、无模型选择；单测 66 通过，页面未跑（内存）。委派答复/accept-refuse 决策模型/专用标签仍缺。S50 更新。
+- 知识视图访问器（2026-11-29，S57）：`LocalGameSession.knowledgeView(subjectId)` 从已提交点重放 S38 账本，按 headPointId+subject 缓存；只读，不参与 apply/merge/digest/叙事/持久化；单测初始房间/同室人物/物品/任务可见、hall 未知、快照不变。S38 的会话只读接入完成，闸门与 told 知识仍未接。
+- 主角运行时投影种子（2026-11-29）：protagonist-model 产出 7 行无标签请求（真实人格/理智/任务，七条件臂），供数据 Agent 独立标注；S48 来源改为以 sha256 54dccb5d 为身份（47138be5 的 blob 是 16e2784f，文件后被重生成）。数据请求已更新。
+- 主角请求替换（2026-11-29）：protagonist-model 以 5 行 `runtime-request.jsonl`（同输入 × no_gear/injured/danger/prove/ready，真实页面字段、无标签/分数）替换 7 行旧版；旧版保留在 `4d98f00e` 历史；README 记录盲标规则与来源哈希。
+- 主角运行时预注册（2026-11-29）：S48 权重对 5 行真实投影（no_gear/injured/danger/prove/ready）全部预测 hesitate，margin 0.013–0.044；模型对条件不敏感，运行时「同输入×条件」实验未通过。标签仍待数据 Agent 独立标注；修复顺序为输入表示/数据，不继续训练。产物 `runtime-request-predictions.json`。
+- 知识/委派协议（2026-11-29，S58/S59）：S58 定 told/read/heard/delegation/briefed 的产出者（results/task 模型）、record-level 结构校验、投影型 v1、`knowledgeNotes` 持久化；S59 定委派 100–200 行标注请求与答复通道（单状态权威、annotations、eventsFor 投影）。无代码；S38/S39 已更新。
+- 主角投影变体（2026-11-29）：同权重下 short/grid_like/knowledge_only 可把决定数从 1 提到 2–3，但方向不合理（交火→accept、无护具→refuse/adjust），不采纳；根因是 decision-grid 条件空间与页面五旗标不同，需页面条件标注而非继续调投影。`projection-variants.json`。
+- told 知识持久化（2026-11-29，S58）：`LocalGameSnapshot.knowledgeNotes` 可选字段；恢复时丢弃 pointId 缺失或 sequence>head 的 note；`knowledgeView` 把 restored+live notes 传给 `rebuildKnowledge`；单测 told hall 恢复可见、stale 丢弃、状态不变（30 测试）。生产者（results/task 模型）与投影接入仍未实现。
+- S49 门 T60 评估（2026-11-29）：T56 update 门在 33 行运行时投影上预测 yes 24/33（TP1/FP23/TN9/FN0，acc 0.303，neutral pYes 均值 0.722/最大 0.998，正例 0.99）——无阈值可分，门未校准，不能作默认/自动更新；页面 4/13 yes 非校准证据。`t60-runtime-eval.json`。
+- 请求表落地（2026-11-29）：action-value 盲结局表 120 行（无标签/outcome）与 parse 自然改写请求 180 行（四切片各 45，无标签）写入 artifacts；数据 Agent 可独立标注。路径见 data-request-semantic-runtime-v1。
+- S49 否决口径（2026-11-29）：T60 上 yes 作为使能器不可用（24/33，无阈值）；但 `no→0` 的否决口径 9/9 正确、recall 9/32、无误否决，S49 门可作 opt-in 否决臂，默认仍 S37；下一步提高否决 recall 并补运行时正例。
+- T63 解析基线（2026-11-29）：50 行真实输入/81 谓词 vs 程序 47 动作；compound 0/22、9 move 无 destination、28 target 无 target、3 无解析、11 other-only；结构检查 0 问题；程序只作基线，解析仍无模型。数据复制到语义工作树 `artifacts/goal/open-action-real/`。
+- 请求表构建器（2026-11-29）：action-value `build_blind_sheet.py`（120 行，16 run/13 actor，40/40/40，无未 join 行）、parse `build_data_request.py`（180 行，四切片各 45，context+requiredFields，无标签）与 `parse-transfer-status.json` 提交；README 记录抽样/盲标协议。数据 Agent 可直接标注。
+- 委派种子（2026-11-29）：46 行（4 真实委派 × 11–12 单条件变体），无标签；标注视图必须去掉 source/variant（42 行是受控变体）；fromRole/perceivedEvents 缺失，depth 假 0；g1/g3 依赖未入库的 09-acceptance.json（哈希记录）。路径 `artifacts/goal/delegation-decision/`。
+- 任务 deadline（2026-11-29，S60）：`Task.deadline?: WorldTime`；`normalizeTask` 校验；`applyPoint` 用点后时间比较，过期 `tasksAchieved` 不写入（保持 pending），按时写入；单测晚/准时与子任务 deadline 通过（state.test 36）。抽取 deadline 仍属模型/数据；静态世界未带。
+- D-024 默认切换（2026-11-30，用户裁决）：产品页默认早交还（玩家点结算+叙事完成即交还），`?schedHandback=off` 保留模型交还对照；`__worldArm` 与 armInfo 记录 player/model；移动 ≤60 s 需按新默认重测，质量/自动链对照重跑。
+- 早交还默认验证（2026-11-30）：micro-only、4×CPU+gpu-lite 两回合 COMPLETED、0 失败；再次可行动 51.0/64.4 s（1/2 ≤60），首段 9.0/9.9 s；旧默认 82.0/83.6 s；真机与自动链/质量复测未做。证据 `smoke-mobile-early-20261130.json`。
+- 早交还默认质量复测（2026-11-30）：micro-only 桌面无头 6 回合（turns-extra-6）6/6 有模型正文、0 失败、0 超 60/300 s；整轮 13.6–24.1 s，首段 2.6–4.4 s；刷新恢复 46.1 s、6/6 条目、状态/历史/任务稳定；自动链未覆盖（player 交还）。证据 `results/product/evidence/smoke-earlyhandback-quality-20261130.json`。
+- 生成式解析启动（2026-11-30，S61）：text→ActionStructure；open-action 120（97/23）+ T63 50（38/12，81 谓词）合成 compact JSON 目标；char seq2seq+attention，135 train / 12 real test / 23 authored test；程序解析只作基线（47/81、compound 0/22）。训练到 epoch 17/40（loss 44.28→4.12）被低内存保护终止，无 checkpoint/report，未自行重启（guard 要求）；脚本/数据已提交，用户要求时可重跑。2026-11-30 已按用户要求移交 HPC（作业 284540，CPU 分区 2h），结果待取回。不再新增检查器。

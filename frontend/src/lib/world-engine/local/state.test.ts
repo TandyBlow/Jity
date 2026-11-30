@@ -276,4 +276,48 @@ describe('point shape', () => {
     expect(normalized.positions.person_a).toEqual({ containerId: 'room_a', slotId: null, relativeTo: null });
     expect(normalized.taskCoverageIds).toEqual(['person_a', 'person_b']);
   });
+
+  it('keeps the first position and records later conflicts in one point', () => {
+    const group = (groupId: string, containerId: string) => ({
+      groupId,
+      actorIds: ['lu'] as string[],
+      positions: { ammo_box: { containerId } as Position },
+      appearances: {},
+      tasksAchieved: {},
+      subtasksAdded: {},
+      personalities: {},
+      sanities: {},
+      taskCoverageIds: [] as string[],
+      personalityCoverageIds: [] as string[],
+    });
+    const conflicts: Array<{ entityId: string; kept: Position; dropped: Position }> = [];
+    const merged = pointEntityDeltas([group('g1', 'lu'), group('g2', 'fingel')], null, conflicts);
+    expect(merged.ammo_box.positionSet).toEqual({ containerId: 'lu', slotId: null, relativeTo: null });
+    expect(conflicts).toHaveLength(1);
+    expect(conflicts[0]?.entityId).toBe('ammo_box');
+    expect(conflicts[0]?.dropped.containerId).toBe('fingel');
+  });
+
+  it('does not commit a task achievement after its structured deadline (S60)', () => {
+    const world = fixtureWorld('fixture');
+    world.characters.person_a.tasks.task_a.deadline = {
+      calendar: 'gregorian', dateTime: '2026-01-01T00:05:00', instantOrdinal: 300,
+    };
+    const delta = { person_a: { entityId: 'person_a', tasksAchieved: ['task_a'] } } as Record<string, EntityDelta>;
+    const late = applyPoint(world, point(world, delta, { amount: 600 }));
+    expect(late.characters.person_a.tasks.task_a.status).toBe('pending');
+    const onTime = applyPoint(world, point(world, delta, { amount: 60 }));
+    expect(onTime.characters.person_a.tasks.task_a.status).toBe('achieved');
+  });
+
+  it('accepts a structured deadline on an added subtask (S60)', () => {
+    const delta = normalizeEntityDelta({
+      entityId: 'person_a',
+      subtasksAdded: [{
+        id: 't2', ownerId: 'person_a', parentTaskId: 'task_a', goal: '送药', status: 'pending',
+        deadline: { calendar: 'gregorian', dateTime: '2026-01-01T00:10:00', instantOrdinal: 0 },
+      }],
+    });
+    expect(delta.subtasksAdded?.[0]?.deadline?.dateTime).toBe('2026-01-01T00:10:00');
+  });
 });

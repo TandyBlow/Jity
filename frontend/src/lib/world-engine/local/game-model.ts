@@ -13,13 +13,15 @@ import { decodeTaskOutput } from '../runtime/structured-output';
 import { IncompleteGenerationError } from '../runtime/engine';
 import { alignNarration, EVENT_VERBS } from '../runtime/narration-alignment';
 import type { CommittedNarration, NarrationFact } from '../runtime/committed-narration';
+import { readDelegationFact } from './micro/delegation';
 import { taskOutputSchema } from '../runtime/output-schema';
 import { createActionHandlers, type HandlerResult } from './semantics/actions';
 import { createNarrationRunner, type NarrationRunner } from './narration-candidates/selection';
 import { requireSettlementValue } from './semantics/settlement';
 import { createSettlementModelPort, type PortSubmission, type SettlementModelPort, type SettlementPortSummary } from './turn-execution';
-import { describeCharacter, describeDelta, describeItem, describeLocation, instructNarrationInput, legacyNarrationInput, locationName, roomName, roomOf, sameRoomItems, taskText, visibleCharacters, activeText } from './prompt';
+import { describeCharacter, describeDelta, describeItem, describeLocation, factVisibleToPov, instructNarrationInput, legacyNarrationInput, locationName, roomName, roomOf, sameRoomItems, taskText, visibleCharacters, activeText } from './prompt';
 import { rulesNarration } from './rules-narration';
+import { destinationsMatchState } from './semantics/settlement/fact-destinations';
 
 /** One worked example for the instruct brief (evaluation arm). Names and
  * props belong to another scene; the instructions forbid copying them. */
@@ -79,6 +81,7 @@ export interface GameModelOptions {
   /** Experimental structured-action arm: the action lane emits category,
    * target/item ids, destination and conditions for results to consume. */
   structuredActions?: boolean;
+  actionParser?: import('./micro/action-parse').ActionParser;
   /** Default on: a task-goal action answer accepts a checked template instead
    * of the repair calls. False keeps the repair prompt for experiments. */
   templateFallback?: boolean;
@@ -89,6 +92,36 @@ export interface GameModelOptions {
   /** Experimental NPC behavior head: category → template action; null → LLM. */
   behavior?: import('./semantics/actions').ActionHandlerOptions['behavior'];
   judge?: import('./semantics/actions').ActionHandlerOptions['judge'];
+  /** W1 experiment arm: structured NPC action candidates + program ranking. */
+  actionSpace?: boolean;
+  exploreEpsilon?: number;
+  exploreRandom?: () => number;
+  behaviorGenerator?: import('./semantics/actions/types').BehaviorGenerator;
+  /** S50 experiment port: model order over legal template candidates. */
+  behaviorRanker?: import('./semantics/actions/types').BehaviorRanker;
+  actionHistory?: import('./semantics/actions').ActionHandlerOptions['actionHistory'];
+  /** Experimental: the player's input is an intent the protagonist may adjust,
+   * hesitate on or refuse. Default off keeps the frozen-command control arm. */
+  protagonistAutonomy?: boolean;
+  protagonistPersonalityOverride?: string;
+  /** S48 experiment port: model protagonist decision; absent keeps the regex
+   * arm as the control. */
+  protagonistDecisionModel?: import('./micro/protagonist').ProtagonistDecisionModel;
+  protagonistSanityOverride?: number;
+  protagonistConditions?: import('./micro/protagonist').ProtagonistConditions;
+  /** Evaluation arm (S05): action/targets never fall back to the LLM. */
+  templateOnly?: boolean;
+  targetsNoLlm?: boolean;
+  /** Micro-only arm (S06): no semantic LLM; stages use recorded conservative
+   * results when their program/micro path abstains. */
+  microOnly?: boolean;
+  /** S44 experiment port: model-decided sanity delta; absent keeps the program
+   * severity rule as the control. */
+  sanityModel?: import('./semantics/settlement/types').SanityModel;
+  personalityModel?: import('./semantics/settlement/types').PersonalityModel;
+  environmentModel?: import('./semantics/settlement/types').EnvironmentModel;
+  /** S55 experiment port: model item positions from settled facts. */
+  itemEffectModel?: import('./semantics/settlement/types').ItemEffectModel;
   /** Experimental micro workflow: a rules+scorer targets port. When it returns
    * null or a rejected proposal, the existing LLM path runs and the reason is
    * recorded on the task evidence. Default off (undefined = LLM only). */
@@ -111,6 +144,10 @@ export interface GameModelOptions {
   /** Experimental micro workflow: condition-level task proposer with a
    * session ledger; it only proposes and the verifier commits. */
   microTaskProposer?: import('./semantics/settlement/types').MicroTaskProposerFn;
+  /** Experimental: goal-level task stage (candidate pairs + verifier). */
+  microGoalTasks?: import('./semantics/settlement/types').MicroGoalTasksFn;
+  /** Experimental: program/template subtask proposer. */
+  microSubtasks?: import('./semantics/settlement/types').MicroSubtasksFn;
   /** Internal narration candidate selection. `auto` only offers candidates
    * whose real-model evidence is positive, so the shipped default changes
    * nothing until one is accepted; the named routes exist for evaluation and
@@ -172,6 +209,7 @@ interface PointNarrationSnapshot {
   resultsText: string;
   facts: SettledFactRecord[];
   playerInput: string;
+  decision?: { decision: string; reason: string; text?: string; preservesIntent?: boolean } | null;
 }
 
 /** Violations that mean the text asserts something the settlement did not
@@ -196,6 +234,7 @@ export class LocalGameModel implements WorldModelPort {
    * world) and refreshed from any working state a settlement handler sees. */
   private protagonistId: Id | null = null;
   private lastPlayerInput = '';
+  private lastProtagonistDecision: import('./micro/protagonist').ProtagonistVerdict | null = null;
   private lastResultsText = '';
   /** Structured settled results for the current point (04's actor/action/target/
    * outcome records), used by the candidate so it checks meaning, not wording. */
@@ -214,6 +253,7 @@ export class LocalGameModel implements WorldModelPort {
   /** Planned actors per point; the action line follows this, not the delta. */
   private readonly plannedActors = new Map<Id, Id[]>();
   private recentEvents: string[] = [];
+  private delegationEvents: Array<{ text: string; targetId: string }> = [];
   private readonly narrationRunner: NarrationRunner | null;
   /** Last accepted prose (model or candidate). Only real prose is fed back as
    * continuation context; program/ledger paragraphs never are. */
@@ -239,15 +279,45 @@ export class LocalGameModel implements WorldModelPort {
     this.narrationEngine = narrationPort;
     this.options = options;
     this.protagonistId = options.protagonistId ?? null;
+    // Delegations are registered only from settled results, not from selected
+    // actions: a failed request must not reach the target as an order.
+    const baseResults = this.options.microResults;
+    const settledResults = baseResults
+      ? async (request: Parameters<typeof baseResults>[0]) => {
+        const out = await baseResults(request);
+        if (out) {
+          for (const fact of out.facts) {
+            const settled = readDelegationFact(fact.text, fact.outcome, (name) => {
+              for (const [id, character] of Object.entries(request.state.initial.characters)) {
+                if (character.name === name) return id;
+              }
+              return null;
+            });
+            if (settled) {
+              this.delegationEvents.push(settled);
+              this.delegationEvents = this.delegationEvents.slice(-5);
+            }
+          }
+        }
+        return out;
+      }
+      : undefined;
     // Lane 04's settlement port owns results/updates (six stages) and the
     // continuation judgement. A policy stop is a visible stop; there is no
     // product-side "one action per round" switch and no fabricated handback.
     this.settlement = createSettlementModelPort(semanticEngine, {
-      microResults: this.options.microResults,
+      microOnly: this.options.microOnly,
+      sanityModel: this.options.sanityModel,
+      itemEffectModel: this.options.itemEffectModel,
+      personalityModel: this.options.personalityModel,
+      environmentModel: this.options.environmentModel,
+      microResults: settledResults,
       microUpdates: this.options.microUpdates,
       microContinuation: this.options.microContinuation,
       microTaskVerifier: this.options.microTaskVerifier,
       microTaskProposer: this.options.microTaskProposer,
+      microGoalTasks: this.options.microGoalTasks,
+      microSubtasks: this.options.microSubtasks,
       programScene: this.options.programScene,
       localPosition: this.options.localPosition,
       onTask: (task, key, detail) => this.options.onTask?.(task, key, detail),
@@ -284,7 +354,31 @@ export class LocalGameModel implements WorldModelPort {
       });
     this.actionHandlers = createActionHandlers({ engine: semanticEngine, options: {
       microTargets: this.options.microTargets,
+      templateOnly: this.options.templateOnly,
+      targetsNoLlm: this.options.targetsNoLlm,
+      microOnly: this.options.microOnly,
       structuredActions: this.options.structuredActions,
+      actionParser: this.options.actionParser,
+      actionSpace: this.options.actionSpace,
+      behaviorGenerator: this.options.behaviorGenerator,
+      behaviorRanker: this.options.behaviorRanker,
+      exploreEpsilon: this.options.exploreEpsilon,
+      exploreRandom: this.options.exploreRandom,
+      protagonistAutonomy: this.options.protagonistAutonomy,
+      protagonistDecisionModel: this.options.protagonistDecisionModel,
+      protagonistPersonalityOverride: this.options.protagonistPersonalityOverride,
+      protagonistSanityOverride: this.options.protagonistSanityOverride,
+      protagonistConditions: this.options.protagonistConditions,
+      onProtagonistDecision: (verdict) => { this.lastProtagonistDecision = verdict; },
+      actionHistory: this.options.actionHistory,
+      onActionChosen: (entry) => {
+        // Delegations are registered from settled results; choosing the
+        // delegated move consumes the request for that target.
+        if (entry.delegated) {
+          this.delegationEvents = this.delegationEvents.filter((row) => row.targetId !== entry.actorId);
+        }
+      },
+      eventsFor: (actorId) => this.delegationEvents.filter((row) => row.targetId === actorId).map((row) => row.text),
       templateFallback: this.options.templateFallback,
       behavior: this.options.behavior,
       judge: this.options.judge,
@@ -318,6 +412,7 @@ export class LocalGameModel implements WorldModelPort {
     this.seenFactTexts.clear();
     this.narrationSnapshots.clear();
     this.plannedActors.clear();
+    this.lastProtagonistDecision = null;
   }
 
   /** The controller committed this point. Freeze the settlement material that
@@ -330,6 +425,14 @@ export class LocalGameModel implements WorldModelPort {
       resultsText,
       facts: facts.map((fact) => ({ ...fact })),
       playerInput: this.lastPlayerInput,
+      decision: this.lastProtagonistDecision
+        ? {
+          decision: this.lastProtagonistDecision.decision,
+          reason: this.lastProtagonistDecision.reason,
+          ...(this.lastProtagonistDecision.text ? { text: this.lastProtagonistDecision.text } : {}),
+          ...(this.lastProtagonistDecision.preservesIntent === undefined ? {} : { preservesIntent: this.lastProtagonistDecision.preservesIntent }),
+        }
+        : null,
     });
   }
   /** Restore the narration material a reload would otherwise lose. */
@@ -629,8 +732,20 @@ export class LocalGameModel implements WorldModelPort {
     const actors = this.plannedActors.get(pointId);
     const inPoint = actors && after.protagonistId ? actors.includes(after.protagonistId) : true;
     const playerInput = inPoint ? (snapshot?.playerInput ?? this.lastPlayerInput) : '';
-    const resultsText = snapshot?.resultsText ?? '';
-    const settledFacts = snapshot?.facts ?? [];
+    // A later group's move can lose the point-level first-wins merge; a fact
+    // that still claims the dropped destination must not reach the narrator.
+    const rawResultsText = snapshot?.resultsText ?? '';
+    const rawFacts = snapshot?.facts ?? [];
+    // The narrator sees only what the POV could know at the point end (S38):
+    // own facts, facts about the POV, and actors in the POV's room.
+    const povFacts = rawFacts.filter((fact) => factVisibleToPov(after, fact, view));
+    const hiddenFacts = rawFacts.length - povFacts.length;
+    if (hiddenFacts > 0) console.info(`[world-local pov] hiddenFacts=${hiddenFacts}`);
+    const povText = rawFacts.length ? povFacts.map((fact) => fact.text).join('；') : rawResultsText;
+    const resultsText = povText.split('；').filter((text) => destinationsMatchState(after, text)).join('；');
+    const settledFacts = povFacts.filter((fact) => destinationsMatchState(after, fact.text));
+    const stale = povText.split('；').filter((text) => !destinationsMatchState(after, text));
+    if (stale.length) console.warn(`[world-local conflict] narration dropped ${stale.length} stale position fact(s)`);
 
     // Zero-parameter arm: the brief is the whole input, no engine is touched.
     if (this.options.narrationCandidate === 'rules') {
@@ -674,7 +789,7 @@ export class LocalGameModel implements WorldModelPort {
 
     // In-model writer: one call with the settled state as its only material.
     const baseBrief = this.options.narrationMode === 'instruct'
-      ? instructNarrationInput(before, delta, after, view, playerInput, resultsText, '', 'scene', this.options.narrationProjection === 'compact')
+      ? instructNarrationInput(before, delta, after, view, playerInput, resultsText, '', 'scene', this.options.narrationProjection === 'compact', snapshot?.decision ?? null)
       : { prompt: legacyNarrationInput(before, delta, after, view), brief: legacyNarrationInput(before, delta, after, view) };
     const brief = this.options.narrationMode === 'instruct' && this.options.narrationFewShot
       ? { ...baseBrief, prompt: withNarrationExample(baseBrief.prompt) }

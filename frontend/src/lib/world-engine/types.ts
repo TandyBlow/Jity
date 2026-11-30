@@ -25,7 +25,7 @@ export interface TimeAdvance { boundary: 'elapsed' | 'instant'; duration: { amou
 export interface Position { containerId: Id; slotId?: Id | null; relativeTo?: { entityId: Id; relation: 'under' | 'above' | 'beside' | 'in_front_of' | 'behind' } | null }
 export interface Change { id: Id; text: string | null; supersedes: Id[] }
 export interface StoredChange extends Change { sourcePointId: Id; sourceSequence: number; active: boolean }
-export interface Task { id: Id; ownerId: Id; parentTaskId: Id | null; goal: string; status: 'pending' | 'achieved' }
+export interface Task { id: Id; ownerId: Id; parentTaskId: Id | null; goal: string; status: 'pending' | 'achieved'; deadline?: WorldTime }
 export interface Location { id: Id; name: string; parentLocationId: Id | null; initialAppearance: string; slots?: { id: Id; label: string }[] }
 export interface Item { id: Id; name: string; initialPosition: Position; initialAppearance: string; slots?: { id: Id; label: string }[] }
 export interface Character extends Item { initialPersonality: string; initialSanity: number; tasks: Record<Id, Task> }

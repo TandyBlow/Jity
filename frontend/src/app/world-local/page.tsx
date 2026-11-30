@@ -22,6 +22,12 @@ import { createMicroContinuation } from '@/lib/world-engine/local/micro/continua
 import { createMicroReaction } from '@/lib/world-engine/local/micro/reaction';
 import { createMicroTaskVerifier } from '@/lib/world-engine/local/micro/task-progress';
 import { createMicroTaskProposer, type TaskLedgerSnapshot } from '@/lib/world-engine/local/micro/task-proposer';
+import { createMicroGoalTasks, type GoalTaskLedgerSnapshot } from '@/lib/world-engine/local/micro/goal-verifier';
+import { createProgramSubtasks } from '@/lib/world-engine/local/micro/subtasks';
+import { loadDecisionModel } from '@/lib/world-engine/local/micro/decision-model';
+import { createSanityUpdate } from '@/lib/world-engine/local/micro/sanity-update';
+import { loadNpcRanker } from '@/lib/world-engine/local/micro/npc-ranker';
+import { createSubtaskJudge, createJudgedSubtasks } from '@/lib/world-engine/local/micro/subtask-judge';
 import { LocalGameSession, type LocalGameSnapshot } from '@/lib/world-engine/local/session';
 import { openLocalProgressStore, migrateLegacySnapshot, type LocalProgressStore } from '@/lib/world-engine/local/persistence';
 import { SessionLeaseHeldError } from '@/lib/world-engine/local/persistence/types';
@@ -34,6 +40,7 @@ import { locationName, roomOf, visibleCharacters } from '@/lib/world-engine/loca
 import { loadStaticWorld, StaticWorldError } from '@/lib/world-engine/local/world-loader';
 import { stateDigest } from '@/lib/world-engine/local/state';
 import { STATIC_WORLD_ASSET, STATIC_WORLD_REGISTRATION } from '@/lib/world-engine/local/static-world-registration';
+import { MISTPORT_WORLD_ASSET, MISTPORT_WORLD_REGISTRATION } from '@/lib/world-engine/local/static-world-registration-mistport';
 import type { WorldState } from '@/lib/world-engine/types';
 import styles from './page.module.css';
 import PhoneEvidencePanel from './phone-evidence';
@@ -567,6 +574,8 @@ async function openWithLease(
   onCommit: (event: { phase: 'attempt' | 'committed'; request: unknown; response?: unknown; error?: unknown }) => void,
   taskLedgerOf?: () => TaskLedgerSnapshot | undefined,
   onRestoreTaskLedger?: (ledger: TaskLedgerSnapshot | null) => void,
+  goalTaskLedgerOf?: () => GoalTaskLedgerSnapshot | undefined,
+  onRestoreGoalTaskLedger?: (ledger: GoalTaskLedgerSnapshot | null) => void,
   forceHandback = false,
   attempts = 20,
   roll?: () => number,
@@ -584,7 +593,7 @@ async function openWithLease(
     try {
       const opened = await LocalGameSession.open(
         store, { worldId: world.worldId, initial: world.template }, model,
-        { ...(takeoverId ? { sessionId: takeoverId } : {}), narrationSourceOf, narrationInputsOf: () => model.narrationInputs(), onCommit, ...(taskLedgerOf ? { taskLedgerOf } : {}), ...(onRestoreTaskLedger ? { onRestoreTaskLedger } : {}), ...(forceHandback ? { forceHandback } : {}), ...(roll ? { roll } : {}) },
+        { ...(takeoverId ? { sessionId: takeoverId } : {}), narrationSourceOf, narrationInputsOf: () => model.narrationInputs(), onCommit, ...(taskLedgerOf ? { taskLedgerOf } : {}), ...(onRestoreTaskLedger ? { onRestoreTaskLedger } : {}), ...(goalTaskLedgerOf ? { goalTaskLedgerOf } : {}), ...(onRestoreGoalTaskLedger ? { onRestoreGoalTaskLedger } : {}), ...(forceHandback ? { forceHandback } : {}), ...(roll ? { roll } : {}) },
       );
       if (opened.created) await opened.session.start();
       // A restored save does not carry the in-memory narration snapshots; seed
@@ -636,13 +645,96 @@ export default function WorldLocalPage() {
     && new URLSearchParams(window.location.search).get('taskVerifier') === 'micro');
   const [taskProposerMicro] = useState(() => typeof window === 'undefined'
     || new URLSearchParams(window.location.search).get('taskProposer') !== 'llm');
+  // Goal-level tasks stage (E57): candidate pairs + a 10M goal/fact verifier.
+  const [taskStageGoal] = useState(() => typeof window !== 'undefined'
+    && new URLSearchParams(window.location.search).get('taskStage') === 'goal');
+  // Program subtask proposer (S04): structured fact markers, no LLM.
+  const [subtasksProgram] = useState(() => typeof window !== 'undefined'
+    && new URLSearchParams(window.location.search).get('subtasks') === 'program');
+  // Program-only task judge (S08): no model call for fully covered ledgers.
+  const [taskJudgeProgram] = useState(() => typeof window !== 'undefined'
+    && new URLSearchParams(window.location.search).get('taskJudge') === 'program');
+  // Action-family template-only arms (S05): never call the semantic LLM.
+  const [actionTemplateOnly] = useState(() => typeof window !== 'undefined'
+    && new URLSearchParams(window.location.search).get('action') === 'template');
+  // W1 experiment arm: structured NPC action candidates + program ranking.
+  const [actionSpace] = useState(() => typeof window !== 'undefined'
+    && new URLSearchParams(window.location.search).get('action') === 'space');
+  // S30b exploration arm: epsilon chance of a non-top candidate for value data.
+  const [exploreEpsilon] = useState(() => {
+    if (typeof window === 'undefined') return undefined;
+    const raw = new URLSearchParams(window.location.search).get('explore');
+    const value = raw ? Number(raw) : Number.NaN;
+    return Number.isFinite(value) && value > 0 ? Math.min(0.5, value) : undefined;
+  });
+  // World title follows the selected static world; the default render matches
+  // SSR and the mistport title is applied after mount to avoid hydration drift.
+  const [worldTitle, setWorldTitle] = useState('龙族 · 自由一日');
+  useEffect(() => {
+    if (typeof window !== 'undefined'
+      && new URLSearchParams(window.location.search).get('world') === 'mistport-research') {
+      setWorldTitle('雾港 · 灯塔灯位');
+    }
+  }, []);
+  // Experimental protagonist autonomy: player input is an intent, not a command.
+  const [protagonistAutonomy] = useState(() => typeof window !== 'undefined'
+    && new URLSearchParams(window.location.search).get('protagonist') === 'autonomy');
+  const [protagonistModel] = useState(() => typeof window !== 'undefined'
+    && new URLSearchParams(window.location.search).get('protagonistModel') === 'lr');
+  const [sanityUpdateModel] = useState(() => typeof window !== 'undefined'
+    && new URLSearchParams(window.location.search).get('sanityUpdate') === 'minirbt');
+  const [behaviorRankModel] = useState(() => typeof window !== 'undefined'
+    && new URLSearchParams(window.location.search).get('behaviorRank') === 'lr');
+  const [subtaskJudgeModel] = useState(() => typeof window !== 'undefined'
+    && new URLSearchParams(window.location.search).get('subtaskJudge') === 'minirbt');
+  const [protagonistPersonalityOverride] = useState(() => (typeof window === 'undefined' ? undefined
+    : new URLSearchParams(window.location.search).get('protagonistPersonality') ?? undefined));
+  const [protagonistSanityOverride] = useState(() => {
+    if (typeof window === 'undefined') return undefined;
+    const raw = new URLSearchParams(window.location.search).get('protagonistSanity');
+    const value = raw ? Number(raw) : Number.NaN;
+    return Number.isFinite(value) ? value : undefined;
+  });
+  const [protagonistConditions] = useState(() => {
+    if (typeof window === 'undefined') return undefined;
+    const query = new URLSearchParams(window.location.search);
+    const conditions: import('@/lib/world-engine/local/micro/protagonist').ProtagonistConditions = {};
+    const gear = query.get('protagonistGear');
+    if (gear === '1' || gear === '0') conditions.gear = gear === '1';
+    const ready = query.get('protagonistReady');
+    if (ready === '1' || ready === '0') conditions.ready = ready === '1';
+    if (query.get('protagonistInjured') === '1') conditions.injured = true;
+    if (query.get('protagonistDanger') === '1') conditions.dangerKnown = true;
+    if (query.get('protagonistProve') === '1') conditions.prove = true;
+    return Object.keys(conditions).length ? conditions : undefined;
+  });
+  const [actionHistory] = useState(() => {
+    const rows = new Map<string, Array<{ text: string; verb: string; objectId?: string; targetId?: string; locationId?: string; taskId?: string | null; planStage?: string; outcome?: string }>>();
+    return {
+      get: (actorId: string) => rows.get(actorId) ?? [],
+      push: (actorId: string, entry: { text: string; verb: string; objectId?: string; targetId?: string; locationId?: string; taskId?: string | null; planStage?: string; outcome?: string }) => {
+        const list = rows.get(actorId) ?? [];
+        list.push(entry);
+        rows.set(actorId, list.slice(-3));
+      },
+      recordOutcome: (actorId: string, outcome: string) => {
+        const list = rows.get(actorId) ?? [];
+        const last = list[list.length - 1];
+        if (last) last.outcome = outcome;
+        rows.set(actorId, list);
+      },
+    };
+  });
+  const [targetsRuleOnly] = useState(() => typeof window !== 'undefined'
+    && new URLSearchParams(window.location.search).get('targets') === 'rule');
   // Evaluation arms (D-123): rules = program ports only, no classifier and no
   // semantic LLM; classifier = model ports, no program fast-path and no LLM.
-  const [semanticArm] = useState<'rules' | 'classifier' | null>(() => {
+  const [semanticArm] = useState<'rules' | 'classifier' | 'micro-only' | null>(() => {
     if (typeof window === 'undefined') return null;
     const value = new URLSearchParams(window.location.search).get('semanticArm');
-    return value === 'rules' || value === 'classifier' ? value : null;
+    return value === 'rules' || value === 'classifier' || value === 'micro-only' ? value : null;
   });
+  const microOnly = semanticArm === 'micro-only';
   // Shadow-only existence heads: scores are recorded, never applied.
   const [existenceShadow] = useState(() => typeof window !== 'undefined'
     && new URLSearchParams(window.location.search).get('existenceShadow') === '1');
@@ -713,7 +805,9 @@ export default function WorldLocalPage() {
     const nbatch = Number.isInteger(nbParam) && nbParam >= 64 && nbParam <= 2048 ? nbParam : undefined;
     const fewShot = q.get('narrationFewShot') === '1' ? true : undefined;
     const projection = q.get('narrationProjection') === 'compact' ? 'compact' as const : undefined;
-    const schedHandback = q.get('schedHandback') === 'player' ? true : undefined;
+    // D-024 product decision (2026-11-30): early handback is the default;
+    // ?schedHandback=off keeps the model handback as the comparison control.
+    const schedHandback = q.get('schedHandback') === 'off' ? false : true;
     const settlementUnknownRule = q.get('settlementUnknownRule') === '1' ? true : undefined;
     const compactSettlement = q.get('compactSettlement') === '1' ? true : undefined;
     const settlementUnknownExample = q.get('settlementUnknownExample') === '1' ? true : undefined;
@@ -736,7 +830,7 @@ export default function WorldLocalPage() {
       ...(temperature !== undefined ? { temperature } : {}),
       ...(fewShot ? { fewShot } : {}),
       ...(projection ? { projection } : {}),
-      ...(schedHandback ? { schedHandback } : {}),
+      ...(schedHandback !== undefined ? { schedHandback } : {}),
       ...(settlementUnknownRule ? { settlementUnknownRule } : {}),
       ...(compactSettlement ? { compactSettlement } : {}),
       ...(settlementUnknownExample ? { settlementUnknownExample } : {}),
@@ -958,13 +1052,20 @@ export default function WorldLocalPage() {
         // The static world is verified, not merely parsed: asset hash, initial
         // digest, canonical state digest and S0 equality must all match the
         // registration, or the game refuses to start.
-        const assetUrl = new URL(STATIC_WORLD_ASSET, window.location.href).href;
+        // A second static world is selected by URL; both are loaded with the
+        // same strict digest checks. Default stays the dragon world.
+        const secondWorld = new URLSearchParams(window.location.search).get('world') === 'mistport-research';
+        const worldAsset = secondWorld ? MISTPORT_WORLD_ASSET : STATIC_WORLD_ASSET;
+        const worldRegistration = secondWorld ? MISTPORT_WORLD_REGISTRATION : STATIC_WORLD_REGISTRATION;
+        const assetUrl = new URL(worldAsset, window.location.href).href;
         const assetResponse = await fetch(assetUrl, { cache: 'no-store' });
         if (!assetResponse.ok) throw new StaticWorldError('file_hash', `world asset HTTP ${assetResponse.status}`);
-        const world = await loadStaticWorld(await assetResponse.text(), STATIC_WORLD_REGISTRATION);
+        const world = await loadStaticWorld(await assetResponse.text(), worldRegistration);
         const arm = narrationArm.current;
         // 手机默认单引擎 0.6B 兼顾两角色（内存与稳定性）
-        const narrationKey: NarrationModelKey = arm.model ?? (isPhoneBrowser() ? 'semantic' : DEFAULT_NARRATION_MODEL);
+        const narrationKey: NarrationModelKey = microOnly
+          ? DEFAULT_NARRATION_MODEL
+          : arm.model ?? (isPhoneBrowser() ? 'semantic' : DEFAULT_NARRATION_MODEL);
         const narrationSpec = NARRATION_MODELS[narrationKey];
         // The engines are constructed first but NOT loaded yet: the local save
         // must restore and paint before a ~100 s cold load, otherwise a reload
@@ -981,10 +1082,19 @@ export default function WorldLocalPage() {
         const webllmModel = arm.webllmModel ?? WEBLLM_MODEL;
         const webllmBase = arm.webllmLocal ? new URL(`/models/webllm/${webllmModel}/`, window.location.href).href : undefined;
         const webllm = arm.runtime === 'webllm' ? resilientWebLlm(webllmModel, 'webllm', webllmBase, arm.webllmCache) : null;
-        const semantic = webllm ?? resilientEngine(SEMANTIC_MODEL, arm.semanticCtx ?? DEFAULT_SEMANTIC_CTX, 'semantic', SEMANTIC_MODEL_BYTES, arm.kv ?? 'q8_0', (prompt) => {
-          const rec = turnRecordRef.current;
-          if (rec) (rec.semanticPrompts ??= []).push({ at: Date.now(), prompt });
-        }, arm.nbatch);
+        const semantic = microOnly
+          ? {
+            info: { backend: 'blocked', modelId: null },
+            async load() { /* no semantic engine in micro-only */ },
+            async complete(): Promise<string> { throw new Error('semantic_llm_blocked'); },
+            async dispose() { /* nothing to dispose */ },
+            cancelActive() { return 0; },
+            runtime() { return null; },
+          }
+          : webllm ?? resilientEngine(SEMANTIC_MODEL, arm.semanticCtx ?? DEFAULT_SEMANTIC_CTX, 'semantic', SEMANTIC_MODEL_BYTES, arm.kv ?? 'q8_0', (prompt) => {
+            const rec = turnRecordRef.current;
+            if (rec) (rec.semanticPrompts ??= []).push({ at: Date.now(), prompt });
+          }, arm.nbatch);
         semanticRef.current = semantic;
         const candidate = arm.candidate ?? (window as unknown as { __jityNarrationCandidate?: string }).__jityNarrationCandidate ?? 'auto';
         // The rules arm never calls a narration engine, so it does not load one.
@@ -1007,7 +1117,7 @@ export default function WorldLocalPage() {
           narrationTemperature: arm.temperature ?? null,
           narrationFewShot: arm.fewShot ?? null,
           narrationProjection: arm.projection ?? null,
-          schedHandback: arm.schedHandback ? 'player' : null,
+          schedHandback: arm.schedHandback ? 'player' : 'model',
           settlementUnknownRule: arm.settlementUnknownRule ?? null,
           compactSettlement: arm.compactSettlement ?? null,
           settlementUnknownExample: arm.settlementUnknownExample ?? null,
@@ -1021,7 +1131,7 @@ export default function WorldLocalPage() {
         // Experimental micro workflow: rules + int8 scorer for targets, behind
         // ?micro=1. The LLM path stays the default; stats land on window for
         // the acceptance driver.
-        const microEnabled = microParam;
+        const microEnabled = microParam || microOnly;
         (window as unknown as { __microEnabled?: boolean }).__microEnabled = microEnabled;
         /** One micro call goes to both the session-wide array (driver
          * compatibility) and the current turn record (per-player-operation
@@ -1045,7 +1155,7 @@ export default function WorldLocalPage() {
         const decider = extractionPort
           ? { extraction: extractionPort, existence: existencePort, minScore: 0.6, minMargin: 0.15, minExistence: 0.75 }
           : undefined;
-        const microResults = microEnabled
+        const microResultsBase = microEnabled
           ? createMicroResults({
             existence: semanticArm === 'rules' ? undefined : existencePort,
             decider: semanticArm === 'rules' ? undefined : decider,
@@ -1054,7 +1164,36 @@ export default function WorldLocalPage() {
             onStats: (record) => recordMicro('results', record),
           })
           : undefined;
+        // Feed settled outcomes back to the action-space history: a failed or
+        // blocked action strengthens the next-action novelty penalty.
+        const microResults = microResultsBase
+          ? async (request: Parameters<typeof microResultsBase>[0]) => {
+            const out = await microResultsBase(request);
+            if (out && actionSpace) {
+              for (const fact of out.facts) {
+                const member = fact.memberIds[0];
+                if (member && fact.outcome) {
+                  actionHistory.recordOutcome?.(member, fact.outcome);
+                  console.info(`[world-local space-outcome] ${member} ${fact.outcome}`);
+                }
+              }
+            }
+            return out;
+          }
+          : undefined;
         const useModelPorts = microEnabled && semanticArm !== 'rules';
+        const protagonistDecisionModel = protagonistAutonomy && protagonistModel
+          ? await loadDecisionModel('/micro/decision-grid-lr.json') ?? undefined
+          : undefined;
+        const sanityModel = sanityUpdateModel && useModelPorts
+          ? createSanityUpdate({ onStats: (record) => recordMicro('sanity-update', record) })
+          : undefined;
+        const behaviorRanker = behaviorRankModel && useModelPorts
+          ? await loadNpcRanker('/micro/npc-ranker-lr.json') ?? undefined
+          : undefined;
+        const subtaskJudge = subtaskJudgeModel && useModelPorts
+          ? createSubtaskJudge({})
+          : undefined;
         const microUpdates = useModelPorts
           ? createMicroUpdates({ onStats: (record) => recordMicro('updates', record) })
           : undefined;
@@ -1079,9 +1218,16 @@ export default function WorldLocalPage() {
         const microTaskVerifier = useModelPorts && taskVerifierMicro
           ? createMicroTaskVerifier({ onStats: (record) => recordMicro('task-verifier', record) })
           : undefined;
-        const microTaskProposer = taskProposerMicro && semanticArm !== 'rules'
+        const microTaskProposer = taskProposerMicro && semanticArm !== 'rules' && !microOnly
           ? createMicroTaskProposer({ onStats: (record) => recordMicro('task-proposer', record) })
           : undefined;
+        const microGoalTasks = (useModelPorts && taskStageGoal) || microOnly
+          ? createMicroGoalTasks({ requireProgramCoverage: true, ...(taskJudgeProgram || microOnly ? { programJudge: true } : {}), onStats: (record) => recordMicro('goal-tasks', record) })
+          : undefined;
+        const microSubtasksBase = useModelPorts && (subtasksProgram || microOnly) ? createProgramSubtasks : undefined;
+        const microSubtasks = microSubtasksBase && subtaskJudge
+          ? createJudgedSubtasks(microSubtasksBase, subtaskJudge, { onStats: (record) => recordMicro('subtask-judge', record) })
+          : microSubtasksBase;
         {
           const armInfo = (window as unknown as { __worldArm?: Record<string, unknown> }).__worldArm;
           if (armInfo) {
@@ -1089,7 +1235,24 @@ export default function WorldLocalPage() {
             armInfo.microTaskVerifier = Boolean(microTaskVerifier);
             armInfo.taskVerifier = taskVerifierMicro ? 'micro' : 'llm';
             armInfo.taskProposer = taskProposerMicro ? 'micro' : 'llm';
+            armInfo.taskStage = taskStageGoal || microOnly ? 'goal' : 'llm';
+            armInfo.taskJudge = taskJudgeProgram || microOnly ? 'program' : 'model';
+            armInfo.subtasks = subtasksProgram || microOnly ? 'program' : 'llm';
+            armInfo.action = actionSpace ? 'space' : (actionTemplateOnly || microOnly ? 'template' : 'llm');
+            armInfo.exploreEpsilon = exploreEpsilon ?? null;
+            armInfo.protagonist = protagonistAutonomy ? 'autonomy' : 'direct';
+            armInfo.protagonistModel = protagonistDecisionModel ? 'decision-grid-lr' : (protagonistModel ? 'decision-grid-lr-unavailable' : null);
+            armInfo.sanityUpdate = sanityModel ? 'minirbt-update' : (sanityUpdateModel ? 'minirbt-update-unavailable' : null);
+            armInfo.behaviorRank = behaviorRanker ? 'npc-ranker-lr' : (behaviorRankModel ? 'npc-ranker-lr-unavailable' : null);
+            armInfo.subtaskJudge = microSubtasks !== microSubtasksBase ? 'subtask-validity-minirbt' : (subtaskJudgeModel ? 'subtask-validity-unavailable' : null);
+            armInfo.protagonistPersonality = protagonistPersonalityOverride ?? null;
+            armInfo.protagonistSanity = protagonistSanityOverride ?? null;
+            armInfo.protagonistConditions = protagonistConditions ?? null;
+            armInfo.targets = targetsRuleOnly || microOnly ? 'rule' : 'llm';
+            armInfo.microOnly = microOnly;
+            armInfo.semanticEngine = microOnly ? 'absent' : 'present';
             armInfo.semanticArm = semanticArm;
+            armInfo.schedHandback = arm.schedHandback ? 'player' : 'model';
           }
         }
         // ?record=1 captures every semantic (prompt, raw) pair for task-model
@@ -1127,14 +1290,30 @@ export default function WorldLocalPage() {
           : engine);
         const model = new LocalGameModel(recordEngine(blockSemantic(semantic)), {
           ...(microTargets ? { microTargets } : {}),
+          ...(actionSpace ? { actionSpace: true, actionHistory } : {}),
+          ...(exploreEpsilon !== undefined ? { exploreEpsilon } : {}),
+          ...(protagonistAutonomy ? {
+            protagonistAutonomy: true,
+            ...(protagonistDecisionModel ? { protagonistDecisionModel } : {}),
+            ...(protagonistPersonalityOverride ? { protagonistPersonalityOverride } : {}),
+            ...(protagonistSanityOverride !== undefined ? { protagonistSanityOverride } : {}),
+            ...(protagonistConditions ? { protagonistConditions } : {}),
+          } : {}),
+          ...(sanityModel ? { sanityModel } : {}),
+          ...(actionTemplateOnly || microOnly ? { templateOnly: true } : {}),
+          ...(targetsRuleOnly || microOnly ? { targetsNoLlm: true } : {}),
+          ...(microOnly ? { microOnly: true } : {}),
           ...(microResults ? { microResults } : {}),
           ...(microUpdates ? { microUpdates } : {}),
-          ...(microBehavior ? { behavior: microBehavior } : {}),
+          ...(microBehavior && !behaviorRanker ? { behavior: microBehavior } : {}),
+          ...(behaviorRanker ? { behaviorRanker } : {}),
           ...(microJudge ? { judge: microJudge } : {}),
           ...(microContinuation ? { microContinuation } : {}),
           ...(microReaction ? { microReaction } : {}),
           ...(microTaskVerifier ? { microTaskVerifier } : {}),
           ...(microTaskProposer ? { microTaskProposer } : {}),
+          ...(microGoalTasks ? { microGoalTasks } : {}),
+          ...(microSubtasks ? { microSubtasks } : {}),
           ...(microEnabled ? { structuredActions: true, programScene: true, localPosition: true } : {}),
           narrationEngine: narration ?? undefined,
           // The static world names the player's character; the first point of
@@ -1401,7 +1580,9 @@ export default function WorldLocalPage() {
           session = await openWithLease(store, world, model, () => alive, () => narrationSourcesRef.current, recordCommitEvent,
             microTaskProposer ? () => microTaskProposer.exportLedger() ?? undefined : undefined,
             microTaskProposer ? (ledger) => microTaskProposer.importLedger(ledger) : undefined,
-            arm.schedHandback ?? false, 20, seededRoll);
+            microGoalTasks ? () => microGoalTasks.exportLedger() ?? undefined : undefined,
+            microGoalTasks ? (ledger) => microGoalTasks.importLedger(ledger) : undefined,
+            arm.schedHandback ?? true, 20, seededRoll);
           (window as unknown as { __worldLease?: unknown }).__worldLease = { blocked: false, at: Date.now() };
           // A save can carry an advance left open by a failed turn. The next
           // submit would be refused as turn_in_progress (2603 run: ready, then
@@ -2046,7 +2227,7 @@ export default function WorldLocalPage() {
       <PhoneEvidencePanel />
       <header className={styles.header}>
         <div>
-          <h1 className={styles.title}>龙族 · 自由一日</h1>
+          <h1 className={styles.title}>{worldTitle}</h1>
           <div className={styles.subtitle}>全部在浏览器本地运行 · 服务器只负责存档</div>
         </div>
         <div className={styles.headerActions}>

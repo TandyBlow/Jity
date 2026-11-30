@@ -1,0 +1,8 @@
+{
+  "rows": 33,
+  "zero_mae": 6.85,
+  "model_mae": 6.18,
+  "sign_baseline": 0.424,
+  "sign_model": 0.667,
+  "correlation": 0.533
+}

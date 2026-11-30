@@ -26,6 +26,7 @@ export type ActionIssueCode =
   | 'protagonist_command'
   | 'protagonist_no_input'
   | 'protagonist_command_consumed'
+  | 'protagonist_autonomy'
   | 'protagonist_reaction_minimal'
   | 'protagonist_reaction_model'
   // action value
@@ -55,8 +56,11 @@ export type ActionIssueCode =
   | 'micro_rejected'
   | 'micro_abstained'
   | 'micro_failed'
+  | 'rule_targets_kept'
   | 'template_action'
+  | 'space_action'
   | 'template_failed'
+  | 'action_abstained'
   | 'micro_reaction'
   | 'micro_reaction_rejected'
   // reaction value
@@ -113,6 +117,24 @@ export interface HandlerResult {
   calls: ActionCallEvidence[];
 }
 
+export interface ActionSpaceHistoryEntry {
+  text: string;
+  verb: string;
+  objectId?: Id;
+  targetId?: Id;
+  locationId?: Id;
+  taskId?: Id | null;
+  planStage?: string;
+  /** Last settled outcome for this action; bad outcomes strengthen the novelty penalty. */
+  outcome?: string;
+}
+
+export interface ActionSpaceHistory {
+  get(actorId: Id): ActionSpaceHistoryEntry[];
+  push(actorId: Id, entry: ActionSpaceHistoryEntry): void;
+  recordOutcome?(actorId: Id, outcome: string): void;
+}
+
 export interface ActionHandlerOptions {
   /** Calls per task: 1 = no repair retry, 2 = generation + one repair. */
   attempts?: number;
@@ -138,6 +160,43 @@ export interface ActionHandlerOptions {
    * destination/conditions to an accepted act. Default off keeps the value
    * shape `{kind,text}` every caller and test already relies on. */
   structuredActions?: boolean;
+  /** S43 open-parse port: model-produced ActionStructure. Validated against
+   * world ids; the program structure stays the control arm. */
+  actionParser?: import('../../micro/action-parse').ActionParser;
+  /** Experimental protagonist autonomy: the player's input is an intent the
+   * character may accept, adjust, hesitate or refuse. Default off keeps the
+   * frozen-command control behavior. */
+  protagonistAutonomy?: boolean;
+  /** Experiment overrides: decide the autonomy arm as if the protagonist had
+   * this personality text / sanity, without changing the world state. */
+  protagonistPersonalityOverride?: string;
+  protagonistSanityOverride?: number;
+  /** S31c: force one situation flag so the same input can be replayed across
+   * gear / injured ally / known danger / motive conditions. */
+  protagonistConditions?: import('../../micro/protagonist').ProtagonistConditions;
+  /** S48 experiment port: model decision for the autonomy arm. Validated
+   * answers replace the regex arm; null/invalid falls back and is recorded. */
+  protagonistDecisionModel?: import('../../micro/protagonist').ProtagonistDecisionModel;
+  /** S32: hand the verdict to the narration snapshot (read-only material). */
+  onProtagonistDecision?: (verdict: import('../../micro/protagonist').ProtagonistVerdict) => void;
+  /** S47 experiment port: model-generated NPC action proposals, in model order.
+   * When present, the program ranker is the recorded template control. */
+  behaviorGenerator?: BehaviorGenerator;
+  /** S50 experiment port: model order over the legal template candidates. */
+  behaviorRanker?: BehaviorRanker;
+  /** W1 experiment arm: NPC actions come from structured candidates ranked by
+   * task relevance and recent-action novelty, instead of fixed templates. */
+  actionSpace?: boolean;
+  /** S30b exploration: probability of picking a non-top legal candidate so
+   * unselected actions collect real outcomes. Experiment arm only. */
+  exploreEpsilon?: number;
+  exploreRandom?: () => number;
+  actionHistory?: ActionSpaceHistory;
+  /** Called with the chosen space action so the model can route delegations. */
+  onActionChosen?: (entry: { actorId: Id; text: string; verb: string; targetId?: Id; locationId?: Id; delegated?: boolean }) => void;
+  /** Target-addressed events (delegations) that must reach the actor even when
+   * the actor is off-screen for the player's scene. */
+  eventsFor?: (actorId: Id) => string[];
   /** Experimental NPC behavior arm: the head picks a routine category and the
    * template writes the text; null/other falls back to the LLM. */
   behavior?: (request: { input: string }) => Promise<string | null> | string | null;
@@ -145,6 +204,14 @@ export interface ActionHandlerOptions {
    * instead of spending the repair calls. Default on; false keeps the repair
    * path for prompt experiments. */
   templateFallback?: boolean;
+  /** Evaluation arm (S05): never call the LLM for an action. Use a checked
+   * template candidate when one exists, otherwise skip with a recorded reason. */
+  templateOnly?: boolean;
+  /** Evaluation arm (S05): targets never fall back to the LLM. A rule/scorer
+   * abstention becomes an empty target list with a recorded reason. */
+  targetsNoLlm?: boolean;
+  /** Micro-only arm (S06): reaction abstention uses a neutral template. */
+  microOnly?: boolean;
   /** Three candidate judges (task/personality/scene); null falls back. */
   judge?: (pairs: Array<{ context: string; text: string }>) => Promise<Array<{ task: number; personality: number; scene: number }> | null> | Array<{ task: number; personality: number; scene: number }> | null;
   /** When the protagonist is the admitted reaction target, the player's own
@@ -205,6 +272,53 @@ export interface ActionCallInput {
   advance?: { inputText?: string | null; intentStatus?: string } | null;
   workingState?: unknown;
 }
+
+/** S47: one model-proposed NPC action. Ids must resolve to the scene; the
+ * engine drops proposals with unknown ids and checks the text structurally. */
+export interface BehaviorProposal {
+  text: string;
+  verb?: string;
+  category?: import('./structure').ActionCategory;
+  targetId?: Id;
+  objectId?: Id;
+  locationId?: Id;
+  taskId?: Id;
+  planStage?: import('../../micro/action-space').ActionPlanStage;
+}
+
+export type BehaviorGenerator = (input: {
+  actorId: Id;
+  actorName: string;
+  personality: string[];
+  sanity: number;
+  tasks: Array<{ id: Id; goal: string; status: string }>;
+  visible: Array<{ id: Id; name: string }>;
+  items: Array<{ id: Id; name: string }>;
+  held: Array<{ id: Id; name: string }>;
+  recentEvents: string[];
+  history: string[];
+}) => Promise<BehaviorProposal[] | null> | BehaviorProposal[] | null;
+
+/** S50: a model orders the legal template candidates the program enumerated.
+ * Only ids from the provided set are accepted; missing ids keep their relative
+ * template order. */
+export interface BehaviorRankerInput {
+  actorId: Id;
+  actorName: string;
+  personality: string[];
+  sanity: number;
+  tasks: Array<{ id: Id; goal: string; status: string }>;
+  visible: Array<{ id: Id; name: string }>;
+  items: Array<{ id: Id; name: string }>;
+  held: Array<{ id: Id; name: string }>;
+  recentEvents: string[];
+  worldId: string;
+  roomName: string;
+  candidates: Array<{ id: string; text: string; category: string; taskGoal: string | null }>;
+}
+
+export type BehaviorRanker = (input: BehaviorRankerInput) =>
+  Promise<{ order: string[] } | null> | { order: string[] } | null;
 
 export interface TargetsCallInput {
   sourceId?: Id;

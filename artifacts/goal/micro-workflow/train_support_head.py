@@ -45,6 +45,9 @@ def main():
     parser.add_argument('--field', choices=['info', 'env'], default='info')
     parser.add_argument('--holdout', default='sm10-')
     parser.add_argument('--epochs', type=int, default=30)
+    parser.add_argument('--pairwise', action='store_true', help='T07 matched-pair term against other_fact_set negatives')
+    parser.add_argument('--pair-weight', type=float, default=1.0)
+    parser.add_argument('--seed', type=int, default=20261127)
     args = parser.parse_args()
     rows = [json.loads(line) for line in DATA.read_text(encoding='utf8').splitlines() if line.strip()]
     rows = [row for row in rows if row['field'] == args.field]
@@ -66,16 +69,31 @@ def main():
     holdout_rows = [row for row in rows if str(row['rowId']).startswith(args.holdout)]
     train_rows = [row for row in rows if not str(row['rowId']).startswith(args.holdout)]
     train = feats(train_rows)
-    random.seed(20261127)
-    torch.manual_seed(20261127)
+    # T07: a positive row and the other_fact_set row with the same claim form a
+    # matched pair; the pair term asks the head to prefer the true fact set.
+    neg_feats = {}
+    if args.pairwise:
+        for row in train_rows:
+            if row['label'] or row.get('reason') != 'other_fact_set' or row['claim'] in neg_feats:
+                continue
+            nids, nmask = encode(tok, f"主张：{row['claim']}\n结算事实：{row['facts']}")
+            neg_feats[row['claim']] = (nids, nmask)
+    random.seed(args.seed)
+    torch.manual_seed(args.seed)
     for epoch in range(args.epochs):
         random.shuffle(train)
         model.train()
         total = 0.0
-        for ids, mask, label, _ in train:
+        for ids, mask, label, row in train:
             opt.zero_grad()
             logits = model(ids.to(device), mask.to(device))
             loss = lossf(logits, torch.tensor([label], device=device))
+            if args.pairwise and label and row['claim'] in neg_feats:
+                nids, nmask = neg_feats[row['claim']]
+                nlogits = model(nids.to(device), nmask.to(device))
+                s_pos = logits[0, 1] - logits[0, 0]
+                s_neg = nlogits[0, 1] - nlogits[0, 0]
+                loss = loss + args.pair_weight * torch.nn.functional.softplus(-(s_pos - s_neg))
             loss.backward()
             opt.step()
             total += float(loss)
@@ -92,7 +110,7 @@ def main():
             if row['claim'] not in row['facts']:
                 hard[f'{label}->{pred}'] += 1
     OUT.mkdir(parents=True, exist_ok=True)
-    target = OUT / f'support-head-{args.field}.pt'
+    target = OUT / f"support-head-{args.field}{'-pair' if args.pairwise else ''}-s{args.seed}.pt"
     torch.save(model.cpu(), target)
     print(json.dumps({'field': args.field, 'rows': len(rows), 'train': len(train), 'holdout': len(holdout_rows),
                       'confusion': dict(confusion), 'hardSubset': dict(hard), 'model': str(target)}, ensure_ascii=False))

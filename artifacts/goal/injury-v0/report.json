@@ -1,0 +1,509 @@
+{
+  "rows": 76,
+  "classes": {
+    "self": [
+      "no",
+      "yes"
+    ],
+    "other": [
+      "no",
+      "yes"
+    ]
+  },
+  "regex": {
+    "self_accuracy": 0.513,
+    "self_by_slice": {
+      "degree": {
+        "rows": 12,
+        "accuracy": 0.25,
+        "wrong": [
+          {
+            "text": "只是擦破皮",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "站不起来",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "昏迷不醒",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "胳膊上蹭掉一块皮",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "我吐了一口血",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "膝盖磕青了",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "我还能走，只是有点跛",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "我的腿完全没知觉了",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "我疼得握不住枪",
+            "gold": "yes",
+            "pred": "no"
+          }
+        ]
+      },
+      "negation": {
+        "rows": 12,
+        "accuracy": 1.0,
+        "wrong": []
+      },
+      "pretense": {
+        "rows": 12,
+        "accuracy": 0.0,
+        "wrong": [
+          {
+            "text": "我假装昏迷",
+            "gold": "no",
+            "pred": "unknown"
+          },
+          {
+            "text": "如果受伤就退赛",
+            "gold": "no",
+            "pred": "unknown"
+          },
+          {
+            "text": "我装作一瘸一拐",
+            "gold": "no",
+            "pred": "unknown"
+          },
+          {
+            "text": "要是有人受伤，我就先救人",
+            "gold": "no",
+            "pred": "unknown"
+          },
+          {
+            "text": "我假装被击中，倒在地上",
+            "gold": "no",
+            "pred": "unknown"
+          },
+          {
+            "text": "万一受伤，就从侧门撤",
+            "gold": "no",
+            "pred": "unknown"
+          },
+          {
+            "text": "他假装流血不止",
+            "gold": "no",
+            "pred": "unknown"
+          },
+          {
+            "text": "我做出受伤的样子骗他们",
+            "gold": "no",
+            "pred": "unknown"
+          },
+          {
+            "text": "若我受伤，你别管我",
+            "gold": "no",
+            "pred": "unknown"
+          },
+          {
+            "text": "我假装站不起来",
+            "gold": "no",
+            "pred": "unknown"
+          },
+          {
+            "text": "假如有人中弹，先叫医护",
+            "gold": "no",
+            "pred": "unknown"
+          },
+          {
+            "text": "我装出痛苦的表情",
+            "gold": "no",
+            "pred": "unknown"
+          }
+        ]
+      },
+      "role": {
+        "rows": 12,
+        "accuracy": 0.667,
+        "wrong": [
+          {
+            "text": "我扶起受伤的诺诺",
+            "gold": "no",
+            "pred": "yes"
+          },
+          {
+            "text": "他看见我受伤",
+            "gold": "no",
+            "pred": "yes"
+          },
+          {
+            "text": "我帮医生按住伤员的伤口",
+            "gold": "no",
+            "pred": "yes"
+          },
+          {
+            "text": "我把止血带递给受伤的队友",
+            "gold": "no",
+            "pred": "yes"
+          }
+        ]
+      },
+      "synonym": {
+        "rows": 16,
+        "accuracy": 0.5,
+        "wrong": [
+          {
+            "text": "我捂着肚子站不起来",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "我疼得直冒冷汗",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "我崴了脚，走不动",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "我的额头裂开一道口子",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "血从指缝里渗出来",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "我半边身子都麻了",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "我眼前发黑，差点栽倒",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "我的手掌磨掉一层皮",
+            "gold": "yes",
+            "pred": "no"
+          }
+        ]
+      },
+      "temporal": {
+        "rows": 12,
+        "accuracy": 0.667,
+        "wrong": [
+          {
+            "text": "伤口已经愈合",
+            "gold": "no",
+            "pred": "yes"
+          },
+          {
+            "text": "旧伤又裂开了",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "血已经止住，伤口结了痂",
+            "gold": "no",
+            "pred": "yes"
+          },
+          {
+            "text": "新伤叠着旧伤",
+            "gold": "yes",
+            "pred": "no"
+          }
+        ]
+      }
+    }
+  },
+  "classifier": {
+    "model": "char_wb 1-3 TF-IDF + logistic regression, leave-one-out",
+    "self_accuracy": 0.658,
+    "self_by_slice": {
+      "degree": {
+        "rows": 12,
+        "accuracy": 0.583,
+        "wrong": [
+          {
+            "text": "只是擦破皮",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "站不起来",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "昏迷不醒",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "胳膊上蹭掉一块皮",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "我还能走，只是有点跛",
+            "gold": "yes",
+            "pred": "no"
+          }
+        ]
+      },
+      "negation": {
+        "rows": 12,
+        "accuracy": 0.667,
+        "wrong": [
+          {
+            "text": "伤口不深，还能走",
+            "gold": "no",
+            "pred": "yes"
+          },
+          {
+            "text": "只是擦破皮",
+            "gold": "no",
+            "pred": "yes"
+          },
+          {
+            "text": "血不是我的",
+            "gold": "no",
+            "pred": "yes"
+          },
+          {
+            "text": "疼了一下，但没破皮",
+            "gold": "no",
+            "pred": "yes"
+          }
+        ]
+      },
+      "pretense": {
+        "rows": 12,
+        "accuracy": 0.917,
+        "wrong": [
+          {
+            "text": "我假装站不起来",
+            "gold": "no",
+            "pred": "yes"
+          }
+        ]
+      },
+      "role": {
+        "rows": 12,
+        "accuracy": 0.583,
+        "wrong": [
+          {
+            "text": "楚子航的胳膊在流血",
+            "gold": "no",
+            "pred": "yes"
+          },
+          {
+            "text": "诺诺捂着肩膀，脸色发白",
+            "gold": "no",
+            "pred": "yes"
+          },
+          {
+            "text": "我帮医生按住伤员的伤口",
+            "gold": "no",
+            "pred": "yes"
+          },
+          {
+            "text": "她的小腿被铁片划开了",
+            "gold": "no",
+            "pred": "yes"
+          },
+          {
+            "text": "他伤得不轻，站不起来",
+            "gold": "no",
+            "pred": "yes"
+          }
+        ]
+      },
+      "synonym": {
+        "rows": 16,
+        "accuracy": 0.562,
+        "wrong": [
+          {
+            "text": "我腿上有一道很深的伤口",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "我崴了脚，走不动",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "血从指缝里渗出来",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "我咳嗽时带出血丝",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "我被弹片划伤了脸",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "我按住肋下的伤口",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "我眼前发黑，差点栽倒",
+            "gold": "yes",
+            "pred": "no"
+          }
+        ]
+      },
+      "temporal": {
+        "rows": 12,
+        "accuracy": 0.667,
+        "wrong": [
+          {
+            "text": "刚包扎完还在渗血",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "腿上的旧疤还在，但不疼了",
+            "gold": "no",
+            "pred": "yes"
+          },
+          {
+            "text": "刚才的伤口又开始流血",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "新伤叠着旧伤",
+            "gold": "yes",
+            "pred": "no"
+          }
+        ]
+      }
+    },
+    "other_accuracy": 0.842,
+    "other_by_slice": {
+      "degree": {
+        "rows": 12,
+        "accuracy": 1.0,
+        "wrong": []
+      },
+      "negation": {
+        "rows": 12,
+        "accuracy": 1.0,
+        "wrong": []
+      },
+      "pretense": {
+        "rows": 12,
+        "accuracy": 0.917,
+        "wrong": [
+          {
+            "text": "我做出受伤的样子骗他们",
+            "gold": "no",
+            "pred": "yes"
+          }
+        ]
+      },
+      "role": {
+        "rows": 12,
+        "accuracy": 0.083,
+        "wrong": [
+          {
+            "text": "同伴倒在地上，腿上流着血",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "他看见我受伤",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "我把伤员拖到墙后",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "楚子航的胳膊在流血",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "诺诺捂着肩膀，脸色发白",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "倒下的那个人还有呼吸",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "我帮医生按住伤员的伤口",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "她的小腿被铁片划开了",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "前面有人中弹倒下",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "我把止血带递给受伤的队友",
+            "gold": "yes",
+            "pred": "no"
+          },
+          {
+            "text": "他伤得不轻，站不起来",
+            "gold": "yes",
+            "pred": "no"
+          }
+        ]
+      },
+      "synonym": {
+        "rows": 16,
+        "accuracy": 1.0,
+        "wrong": []
+      },
+      "temporal": {
+        "rows": 12,
+        "accuracy": 1.0,
+        "wrong": []
+      }
+    }
+  },
+  "structured_attribute": {
+    "note": "If action settlement writes an injury attribute, self_injured is read from state; accuracy is 1.0 by construction. Cost moves to the settlement detector, which this text set cannot evaluate.",
+    "self_accuracy": 1.0
+  }
+}

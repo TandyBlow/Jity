@@ -25,7 +25,100 @@ export interface ContinuationPolicyOptions {
   maxCandidates?: number;
 }
 
+export interface SanityModelInput {
+  currentSanity: number;
+  personality: string;
+  facts: string[];
+}
+
+/** S44/S49: the sanity-change decision is a model port. `update:'no'` means no
+ * change; `update:'yes'` without a delta leaves the numeric magnitude to the
+ * program policy arm; a delta is used as before. Null means "no answer" and
+ * triggers the recorded program fallback. */
+export interface SanityModelAnswer {
+  update?: 'yes' | 'no';
+  delta?: number;
+  reason?: string;
+}
+
+export type SanityModel = (input: SanityModelInput) =>
+  Promise<SanityModelAnswer | null> | SanityModelAnswer | null;
+
+export interface PersonalityModelInput {
+  personality: string;
+  activeTraits: string[];
+  facts: string[];
+}
+
+export interface PersonalityModelChange {
+  op: 'add' | 'remove';
+  text?: string;
+  recordId?: string;
+  reason?: string;
+}
+
+/** S45: the personality-change decision is a model port. `changes: []` is a
+ * valid "no change"; null means no answer and triggers the program fallback. */
+export type PersonalityModel = (input: PersonalityModelInput) =>
+  Promise<{ changes: PersonalityModelChange[] } | null> | { changes: PersonalityModelChange[] } | null;
+
+export interface EnvironmentEntity {
+  id: Id;
+  kind: 'character' | 'item' | 'location';
+  name: string;
+  appearance: string;
+}
+
+export interface EnvironmentModelInput {
+  facts: string[];
+  entities: EnvironmentEntity[];
+}
+
+/** S46: environment/appearance change is a model port. `changes: []` is valid;
+ * null/malformed triggers the program env-patch control and is recorded. */
+export type EnvironmentModel = (input: EnvironmentModelInput) =>
+  Promise<{ changes: Array<{ entityId: Id; text: string; reason?: string }> } | null>
+  | { changes: Array<{ entityId: Id; text: string; reason?: string }> } | null;
+
+/** S55: item positions are a model port. The program enumerates scanned items
+ * and legal containers; the model says where a settled fact left each item.
+ * Only registered containers/slots are accepted; null abstains. */
+export interface ItemEffectItem {
+  id: Id;
+  name: string;
+  position: { containerId: Id; slotId: Id | null } | null;
+}
+
+export interface ItemEffectContainer {
+  id: Id;
+  name: string;
+  kind: 'location' | 'item' | 'character';
+  slots: Array<{ id: Id; label: string }>;
+}
+
+export interface ItemEffectInput {
+  facts: string[];
+  items: ItemEffectItem[];
+  containers: ItemEffectContainer[];
+}
+
+export type ItemEffectModel = (input: ItemEffectInput) =>
+  Promise<{ positions: Array<{ entityId: Id; containerId: Id; slotId?: Id | null }> } | null>
+  | { positions: Array<{ entityId: Id; containerId: Id; slotId?: Id | null }> } | null;
+
 export interface SettlementOptions {
+  /** Strict micro-only arm (S06): no semantic LLM may be called; stages that
+   * would fall back to the model return a recorded conservative result. */
+  microOnly?: boolean;
+  /** S44 experiment port: decide the actor's sanity delta from facts and
+   * personality. Absent keeps the program severity rule as the control arm. */
+  sanityModel?: SanityModel;
+  /** S45 experiment port: decide trait add/remove from facts and active traits. */
+  personalityModel?: PersonalityModel;
+  /** S46 experiment port: decide environment/appearance text changes. */
+  environmentModel?: EnvironmentModel;
+  /** S55 experiment port: decide item positions from settled facts. */
+  itemEffectModel?: ItemEffectModel;
   continuation?: ContinuationPolicyOptions;
   maxTokens?: Partial<Record<SettlementTask, number>>;
   temperature?: number;
@@ -66,6 +159,11 @@ export interface SettlementOptions {
   /** Experimental micro workflow: condition-level task proposer. It keeps a
    * session ledger and proposes only tasks whose conditions are all supported. */
   microTaskProposer?: MicroTaskProposerFn;
+  /** Experimental: goal-level task stage (candidate pairs + goal/fact verifier)
+   * that can replace the tasks LLM call when enabled. */
+  microGoalTasks?: MicroGoalTasksFn;
+  /** Experimental: program/template subtask proposer replacing the subtasks LLM. */
+  microSubtasks?: MicroSubtasksFn;
   /** Experimental structured scene arm: apply `去向=` facts directly and skip
    * the merged position prompt when nothing looks uncertain. */
   programScene?: boolean;
@@ -243,6 +341,46 @@ export interface MicroTaskProposal {
 export type MicroTaskProposerFn = (
   request: MicroTaskProposerRequest,
 ) => Promise<MicroTaskProposal | null> | MicroTaskProposal | null;
+
+export interface MicroGoalTasksRequest {
+  state: WorldState;
+  facts: Array<{ id: string; memberId: Id; text: string }>;
+  /** Owners whose tasks the stage may decide; the projection already narrowed
+   * the roster, so the port never scans tasks outside the affected set. */
+  ownerIds: Id[];
+}
+
+export interface MicroGoalTasksResult {
+  achieved: Array<{ characterId: Id; taskId: Id; basis: string; score: number }>;
+  /** Every scored pair, kept as evidence (never committed to state). */
+  scored: Array<{ characterId: Id; taskId: Id; basis: string; score: number }>;
+  source: 'micro';
+}
+
+/** Goal-level task stage: candidate pairs + a goal/fact verifier, replacing the
+ * tasks LLM call. Returning null is a port failure; an empty achieved list is a
+ * legitimate "no task changed". */
+export type MicroGoalTasksFn = (
+  request: MicroGoalTasksRequest,
+) => Promise<MicroGoalTasksResult | null> | MicroGoalTasksResult | null;
+
+export interface MicroSubtaskCandidate {
+  characterId: Id;
+  parentTaskId: Id;
+  goal: string;
+  basis: string;
+}
+
+export interface MicroSubtaskProposal {
+  subtasks: MicroSubtaskCandidate[];
+  source: 'program' | 'micro';
+}
+
+/** Program/template subtask proposer. Returning null is a port failure; an
+ * empty list is a legitimate "no new goal this point". */
+export type MicroSubtasksFn = (
+  request: { state: WorldState; facts: Array<{ id: string; memberId: Id; text: string }>; ownerIds: Id[] },
+) => Promise<MicroSubtaskProposal | null> | MicroSubtaskProposal | null;
 
 export interface ModelCallEvidence {
   prompt: string;
