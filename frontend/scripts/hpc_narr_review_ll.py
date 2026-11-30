@@ -49,28 +49,34 @@ def main():
             token_lp = logp.gather(1, targets.unsqueeze(1)).squeeze(1)
             fact_lp = token_lp[-n_fact:].mean().item()
             scores.append(fact_lp)
-        out.append({'id': row['id'], 'label': row.get('label'),
+        out.append({'id': row['id'], 'label': row.get('label'), 'arm': row.get('arm'),
+                    'world': row.get('world'),
                     'score': round(statistics.mean(scores), 4) if scores else None,
                     'facts': len(scores)})
+    def auc(pos, neg):
+        wins = ties = 0
+        for a in pos:
+            for b in neg:
+                if a > b:
+                    wins += 1
+                elif a == b:
+                    ties += 1
+        return round((wins + 0.5 * ties) / max(1, len(pos) * len(neg)), 3)
+
+    def kind(row):
+        return 'rej' if row['id'].endswith('-rej') else ('ctl' if row['id'].endswith('-ctl') else 'org')
+
     known = [r for r in out if r['label'] in ('accept', 'reject') and r['score'] is not None]
-    acc = [r['score'] for r in known if r['label'] == 'accept']
-    rej = [r['score'] for r in known if r['label'] == 'reject']
-    pairs = [(r['score'], 1 if r['label'] == 'accept' else 0) for r in known]
-    wins = ties = 0
-    for i in range(len(pairs)):
-        for j in range(i + 1, len(pairs)):
-            if pairs[i][1] == pairs[j][1]:
-                continue
-            hi = pairs[i] if pairs[i][1] == 1 else pairs[j]
-            lo = pairs[j] if pairs[i][1] == 1 else pairs[i]
-            if hi[0] > lo[0]:
-                wins += 1
-            elif hi[0] == lo[0]:
-                ties += 1
-    n_pairs = wins + ties + (len(acc) * len(rej) - wins - ties)
-    summary = {'n': len(known), 'acceptMean': round(statistics.mean(acc), 3) if acc else None,
-               'rejectMean': round(statistics.mean(rej), 3) if rej else None,
-               'auc': round((wins + 0.5 * ties) / max(1, len(acc) * len(rej)), 3)}
+    accept = [r['score'] for r in known if r['label'] == 'accept']
+    reject = [r['score'] for r in known if r['label'] == 'reject']
+    ctl = [r['score'] for r in known if kind(r) == 'ctl']
+    org = [r['score'] for r in known if kind(r) == 'org']
+    summary = {'n': len(known), 'acceptMean': round(statistics.mean(accept), 3) if accept else None,
+               'rejectMean': round(statistics.mean(reject), 3) if reject else None,
+               'auc': auc(accept, reject),
+               'ctlMean': round(statistics.mean(ctl), 3) if ctl else None,
+               'ctlAuc': auc(ctl, reject) if ctl else None,
+               'orgAuc': auc(org, reject) if org else None}
     print(json.dumps(summary, ensure_ascii=False), flush=True)
     with open(args.out, 'w', encoding='utf8') as f:
         json.dump({'summary': summary, 'rows': out}, f, ensure_ascii=False, indent=1)

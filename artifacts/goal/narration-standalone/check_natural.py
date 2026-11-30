@@ -19,6 +19,24 @@ OUTCOME_PHRASE = {
 }
 
 
+def split_attrs(text):
+    """按逗号/分号切属性，但不切进「」或“”里面。"""
+    parts, buf, depth = [], '', 0
+    for ch in text:
+        if ch in '「“':
+            depth += 1
+        elif ch in '」”':
+            depth = max(0, depth - 1)
+        if ch in '，；' and depth == 0:
+            parts.append(buf)
+            buf = ''
+        else:
+            buf += ch
+    if buf:
+        parts.append(buf)
+    return [piece.strip() for piece in parts if piece.strip()]
+
+
 def parse_fragment_result(text):
     """片段格式：角色 + 动作 + 结果短语（没有冒号）。"""
     actor = next((n for n in NAMES if text.startswith(n)), None)
@@ -58,7 +76,7 @@ def check_ref(ref, rows):
             # 事实片段的每个属性都要能在这个子句里找到（或明确省略）。
             if frag[i]['kind'] != 'fact':
                 continue
-            parts = [p.strip() for p in re.split(r'[，；]', frag[i]['text']) if p.strip()]
+            parts = split_attrs(frag[i]['text'])
             if not parts:
                 continue
             first = re.sub(r'^[^，]{0,6}里有', '', parts[0])

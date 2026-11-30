@@ -10,7 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 FRONTEND = ROOT / 'frontend'
 ART = ROOT / 'artifacts/goal/micro-workflow'
-QUERY = 'micro=1&microContinuation=heads&microReaction=1&taskProposer=micro&seed=11'
+import os
+QUERY = os.environ.get('SEMANTIC_QUERY') or 'micro=1&microContinuation=heads&microReaction=1&taskProposer=micro&seed=11'
 
 
 def main():

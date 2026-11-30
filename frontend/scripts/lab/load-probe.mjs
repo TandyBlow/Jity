@@ -40,4 +40,5 @@ while (Date.now() - started < durationMs) {
   }
   await new Promise((resolve) => setTimeout(resolve, 1000));
 }
-await browser.close();
+await Promise.race([browser.close(), new Promise((r) => setTimeout(r, 5000))]).catch(() => undefined);
+process.exit(0);

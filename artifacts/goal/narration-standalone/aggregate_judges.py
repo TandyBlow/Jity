@@ -55,7 +55,7 @@ def main(path):
             if arm:
                 scores.append({'id': result['id'], 'arm': arm, 'dims': dims})
     summary = {}
-    for arm in ('model', 'agent'):
+    for arm in sorted({s['arm'] for s in scores}):
         rows = [s['dims'] for s in scores if s['arm'] == arm]
         if not rows:
             continue

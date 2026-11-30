@@ -3,10 +3,10 @@
  "test": 28,
  "groups": 128,
  "roles": 97,
- "slotExact": 0.588,
- "rowExact": 10,
- "charF1": 0.68,
- "lenRatio": 1.04,
+ "slotExact": 0.722,
+ "rowExact": 18,
+ "charF1": 0.786,
+ "lenRatio": 1.07,
  "patterns": 39,
- "fillRate": 0.876
+ "fillRate": 0.969
 }

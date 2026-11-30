@@ -1,27 +1,27 @@
 {
- "points": 10,
- "pairs": 119,
- "joinRate": 0.445,
- "alwaysJoinAcc": 0.445,
- "modelAcc": 0.84,
- "modelF1": 0.816,
- "joinPred": 50,
+ "points": 20,
+ "pairs": 247,
+ "joinRate": 0.478,
+ "alwaysJoinAcc": 0.478,
+ "modelAcc": 0.964,
+ "modelF1": 0.963,
+ "joinPred": 123,
  "byKind": {
   "result->result": {
-   "join": 14,
-   "n": 21
+   "join": 21,
+   "n": 30
   },
   "result->fact": {
    "join": 0,
-   "n": 8
+   "n": 13
   },
   "fact->fact": {
-   "join": 38,
-   "n": 89
+   "join": 92,
+   "n": 199
   },
   "action->result": {
-   "join": 1,
-   "n": 1
+   "join": 5,
+   "n": 5
   }
  }
 }

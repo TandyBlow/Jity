@@ -24,6 +24,7 @@ HOLD_FROM = os.environ.get('NARR_HOLD_FROM', '')
 SKIP = set(json.loads(os.environ['NARR_SKIP'])) if os.environ.get('NARR_SKIP') else set()
 TAG = os.environ.get('NARR_TAG', '')
 EPOCHS = int(os.environ.get('NARR_EPOCHS', '40'))
+DUMP = os.environ.get('NARR_DUMP', '')
 CONN = list('的了着过地得是在把被将让给向从对与和及而却便就都也还很更最又再才只随后接着于是这时同时然后但可已经仍')
 REPL_LIMIT = 200
 
@@ -169,7 +170,7 @@ def main():
             print(json.dumps({'epoch': epoch, 'loss': round(total / max(1, len(train)), 3)}))
     net.eval()
     char_s, word_s, recall_s, inv_s = [], [], [], []
-    examples = []
+    examples, dumps = [], []
     with torch.no_grad():
         for _, src, actions, dst in test:
             src_ids = torch.tensor([[stoi.get(w, 0) for w in src[:max_src]]])
@@ -179,6 +180,7 @@ def main():
             out = []
             for _ in range(max_dst):
                 logits, hidden = net.step(prev_input, hidden, h)
+                logits[eos_index(len(src)) + 1:] = float('-inf')
                 nxt = int(logits.argmax())
                 if nxt == eos_index(len(src)):
                     break
@@ -198,6 +200,7 @@ def main():
             recall_s.append(sum((Counter(out) & Counter(dst)).values()) / max(1, len(dst)))
             allowed = set(src) | set(CONN) | set(replacements)
             inv_s.append(sum(1 for w in out if w not in allowed))
+            dumps.append({'gen': text, 'ref': ''.join(dst)})
             if len(examples) < 3:
                 examples.append((text[:160], ''.join(dst)[:160]))
     summary = {'samples': len(data), 'train': len(train), 'test': len(test),
@@ -206,6 +209,8 @@ def main():
                'wordRatioMean': round(sum(word_s) / max(1, len(word_s)), 3),
                'targetRecallMean': round(sum(recall_s) / max(1, len(recall_s)), 3),
                'inventionWordsMean': round(sum(inv_s) / max(1, len(inv_s)), 1)}
+    if DUMP:
+        Path(DUMP).write_text(''.join(json.dumps(d, ensure_ascii=False) + chr(10) for d in dumps), encoding='utf8')
     (HERE / ('pointer2-summary%s.json' % TAG)).write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding='utf8')
     print(json.dumps(summary, ensure_ascii=False))
     for gen, ref in examples:

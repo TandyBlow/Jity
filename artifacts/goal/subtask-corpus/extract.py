@@ -12,6 +12,16 @@ ROOT = HERE.parents[2]
 EVIDENCE = sorted(glob.glob(str(ROOT / 'artifacts/goal/micro-workflow/evidence-*.json')))
 WORLD = ROOT / 'data/worlds/dragon-raja-free-day.world.json'
 TEST_MARK = re.compile(r'sc0[1-8]|independent-scenarios|decide-scenarios')
+VERDICT = {
+    '拍到有辨识度的争旗场面': 'goal',
+    '在芬格尔身上换上相机备用电池，拍到有辨识度的争旗场面': 'mixed',
+    '确认西回廊的路线图上是否仍能通行': 'goal',
+    '确定西回廊的路线是否能通行': 'goal',
+    '确认地图信息并达成目的': 'meta',
+    '腾出中间的过道': 'goal',
+    '拍摄有辨识度的争旗场面': 'goal',
+    '确认地下检修通道的入口': 'goal',
+}
 NAMES = None
 
 
@@ -52,6 +62,7 @@ def main():
                             'parentGoal': turn_goals.get(task.get('parentTaskId')),
                             'goal': goal, 'status': task.get('status'),
                             'actionLike': bool(re.search(r'。$', goal)) or goal.startswith(tuple(names)),
+                            'causative': goal.startswith('让'),
                             'short': len(goal) < 6,
                             'split': 'test-scenario' if TEST_MARK.search(Path(path).name + ' ' + str(turn.get('id')))
                             else 'train-run',
@@ -73,14 +84,21 @@ def main():
         'parentKnown': sum(1 for r in values if r['parentGoal']),
         'parentMissing': sum(1 for r in values if not r['parentGoal']),
         'actionLike': sum(1 for r in values if r['actionLike']),
+        'causative': sum(1 for r in values if r['causative']),
+        'actionOrCommand': sum(1 for r in values if r['actionLike'] or r['causative']),
+        'cleanCandidates': sum(1 for r in values if not r['actionLike'] and not r['causative']),
         'short': sum(1 for r in values if r['short']),
         'split': dict(Counter(r['split'] for r in values)),
-        'actionLikeExamples': [r['goal'] for r in values if r['actionLike']][:10],
+        'actionLikeExamples': [r['goal'] for r in values if r['actionLike'] or r['causative']][:10],
         'topRepeated': [{'goal': r['goal'], 'count': r['count'], 'owner': r['ownerId']}
                         for r in sorted(values, key=lambda x: -x['count'])[:8]],
     }
     (HERE / 'subtask-corpus.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n'
                                                       for r in values), encoding='utf8')
+    candidates = [{**r, 'verdict': VERDICT.get(r['goal'], 'unreviewed')}
+                  for r in values if not r['actionLike'] and not r['causative']]
+    (HERE / 'subtask-candidates.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n'
+                                                          for r in candidates), encoding='utf8')
     (HERE / 'subtask-summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=1),
                                                encoding='utf8')
     print(json.dumps(summary, ensure_ascii=False, indent=1))

@@ -2,7 +2,7 @@
  "oraclePattern": true,
  "test": 61,
  "patternAcc": 1.0,
- "charF1": 0.618,
- "lenRatio": 0.74,
+ "charF1": 0.6,
+ "lenRatio": 0.75,
  "params": 98994
 }

@@ -72,7 +72,7 @@ def main():
         row = rows.get(rid)
         if not row:
             continue
-        src_words = tok('。'.join(strip_prefix(plan['clauses'][i]) for i in plan['selected']))[:140]
+        src_words = tok('|'.join(strip_prefix(plan['clauses'][i]) for i in plan['selected']))[:120]
         dst_words = tok(row['target'])[:120]
         if not src_words or not dst_words:
             continue

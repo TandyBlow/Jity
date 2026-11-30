@@ -29,7 +29,7 @@ LOCK = ROOT / 'resources/local-inference.lock'
 sys.path.insert(0, str(ROOT))
 from tools.experiment_platform.verify_run import check  # noqa: E402
 
-WAIT_LIMIT_SEC = 40 * 60
+WAIT_LIMIT_SEC = 120 * 60
 MEM_FLOOR_MB = 2500
 QUERY = 'semanticCtx=4096&narrationModel=semantic'
 

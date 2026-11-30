@@ -20,6 +20,8 @@ PROMPT = """判断正文是否只能使用下面的事实。
 
 
 def text_of(row):
+    if isinstance(row['facts'], str):
+        return row['facts']
     return '；'.join(f'{item["id"]} {item["text"]}' for item in row['facts'])
 
 

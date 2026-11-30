@@ -344,7 +344,7 @@ def selection_prf(pred, new):
     return (hit / max(1, len(pred)), hit / max(1, len(new)))
 
 
-def run_arch(size, cfg, train, test, device, selection='char'):
+def run_arch(size, cfg, train, test, device, selection='char', ckpt_dir=None):
     chars = sorted({c for r in train for c in r['facts'] + r['new'] + ''.join(r['targets'])})
     vocab = {c: i + 3 for i, c in enumerate(chars)}
     inv = {i: c for c, i in vocab.items()}
@@ -356,6 +356,12 @@ def run_arch(size, cfg, train, test, device, selection='char'):
     multi = train_multi(train, vocab, nv, cfg, device)
     arms = {'single': single, 'pipeline': (sel, gen), 'multi': multi,
             'pipeline-oracle': ('oracle', gen)}
+    if ckpt_dir:
+        ckpt_dir.mkdir(parents=True, exist_ok=True)
+        torch.save({'chars': chars, 'cfg': cfg, 'selection': selection,
+                    'single': single.state_dict(), 'sel': sel.state_dict(),
+                    'gen': gen.state_dict(), 'multi': multi.state_dict()},
+                   str(ckpt_dir / f'{size}.pt'))
     for arm, net in arms.items():
         preds, refs = [], []
         p_scores, r_scores = [], []
@@ -394,6 +400,7 @@ def main():
     ap.add_argument('--sizes', default='0.1M,1M')
     ap.add_argument('--data-dir', default=None)
     ap.add_argument('--selection', choices=['char', 'unit'], default='char')
+    ap.add_argument('--ckpt-dir', default=None)
     args = ap.parse_args()
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     base = Path(args.data_dir).resolve() if args.data_dir else DATA
@@ -404,7 +411,8 @@ def main():
            'holdout': holdout, 'runs': {}}
     for name in args.sizes.split(','):
         torch.manual_seed(0)
-        out['runs'][name] = run_arch(name, CONFIGS[name], train, test, device, args.selection)
+        out['runs'][name] = run_arch(name, CONFIGS[name], train, test, device, args.selection,
+                                   Path(args.ckpt_dir) if args.ckpt_dir else None)
         print(json.dumps({name: {k: v for k, v in out['runs'][name].items() if k != 'samples'}},
                          ensure_ascii=False), flush=True)
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')

@@ -13,4 +13,5 @@ while (Date.now() - started < seconds * 1000) {
 }
 const result = await page.evaluate(() => ({ stage: window.__labStage, timings: window.__labTimings, error: window.__labError })).catch(() => null);
 console.log(JSON.stringify(result));
-await browser.close();
+await Promise.race([browser.close(), new Promise((r) => setTimeout(r, 5000))]).catch(() => undefined);
+process.exit(0);

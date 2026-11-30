@@ -1,10 +1,10 @@
 {
  "path": "artifacts\\goal\\task-evolution\\rows.jsonl",
- "rows": 64,
- "ids": 64,
+ "rows": 126,
+ "ids": 126,
  "bySplit": {
-  "train": 56,
-  "test": 8
+  "train": 94,
+  "test": 32
  },
  "problems": [],
  "problemCount": 0

@@ -24,13 +24,13 @@
  },
  "basePlusExtra": {
   "t47Test": {
-   "self_injured": 0.817,
+   "self_injured": 0.8,
    "other_injured": 0.883,
    "certainty": 0.9,
    "temporal": 0.933,
    "negated": 0.967,
    "hypothetical": 0.933,
-   "severity": 0.667
+   "severity": 0.683
   },
   "t55": {
    "self_injured": 0.75,
@@ -39,7 +39,7 @@
    "temporal": 0.95,
    "negated": 0.95,
    "hypothetical": 0.917,
-   "severity": 0.617
+   "severity": 0.65
   }
  }
 }

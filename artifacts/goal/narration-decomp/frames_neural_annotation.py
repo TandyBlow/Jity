@@ -54,6 +54,10 @@ def main():
 
     vocab, vs = build_vocab(train_rows)
     net = train(train_rows, vocab, vs, epochs=300, seed=0, d=48, layers=2, ff=128)
+    import torch as _torch
+    _torch.save({'state_dict': net.state_dict(), 'vocab': vocab, 'vocab_size': vs,
+                 'config': {'d': 48, 'layers': 2, 'ff': 128}}, HERE / 'frames-neural-small.pt')
+    print('saved frames-neural-small.pt')
     for oracle in (True, False):
         preds = predict(net, test, vocab, oracle_pattern=oracle)
         f1s, ratios, acc = [], [], 0

@@ -348,5 +348,73 @@
     "problems": []
    }
   ]
+ },
+ {
+  "arm": "scale",
+  "items": 8,
+  "meanCharF1": 0.899,
+  "checkPass": 5,
+  "meanChars": 115.1,
+  "problemTypes": {
+   "result_unbound": 3,
+   "low_grounding_sentence": 1
+  },
+  "detail": [
+   {
+    "id": "snow-A-p1",
+    "charF1": 0.957,
+    "chars": 110,
+    "problems": []
+   },
+   {
+    "id": "snow-A-p2",
+    "charF1": 0.92,
+    "chars": 94,
+    "problems": []
+   },
+   {
+    "id": "snow-A-p3",
+    "charF1": 0.962,
+    "chars": 123,
+    "problems": [
+     "result_unbound:小满:启动缆车机房的发电机，配"
+    ]
+   },
+   {
+    "id": "snow-A-p4",
+    "charF1": 0.916,
+    "chars": 113,
+    "problems": [
+     "result_unbound:罗晴:为岑野包扎冻伤的手指，先"
+    ]
+   },
+   {
+    "id": "snow-B-p1",
+    "charF1": 0.977,
+    "chars": 109,
+    "problems": []
+   },
+   {
+    "id": "snow-B-p2",
+    "charF1": 0.547,
+    "chars": 159,
+    "problems": [
+     "low_grounding_sentence:老葛没动，齿轮咬合的咔哒声在",
+     "result_unbound:老葛:拆开闸门的限位盒，接上备"
+    ]
+   },
+   {
+    "id": "snow-B-p3",
+    "charF1": 0.995,
+    "chars": 105,
+    "problems": []
+   },
+   {
+    "id": "snow-B-p4",
+    "charF1": 0.918,
+    "chars": 108,
+    "problems": []
+   }
+  ]
  }
 ]

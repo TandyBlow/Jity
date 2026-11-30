@@ -5,24 +5,27 @@ const mark = (n) => { window.__labStage = n; (window.__labTimings ??= {})[n] = M
 mark('page');
 (async () => {
   try {
-    const direct = q.get('direct') === '1';
+    const direct = Number(q.get('direct') || 0);
     const kv = q.get('kv') === 'q4_0' ? 'q4_0' : 'q8_0';
     const url = '/models/Qwen3-0.6B-Q4_K_M.gguf';
-    let modelArg;
-    if (direct) {
-      modelArg = [url];
-    } else {
+    const params = {
+      n_ctx: Number(q.get('ctx') || 2048), n_gpu_layers: 0, n_batch: Number(q.get('nb') || 2048),
+      cache_type_k: kv, cache_type_v: kv,
+    };
+    let blobFile = null;
+    if (direct === 0) {
       const resp = await fetch(url, { cache: 'force-cache' });
       const blob = await resp.blob();
-      modelArg = [new File([blob], 'm.gguf')];
+      blobFile = new File([blob], 'm.gguf');
     }
     mark('fetched');
     const mod = await import('/wllama/index.min.js');
     const w = new mod.Wllama({ default: '/wasm/wllama.wasm' });
-    await w.loadModel(modelArg, {
-      n_ctx: Number(q.get('ctx') || 2048), n_gpu_layers: 0, n_batch: Number(q.get('nb') || 2048),
-      cache_type_k: kv, cache_type_v: kv,
-    });
+    if (direct === 2 || direct === 3) {
+      await w.loadModelFromUrl(url, { ...params, useCache: direct === 2 });
+    } else {
+      await w.loadModel([blobFile], params);
+    }
     mark('inited');
     const len = Number(q.get('promptLen') || 0);
     const base = '路明非站在器材棚门口，看着进出的人。他把各自身上的识别带颜色记下来。';

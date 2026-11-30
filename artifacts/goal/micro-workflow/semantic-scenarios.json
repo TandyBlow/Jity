@@ -2170,6 +2170,138 @@
      "purpose": "两个问题只得到一个回答"
     }
    ]
+  },
+  {
+   "id": "info-25",
+   "split": "train",
+   "turns": [
+    {
+     "id": "sm-i-repeat-4",
+     "class": "info_repeat",
+     "input": "我把诺诺刚说过的红方布防位置又问了一遍：他们守着哪几个路口？",
+     "purpose": "重复已知回答，期待无新增信息"
+    },
+    {
+     "id": "sm-i-fail-5",
+     "class": "info_failure",
+     "input": "我问诺诺：演习结束后教官会不会收走识别带？",
+     "purpose": "问一个诺诺无法确认的后续安排"
+    },
+    {
+     "id": "sm-i-irrelevant-4",
+     "class": "info_irrelevant_known",
+     "input": "我低头把自己的识别带系紧，确认还缠在左臂上。",
+     "purpose": "查看已知装备状态，不构成新信息"
+    },
+    {
+     "id": "sm-i-fail-6",
+     "class": "info_failure",
+     "input": "我问诺诺：地下检修通道里现在有没有人？",
+     "purpose": "问一个诺诺看不见的位置，期待明确不知道"
+    },
+    {
+     "id": "sm-i-repeat-5",
+     "class": "info_repeat",
+     "input": "我把问题再抛给诺诺一次：地下检修通道里有没有人？",
+     "purpose": "重复上回合已无答案的问题"
+    },
+    {
+     "id": "sm-i-new-8",
+     "class": "info_new",
+     "input": "我走进医护附楼问秦越：观察席上哪个教官负责判定出局？",
+     "purpose": "向新人物询问演习裁判信息"
+    },
+    {
+     "id": "sm-i-fail-7",
+     "class": "info_failure",
+     "input": "我问秦越：蓝方备用口令是什么？",
+     "purpose": "问一个秦越不可能知道的口令"
+    },
+    {
+     "id": "sm-i-irrelevant-5",
+     "class": "info_irrelevant_known",
+     "input": "我摸了摸胸前的护目镜，确认镜带没有断开。",
+     "purpose": "检查已知物品，不构成新信息"
+    },
+    {
+     "id": "sm-i-repeat-6",
+     "class": "info_repeat",
+     "input": "我再问秦越一遍：观察席上哪个教官负责判定出局？",
+     "purpose": "重复已回答的问题，期待无新增信息"
+    },
+    {
+     "id": "sm-i-new-9",
+     "class": "info_new",
+     "input": "我问秦越：沈澄现在人在哪个方向？",
+     "purpose": "询问第三个人物的位置"
+    }
+   ]
+  },
+  {
+   "id": "env-12",
+   "split": "train",
+   "turns": [
+    {
+     "id": "sm-e-transfer-4",
+     "class": "env_item_transfer",
+     "input": "我把演习规则牌从墙边取下来，卷好塞进外套内袋。",
+     "purpose": "物品换容器，环境不变"
+    },
+    {
+     "id": "sm-e-move-4",
+     "class": "env_irrelevant_move",
+     "input": "我从服务巷走到器材棚门口。",
+     "purpose": "纯移动，环境不变"
+    },
+    {
+     "id": "sm-e-transfer-5",
+     "class": "env_item_transfer",
+     "input": "我把相机备用电池从桌上拿起来，递给芬格尔。",
+     "purpose": "物品转移给他人，环境不变"
+    },
+    {
+     "id": "sm-e-fail-5",
+     "class": "env_failure",
+     "input": "我用力推器材棚的后窗，窗框锈死，推不开。",
+     "purpose": "尝试开窗但失败"
+    },
+    {
+     "id": "sm-e-success-12",
+     "class": "env_success",
+     "input": "我把器材棚后窗的插销拔开，窗户开了一条缝。",
+     "purpose": "成功打开后窗，环境改变"
+    },
+    {
+     "id": "sm-e-partial-7",
+     "class": "env_partial",
+     "input": "我把后窗只推开一半，窗框卡住，剩下的推不动了。",
+     "purpose": "窗户只被推开一半"
+    },
+    {
+     "id": "sm-e-success-13",
+     "class": "env_success",
+     "input": "我把后窗整个推开，棚里的风一下子灌了进来。",
+     "purpose": "把部分打开的窗户完成到底"
+    },
+    {
+     "id": "sm-e-fail-6",
+     "class": "env_failure",
+     "input": "我去掀器材笼的底板，底板钉死，纹丝不动。",
+     "purpose": "尝试掀底板但失败"
+    },
+    {
+     "id": "sm-e-move-5",
+     "class": "env_irrelevant_move",
+     "input": "我绕到器材棚背面，蹲在阴影里。",
+     "purpose": "纯移动，环境不变"
+    },
+    {
+     "id": "sm-e-transfer-6",
+     "class": "env_item_transfer",
+     "input": "我把地上的空弹匣捡起来，放进外套口袋。",
+     "purpose": "拾取并收好物品，环境不变"
+    }
+   ]
   }
  ]
 }

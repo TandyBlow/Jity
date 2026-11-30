@@ -3,8 +3,8 @@
  "rows": 120,
  "ids": 120,
  "bySplit": {
-  "train": 95,
-  "test": 25
+  "train": 94,
+  "test": 26
  },
  "problems": [],
  "problemCount": 0
