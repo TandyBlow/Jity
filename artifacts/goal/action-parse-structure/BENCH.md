@@ -6,11 +6,12 @@
 
 | 文件 | 角色 | 行数 | 说明 |
 | --- | --- | --- | --- |
-| `rows.jsonl` | train / dev / test | 90 | T63 真实 50（train 38/test 12）+ T81 条件/指代 40（dev）；span 为原文子串 |
+| `rows.jsonl` | train / dev / test | 90 | T63 真实 50（train 38/test 12）+ T81 条件/指代 40（train 20 / dev 20）；span 为原文子串 |
 | `t111-train.jsonl` | train / dev | 17 | 12 训练 + 5 talk-dev；文本与真实会话逐字一致 |
 | `t111-train2.jsonl` | train / dev | 14 | 11 训练（batch2 物品动作）+ 3 plan-dev |
 | `t111-train3.jsonl` | train | 6 | 单动作问句负例（修复"问句内容算第二动作"） |
 | `t111-train4.jsonl` | train | 27 | 11-30 验收回合逐字输入（stress/risky/extra/subtask/conflict/mistport）；连接词不进 span（t111 约定） |
+| `t111-train5.jsonl` | train | 34 | 20 回合验收与物品/记录回合逐字输入；条件句合并、省略主语计行动、问句内容仍算 1 |
 | `unseen-test.jsonl` | test-only | 10 | T111 混合会话输入；**不得训练**；push/smoke 行与训练同会话（偏乐观） |
 
 禁训：`unseen-test.jsonl`、`talk-dev`、`plan-dev`、`test` 切分。

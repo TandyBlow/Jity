@@ -1149,7 +1149,7 @@
    "path": "artifacts/goal/action-parse-structure/rows.jsonl",
    "task": "semantic",
    "world": "dragon+authored",
-   "split": "train 38 / dev 40 / test 12 (frozen)",
+   "split": "train 58 / dev 20 / test 12 (frozen)",
    "rows": 90,
    "bytes": 40051,
    "sha256": "f49e9e4dd10e4000b185bb977e72d0de4d2105ca2b202d16295168796a10163d",
@@ -1198,6 +1198,17 @@
    "bytes": 12092,
    "sha256": "b7267d54b05af0d45654ea700de2c67246911c59f18e701c23c0f9b2c29671a3",
    "note": "batch4 verbatim acceptance-turn inputs; t111 span convention"
+  },
+  {
+   "name": "action-parse-t111e",
+   "path": "artifacts/goal/action-parse-structure/t111-train5.jsonl",
+   "task": "semantic",
+   "world": "dragon",
+   "split": "train 34",
+   "rows": 34,
+   "bytes": 17473,
+   "sha256": "f6671ba0d33d38a1cd202ac50bb3a7124c08f6d8b51b6c5bac3192ee056de2b6",
+   "note": "batch5 verbatim 20-turn acceptance/item inputs; T81 conditional-merge convention"
   },
   {
    "name": "action-parse-unseen",
