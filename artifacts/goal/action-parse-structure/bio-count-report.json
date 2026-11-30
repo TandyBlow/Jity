@@ -1,0 +1,40 @@
+{
+ "splits": {
+  "train": {
+   "rows": 58,
+   "countAccuracy": 0.983,
+   "compoundAccuracy": 1.0,
+   "spanTol1Rate": 1.0
+  },
+  "dev": {
+   "rows": 20,
+   "countAccuracy": 0.75,
+   "compoundAccuracy": 0.8,
+   "spanTol1Rate": 0.611
+  },
+  "t111-train": {
+   "rows": 12,
+   "countAccuracy": 1.0,
+   "compoundAccuracy": 1.0,
+   "spanTol1Rate": 1.0
+  },
+  "talk-dev": {
+   "rows": 5,
+   "countAccuracy": 0.8,
+   "compoundAccuracy": 0.8,
+   "spanTol1Rate": 0.333
+  },
+  "test": {
+   "rows": 12,
+   "countAccuracy": 0.917,
+   "compoundAccuracy": 1.0,
+   "spanTol1Rate": 0.867
+  },
+  "unseen": {
+   "rows": 10,
+   "countAccuracy": 0.6,
+   "compoundAccuracy": 0.8,
+   "spanTol1Rate": 0.5
+  }
+ }
+}
