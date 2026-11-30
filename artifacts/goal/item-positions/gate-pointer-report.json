@@ -1,24 +1,24 @@
 {
  "splits": {
   "train": {
-   "gateRows": 39,
-   "moveItems": 21,
-   "negativeItems": 18,
-   "gateAccuracy": 1.0,
-   "gateRecall": 1.0,
-   "abstainedNegatives": "18/18",
+   "gateRows": 49,
+   "moveItems": 27,
+   "negativeItems": 22,
+   "gateAccuracy": 0.898,
+   "gateRecall": 0.926,
+   "abstainedNegatives": "19/22",
    "pointerRowTop1": 1.0,
-   "pointerEvaluated": 21
+   "pointerEvaluated": 25
   },
   "dev": {
-   "gateRows": 33,
-   "moveItems": 20,
-   "negativeItems": 13,
-   "gateAccuracy": 0.667,
-   "gateRecall": 0.7,
-   "abstainedNegatives": "8/13",
-   "pointerRowTop1": 0.857,
-   "pointerEvaluated": 14
+   "gateRows": 42,
+   "moveItems": 26,
+   "negativeItems": 16,
+   "gateAccuracy": 0.595,
+   "gateRecall": 0.654,
+   "abstainedNegatives": "8/16",
+   "pointerRowTop1": 0.529,
+   "pointerEvaluated": 17
   },
   "test-only": {
    "gateRows": 3,

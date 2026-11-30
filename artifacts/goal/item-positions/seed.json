@@ -1095,6 +1095,204 @@
     }
    ],
    "note": "carry variant"
+  },
+  {
+   "id": "shed-a-33",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "路明非把急救包斜插进背包侧袋（达到目的）。",
+   "target": [
+    {
+     "entityId": "kit",
+     "containerId": "bag"
+    }
+   ],
+   "note": "carry into bag, no slot"
+  },
+  {
+   "id": "shed-a-34",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "林亦舟顺手把弹匣放进胸前的弹匣袋（达到目的）。",
+   "target": [
+    {
+     "entityId": "clip",
+     "containerId": "bag",
+     "slotId": "slot_main"
+    }
+   ],
+   "note": "stow into carried pouch"
+  },
+  {
+   "id": "shed-a-35",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "急救包被秦越塞进了器材箱（达到目的）。",
+   "target": [
+    {
+     "entityId": "kit",
+     "containerId": "crate",
+     "slotId": "slot_top"
+    }
+   ],
+   "note": "passive construction"
+  },
+  {
+   "id": "shed-a-36",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "路明非把备用护目镜挂在脖子上（达到目的）。",
+   "target": [
+    {
+     "entityId": "spare",
+     "containerId": "lu"
+    }
+   ],
+   "note": "wear around neck"
+  },
+  {
+   "id": "shed-a-37",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "路明非低头看了看胸袋里的急救包（达到目的）。",
+   "target": [],
+   "note": "negative: look at carried item"
+  },
+  {
+   "id": "shed-a-38",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "路明非把绳索丢给林亦舟，林亦舟一把接住（达到目的）。",
+   "target": [
+    {
+     "entityId": "rope",
+     "containerId": "lin"
+    }
+   ],
+   "note": "toss to person"
+  },
+  {
+   "id": "shed-a-39",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "路明非比了比绳索和器材架的高度（达到目的）。",
+   "target": [],
+   "note": "negative: compare"
+  },
+  {
+   "id": "shed-a-40",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "路明非把弹匣塞回秦越的短枪里（达到目的）。",
+   "target": [
+    {
+     "entityId": "clip",
+     "containerId": "qin_gun",
+     "slotId": "slot_mag"
+    }
+   ],
+   "note": "insert into another gun"
+  },
+  {
+   "id": "tower-b-31",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "守塔人把日志夹在腋下，走上梯口（达到目的）。",
+   "items": [
+    "logbook"
+   ],
+   "target": [
+    {
+     "entityId": "logbook",
+     "containerId": "keeper"
+    }
+   ],
+   "note": "carry under arm"
+  },
+  {
+   "id": "tower-b-32",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "铜钥匙被访客揣进了口袋（达到目的）。",
+   "target": [
+    {
+     "entityId": "key",
+     "containerId": "visitor"
+    }
+   ],
+   "note": "passive carry"
+  },
+  {
+   "id": "tower-b-33",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "访客把提灯放在木箱旁的地上（达到目的）。",
+   "target": [
+    {
+     "entityId": "lantern",
+     "containerId": "dock"
+    }
+   ],
+   "note": "put on ground near crate"
+  },
+  {
+   "id": "tower-b-34",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "守塔人把望远镜挂在胸前（达到目的）。",
+   "target": [
+    {
+     "entityId": "binoculars",
+     "containerId": "keeper"
+    }
+   ],
+   "note": "wear"
+  },
+  {
+   "id": "tower-b-35",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "守塔人用手电照了照储物柜里的灯油壶（达到目的）。",
+   "target": [],
+   "note": "negative: light on item"
+  },
+  {
+   "id": "tower-b-36",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "访客把日志摊在桌上，抄了一页（达到目的）。",
+   "items": [
+    "logbook"
+   ],
+   "target": [
+    {
+     "entityId": "logbook",
+     "containerId": "desk",
+     "slotId": "slot_top"
+    }
+   ],
+   "note": "place then copy"
+  },
+  {
+   "id": "tower-b-37",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "守塔人把铜钥匙在锁孔里转了转（达到目的）。",
+   "target": [],
+   "note": "negative: use key in lock"
+  },
+  {
+   "id": "tower-b-38",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "守塔人把灯油壶交给访客，让他提回码头（达到目的）。",
+   "target": [
+    {
+     "entityId": "oilcan",
+     "containerId": "visitor"
+    }
+   ],
+   "note": "hand to person"
   }
  ],
  "real": [
