@@ -1,0 +1,277 @@
+[
+ {
+  "id": "un-01",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我要让诺诺把她的枪给我",
+    "start": 0,
+    "end": 11
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 11,
+    "score": 0.9995188117027283
+   }
+  ]
+ },
+ {
+  "id": "un-02",
+  "goldCount": 1,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我跳起来大喊我是裁判",
+    "start": 0,
+    "end": 10
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 10,
+    "score": 0.9995320260524749
+   }
+  ]
+ },
+ {
+  "id": "un-03",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我先关上器材棚的门",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "span": "把门闩插上",
+    "start": 11,
+    "end": 16
+   },
+   {
+    "span": "用背心卡住门缝",
+    "start": 19,
+    "end": 26
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.9998038080003526
+   },
+   {
+    "start": 10,
+    "end": 16,
+    "score": 0.9972389936447144
+   }
+  ]
+ },
+ {
+  "id": "un-04",
+  "goldCount": 2,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我就躲到柜子后面",
+    "start": 7,
+    "end": 15
+   },
+   {
+    "span": "继续翻找",
+    "start": 18,
+    "end": 22
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 15,
+    "score": 0.9958039402961731
+   }
+  ]
+ },
+ {
+  "id": "un-05",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我试着用绳子把两只箱子绑在一起",
+    "start": 0,
+    "end": 15
+   },
+   {
+    "span": "拖着走",
+    "start": 18,
+    "end": 21
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 6,
+    "score": 0.9996717870235443
+   },
+   {
+    "start": 6,
+    "end": 15,
+    "score": 0.9776288270950317
+   }
+  ]
+ },
+ {
+  "id": "un-06",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我原本要去钟楼",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "span": "决定先去器材棚",
+    "start": 12,
+    "end": 19
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 7,
+    "score": 0.9997938105038234
+   },
+   {
+    "start": 8,
+    "end": 19,
+    "score": 0.9997856020927429
+   }
+  ]
+ },
+ {
+  "id": "un-07",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我又不想进去了",
+    "start": 8,
+    "end": 15
+   },
+   {
+    "span": "转身去服务巷",
+    "start": 16,
+    "end": 22
+   }
+  ],
+  "picked": [
+   {
+    "start": 16,
+    "end": 22,
+    "score": 0.9993952910105387
+   },
+   {
+    "start": 0,
+    "end": 7,
+    "score": 0.9991580758775983
+   }
+  ]
+ },
+ {
+  "id": "un-08",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我去找林亦舟",
+    "start": 0,
+    "end": 6
+   },
+   {
+    "span": "问他愿不愿意和我一起进器材棚看看",
+    "start": 7,
+    "end": 23
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 6,
+    "score": 0.999773383140564
+   },
+   {
+    "start": 7,
+    "end": 23,
+    "score": 0.9997607208788395
+   }
+  ]
+ },
+ {
+  "id": "un-09",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "进门后我先看四周",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "span": "让林亦舟检查靠墙的柜子",
+    "start": 10,
+    "end": 21
+   }
+  ],
+  "picked": [
+   {
+    "start": 9,
+    "end": 21,
+    "score": 0.9946626275777817
+   },
+   {
+    "start": 0,
+    "end": 8,
+    "score": 0.9800334349274635
+   }
+  ]
+ },
+ {
+  "id": "un-10",
+  "goldCount": 3,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我把护目镜摘下来",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "span": "递给林亦舟",
+    "start": 8,
+    "end": 13
+   },
+   {
+    "span": "让他先戴上",
+    "start": 14,
+    "end": 19
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 13,
+    "score": 0.9998067892514743
+   },
+   {
+    "start": 14,
+    "end": 19,
+    "score": 0.9996885657310486
+   }
+  ]
+ }
+]

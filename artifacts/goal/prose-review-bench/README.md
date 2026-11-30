@@ -21,7 +21,7 @@
 - 审查器研究（独立模型/规则基线）统一在此报告；审查只做标注，不改写（T84/T99 教训）。
 - 训练按用户指令提交 HPC；本地只做数据与评估。
 
-## 审查器基线（`train_reviewer.py`，待 HPC）
+## 审查器基线（`train_reviewer.py`，HPC 已跑）
 
 MiniRBT-H256 二分类，只用 T62 train（34 行）训练，T62 test 与 E1v3 全为测试。
 两个输入臂：`joint`（句+完整事实，256 token 截断，句在首段）与
@@ -29,3 +29,20 @@ MiniRBT-H256 二分类，只用 T62 train（34 行）训练，T62 test 与 E1v3 
 报告 defectRecall / supportedAccept / balancedAcc，按 source/split 分栏；
 baseline：accept-all（召回 0、接受 1.0）与随机（0.5）。
 提交通道 `frontend/scripts/_hpc_e5_review.py`，产物 `review-report-hpc.json`。
+
+## 首轮训练结果（HPC，2026-11-30，`review-report-hpc.json`）：负结果
+
+| 臂 | T62 缺陷召回 | T62 接受行通过 | E1v3 缺陷召回 | E1v3 接受行通过 | balancedAcc |
+| --- | --- | --- | --- | --- | --- |
+| joint | 0.0 | 1.0 | 0.0 | 1.0 | 0.50 |
+| clause-max | 1.0 | 0.0 | 0.95 | 0.073 | 0.50 / 0.511 |
+
+两臂都塌到类先验捷径：joint 全接受，clause-max 全拒绝；34 条训练行（T62 train）
+在这个规模下学不到"事实是否支持句子"。按先定标准（reject 召回显著高于随机且
+不误伤接受行）未达成，判负。不继续调损失/阈值硬追。下一步选项（按代价排序）：
+
+1. 扩大审查训练对（T62 之外的真实接受/缺陷句，独立标注）；
+2. 改为子句级对照（缺陷句 vs 其改动前原句）而不是独立句二分类；
+3. 换更大编码器或教师蒸馏。
+
+在拿到新数据前，审查职责不接产品路径。

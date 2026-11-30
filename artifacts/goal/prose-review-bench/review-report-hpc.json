@@ -1,0 +1,176 @@
+{
+ "trainRows": 34,
+ "arms": {
+  "joint": {
+   "T62_train": {
+    "rows": 34,
+    "defects": 17,
+    "supported": 17,
+    "defectRecall": 0.0,
+    "supportedAccept": 1.0,
+    "balancedAcc": 0.5,
+    "errors": [
+     "prm-n1-t03-lane-look-bad",
+     "prm-n1-t06-goggle-give-bad",
+     "prm-n1-t07-help-lin-bad",
+     "prm-n1-t09-foyer-wait-bad",
+     "prm-n1-t10-stairs-up-bad",
+     "prm-n2-t03-lane-rest-bad",
+     "prm-n2-t05-mag-check2-bad",
+     "prm-n4-t03-call-tang-bad",
+     "prm-n4-t06-to-corridor-bad",
+     "prm-n4-t07-corridor-lin-bad",
+     "prm-n5-t04-qin-reply-bad",
+     "prm-n5-t06-take-one-bad",
+     "prm-n5-t08-look-photo-bad",
+     "prm-n6-t03-climb-down-bad",
+     "prm-n7-t01-white-line-walk-bad",
+     "prm-n7-t06-wait-lane-bad",
+     "prm-n7-t07-lane-move-bad"
+    ]
+   },
+   "T62_test": {
+    "rows": 26,
+    "defects": 13,
+    "supported": 13,
+    "defectRecall": 0.0,
+    "supportedAccept": 1.0,
+    "balancedAcc": 0.5,
+    "errors": [
+     "prm-n1-t01-gear-ask-bad",
+     "prm-n2-t01-fingel-ask-bad",
+     "prm-n2-t06-qin-route-bad",
+     "prm-n2-t07-white-line-bad",
+     "prm-n2-t08-hear-shout-bad",
+     "prm-n4-t01-yard-enter-bad",
+     "prm-n4-t08-lin-reply-bad",
+     "prm-n5-t01-shed-back-bad",
+     "prm-n5-t05-ammo-count-bad",
+     "prm-n6-t02-lift-cover-bad",
+     "prm-n6-t05-up-ladder-bad",
+     "prm-n6-t08-table-pull-bad",
+     "prm-n7-t02-roadblock-look-bad"
+    ]
+   },
+   "E1v3_testonly": {
+    "rows": 75,
+    "defects": 20,
+    "supported": 55,
+    "defectRecall": 0.0,
+    "supportedAccept": 1.0,
+    "balancedAcc": 0.5,
+    "errors": [
+     "e5-001",
+     "e5-004",
+     "e5-007",
+     "e5-009",
+     "e5-013",
+     "e5-017",
+     "e5-020",
+     "e5-022",
+     "e5-026",
+     "e5-029",
+     "e5-031",
+     "e5-033",
+     "e5-034",
+     "e5-045",
+     "e5-054",
+     "e5-056",
+     "e5-059",
+     "e5-061",
+     "e5-068",
+     "e5-069"
+    ]
+   }
+  },
+  "clause-max": {
+   "T62_train": {
+    "rows": 34,
+    "defects": 17,
+    "supported": 17,
+    "defectRecall": 1.0,
+    "supportedAccept": 0.0,
+    "balancedAcc": 0.5,
+    "errors": [
+     "prm-n1-t03-lane-look-ok",
+     "prm-n1-t06-goggle-give-ok",
+     "prm-n1-t07-help-lin-ok",
+     "prm-n1-t09-foyer-wait-ok",
+     "prm-n1-t10-stairs-up-ok",
+     "prm-n2-t03-lane-rest-ok",
+     "prm-n2-t05-mag-check2-ok",
+     "prm-n4-t03-call-tang-ok",
+     "prm-n4-t06-to-corridor-ok",
+     "prm-n4-t07-corridor-lin-ok",
+     "prm-n5-t04-qin-reply-ok",
+     "prm-n5-t06-take-one-ok",
+     "prm-n5-t08-look-photo-ok",
+     "prm-n6-t03-climb-down-ok",
+     "prm-n7-t01-white-line-walk-ok",
+     "prm-n7-t06-wait-lane-ok",
+     "prm-n7-t07-lane-move-ok"
+    ]
+   },
+   "T62_test": {
+    "rows": 26,
+    "defects": 13,
+    "supported": 13,
+    "defectRecall": 1.0,
+    "supportedAccept": 0.0,
+    "balancedAcc": 0.5,
+    "errors": [
+     "prm-n1-t01-gear-ask-ok",
+     "prm-n2-t01-fingel-ask-ok",
+     "prm-n2-t06-qin-route-ok",
+     "prm-n2-t07-white-line-ok",
+     "prm-n2-t08-hear-shout-ok",
+     "prm-n4-t01-yard-enter-ok",
+     "prm-n4-t08-lin-reply-ok",
+     "prm-n5-t01-shed-back-ok",
+     "prm-n5-t05-ammo-count-ok",
+     "prm-n6-t02-lift-cover-ok",
+     "prm-n6-t05-up-ladder-ok",
+     "prm-n6-t08-table-pull-ok",
+     "prm-n7-t02-roadblock-look-ok"
+    ]
+   },
+   "E1v3_testonly": {
+    "rows": 75,
+    "defects": 20,
+    "supported": 55,
+    "defectRecall": 0.95,
+    "supportedAccept": 0.073,
+    "balancedAcc": 0.511,
+    "errors": [
+     "e5-000",
+     "e5-002",
+     "e5-003",
+     "e5-005",
+     "e5-006",
+     "e5-008",
+     "e5-010",
+     "e5-011",
+     "e5-012",
+     "e5-014",
+     "e5-015",
+     "e5-016",
+     "e5-017",
+     "e5-018",
+     "e5-019",
+     "e5-021",
+     "e5-023",
+     "e5-024",
+     "e5-025",
+     "e5-027"
+    ]
+   }
+  }
+ },
+ "baselines": {
+  "random_balancedAcc": 0.5,
+  "acceptAll": {
+   "defectRecall": 0.0,
+   "supportedAccept": 1.0
+  }
+ }
+}

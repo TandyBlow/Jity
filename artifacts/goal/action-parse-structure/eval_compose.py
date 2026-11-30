@@ -51,16 +51,31 @@ def bio_runs(model, tok, text):
     return sorted(scored, key=lambda r: -r['score'])
 
 
+def load(path, cls):
+    checkpoint = torch.load(path, map_location='cpu', weights_only=False)
+    if isinstance(checkpoint, dict) and not isinstance(checkpoint, BioModel):
+        model = cls()
+        model.load_state_dict(checkpoint)
+        return model.eval()
+    return checkpoint.eval()
+
+
+def arg(flag, default):
+    return Path(sys.argv[sys.argv.index(flag) + 1]) if flag in sys.argv else default
+
+
 def main():
-    # 整模型 checkpoint 需补 __main__ 类别名
+    # 整模型 checkpoint 需补 __main__ 类别名；state_dict 不需要
     import __main__ as entry
     entry.BioModel = BioModel
     entry.CountModel = CountModel
     tok = BertTokenizerFast.from_pretrained(SNAP)
-    bio = torch.load(OUT / 'action-bio-minirbt-v2.pt', map_location='cpu', weights_only=False).eval()
-    count = torch.load(OUT / 'action-count-minirbt.pt', map_location='cpu', weights_only=False).eval()
+    bio = load(arg('--bio', OUT / 'action-bio-minirbt-v2.pt'), BioModel)
+    count = load(arg('--count', OUT / 'action-count-minirbt.pt'), CountModel)
+    out = arg('--out', HERE / 'compose-report-repro.json')
     rows = load_rows()
     report = {}
+    unseen_rows = []
     for split in ('train', 'dev', 't111-train', 'talk-dev', 'plan-dev', 'test', 'unseen'):
         subset = [r for r in rows if r['split'] == split]
         if not subset:
@@ -75,9 +90,15 @@ def main():
             for act in r['actions']:
                 span_total += 1
                 span_ok += int(any(abs(p['start'] - act['start']) <= 1 and abs(p['end'] - act['end']) <= 1 for p in picked))
+            if split == 'unseen':
+                unseen_rows.append({'id': r['id'], 'goldCount': r['actionCount'], 'predCount': k,
+                                    'gold': [{'span': a['span'], 'start': a['start'], 'end': a['end']} for a in r['actions']],
+                                    'picked': picked})
         report[split] = {'rows': len(subset), 'countAccuracy': round(count_ok / len(subset), 3),
                          'spanTol1': round(span_ok / span_total, 3) if span_total else None}
-    (HERE / 'compose-report-repro.json').write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
+    out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
+    if unseen_rows:
+        (out.parent / 'unseen-analysis.json').write_text(json.dumps(unseen_rows, ensure_ascii=False, indent=1), encoding='utf-8')
     print(json.dumps(report, ensure_ascii=False, indent=1))
 
 
