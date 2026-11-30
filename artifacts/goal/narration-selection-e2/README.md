@@ -24,9 +24,9 @@
   被阻止动作（action_exists=no），已按 note 字段记录。
 - 选择器通过后，下一步才接实现器受限生成（E3）。
 
-## 首轮 CV 结果（本地 CPU，12 epochs；`selector-report.json`）
+## 首轮 CV 结果（旧标签，已作废；`selector-report.json` 仅留档）
 
-431 片段（must 68 / forbidden 39 / optional 324），6 折会话留一：
+431 片段（**旧标签** must 68 / forbidden 39 / optional 324；标注单元修正后 must 41 / forbidden 66 / optional 324，见 protocol.md），6 折会话留一：
 
 - 总体：must 召回 **0.882**、must 精确率 0.811、**forbidden 被预测为 must 的比例 0.000**。
 - 各折：abn 1.0/1.0；ops 0.923/0.923；plan 召回 1.0 / 精确率 **0.409**（过度把 optional 选成 must）；
