@@ -35,9 +35,31 @@ def parse_proposals(text):
     return value
 
 
-def score(rows_by_id, preds, world, goals, names):
+def resolve_names(row, proposal, character_ids):
+    """Map targetName/objectName to ids via this row's input lists (exact match)."""
+    lookup = {}
+    for lst in ('visible', 'held', 'items'):
+        for entry in row['input'].get(lst) or []:
+            lookup.setdefault(entry.get('name'), entry['id'])
+    resolved = {k: v for k, v in proposal.items() if not k.endswith('Name')}
+    unresolved = []
+    if proposal.get('targetName'):
+        if proposal['targetName'] in lookup and lookup[proposal['targetName']] in character_ids:
+            resolved['targetId'] = lookup[proposal['targetName']]
+        else:
+            unresolved.append(proposal['targetName'])
+    if proposal.get('objectName'):
+        if proposal['objectName'] in lookup:
+            resolved['objectId'] = lookup[proposal['objectName']]
+        else:
+            unresolved.append(proposal['objectName'])
+    return resolved, unresolved
+
+
+def score(rows_by_id, preds, world, goals, names, use_names=False):
+    character_ids = set(world['characters'])
     totals = {'rows': 0, 'parsed': 0, 'proposals': 0, 'legal': 0, 'firstLegal': 0,
-              'purposeful': 0, 'repeated': 0}
+              'purposeful': 0, 'repeated': 0, 'proposalsWithNames': 0, 'unresolvedProposals': 0}
     failures = []
     for item in preds:
         row = rows_by_id.get(item['id'])
@@ -50,7 +72,16 @@ def score(rows_by_id, preds, world, goals, names):
             continue
         totals['parsed'] += 1
         totals['proposals'] += len(proposals)
-        issues = [proposal_issues(world, row, p, goals, names) for p in proposals]
+        issues = []
+        for p in proposals:
+            if use_names:
+                resolved, unresolved = resolve_names(row, p, character_ids)
+                totals['proposalsWithNames'] += int(bool(p.get('targetName') or p.get('objectName')))
+                totals['unresolvedProposals'] += int(bool(unresolved))
+                issues.append([f'unresolved name {u}' for u in unresolved] +
+                              proposal_issues(world, row, resolved, goals, names))
+            else:
+                issues.append(proposal_issues(world, row, p, goals, names))
         legal = [p for p, bad in zip(proposals, issues) if not bad]
         totals['legal'] += len(legal)
         totals['firstLegal'] += int(not issues[0])
@@ -68,18 +99,21 @@ def score(rows_by_id, preds, world, goals, names):
         'firstProposalLegalRate': round(n['firstLegal'] / n['parsed'], 3) if n['parsed'] else None,
         'purposefulRate': round(n['purposeful'] / n['legal'], 3) if n['legal'] else None,
         'repetitionRate': round(n['repeated'] / n['proposals'], 3) if n['proposals'] else None,
+        'unresolvedNameRate': round(n['unresolvedProposals'] / n['proposals'], 3) if n['proposals'] else None,
         'failures': failures[:10],
     }
 
 
 def main():
+    use_names = '--names' in sys.argv
     world = build_rows()[0]
     goals = world_goals(world)
     names = world_names(world)
     rows = [json.loads(line) for line in
             (HERE / 'runtime-proposals.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
     rows_by_id = {row['id']: row for row in rows}
-    report = {'protocol': 'generation-protocol.md', 'folds': {}}
+    report = {'protocol': 'generation-names-protocol.md' if use_names else 'generation-protocol.md',
+              'representation': 'names' if use_names else 'ids', 'folds': {}}
     for split in ('eval', 'train'):
         scores = []
         for fold in FOLDS:
@@ -88,19 +122,22 @@ def main():
                 print('MISSING', path)
                 continue
             preds = json.loads(path.read_text(encoding='utf-8'))['rows']
-            fold_score = score(rows_by_id, preds, world, goals, names)
+            fold_score = score(rows_by_id, preds, world, goals, names, use_names=use_names)
             fold_score['fold'] = fold
             scores.append(fold_score)
             print(split, fold, {k: fold_score[k] for k in ('parseRate', 'legalityRate',
-                                                            'firstProposalLegalRate', 'repetitionRate')})
+                                                            'firstProposalLegalRate', 'repetitionRate',
+                                                            'unresolvedNameRate')})
         if scores:
             report['folds'][split] = scores
     if report['folds'].get('eval'):
         evals = report['folds']['eval']
         report['means'] = {key: round(sum(s[key] for s in evals if s[key] is not None) / len(evals), 3)
-                           for key in ('parseRate', 'legalityRate', 'firstProposalLegalRate', 'repetitionRate')}
-    (OUT_DIR / 'generation-report.json').write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
-    print('WROTE', OUT_DIR / 'generation-report.json')
+                           for key in ('parseRate', 'legalityRate', 'firstProposalLegalRate',
+                                       'repetitionRate', 'unresolvedNameRate')}
+    filename = 'generation-names-report.json' if use_names else 'generation-report.json'
+    (OUT_DIR / filename).write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
+    print('WROTE', OUT_DIR / filename)
 
 
 if __name__ == '__main__':
