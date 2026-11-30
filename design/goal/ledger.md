@@ -503,3 +503,4 @@ G1 之后新增：
 - SFT 试点尝试 1 无效（2026-11-30，S63，HPC 284818）：0.6B、lr 1e-4、max_len 1024，loss step 20 NaN、输出退化为提示词复读（0 解析率）；缺陷=lr 过高+2790 字 prompt 被截断。已改 lr 2e-5、max_len 4096 重提；首轮输出不作证据。
 - SFT 试点尝试 2 判负（2026-11-30，S63）：0.6B、lr 2e-5、max_len 4096；eval JSON 解析 1.0，但留出 3 行 outcome 全 completed（应 blocked）→ 0/3；正例 2 行被写成 blocked → 0/2；train 切分经 `--adapter` 二次加载评测退化为提示词复读（0/8）。模型只记住 not_achieved 标签与占位理由，未绑定 outcome。按预登记判负；再投入前先查 adapter 保存/加载异常与扩训练对。`preds-pilot.json`/`preds-train.json`/`preds-judged.json`。
 - E5 第二轮负结果（2026-11-30，T112）：训练 111 行（T62 34 + extra 77）。joint：T62 test balancedAcc 0.385、E1v3 基准 0.541；clause-max：0.462、0.482；两臂均未过 >0.5 且接受 ≥0.8。训练拟合好（clause-max 训练 1.0）但基准缺陷召回 0 → 记忆非判断。按预登记判负，停止句级二分类路线；下一步只考虑子句级对照或更大编码器，且需新证据/数据。审查不接产品。`review-report-hpc-v2.json`。
+- 主角 40 行 CV 预登记（2026-11-30，S48）：留一输入 CV（8 折 × 5 条件），三投影变体；判据任一 > 多数类 0.625 才扩标注，否则先改表示（T69 标签）。脚本 `train_request40_cv.py`。
