@@ -182,3 +182,13 @@ numpy 多项 LR（800 epochs、L2 1e-4）；request-40 三个运行时投影变�
 5 条件（`request-80.jsonl`，accept 52 / adjust 28，多数类 0.65）。
 **判据**：留一输入 CV 在 input+facts 变体上 > 0.70（基线 +0.05）且 held-out adjust
 召回 > 0.25，才认为格式与训练方法成立并进入 HPC 训练/端口；否则停在这条数据线。
+
+## 80 行 CV 结果与最终模型（2026-11-30）
+
+- 双判据通过：`input+facts` 留一输入 CV **0.787**（多数类 0.65）、held-out
+  **adjust 召回 0.5**（+理智变体 0.775 / 0.5）。
+- `train_runtime_lr.py` 全量训练并导出 `runtime-decision-lr.json`（与浏览器
+  `decision-grid-lr-v1` 同一 schema，文本=输入+可见事实短语）；泛化证据是 CV，
+  train acc 只作拟合检查。
+- 端口注意：分类器不产生 `adjustedAction`；predict=adjust 时现有读取器会拒绝并回退
+  程序臂。直接可用的是 accept/refuse/hesitate/delay；adjust 需要行为生成器配合。

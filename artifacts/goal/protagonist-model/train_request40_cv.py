@@ -86,7 +86,7 @@ def main():
     majority = Counter(labels).most_common(1)[0][1] / len(labels)
     report = {'rows': len(rows), 'inputs': len(inputs), 'majorityBaseline': round(majority, 3), 'variants': {}}
     for variant in ('input', 'input_facts', 'input_facts_sanity'):
-        hits, per_fold = 0, {}
+        hits, per_fold, predictions = 0, {}, []
         for held in inputs:
             train_rows = [row for row in rows if row['input'] != held]
             test_rows = [row for row in rows if row['input'] == held]
@@ -98,11 +98,17 @@ def main():
             for row in test_rows:
                 pred = int((featurize(texts(row, variant), index, idf)[None, :] @ w.T + b).argmax())
                 fold_hits += int(CLASSES[pred] == row['label'])
+                predictions.append((row['label'], CLASSES[pred]))
             hits += fold_hits
             per_fold[held] = fold_hits
+        recalls = {}
+        for name in ('accept', 'adjust'):
+            truth = [pred for label, pred in predictions if label == name]
+            recalls[name] = round(sum(1 for pred in truth if pred == name) / len(truth), 3) if truth else None
         report['variants'][variant] = {'cvAccuracy': round(hits / len(rows), 3),
+                                       'classRecall': recalls,
                                        'perInput': per_fold,
-                                       'pass': hits / len(rows) > majority}
+                                       'pass': hits / len(rows) > majority and (recalls.get('adjust') or 0) > 0.25}
     out_path.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
     print(json.dumps(report, ensure_ascii=False, indent=1))
 

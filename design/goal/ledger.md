@@ -505,3 +505,4 @@ G1 之后新增：
 - E5 第二轮负结果（2026-11-30，T112）：训练 111 行（T62 34 + extra 77）。joint：T62 test balancedAcc 0.385、E1v3 基准 0.541；clause-max：0.462、0.482；两臂均未过 >0.5 且接受 ≥0.8。训练拟合好（clause-max 训练 1.0）但基准缺陷召回 0 → 记忆非判断。按预登记判负，停止句级二分类路线；下一步只考虑子句级对照或更大编码器，且需新证据/数据。审查不接产品。`review-report-hpc-v2.json`。
 - 主角 40 行 CV 预登记（2026-11-30，S48）：留一输入 CV（8 折 × 5 条件），三投影变体；判据任一 > 多数类 0.625 才扩标注，否则先改表示（T69 标签）。脚本 `train_request40_cv.py`。
 - 主角 80 行扩标（2026-11-30，S48）：40 行 CV input+facts 0.775 > 0.625 基线（预登记通过），新增 8 个真实输入 × 5 条件 → `request-80.jsonl`（accept 52 / adjust 28，多数类 0.65）。预登记：CV > 0.70 且 held-out adjust 召回 > 0.25 才继续训练/端口。
+- 主角 80 行 CV 通过（2026-11-30，S48）：input+facts 0.787（>0.70）、held-out adjust 召回 0.5（>0.25）；+理智 0.775/0.5。按预登记进入训练/导出：`train_runtime_lr.py` 全量 80 行，导出 `runtime-decision-lr.json`（schema 同 decision-grid-lr-v1，文本=输入+事实短语）；分类器不产 adjustedAction，adjust 仍会回退程序臂，直接可用 accept/refuse/hesitate/delay。
