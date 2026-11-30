@@ -19,9 +19,9 @@ Does 40 new targeted rows improve cross-world injury labels?
 | temporal | 0.950 | 0.950 | 0 |
 | negated | 0.933 | 0.950 | +0.017 |
 | hypothetical | 0.900 | 0.917 | +0.017 |
-| severity | 0.650 | 0.617 | −0.033 |
+| severity | 0.650 | 0.650 | 0 |
 
-- T47 held-out moves slightly up (self 0.783→0.817, temporal 0.90→0.933), so the
+- T47 held-out moves slightly up (self 0.783→0.800, severity 0.633→0.683), so the
   data is learnable in-distribution.
 - Cross-world, only self_injured gains ~3 points (n=60, within noise); other_injured
   stays at the convention-confounded ~0.2; severity slips.
@@ -35,10 +35,12 @@ Does 40 new targeted rows improve cross-world injury labels?
   convention or change the input representation first.
 - The batch remains useful as in-distribution training/dev data (40/20).
 
-Label source: assistant-authored, structurally checked; 12-row independent audit
-initially 10–11/12 (two auditors disagreed on one row). The disputed row
-(inj103a-011) was a real label error: a healed injury had been marked
-`self_injured=yes, severity=mild`, while all 27 healed rows in T47 are
-`no/none`. Fixed to `no/none`; after the fix **12/12** rows follow the label
-conventions. The other complaint was a taxonomy mismatch (counterfactual slice
-not in the schema; row kept as pretense).
+Label source: assistant-authored, structurally checked. The full 12-row audit
+flagged 4 rows, all real convention violations: other-injury rows carrying a
+severity (`self=no` must have `severity=none`; 59/59 in T47), a healed injury
+marked `self=yes`, and a past injury marked `self=yes`. Two rules from the T47
+conventions were applied to the whole batch (19 label fixes): `self=no →
+severity=none`; `temporal past/healed → self=no, severity=none`. A second
+auditor pair missed some of these (11/12), so the stricter full pass is the
+record. After fixes, the tracked sample is consistent; probe results above are
+post-fix.

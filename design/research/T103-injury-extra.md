@@ -7,10 +7,11 @@ pretense 的新世界数据，能否提升 T55 跨世界指标？
 
 - 数据：60 条（高原牧场/海岛渔村各 30）：role 16、temporal 16、negation 14、
   pretense 14；40 train / 20 dev；标签同 injury-v1；evidence 为原文子串。
-- 审计：12 条独立盲审，初判 10–11/12（两名审计员对一行有分歧）。被指出的
-  inj103a-011 是真实错误：愈合伤被标 `self_injured=yes, severity=mild`，而 T47
-  的 27 条 healed 行全部是 `no/none`；已修正为 `no/none`，修正后 **12/12** 符合
-  约定。另一条是分类约定（反事实切片不在 schema，保留为 pretense）。
+- 审计：12 条独立盲审，完整首轮 **8/12**，4 条都是标签约定违规：他人受伤却带
+  severity（T47 中 59/59 为 none）、愈合伤标 self=yes、过去伤标 self=yes。按
+  T47 约定对全批应用两条规则（共修 19 处）：`self=no → severity=none`；
+  `past/healed → self=no, severity=none`。另一对审计员漏掉了部分问题（11/12），
+  以更严格的完整首轮为准；修正后样本一致，上表为修正后结果。
 - 探针：char TF-IDF + 每标签逻辑回归；训练 T47 train（+ 新 40 条），测试 T47 留出
   60 与 T55 跨世界 60（test-only）。
 
@@ -24,11 +25,11 @@ pretense 的新世界数据，能否提升 T55 跨世界指标？
 | temporal | 0.950 | 0.950 | 0 |
 | negated | 0.933 | 0.950 | +0.017 |
 | hypothetical | 0.900 | 0.917 | +0.017 |
-| severity | 0.650 | 0.617 | −0.033 |
+| severity | 0.650 | 0.650 | 0 |
 
-- T47 留出略升（self 0.783→0.817、temporal 0.90→0.933），说明数据在分布内可学。
+- T47 留出略升（self 0.783→0.800、severity 0.633→0.683），说明数据在分布内可学。
 - T55 跨世界只有 self +3 点（n=60，噪声内）；other 仍在约定混淆的 0.2 附近；
-  severity 反降。没有实质跨世界增益。
+  severity 持平。没有实质跨世界增益。
 
 ## Observation
 
