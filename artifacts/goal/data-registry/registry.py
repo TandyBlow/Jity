@@ -148,6 +148,8 @@ ENTRIES = [
      'train/dev (assistant parses, independently audited)', '40 inputs / 70 actions: conditions 25, reference 19, negated 11, hypothetical 16; compound 29; audit 29/40 first, 40/40 after fixes'),
     ('npc-plan-records', 'artifacts/goal/npc-plans/rows.jsonl', 'semantic', 'general-zh',
      'train 20 / dev 20 (by world)', '40 NPC continuous plans: 120 steps, 52 collaboration, 80 knowledge limits; audit 12/14 first, 14/14 after fixes'),
+    ('injury-extra-rows', 'artifacts/goal/injury-extra/rows.jsonl', 'semantic', 'general-zh',
+     'train 40 / dev 20', '60 rows: role 16, temporal 16, negation 14, pretense 14; audit 11/12 (1 taxonomy); T55 self +0.033, other -0.033, severity -0.033'),
     ('decision-grid-crossworld-rows', 'artifacts/goal/decision-grid-crossworld/rows.jsonl', 'semantic', 'crossworld-3',
      'test-only; never train', '120 rows, 3 worlds x 8 scenarios x 5 conditions; T49-train transfer input-only 0.20 vs text+condition 0.458'),
     ('decision-condition-tags', 'artifacts/goal/decision-tags/tags.jsonl', 'semantic', 'general-zh',
@@ -442,6 +444,14 @@ def main():
         ROOT / 'artifacts/goal/npc-plans/audit-recheck.jsonl', encoding='utf8') if l.strip())
         if r['verdict'] == 'OK'}
     npl_union = npl_first | npl_recheck
+    ie_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/injury-extra/rows.jsonl',
+                                           encoding='utf8') if l.strip()]
+    ie_slices = len({r['slice'] for r in ie_rows})
+    ie_audit = []
+    for name in ('audit-out-1.jsonl', 'audit-out-2.jsonl'):
+        ie_audit += [json.loads(l) for l in open(ROOT / 'artifacts/goal/injury-extra' / name,
+                                                 encoding='utf8') if l.strip()]
+    ie_ok = sum(1 for r in ie_audit if r['verdict'] == 'OK')
     hf_joint = sum(1 for r in hf_asm if r['id'] in hf_accept and 85 <= len(r['text']) <= 100)
     dgc_rows = [json.loads(l) for l in open(ROOT / 'artifacts/goal/decision-grid-crossworld/rows.jsonl',
                                             encoding='utf8') if l.strip()]
@@ -609,6 +619,8 @@ def main():
          'result': f'{len(t81_rows)}/{t81_actions}/{t81_cond}/{t81_ref}; audit {len(t81_first)}->{len(t81_union)}'},
         {'check': 'T96 NPC plans rows / steps / collab / knowledge, audit first->union',
          'result': f'{len(npl_rows)}/{npl_steps}/{npl_collab}/{npl_know}; audit {len(npl_first)}->{len(npl_union)}'},
+        {'check': 'T103 injury extra rows / slices / audit OK',
+         'result': f'{len(ie_rows)}/{ie_slices}/{ie_ok}/{len(ie_audit)}'},
         {'check': 'T68 crossworld decisions / worlds / scenarios / rows',
          'result': f'{len(dgc_rows)}/{len({r["world"] for r in dgc_rows})}/'
                    f'{len({r["scenario"] for r in dgc_rows})}/{len(dgc_rows)}'},

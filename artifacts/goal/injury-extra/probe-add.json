@@ -1,0 +1,45 @@
+{
+ "extraTrain": 40,
+ "extraDev": 20,
+ "t55": 60,
+ "base": {
+  "t47Test": {
+   "self_injured": 0.783,
+   "other_injured": 0.867,
+   "certainty": 0.917,
+   "temporal": 0.9,
+   "negated": 0.95,
+   "hypothetical": 0.933,
+   "severity": 0.633
+  },
+  "t55": {
+   "self_injured": 0.717,
+   "other_injured": 0.217,
+   "certainty": 0.883,
+   "temporal": 0.95,
+   "negated": 0.933,
+   "hypothetical": 0.9,
+   "severity": 0.65
+  }
+ },
+ "basePlusExtra": {
+  "t47Test": {
+   "self_injured": 0.817,
+   "other_injured": 0.883,
+   "certainty": 0.9,
+   "temporal": 0.933,
+   "negated": 0.967,
+   "hypothetical": 0.933,
+   "severity": 0.667
+  },
+  "t55": {
+   "self_injured": 0.75,
+   "other_injured": 0.183,
+   "certainty": 0.883,
+   "temporal": 0.95,
+   "negated": 0.95,
+   "hypothetical": 0.917,
+   "severity": 0.617
+  }
+ }
+}

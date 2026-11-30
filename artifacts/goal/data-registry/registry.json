@@ -749,6 +749,17 @@
    "note": "40 NPC continuous plans: 120 steps, 52 collaboration, 80 knowledge limits; audit 12/14 first, 14/14 after fixes"
   },
   {
+   "name": "injury-extra-rows",
+   "path": "artifacts/goal/injury-extra/rows.jsonl",
+   "task": "semantic",
+   "world": "general-zh",
+   "split": "train 40 / dev 20",
+   "rows": 60,
+   "bytes": 20507,
+   "sha256": "73bd3deafe632b89cff4746071bc3c67b0b279274ad8930c2c7d7f475fb99152",
+   "note": "60 rows: role 16, temporal 16, negation 14, pretense 14; audit 11/12 (1 taxonomy); T55 self +0.033, other -0.033, severity -0.033"
+  },
+  {
    "name": "decision-grid-crossworld-rows",
    "path": "artifacts/goal/decision-grid-crossworld/rows.jsonl",
    "task": "semantic",
@@ -1245,6 +1256,10 @@
   {
    "check": "T96 NPC plans rows / steps / collab / knowledge, audit first->union",
    "result": "40/120/52/80; audit 12->14"
+  },
+  {
+   "check": "T103 injury extra rows / slices / audit OK",
+   "result": "60/4/11/12"
   },
   {
    "check": "T68 crossworld decisions / worlds / scenarios / rows",
