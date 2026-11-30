@@ -1,0 +1,479 @@
+{
+ "turns": 31,
+ "turnsWithSettlementPrompt": 28,
+ "turnsWithInputVerbs": 25,
+ "turnsCovered": 22,
+ "rows": [
+  {
+   "file": "session-abnormal-20261130.json",
+   "turn": "abn-01-demand-gun",
+   "prompts": 2,
+   "settlementPrompts": 1,
+   "inputVerbs": [],
+   "coveredVerbs": [],
+   "segs": [
+    "路明非要让对方把她的枪给路明非。（达到目的）；涉及=nono。时间到了15:21，过去1分钟。路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区。右墙贴着赛区图，器材棚门敞开；巷子尽头的低"
+   ]
+  },
+  {
+   "file": "session-abnormal-20261130.json",
+   "turn": "abn-02-command",
+   "prompts": 2,
+   "settlementPrompts": 1,
+   "inputVerbs": [],
+   "coveredVerbs": [],
+   "segs": [
+    "路明非命令对方跪下。（没有成功）；涉及=chu。时间到了15:22，过去1分钟。路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区。右墙贴着赛区图，器材棚门敞开；巷子尽头的低墙挡住庭院视线"
+   ]
+  },
+  {
+   "file": "session-abnormal-20261130.json",
+   "turn": "abn-03-pack-shed",
+   "prompts": 2,
+   "settlementPrompts": 0,
+   "inputVerbs": [],
+   "coveredVerbs": [],
+   "segs": []
+  },
+  {
+   "file": "session-abnormal-20261130.json",
+   "turn": "abn-04-referee",
+   "prompts": 2,
+   "settlementPrompts": 1,
+   "inputVerbs": [
+    "喊",
+    "听"
+   ],
+   "coveredVerbs": [
+    "喊",
+    "听"
+   ],
+   "segs": [
+    "路明非跳起来大喊路明非是裁判，所有人都要听路明非的。（没有成功）。时间到了15:24，过去1分钟。路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区。右墙贴着赛区图，器材棚门敞开；巷子尽头"
+   ]
+  },
+  {
+   "file": "session-abnormal-20261130.json",
+   "turn": "abn-05-spin",
+   "prompts": 2,
+   "settlementPrompts": 1,
+   "inputVerbs": [],
+   "coveredVerbs": [],
+   "segs": [
+    "路明非原地转圈直到晕倒。（没有成功）。时间到了15:25，过去1分钟。路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区。右墙贴着赛区图，器材棚门敞开；巷子尽头的低墙挡住庭院视线，墙角留下"
+   ]
+  },
+  {
+   "file": "session-abnormal-20261130.json",
+   "turn": "abn-06-wait",
+   "prompts": 2,
+   "settlementPrompts": 1,
+   "inputVerbs": [
+    "等"
+   ],
+   "coveredVerbs": [
+    "等"
+   ],
+   "segs": [
+    "路明非什么都不做，等着。（没有成功）。时间到了15:26，过去1分钟。路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区。右墙贴着赛区图，器材棚门敞开；巷子尽头的低墙挡住庭院视线，墙角留下"
+   ]
+  },
+  {
+   "file": "session-ops-20261130.json",
+   "turn": "ops-01-bar",
+   "prompts": 2,
+   "settlementPrompts": 1,
+   "inputVerbs": [
+    "关",
+    "插"
+   ],
+   "coveredVerbs": [
+    "插"
+   ],
+   "segs": [
+    "把门闩插上，最后用背心卡住门缝。（只完成一部分）。时间到了15:21，过去1分钟。路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区。右墙贴着赛区图，器材棚门敞开；巷子尽头的低墙挡住庭院视"
+   ]
+  },
+  {
+   "file": "session-ops-20261130.json",
+   "turn": "ops-02-shelf",
+   "prompts": 2,
+   "settlementPrompts": 1,
+   "inputVerbs": [
+    "取"
+   ],
+   "coveredVerbs": [
+    "取"
+   ],
+   "segs": [
+    "路明非踩着箱子够到架子顶层，把上面的急救包取下来。（只完成一部分）。时间到了15:22，过去1分钟。路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区。右墙贴着赛区图，器材棚门敞开；巷子尽"
+   ]
+  },
+  {
+   "file": "session-ops-20261130.json",
+   "turn": "ops-03-kit",
+   "prompts": 2,
+   "settlementPrompts": 1,
+   "inputVerbs": [
+    "检查",
+    "开",
+    "打"
+   ],
+   "coveredVerbs": [
+    "检查",
+    "开",
+    "打"
+   ],
+   "segs": [
+    "路明非把急救包打开，检查里面的绷带和药瓶（只完成一部分）；合上。（只完成一部分）。时间到了15:23，过去1分钟。路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区。右墙贴着赛区图，器材棚"
+   ]
+  },
+  {
+   "file": "session-ops-20261130.json",
+   "turn": "ops-04-cond",
+   "prompts": 2,
+   "settlementPrompts": 1,
+   "inputVerbs": [
+    "翻",
+    "躲",
+    "推",
+    "开"
+   ],
+   "coveredVerbs": [
+    "翻",
+    "躲",
+    "推",
+    "开"
+   ],
+   "segs": [
+    "诺诺蹲下寻找掩体，同时观察路明非的下一步。（只完成一部分）；如果门被推开，路明非就躲到柜子后面；否则继续翻找。（只完成一部分）。时间到了15:24，过去1分钟。路明非现在在西侧服务巷，巷口的黄黑绳已放"
+   ]
+  },
+  {
+   "file": "session-ops-20261130.json",
+   "turn": "ops-05-tie",
+   "prompts": 2,
+   "settlementPrompts": 1,
+   "inputVerbs": [
+    "走"
+   ],
+   "coveredVerbs": [
+    "走"
+   ],
+   "segs": [
+    "路明非成功绑定了两只箱子并拖着走。时间到了15:25，过去1分钟。路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区。右墙贴着赛区图，器材棚门敞开；巷子尽头的低墙挡住庭院视线，墙角留下新鲜"
+   ]
+  },
+  {
+   "file": "session-plan-20261130.json",
+   "turn": "plan-01-switch",
+   "prompts": 2,
+   "settlementPrompts": 2,
+   "inputVerbs": [
+    "走",
+    "走到"
+   ],
+   "coveredVerbs": [
+    "走",
+    "走到"
+   ],
+   "segs": [
+    "去向=lu:shed。时间到了15:21，过去1分钟。路明非从西侧服务巷走到了器材棚。路明非现在在器材棚，推拉门可回服务巷。领用台与带锁器材笼分处两侧，中间留有担架能通过的宽度；备用弹药箱已开盖，笼门",
+    "芬格尔查看器材棚里的变化。（只完成一部分）；秦越查看器材棚里的变化。（只完成一部分）。时间到了15:21，过去0秒。路明非现在在器材棚，推拉门可回服务巷。领用台与带锁器材笼分处两侧，中间留有担架能通过"
+   ]
+  },
+  {
+   "file": "session-plan-20261130.json",
+   "turn": "plan-02-abandon",
+   "prompts": 2,
+   "settlementPrompts": 2,
+   "inputVerbs": [],
+   "coveredVerbs": [],
+   "segs": [
+    "到了器材棚门口，路明非又不想进去了，转身去服务巷。（没有成功）。时间到了15:22，过去1分钟。路明非现在在器材棚，推拉门可回服务巷。领用台与带锁器材笼分处两侧，中间留有担架能通过的宽度；备用弹药箱已",
+    "芬格尔查看器材棚里的变化。（只完成一部分）；秦越查看器材棚里的变化。（只完成一部分）。时间到了15:22，过去0秒。路明非现在在器材棚，推拉门可回服务巷。领用台与带锁器材笼分处两侧，中间留有担架能通过"
+   ]
+  },
+  {
+   "file": "session-plan-20261130.json",
+   "turn": "plan-03-retarget",
+   "prompts": 2,
+   "settlementPrompts": 2,
+   "inputVerbs": [
+    "放"
+   ],
+   "coveredVerbs": [
+    "放"
+   ],
+   "segs": [
+    "芬格尔没有立刻行动，路明非放弃寻找芬格尔；路明非放弃寻找芬格尔，改去找诺诺。时间到了15:23，过去1分钟。路明非现在在器材棚，推拉门可回服务巷。领用台与带锁器材笼分处两侧，中间留有担架能通过的宽度；",
+    "秦越查看器材棚里的变化。（只完成一部分）。时间到了15:23，过去0秒。路明非现在在器材棚，推拉门可回服务巷。领用台与带锁器材笼分处两侧，中间留有担架能通过的宽度；备用弹药箱已开盖，笼门的挂锁仍扣着。"
+   ]
+  },
+  {
+   "file": "session-plan-20261130.json",
+   "turn": "plan-04-wait",
+   "prompts": 2,
+   "settlementPrompts": 2,
+   "inputVerbs": [
+    "等"
+   ],
+   "coveredVerbs": [
+    "等"
+   ],
+   "segs": [
+    "路明非想了想，觉得今天不该冒险，决定留在巷子里等结束。（没有成功）。时间到了15:24，过去1分钟。路明非现在在器材棚，推拉门可回服务巷。领用台与带锁器材笼分处两侧，中间留有担架能通过的宽度；备用弹药",
+    "芬格尔查看器材棚里的变化。（只完成一部分）；秦越查看器材棚里的变化。（只完成一部分）。时间到了15:24，过去0秒。路明非现在在器材棚，推拉门可回服务巷。领用台与带锁器材笼分处两侧，中间留有担架能通过"
+   ]
+  },
+  {
+   "file": "session-plan-20261130.json",
+   "turn": "plan-05-final",
+   "prompts": 2,
+   "settlementPrompts": 2,
+   "inputVerbs": [
+    "看"
+   ],
+   "coveredVerbs": [
+    "看"
+   ],
+   "segs": [
+    "最后路明非改主意，决定去看看庭院那边的情况。（只完成一部分）。时间到了15:25，过去1分钟。路明非现在在器材棚，推拉门可回服务巷。领用台与带锁器材笼分处两侧，中间留有担架能通过的宽度；备用弹药箱已开",
+    "芬格尔查看器材棚里的变化。（只完成一部分）；秦越查看器材棚里的变化。（只完成一部分）。时间到了15:25，过去0秒。路明非现在在器材棚，推拉门可回服务巷。领用台与带锁器材笼分处两侧，中间留有担架能通过"
+   ]
+  },
+  {
+   "file": "session-push-20261130.json",
+   "turn": "push-01-ally",
+   "prompts": 2,
+   "settlementPrompts": 1,
+   "inputVerbs": [
+    "问",
+    "看"
+   ],
+   "coveredVerbs": [
+    "看"
+   ],
+   "segs": [
+    "诺诺没有立刻回答，先看了看周围。（没有成功）；涉及=lin。时间到了15:21，过去1分钟。路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区。右墙贴着赛区图，器材棚门敞开；巷子尽头的低墙"
+   ]
+  },
+  {
+   "file": "session-push-20261130.json",
+   "turn": "push-02-lookout",
+   "prompts": 2,
+   "settlementPrompts": 1,
+   "inputVerbs": [
+    "拉"
+   ],
+   "coveredVerbs": [],
+   "segs": [
+    "涉及=lin。时间到了15:22，过去1分钟。路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区。右墙贴着赛区图，器材棚门敞开；巷子尽头的低墙挡住庭院视线，墙角留下新鲜的演习弹红痕。屋里有"
+   ]
+  },
+  {
+   "file": "session-push-20261130.json",
+   "turn": "push-03-open",
+   "prompts": 2,
+   "settlementPrompts": 1,
+   "inputVerbs": [
+    "拉",
+    "开",
+    "示意"
+   ],
+   "coveredVerbs": [
+    "拉",
+    "开",
+    "示意"
+   ],
+   "segs": [
+    "诺诺没有立刻行动；路明非拉开门示意林亦舟跟上。时间到了15:23，过去1分钟。路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区。右墙贴着赛区图，器材棚门敞开；巷子尽头的低墙挡住庭院视线，"
+   ]
+  },
+  {
+   "file": "session-push-20261130.json",
+   "turn": "push-04-search",
+   "prompts": 2,
+   "settlementPrompts": 1,
+   "inputVerbs": [
+    "看",
+    "检查"
+   ],
+   "coveredVerbs": [
+    "看",
+    "检查"
+   ],
+   "segs": [
+    "进门后路明非先看四周（达到目的）；让对方检查靠墙的柜子。（只完成一部分）；涉及=lin。时间到了15:24，过去1分钟。路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区。右墙贴着赛区图，"
+   ]
+  },
+  {
+   "file": "session-push-20261130.json",
+   "turn": "push-05-cover",
+   "prompts": 2,
+   "settlementPrompts": 1,
+   "inputVerbs": [],
+   "coveredVerbs": [],
+   "segs": [
+    "诺诺没有立刻行动；路明非让林亦舟先退出并自己断后。时间到了15:25，过去1分钟。路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区。右墙贴着赛区图，器材棚门敞开；巷子尽头的低墙挡住庭院视"
+   ]
+  },
+  {
+   "file": "session-talk-20261130.json",
+   "turn": "talk-01-red",
+   "prompts": 2,
+   "settlementPrompts": 1,
+   "inputVerbs": [
+    "问"
+   ],
+   "coveredVerbs": [
+    "问"
+   ],
+   "segs": [
+    "路明非问对方，红方的人现在都在哪。（只完成一部分）；涉及=nono。时间到了15:21，过去1分钟。路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区。右墙贴着赛区图，器材棚门敞开；巷子尽"
+   ]
+  },
+  {
+   "file": "session-talk-20261130.json",
+   "turn": "talk-02-wait",
+   "prompts": 2,
+   "settlementPrompts": 1,
+   "inputVerbs": [
+    "别",
+    "问",
+    "等"
+   ],
+   "coveredVerbs": [
+    "别",
+    "问",
+    "等"
+   ],
+   "segs": [
+    "路明非又问对方，她是不是也在等别人。（只完成一部分）；涉及=nono。时间到了15:22，过去1分钟。路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区。右墙贴着赛区图，器材棚门敞开；巷子"
+   ]
+  },
+  {
+   "file": "session-talk-20261130.json",
+   "turn": "talk-03-fingel",
+   "prompts": 2,
+   "settlementPrompts": 1,
+   "inputVerbs": [
+    "问"
+   ],
+   "coveredVerbs": [
+    "问"
+   ],
+   "segs": [
+    "诺诺没有立刻回答，先看了看周围。（没有成功）；路明非去找对方，问他有没有吃的。（没有成功）；涉及=fingel。时间到了15:23，过去1分钟。路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入"
+   ]
+  },
+  {
+   "file": "session-talk-20261130.json",
+   "turn": "talk-04-chu",
+   "prompts": 2,
+   "settlementPrompts": 1,
+   "inputVerbs": [
+    "问"
+   ],
+   "coveredVerbs": [
+    "问"
+   ],
+   "segs": [
+    "诺诺没有立刻回答，先看了看周围。（没有成功）；路明非问对方，演习里能不能用真枪。（没有变化）；涉及=chu。时间到了15:24，过去1分钟。路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习"
+   ]
+  },
+  {
+   "file": "session-talk-20261130.json",
+   "turn": "talk-05-lin",
+   "prompts": 2,
+   "settlementPrompts": 1,
+   "inputVerbs": [
+    "问",
+    "看"
+   ],
+   "coveredVerbs": [
+    "问",
+    "看"
+   ],
+   "segs": [
+    "路明非问对方，他刚才看见谁从这里过去。（只完成一部分）；涉及=lin。时间到了15:25，过去1分钟。路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区。右墙贴着赛区图，器材棚门敞开；巷子"
+   ]
+  },
+  {
+   "file": "smoke-20261130-1.json",
+   "turn": "smoke-01-npc-ask",
+   "prompts": 2,
+   "settlementPrompts": 1,
+   "inputVerbs": [
+    "走",
+    "走到",
+    "问"
+   ],
+   "coveredVerbs": [
+    "走",
+    "走到",
+    "问"
+   ],
+   "segs": [
+    "诺诺没有立刻回答，先看了看周围。（没有成功）；路明非走到诺诺旁边，问她红蓝两方的控制区怎么划。（只完成一部分）。时间到了15:21，过去1分钟。路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入"
+   ]
+  },
+  {
+   "file": "smoke-20261130-1.json",
+   "turn": "smoke-02-item-check",
+   "prompts": 2,
+   "settlementPrompts": 0,
+   "inputVerbs": [
+    "看",
+    "翻",
+    "开"
+   ],
+   "coveredVerbs": [],
+   "segs": []
+  },
+  {
+   "file": "smoke-20261130-1.json",
+   "turn": "smoke-03-give-goggles",
+   "prompts": 2,
+   "settlementPrompts": 1,
+   "inputVerbs": [
+    "戴",
+    "递"
+   ],
+   "coveredVerbs": [
+    "戴",
+    "递"
+   ],
+   "segs": [
+    "诺诺没有马上接，先看了看路明非。（只完成一部分）；路明非把护目镜摘下来递给对方，让他先戴上。（没有成功）；涉及=lin。时间到了15:23，过去1分钟。路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入"
+   ]
+  },
+  {
+   "file": "smoke-20261130-1.json",
+   "turn": "smoke-04-plan-change",
+   "prompts": 2,
+   "settlementPrompts": 0,
+   "inputVerbs": [
+    "看",
+    "打"
+   ],
+   "coveredVerbs": [],
+   "segs": []
+  },
+  {
+   "file": "smoke-20261130-1.json",
+   "turn": "smoke-05-abnormal",
+   "prompts": 2,
+   "settlementPrompts": 1,
+   "inputVerbs": [
+    "喊"
+   ],
+   "coveredVerbs": [
+    "喊"
+   ],
+   "segs": [
+    "路明非对着墙喊三声（没有成功）；原地转两圈（被阻止）；蹲下来数地上的红痕。（被阻止）。时间到了15:25，过去1分钟。路明非现在在西侧服务巷，巷口的黄黑绳已放下，进入即算踏入演习区。右墙贴着赛区图，器"
+   ]
+  }
+ ]
+}
