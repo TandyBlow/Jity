@@ -536,3 +536,4 @@ G1 之后新增：
 - adjust 扩标注批次 3（2026-12-01，S48）：+15 条（12 个新真实输入 × injured/no_gear/danger_known），合计 60/200；口径不变，仍等 ~140 条。
 - adjust 扩标注批次 4–5（2026-12-01，S48）：+25 条（批次 4：8 个独立验收场景输入 + 2 个 turns20 输入；批次 5：request 集与 turns20 剩余输入），合计 85/200。真实输入池已用尽；继续扩需新捕获或复用输入补条件。
 - adjust 数据达标（2026-12-01，S48）：从 `results/product/evidence/` 与 `.local` 证据再收 54 个第一人称真实输入，批次 6–12 扩至 **201 条 / 126 个不同输入**（injured 106 / no_gear 48 / danger_known 29 / prove 18），结构化检查全过；数据门槛达到，下一步 HPC 训练生成器。
+- adjust 生成器训练登记（2026-12-01）：`make_adjust_train.py` 按输入分组切分 train 158 行（101 输入）/ eval 43 行（25 输入）；HPC 285075（Qwen3-0.6B LoRA，lr 2e-5，max_len 4096，epochs 5，thinking 关闭，贪心解码）已提交。

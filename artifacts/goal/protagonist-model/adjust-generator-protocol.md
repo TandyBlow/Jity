@@ -24,4 +24,12 @@
 **执行.** HPC 训练（`hpc_narr_lora.py` + 数据），报告 `adjust-gen-report.json`；
 数据扩到 ~200 条前不启动训练。
 
+**数据（2026-12-01 达成）.** 201 条 / 126 个不同输入（injured 106 / no_gear 48 /
+danger_known 29 / prove 18）；`make_adjust_train.py` 按输入分组切分：train 158 行
+（101 输入）/ eval 43 行（25 输入），切分种子 20261201。行：
+`玩家输入：…\n场景事实：…` → 动作。
+
+**运行登记（2026-12-01）.** HPC 285075：Qwen3-0.6B、LoRA r16、lr 2e-5、max_len 4096、
+epochs 5、batch1×grad-accum4、thinking 关闭、贪心解码；eval 43 行 + train 158 行各生成一次。
+
 **明确不做.** 不用规则拼装动作；不以分类器阈值冒充生成；不改默认路径。
