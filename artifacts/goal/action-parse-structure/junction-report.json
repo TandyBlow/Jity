@@ -1,0 +1,217 @@
+{
+ "junctions": 2628,
+ "positives": 23,
+ "threshold": 0.05,
+ "devCurve": {
+  "0.05": {
+   "rows": 20,
+   "baselineSpanTol1": 0.639,
+   "repairedSpanTol1": 0.639,
+   "singleRows": 5,
+   "baselineOverSplit": 0.2,
+   "repairedOverSplit": 0.2
+  },
+  "0.1": {
+   "rows": 20,
+   "baselineSpanTol1": 0.639,
+   "repairedSpanTol1": 0.639,
+   "singleRows": 5,
+   "baselineOverSplit": 0.2,
+   "repairedOverSplit": 0.2
+  },
+  "0.15": {
+   "rows": 20,
+   "baselineSpanTol1": 0.639,
+   "repairedSpanTol1": 0.639,
+   "singleRows": 5,
+   "baselineOverSplit": 0.2,
+   "repairedOverSplit": 0.2
+  },
+  "0.2": {
+   "rows": 20,
+   "baselineSpanTol1": 0.639,
+   "repairedSpanTol1": 0.639,
+   "singleRows": 5,
+   "baselineOverSplit": 0.2,
+   "repairedOverSplit": 0.2
+  },
+  "0.25": {
+   "rows": 20,
+   "baselineSpanTol1": 0.639,
+   "repairedSpanTol1": 0.639,
+   "singleRows": 5,
+   "baselineOverSplit": 0.2,
+   "repairedOverSplit": 0.2
+  },
+  "0.3": {
+   "rows": 20,
+   "baselineSpanTol1": 0.639,
+   "repairedSpanTol1": 0.639,
+   "singleRows": 5,
+   "baselineOverSplit": 0.2,
+   "repairedOverSplit": 0.2
+  },
+  "0.35": {
+   "rows": 20,
+   "baselineSpanTol1": 0.639,
+   "repairedSpanTol1": 0.639,
+   "singleRows": 5,
+   "baselineOverSplit": 0.2,
+   "repairedOverSplit": 0.2
+  },
+  "0.4": {
+   "rows": 20,
+   "baselineSpanTol1": 0.639,
+   "repairedSpanTol1": 0.639,
+   "singleRows": 5,
+   "baselineOverSplit": 0.2,
+   "repairedOverSplit": 0.2
+  },
+  "0.45": {
+   "rows": 20,
+   "baselineSpanTol1": 0.639,
+   "repairedSpanTol1": 0.639,
+   "singleRows": 5,
+   "baselineOverSplit": 0.2,
+   "repairedOverSplit": 0.2
+  },
+  "0.5": {
+   "rows": 20,
+   "baselineSpanTol1": 0.639,
+   "repairedSpanTol1": 0.639,
+   "singleRows": 5,
+   "baselineOverSplit": 0.2,
+   "repairedOverSplit": 0.2
+  },
+  "0.55": {
+   "rows": 20,
+   "baselineSpanTol1": 0.639,
+   "repairedSpanTol1": 0.639,
+   "singleRows": 5,
+   "baselineOverSplit": 0.2,
+   "repairedOverSplit": 0.2
+  },
+  "0.6": {
+   "rows": 20,
+   "baselineSpanTol1": 0.639,
+   "repairedSpanTol1": 0.639,
+   "singleRows": 5,
+   "baselineOverSplit": 0.2,
+   "repairedOverSplit": 0.2
+  },
+  "0.65": {
+   "rows": 20,
+   "baselineSpanTol1": 0.639,
+   "repairedSpanTol1": 0.639,
+   "singleRows": 5,
+   "baselineOverSplit": 0.2,
+   "repairedOverSplit": 0.2
+  },
+  "0.7": {
+   "rows": 20,
+   "baselineSpanTol1": 0.639,
+   "repairedSpanTol1": 0.639,
+   "singleRows": 5,
+   "baselineOverSplit": 0.2,
+   "repairedOverSplit": 0.2
+  },
+  "0.75": {
+   "rows": 20,
+   "baselineSpanTol1": 0.639,
+   "repairedSpanTol1": 0.639,
+   "singleRows": 5,
+   "baselineOverSplit": 0.2,
+   "repairedOverSplit": 0.2
+  },
+  "0.8": {
+   "rows": 20,
+   "baselineSpanTol1": 0.639,
+   "repairedSpanTol1": 0.639,
+   "singleRows": 5,
+   "baselineOverSplit": 0.2,
+   "repairedOverSplit": 0.2
+  },
+  "0.85": {
+   "rows": 20,
+   "baselineSpanTol1": 0.639,
+   "repairedSpanTol1": 0.639,
+   "singleRows": 5,
+   "baselineOverSplit": 0.2,
+   "repairedOverSplit": 0.2
+  },
+  "0.9": {
+   "rows": 20,
+   "baselineSpanTol1": 0.639,
+   "repairedSpanTol1": 0.639,
+   "singleRows": 5,
+   "baselineOverSplit": 0.2,
+   "repairedOverSplit": 0.2
+  },
+  "0.95": {
+   "rows": 20,
+   "baselineSpanTol1": 0.639,
+   "repairedSpanTol1": 0.639,
+   "singleRows": 5,
+   "baselineOverSplit": 0.2,
+   "repairedOverSplit": 0.2
+  }
+ },
+ "splits": {
+  "train": {
+   "rows": 58,
+   "baselineSpanTol1": 1.0,
+   "repairedSpanTol1": 1.0,
+   "singleRows": 24,
+   "baselineOverSplit": 0.0,
+   "repairedOverSplit": 0.0
+  },
+  "dev": {
+   "rows": 20,
+   "baselineSpanTol1": 0.639,
+   "repairedSpanTol1": 0.639,
+   "singleRows": 5,
+   "baselineOverSplit": 0.2,
+   "repairedOverSplit": 0.2
+  },
+  "t111-train": {
+   "rows": 90,
+   "baselineSpanTol1": 1.0,
+   "repairedSpanTol1": 1.0,
+   "singleRows": 27,
+   "baselineOverSplit": 0.0,
+   "repairedOverSplit": 0.0
+  },
+  "talk-dev": {
+   "rows": 5,
+   "baselineSpanTol1": 1.0,
+   "repairedSpanTol1": 1.0,
+   "singleRows": 4,
+   "baselineOverSplit": 0.0,
+   "repairedOverSplit": 0.0
+  },
+  "plan-dev": {
+   "rows": 3,
+   "baselineSpanTol1": 0.667,
+   "repairedSpanTol1": 0.667,
+   "singleRows": 0,
+   "baselineOverSplit": null,
+   "repairedOverSplit": null
+  },
+  "test": {
+   "rows": 12,
+   "baselineSpanTol1": 0.933,
+   "repairedSpanTol1": 0.933,
+   "singleRows": 10,
+   "baselineOverSplit": 0.0,
+   "repairedOverSplit": 0.0
+  },
+  "unseen": {
+   "rows": 10,
+   "baselineSpanTol1": 0.65,
+   "repairedSpanTol1": 0.6,
+   "singleRows": 2,
+   "baselineOverSplit": 0.0,
+   "repairedOverSplit": 0.0
+  }
+ }
+}

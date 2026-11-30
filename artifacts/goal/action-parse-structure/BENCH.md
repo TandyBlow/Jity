@@ -120,3 +120,18 @@ BIO 基线。任一不满足即判负，不接产品、不再调阈值。
 
 **产物**：`train_junction.py`、`junction-report.json`（含 dev τ 曲线与各 split
 baseline/repaired 对比）。
+
+## 边界修复头结果（2026-11-30，HPC 284790）：负结果
+
+- dev 的 τ 曲线全平：19 个阈值（0.05–0.95）的 repairedSpanTol1 都是 0.639 = 基线，
+  没有任何阈值带来 dev 提升（`junction-report.json` 的 `devCurve`）。
+- τ=0.05（按 dev 最高分选出的并列值）用到其他 split：unseen **0.65 → 0.60**（错误切分），
+  test 0.933 持平，单行动过度拆分率不变（dev 0.2、test 0、unseen 0 两者相同）。
+- 按预登记标准（unseen > 0.65）**判负**；不调 τ、不换损失重跑。
+
+**结论**：冻结的 MiniRBT-H256 特征 + 23 正/2605 负的 junction 二分类在本数据量下
+学不到零间隔边界；BIO 的合并先验没有被修复头撬动。解析线到此暂缓接产品
+（`actionParser` 端口不用现有 checkpoint）。再投入需新依据，候选：
+① 更大编码器或联合多任务训练（junction 与 BIO 一起训、非冻结特征）；
+② 改表示为「候选边界枚举 + 模型排序」；
+③ 补充真实（非自撰）相邻拆分数据，规模至少与现有 23 个正例同一量级以上。
