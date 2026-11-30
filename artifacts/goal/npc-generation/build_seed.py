@@ -36,6 +36,25 @@ EVENTS = {
 # 变体场景里在场但与初始房间不同的人（事件已把他带进来）
 EXTRA_VISIBLE = {('fingel', 'lu-tunnel'): ['lu']}
 
+# 每条提案服务的 pending 任务（None = 不服务具体任务）
+TASK_LINKS = {
+    ('nono', 'base'): ['task_nono_battery', 'task_nono_lu', None],
+    ('nono', 'lu-ask'): ['task_nono_lu', 'task_nono_lu', None],
+    ('nono', 'noise'): ['task_nono_squad', 'task_nono_wounded', 'task_nono_battery'],
+    ('fingel', 'base'): ['task_fingel_camera', 'task_fingel_camera', 'task_fingel_deal'],
+    ('fingel', 'lu-tunnel'): ['task_fingel_map', 'task_fingel_map', 'task_fingel_deal'],
+    ('fingel', 'rattle'): ['task_fingel_soup', None, None],
+    ('qin', 'base'): ['task_qin_gear', 'task_qin_gear', 'task_qin_battery'],
+    ('qin', 'sprain'): ['task_qin_stretcher', 'task_qin_stretcher', 'task_qin_stretcher'],
+    ('qin', 'ladder'): ['task_qin_ladder', 'task_qin_ladder'],
+    ('lin', 'base'): ['task_lin_sent', 'task_lin_leave', 'task_lin_safe'],
+    ('lin', 'steps'): ['task_lin_call', 'task_lin_sent'],
+    ('lin', 'gunfire'): [None, None],
+    ('tang', 'base'): ['task_tang_ammo', 'task_tang_report', 'task_tang_push'],
+    ('tang', 'whistle'): ['task_tang_push', 'task_tang_report'],
+    ('tang', 'wounded'): ['task_tang_pause', 'task_tang_fallback'],
+}
+
 # (text, verb, category, ids, planStage, rationale)
 PROPOSALS = {
     ('nono', 'base'): [
@@ -169,9 +188,12 @@ def build_rows():
                 {'id': extra, 'name': world['initial']['characters'][extra]['name']}
                 for extra in EXTRA_VISIBLE.get((actor, variant), [])]
             proposals = []
-            for text, verb, category, ids, stage, rationale in PROPOSALS[(actor, variant)]:
+            links = TASK_LINKS[(actor, variant)]
+            for index, (text, verb, category, ids, stage, rationale) in enumerate(PROPOSALS[(actor, variant)]):
+                link = links[index] if index < len(links) else None
                 proposals.append({'text': text, 'verb': verb, 'category': category,
-                                  **ids, 'planStage': stage, 'rationale': rationale})
+                                  **ids, **({'taskId': link} if link else {}),
+                                  'planStage': stage, 'rationale': rationale})
             rows.append({
                 'id': f'npcg-{actor}-{variant}',
                 'world': 'dragon',
@@ -197,41 +219,52 @@ def build_rows():
 DIRECTED = re.compile(r'(说|问|喊|叫|告诉|提醒|回答|解释|递给|交给|递|交|推|拉|拽|扶|抱|救|找|攻击|威胁|拦|挡|追|冲|打|踢)')
 
 
+def world_goals(world):
+    return [task['goal'] for character in world['characters'].values()
+            for task in character['tasks'].values()]
+
+
+def world_names(world):
+    return {cid: world['initial']['characters'][cid]['name'] for cid in world['characters']}
+
+
+def proposal_issues(world, row, proposal, goals, names):
+    """Runtime-approximate validity of one proposal for one row's scene."""
+    issues = []
+    text = proposal['text']
+    if not text.strip() or len(text) > 80:
+        issues.append('bad length')
+    if '我' in text:
+        issues.append(f'first person: {text}')
+    if proposal.get('targetId') and proposal['targetId'] not in world['characters']:
+        issues.append(f"bad targetId {proposal['targetId']}")
+    if proposal.get('objectId') and proposal['objectId'] not in world['items']:
+        issues.append(f"bad objectId {proposal['objectId']}")
+    if proposal.get('locationId') and proposal['locationId'] not in world['locations']:
+        issues.append(f"bad locationId {proposal['locationId']}")
+    visible_ids = {entry['id'] for entry in row['input']['visible']}
+    for cid, name in names.items():
+        if cid == row['input']['actorId'] or cid in visible_ids or name not in text:
+            continue
+        index = text.find(name)
+        window = text[max(0, index - 5):index + len(name) + 5]
+        if DIRECTED.search(window):
+            issues.append(f'absent interaction {name}: {text}')
+    for goal in goals:
+        shared = longest_common(skeleton(text), skeleton(goal))
+        if shared >= 8:
+            issues.append(f'goal copy {shared}: {text}')
+            break
+    return issues
+
+
 def validate(world, rows):
     problems = []
-    goals = [task['goal'] for character in world['characters'].values()
-             for task in character['tasks'].values()]
-    names = {cid: world['initial']['characters'][cid]['name'] for cid in world['characters']}
+    goals = world_goals(world)
+    names = world_names(world)
     for row in rows:
-        visible_ids = {entry['id'] for entry in row['input']['visible']}
-        for cid, name in names.items():
-            if cid == row['input']['actorId'] or cid in visible_ids:
-                continue
-            if not any(name in proposal['text'] for proposal in row['proposals']):
-                continue
-            for proposal in row['proposals']:
-                index = proposal['text'].find(name)
-                if index >= 0:
-                    window = proposal['text'][max(0, index - 5):index + len(name) + 5]
-                    if DIRECTED.search(window):
-                        problems.append((row['id'], f"absent interaction {name}: {proposal['text']}"))
         for proposal in row['proposals']:
-            text = proposal['text']
-            if not text.strip() or len(text) > 80:
-                problems.append((row['id'], 'bad length'))
-            if '我' in text:
-                problems.append((row['id'], f"first person: {text}"))
-            if proposal.get('targetId') and proposal['targetId'] not in world['characters']:
-                problems.append((row['id'], f"bad targetId {proposal['targetId']}"))
-            if proposal.get('objectId') and proposal['objectId'] not in world['items']:
-                problems.append((row['id'], f"bad objectId {proposal['objectId']}"))
-            if proposal.get('locationId') and proposal['locationId'] not in world['locations']:
-                problems.append((row['id'], f"bad locationId {proposal['locationId']}"))
-            for goal in goals:
-                shared = longest_common(skeleton(text), skeleton(goal))
-                if shared >= 8:
-                    problems.append((row['id'], f"goal copy {shared}: {text}"))
-                    break
+            problems.extend((row['id'], issue) for issue in proposal_issues(world, row, proposal, goals, names))
         if not (2 <= len(row['proposals']) <= 4):
             problems.append((row['id'], 'proposal count'))
     return problems

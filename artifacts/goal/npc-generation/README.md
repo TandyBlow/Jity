@@ -36,6 +36,19 @@
   连续重合 ≥8 字）、目的性（有明确对象或地点）、合法性（运行时 `checkActionText`
   通过率）。人工盲评单列；不看动作多样性。
 
+## 评分器（`eval_proposals.py`）
+
+```bash
+python artifacts/goal/npc-generation/eval_proposals.py                 # 自检（用种子提案，非模型）
+python artifacts/goal/npc-generation/eval_proposals.py --preds p.jsonl # 模型预测
+```
+
+`p.jsonl`：`{"id","proposals":[...]}`，按模型顺序。报告 legalityRate、
+engineAcceptRate（首条合法=引擎实际执行）、firstProposalLegalRate、taskLinkRate
+（合法提案带 pending `taskId`）、purposefulRate（有对象/地点）、repetitionRate
+（与 recent/history ≥8 字重合）；产物 `eval-report.json`。种子自检：40 提案
+legality 1.0、taskLink 0.8、purposeful 0.775、repetition 0.0（上界自检，不是模型结果）。
+
 ## 下一步
 
 1. 页面加 `?behaviorGen=record` 捕获臂（生成器返回 null，行为不变）→ 真实投影；

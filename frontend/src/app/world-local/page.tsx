@@ -696,6 +696,9 @@ export default function WorldLocalPage() {
     && new URLSearchParams(window.location.search).get('sanityUpdate') === 'minirbt');
   const [behaviorRankModel] = useState(() => typeof window !== 'undefined'
     && new URLSearchParams(window.location.search).get('behaviorRank') === 'lr');
+  // S47 capture arm: record BehaviorGenerator inputs; null keeps templates.
+  const [behaviorGenRecord] = useState(() => typeof window !== 'undefined'
+    && new URLSearchParams(window.location.search).get('behaviorGen') === 'record');
   const [subtaskJudgeModel] = useState(() => typeof window !== 'undefined'
     && new URLSearchParams(window.location.search).get('subtaskJudge') === 'minirbt');
   const [protagonistPersonalityOverride] = useState(() => (typeof window === 'undefined' ? undefined
@@ -1255,6 +1258,7 @@ export default function WorldLocalPage() {
             armInfo.protagonistModel = protagonistDecisionModel ? 'decision-grid-lr' : (protagonistModel ? 'decision-grid-lr-unavailable' : null);
             armInfo.sanityUpdate = sanityModel ? 'minirbt-update' : (sanityUpdateModel ? 'minirbt-update-unavailable' : null);
             armInfo.behaviorRank = behaviorRanker ? 'npc-ranker-lr' : (behaviorRankModel ? 'npc-ranker-lr-unavailable' : null);
+            armInfo.behaviorGen = behaviorGenRecord ? 'record' : null;
             armInfo.subtaskJudge = microSubtasks !== microSubtasksBase ? 'subtask-validity-minirbt' : (subtaskJudgeModel ? 'subtask-validity-unavailable' : null);
             armInfo.protagonistPersonality = protagonistPersonalityOverride ?? null;
             armInfo.protagonistSanity = protagonistSanityOverride ?? null;
@@ -1318,6 +1322,13 @@ export default function WorldLocalPage() {
           ...(microUpdates ? { microUpdates } : {}),
           ...(microBehavior && !behaviorRanker ? { behavior: microBehavior } : {}),
           ...(behaviorRanker ? { behaviorRanker } : {}),
+          ...(behaviorGenRecord ? {
+            behaviorGenerator: (input: unknown) => {
+              const store = ((globalThis as unknown as { __worldBehaviorInputs?: unknown[] }).__worldBehaviorInputs ??= []);
+              store.push(input);
+              return null;
+            },
+          } : {}),
           ...(microJudge ? { judge: microJudge } : {}),
           ...(microContinuation ? { microContinuation } : {}),
           ...(microReaction ? { microReaction } : {}),

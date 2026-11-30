@@ -1473,6 +1473,7 @@ try {
     }
     save();
   }
+  evidence.behaviorInputs = await page.evaluate(() => globalThis.__worldBehaviorInputs ?? null).catch(() => null);
   evidence.turnFailures = turnFailures.map((turn) => ({ id: turn.id, problems: turn.problems }));
   evidence.status = selfTest ? 'SELFTEST' : (evidence.failures.length || turnFailures.length ? 'FAILED' : (preflightOnly ? 'PREFLIGHT' : 'COMPLETED'));
   evidence.finishedAt = new Date().toISOString();

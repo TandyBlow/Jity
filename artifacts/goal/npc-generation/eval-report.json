@@ -1,0 +1,118 @@
+{
+ "source": "seed (self-check, not a model)",
+ "rows": 15,
+ "proposals": 40,
+ "legalityRate": 1.0,
+ "engineAcceptRate": 1.0,
+ "firstProposalLegalRate": 1.0,
+ "taskLinkRate": 0.8,
+ "purposefulRate": 0.775,
+ "repetitionRate": 0.0,
+ "perRow": [
+  {
+   "id": "npcg-nono-base",
+   "proposals": 3,
+   "legal": 3,
+   "firstLegal": true,
+   "issues": []
+  },
+  {
+   "id": "npcg-nono-lu-ask",
+   "proposals": 3,
+   "legal": 3,
+   "firstLegal": true,
+   "issues": []
+  },
+  {
+   "id": "npcg-nono-noise",
+   "proposals": 3,
+   "legal": 3,
+   "firstLegal": true,
+   "issues": []
+  },
+  {
+   "id": "npcg-fingel-base",
+   "proposals": 3,
+   "legal": 3,
+   "firstLegal": true,
+   "issues": []
+  },
+  {
+   "id": "npcg-fingel-lu-tunnel",
+   "proposals": 3,
+   "legal": 3,
+   "firstLegal": true,
+   "issues": []
+  },
+  {
+   "id": "npcg-fingel-rattle",
+   "proposals": 3,
+   "legal": 3,
+   "firstLegal": true,
+   "issues": []
+  },
+  {
+   "id": "npcg-qin-base",
+   "proposals": 3,
+   "legal": 3,
+   "firstLegal": true,
+   "issues": []
+  },
+  {
+   "id": "npcg-qin-sprain",
+   "proposals": 3,
+   "legal": 3,
+   "firstLegal": true,
+   "issues": []
+  },
+  {
+   "id": "npcg-qin-ladder",
+   "proposals": 2,
+   "legal": 2,
+   "firstLegal": true,
+   "issues": []
+  },
+  {
+   "id": "npcg-lin-base",
+   "proposals": 3,
+   "legal": 3,
+   "firstLegal": true,
+   "issues": []
+  },
+  {
+   "id": "npcg-lin-steps",
+   "proposals": 2,
+   "legal": 2,
+   "firstLegal": true,
+   "issues": []
+  },
+  {
+   "id": "npcg-lin-gunfire",
+   "proposals": 2,
+   "legal": 2,
+   "firstLegal": true,
+   "issues": []
+  },
+  {
+   "id": "npcg-tang-base",
+   "proposals": 3,
+   "legal": 3,
+   "firstLegal": true,
+   "issues": []
+  },
+  {
+   "id": "npcg-tang-whistle",
+   "proposals": 2,
+   "legal": 2,
+   "firstLegal": true,
+   "issues": []
+  },
+  {
+   "id": "npcg-tang-wounded",
+   "proposals": 2,
+   "legal": 2,
+   "firstLegal": true,
+   "issues": []
+  }
+ ]
+}
