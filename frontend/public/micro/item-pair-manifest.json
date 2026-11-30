@@ -5,7 +5,7 @@
  "bytes": 10619238,
  "sha256": "62a865cb5c2fa6fa27414c446a715bf98bce04f3332df773b57850e64d11c6f9",
  "task": "S55 item-position pair probe (MiniRBT CLS, 事实/物品/容器 -> moved?)",
- "source": "artifacts/goal/item-positions/train_minirbt_pairs.py on seed 78 rows; exported by export_pair_onnx.py",
+ "source": "artifacts/goal/item-positions/train_minirbt_pairs.py on the 62-row hard-negative seed; exported by export_pair_onnx.py",
  "status": "experimental arm (?itemEffect=pair); not the product default",
  "trainedAt": "2026-11-30"
 }
