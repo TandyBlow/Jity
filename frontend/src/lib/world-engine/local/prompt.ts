@@ -243,6 +243,7 @@ export function instructNarrationInput(before: WorldState | null, delta: { timeA
       return `看清了${item}上的内容：${clause}`;
     })
     .filter((part) => part && !/(骰点|骰子|判定|检定|资格|无法反应|未成功|未达成|未被|未获得|未能|因此)/u.test(part))
+    .filter((part) => !/^去向[=＝]/u.test(part))
     .filter((part) => !(part.includes(name) && namesElsewhere(part)))
     .join('；');
   if (settled) sentences.push(`这一回合的结算结果：${settled.slice(0, 120)}。`);

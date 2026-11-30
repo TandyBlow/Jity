@@ -35,3 +35,14 @@
 - 本审计是缺陷清单，不是实验结论；样本仅 8 回合、单世界、单评审。
 - 下一步候选：E4（组织/衔接独立阶段）或针对“变化 vs 场景句”的输入表示改进；
   两者都需新实验预登记后再投入。
+
+## 已做的表示修复（2026-12-01）
+
+- 来源：sc04 的 ID 泄漏来自 brief 构造器把结算簿记 `去向=<entity>:<container>/<slot>`
+  原样喂给模型。`instructNarrationInput` 现过滤 `去向=` 子句（模块本意是“no engine
+  bookkeeping”）；`prompt.test.ts` 增用例断言 brief 不含 `去向=` 与内部 id。
+  prompt 5 项测试与全量 vitest 1662 通过。效果需页面运行验证（未做）。
+- 未修：sc08/sc03 的“初始外观文本 + 变化文本并存”问题。引擎的 appearance change 只能
+  supersede 其他 change，无法撤回 `initialAppearance`；brief 因此同时呈现
+  “长桌挡住楼梯口”和“已被拖开”。候选表示方案：①有活跃变化时只显示变化文本；
+  ②改为“原来…现在…”的时间标记。这是设计选择，需预登记实验后改默认输入。

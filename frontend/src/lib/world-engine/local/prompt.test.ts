@@ -28,6 +28,19 @@ describe('instruct narration input', () => {
     expect(prompt).toContain('只有结算结果里实际发生的动作才算发生');
   });
 
+  it('drops settlement bookkeeping ids from the brief', () => {
+    const state = buildInitialState(structuredClone(SHORT_STATE.initial) as unknown as InitialState);
+    const { brief } = instructNarrationInput(
+      null, {}, state, 'person_c',
+      '我把弹匣塞进背心的胸袋。',
+      '周宁：把弹匣塞进背心的胸袋。（达到目的）；去向=spare_mag2:jacket_c/slot_chest',
+    );
+    // Internal ids are engine bookkeeping; the writer must not copy them.
+    expect(brief).not.toContain('去向=');
+    expect(brief).not.toContain('spare_mag2');
+    expect(brief).toContain('把弹匣塞进背心的胸袋');
+  });
+
   it('keeps looking toward another place but drops standing there', () => {
     const state = buildInitialState(structuredClone(SHORT_STATE.initial) as unknown as InitialState);
     const { brief } = instructNarrationInput(
