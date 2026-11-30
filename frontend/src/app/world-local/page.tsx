@@ -632,6 +632,12 @@ export default function WorldLocalPage() {
   // 2026-11-27, D-121); `?micro=0` opts out for the LLM lane.
   const [microParam] = useState(() => typeof window === 'undefined'
     || new URLSearchParams(window.location.search).get('micro') !== '0');
+  // S55 arm: the item-position model port. Measured 2026-11-30: the 0.6B echoes
+  // current containers or emits display lines, so every answer is rejected and
+  // the calls only cost latency. Off by default until a model passes the item
+  // fixture; `?itemEffect=1` runs the arm.
+  const [itemEffectArm] = useState(() => typeof window === 'undefined'
+    || new URLSearchParams(window.location.search).get('itemEffect') === '1');
   // A/B arms: off keeps the earlier micro workflow; rule executes the label
   // rules directly (no encoder); heads is the micro model.
   const [microContinuationMode] = useState<'off' | 'rule' | 'heads'>(() => {
@@ -1314,7 +1320,8 @@ export default function WorldLocalPage() {
           ...(microTaskProposer ? { microTaskProposer } : {}),
           ...(microGoalTasks ? { microGoalTasks } : {}),
           ...(microSubtasks ? { microSubtasks } : {}),
-          ...(microEnabled ? { structuredActions: true, programScene: true, localPosition: true, itemEffectDefault: true } : {}),
+          ...(microEnabled ? { structuredActions: true, programScene: true, localPosition: true } : {}),
+          ...(microEnabled && itemEffectArm ? { itemEffectDefault: true } : {}),
           narrationEngine: narration ?? undefined,
           // The static world names the player's character; the first point of
           // a player round holds only that character so its settlement can
