@@ -51,3 +51,19 @@ HPC 284818（0.6B，lr 1e-4，max_len 1024）：**训练 loss 在 step 20 NaN**�
 提示词复读（meanChars 475，5/5 与 8/8 全部非 JSON）。两处实现缺陷：
 ① lr 对 0.6B LoRA 过高；② 结果 prompt 2790 字 > max_len 1024，训练/推理都被截断。
 不是模型能力结论。已按 lr 2e-5、max_len 4096 重跑（作业重提交）；本轮输出不作证据。
+
+## 试点尝试 2（2026-11-30，有效运行，判负）
+
+HPC 重跑（0.6B，lr 2e-5，max_len 4096）：eval 5 行 JSON 解析率 1.0（截断修复生效），
+但按 `pilot-protocol.md` 判据全部未过：
+
+- 留出 3 行（uo-04/07/16）：judgment 全对 not_achieved，但 lu fact outcome 全写
+  `completed`（应 `blocked`）→ blocked 一致性 **0/3**（判据 3/3）。
+- 正例 2 行（rsft-02/03）：都被写成 `blocked`（应 completed）→ **0/2**。
+- 拟合检查：train 切分用 `--adapter` 二次加载评测时输出退化为提示词复读
+  （解析率 0/8）→ 拟合检查未通过，同时暴露 adapter 保存/加载路径的异常。
+
+现象：模型记住了 `judgments.label=not_achieved` 与占位理由串（"没有这个人/没有这件东西/
+不在场"），但没有把 outcome 绑定到事实；8 条训练对远不足以学出"blocked 事实"的对应。
+结论：按预登记判负；不调参硬追。再投入前先查清 adapter 二次加载退化（实现问题，
+不是能力结论），并把训练对扩到至少数十条不同动作。

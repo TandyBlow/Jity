@@ -1,0 +1,140 @@
+{
+ "eval": [
+  {
+   "id": "rsft-dr-uo-04",
+   "expectedLabel": "not_achieved",
+   "expectedOutcome": "blocked",
+   "gotLabel": "not_achieved",
+   "gotOutcome": "completed",
+   "gotText": "我把绳索挂回墙边的挂钩上。",
+   "ok": false,
+   "json": true
+  },
+  {
+   "id": "rsft-dr-uo-07",
+   "expectedLabel": "not_achieved",
+   "expectedOutcome": "blocked",
+   "gotLabel": "not_achieved",
+   "gotOutcome": "completed",
+   "gotText": "路明非（id=lu）行动：我用对讲机呼叫裁判。",
+   "ok": false,
+   "json": true
+  },
+  {
+   "id": "rsft-dr-uo-16",
+   "expectedLabel": "not_achieved",
+   "expectedOutcome": "blocked",
+   "gotLabel": "not_achieved",
+   "gotOutcome": "completed",
+   "gotText": "我把弹匣装进短枪。",
+   "ok": false,
+   "json": true
+  },
+  {
+   "id": "rsft-02-hand-goggles",
+   "expectedLabel": "not_achieved",
+   "expectedOutcome": "completed",
+   "gotLabel": "not_achieved",
+   "gotOutcome": "blocked",
+   "gotText": "我把领用台上的急救包塞进胸袋。",
+   "ok": false,
+   "json": true
+  },
+  {
+   "id": "rsft-03-place-map",
+   "expectedLabel": "not_achieved",
+   "expectedOutcome": "completed",
+   "gotLabel": "not_achieved",
+   "gotOutcome": "blocked",
+   "gotText": "我把领用台上的急救包塞进胸袋。",
+   "ok": false,
+   "json": true
+  }
+ ],
+ "train": [
+  {
+   "id": "rsft-dr-uo-01",
+   "expectedLabel": "not_achieved",
+   "expectedOutcome": "blocked",
+   "gotLabel": null,
+   "gotOutcome": null,
+   "gotText": null,
+   "ok": false,
+   "json": false
+  },
+  {
+   "id": "rsft-dr-uo-02",
+   "expectedLabel": "not_achieved",
+   "expectedOutcome": "blocked",
+   "gotLabel": null,
+   "gotOutcome": null,
+   "gotText": null,
+   "ok": false,
+   "json": false
+  },
+  {
+   "id": "rsft-dr-uo-03",
+   "expectedLabel": "not_achieved",
+   "expectedOutcome": "blocked",
+   "gotLabel": null,
+   "gotOutcome": null,
+   "gotText": null,
+   "ok": false,
+   "json": false
+  },
+  {
+   "id": "rsft-dr-uo-05",
+   "expectedLabel": "not_achieved",
+   "expectedOutcome": "blocked",
+   "gotLabel": null,
+   "gotOutcome": null,
+   "gotText": null,
+   "ok": false,
+   "json": false
+  },
+  {
+   "id": "rsft-dr-uo-06",
+   "expectedLabel": "not_achieved",
+   "expectedOutcome": "blocked",
+   "gotLabel": null,
+   "gotOutcome": null,
+   "gotText": null,
+   "ok": false,
+   "json": false
+  },
+  {
+   "id": "rsft-dr-uo-08",
+   "expectedLabel": "not_achieved",
+   "expectedOutcome": "blocked",
+   "gotLabel": null,
+   "gotOutcome": null,
+   "gotText": null,
+   "ok": false,
+   "json": false
+  },
+  {
+   "id": "rsft-dr-uo-10",
+   "expectedLabel": "not_achieved",
+   "expectedOutcome": "blocked",
+   "gotLabel": null,
+   "gotOutcome": null,
+   "gotText": null,
+   "ok": false,
+   "json": false
+  },
+  {
+   "id": "rsft-dr-uo-15",
+   "expectedLabel": "not_achieved",
+   "expectedOutcome": "blocked",
+   "gotLabel": null,
+   "gotOutcome": null,
+   "gotText": null,
+   "ok": false,
+   "json": false
+  }
+ ],
+ "parseRate": {
+  "eval": 1.0,
+  "train": 0.0
+ }
+}

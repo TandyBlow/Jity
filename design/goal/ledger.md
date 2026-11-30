@@ -501,3 +501,4 @@ G1 之后新增：
 - selector 工件（2026-11-30，E2）：全量 431 片段训练 acc 0.998（拟合），ONNX fp32 41.2 MB → int8 10.55 MB（sha `57356686…adc2b`），文件在 `.local/selector-final/`；端口设计 `port-design.md`。泛化证据仍是 6 折 CV（0.902/0.949/0.0）。
 - 主角投影重训负结果（2026-11-30，S48，HPC 284817）：120 行训练、文本=input+条件值；request-40 上 input 8/40、input+facts 13/40（判据 >14 未过）、+理智 4/40；条件区分出现但方向与标注不符（danger 全 accept、prove 全 refuse）。判定：自由文本短语投影不能迁移 decision-grid 条件语义；转 T69 标签或按运行时字段重投影后再训，不再换投影反复试同一 120 行。
 - SFT 试点尝试 1 无效（2026-11-30，S63，HPC 284818）：0.6B、lr 1e-4、max_len 1024，loss step 20 NaN、输出退化为提示词复读（0 解析率）；缺陷=lr 过高+2790 字 prompt 被截断。已改 lr 2e-5、max_len 4096 重提；首轮输出不作证据。
+- SFT 试点尝试 2 判负（2026-11-30，S63）：0.6B、lr 2e-5、max_len 4096；eval JSON 解析 1.0，但留出 3 行 outcome 全 completed（应 blocked）→ 0/3；正例 2 行被写成 blocked → 0/2；train 切分经 `--adapter` 二次加载评测退化为提示词复读（0/8）。模型只记住 not_achieved 标签与占位理由，未绑定 outcome。按预登记判负；再投入前先查 adapter 保存/加载异常与扩训练对。`preds-pilot.json`/`preds-train.json`/`preds-judged.json`。
