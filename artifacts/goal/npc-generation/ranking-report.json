@@ -1,0 +1,31 @@
+{
+ "rows": 77,
+ "sessions": [
+  "nb2",
+  "nb3",
+  "uk"
+ ],
+ "folds": {
+  "nb2": {
+   "testRows": 25,
+   "auc": 0.498,
+   "top1": 1.0,
+   "randomTop1": 0.229,
+   "firstProposalTop1": 0.48
+  },
+  "nb3": {
+   "testRows": 26,
+   "auc": 0.492,
+   "top1": 0.962,
+   "randomTop1": 0.243,
+   "firstProposalTop1": 0.5
+  },
+  "uk": {
+   "testRows": 26,
+   "auc": 0.566,
+   "top1": 1.0,
+   "randomTop1": 0.257,
+   "firstProposalTop1": 0.615
+  }
+ }
+}
