@@ -391,9 +391,8 @@ export function projectConstrainedScene(
   // ---- scene material ------------------------------------------------------
   const present: ScenePerson[] = sortedIds(state, Object.keys(state.characters)).filter((id) => id !== viewpointId && inView(state, id, roomAfter))
     .map((id) => ({ id, name: entityName(state, id), note: characterNote(state, id), viewpoint: false }));
-  // Room objects only: items inside a character or a container are licensed
-  // through that entity's note, not as furniture of the room.
-  const objectIds = sortedIds(state, Object.keys(state.items)).filter((id) => positionOf(state, id)?.containerId === roomAfter);
+  // Room objects: resolve held items to their holder's room, like the brief.
+  const objectIds = sortedIds(state, Object.keys(state.items)).filter((id) => roomOf(state, id) === roomAfter);
   const objects: SceneObject[] = objectIds.map((id) => ({ id, name: entityName(state, id), note: itemNote(state, id) }));
   const objectById = new Map(objects.map((object) => [object.id, object]));
   const movedSet = new Set(moveIds);
