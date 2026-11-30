@@ -95,6 +95,7 @@ def main():
         model = train(tok, train_rows)
         tp = fp = fn = fp_forbidden = forbidden_total = 0
         exact = 0
+        predictions = []
         with torch.no_grad():
             for start in range(0, len(test_rows), 16):
                 chunk = test_rows[start:start + 16]
@@ -102,6 +103,8 @@ def main():
                 pred = model(enc['input_ids'], enc['attention_mask']).argmax(-1).tolist()
                 for r, p in zip(chunk, pred):
                     label = LABELS[p]
+                    predictions.append({'fold': held, 'turn': r['turn'], 'role': r['role'],
+                                        'label': r['label'], 'pred': label, 'text': r['text'], 'input': r['input']})
                     if r['label'] == 'must':
                         if label == 'must':
                             tp += 1
@@ -121,6 +124,7 @@ def main():
             'forbiddenAssertedRate': round(fp_forbidden / forbidden_total, 3) if forbidden_total else None,
             'allLabelAccuracy': round(exact / len(test_rows), 3),
             'majorityOptional': round(sum(1 for r in test_rows if r['label'] == 'optional') / len(test_rows), 3),
+            'predictions': predictions,
         }
         totals['tp'] += tp
         totals['fp'] += fp

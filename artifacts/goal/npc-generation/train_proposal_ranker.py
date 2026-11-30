@@ -71,16 +71,16 @@ def build_folds(rows):
         train, test = [], []
         for row in rows:
             group = row['id']
-            pairs = [{'a': projection_of(row['input']), 'b': prop_text(p), 'y': 1.0,
+            pairs = [{'a': projection_of(row['input']), 'b': prop_text(p), 'y': 1.0, 'kind': 'pos',
                       'group': group, 'first': p is row['proposals'][0]} for p in row['proposals']]
             pool = [other for other in rows if other is not row and session_of(other) == session_of(row)
                     and other['input']['actorId'] != row['input']['actorId']]
             rng.shuffle(pool)
             if pool:
                 wrong = projection_of(pool[0]['input'])
-                pairs += [{'a': wrong, 'b': prop_text(p), 'y': 0.0, 'group': group, 'first': False}
+                pairs += [{'a': wrong, 'b': prop_text(p), 'y': 0.0, 'kind': 'hard', 'group': group, 'first': False}
                           for p in row['proposals']]
-                pairs += [{'a': projection_of(row['input']), 'b': prop_text(p), 'y': 0.0,
+                pairs += [{'a': projection_of(row['input']), 'b': prop_text(p), 'y': 0.0, 'kind': 'easy',
                            'group': group, 'first': False}
                           for other in pool[:3] for p in other['proposals']][:6]
             (test if session_of(row) == held else train).extend(pairs)
@@ -134,18 +134,21 @@ def main():
                 enc = encode(tok, chunk)
                 out = model(enc['input_ids'], enc['attention_mask']).sigmoid().tolist()
                 for pair, score in zip(chunk, out):
-                    scored.append((pair['group'], pair['y'], pair['first'], score))
+                    scored.append((pair['group'], pair['y'], pair['first'], score, pair['kind']))
         groups = {}
-        for group, y, first, score in scored:
+        for group, y, first, score, _kind in scored:
             groups.setdefault(group, []).append((score, y, first))
-        pos = [score for _, y, _, score in scored if y == 1.0]
-        neg = [score for _, y, _, score in scored if y == 0.0]
+        pos = [item[3] for item in scored if item[1] == 1.0]
+        neg = [item[3] for item in scored if item[1] == 0.0]
+        hard = [item[3] for item in scored if item[4] == 'hard']
+        easy = [item[3] for item in scored if item[4] == 'easy']
         random_top1 = np.mean([sum(1 for _, y, _ in v if y == 1.0) / len(v) for v in groups.values()])
         best = [max(v, key=lambda t: (t[0], t[2])) for v in groups.values()]
         top1 = np.mean([1.0 if b[1] == 1.0 else 0.0 for b in best])
         first_top1 = np.mean([1.0 if b[2] else 0.0 for b in best])
         report['folds'][held] = {'testRows': len(groups), 'positives': len(pos), 'negatives': len(neg),
                                  'auc': round(auc(pos, neg), 3),
+                                 'aucHard': round(auc(pos, hard), 3), 'aucEasy': round(auc(pos, easy), 3),
                                  'top1': round(float(top1), 3), 'randomTop1': round(float(random_top1), 3),
                                  'firstProposalTop1': round(float(first_top1), 3)}
         print(json.dumps({held: report['folds'][held]}, ensure_ascii=False), flush=True)
