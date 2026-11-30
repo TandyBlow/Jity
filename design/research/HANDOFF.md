@@ -291,7 +291,8 @@ modified. Each item names the code, the evidence, and the acceptance check.
 
 - Data registry: `artifacts/goal/data-registry/registry.json` (71 entries, sha256,
   isolation checks). Re-run `registry.py` after any data edit.
-- Synthesis: `design/research/synthesis-2026-11-29-third-lane.md`.
+- Synthesis: `design/research/synthesis-2026-11-30-third-lane.md` (T73–T103);
+  earlier `synthesis-2026-11-29-third-lane.md`.
 - Do not train on any `test-scenario` row; do not treat proposer/model labels as
   gold; always report the rule baseline beside a support/target model.
 - Independent audit (2026-11-29): the 58-row drill holdout overlaps the 161-input
