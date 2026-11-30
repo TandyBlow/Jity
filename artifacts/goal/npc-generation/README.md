@@ -56,3 +56,15 @@ legality 1.0、taskLink 0.8、purposeful 0.775、repetition 0.0（上界自检�
 2. 用真实投影扩标到 100–200 行，先验证输入表示与任务定义，再谈 500+。
 3. HPC 小模型微调（S47 数据规格：场景/任务/知识/历史/人格 → 有序行动 + 理由）。
 4. 通过后接页面 `?behaviorGen=model` 臂，与模板/ranker 对照。
+
+## 页面捕获尝试（2026-12-01）
+
+- 真实页面 2 回合 × 两次：`?narrationCandidate=rules&action=space&behaviorGen=record`（micro 默认）
+  与再加 `micro=0`。armInfo 均记录 `behaviorGen=record`、`action=space`，但证据里
+  `behaviorInputs` 为 null——**生成器从未被调用**：微行为端口（第一次）先接管了 NPC 行动；
+  关闭微端口后（第二次）space 臂仍未走到生成器（early-handback 下这些回合可能没有 NPC 行动）。
+- 第二次 `micro=0` 结算走 LLM 臂：单回合 195.2 s / 50.0 s，明显慢于微端口默认。
+- 结论：捕获臂接线在位但调用路径需要调试（space 臂的 NPC 行动分支在什么条件下触发、
+  与 early-handback/调度顺序的关系）；在查清前不重试第三次。
+- 证据：`results/product/evidence/smoke-behaviorgen-record-20261201.json`（null）、
+  `smoke-behaviorgen-record2-20261201.json`（null）。
