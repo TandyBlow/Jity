@@ -226,3 +226,16 @@ numpy 多项 LR（800 epochs、L2 1e-4）；request-40 三个运行时投影变�
   （no_gear/injured/danger=adjust、prove/ready=accept）。
 - 已替换 `frontend/public/micro/runtime-decision-lr.json`；受影响测试 17 项与全量
   vitest 全部通过。页面验证仍待内存。
+
+## adjust 生成任务定义与种子（2026-11-30，未训练）
+
+**问题**：运行时 LR 只输出类别，`adjust` 没有动作文本，读取器会拒绝并回退程序臂。
+要把 adjust 变成真能力，需要一个小生成器：输入（玩家输入 + 条件事实）→ 改写后的可执行动作。
+
+- 种子：`adjust-seed.jsonl`，35 条（来自 request-100 的 adjust 标注，含 adjustedAction
+  与理由）；全部为作者标注，不是真实页面行为。
+- 输入表示：与分类器一致（输入 + visibleFacts 短语）；输出一句第三人称动作，≤80 字。
+- 评价（预登记）：① 意图保留——adjustedAction 必须包含原行动的核心动词与对象
+  （子串或同义词表外的人工判定）；② 不新增世界实体（对照世界清单）；③ 长度与格式
+  合法（复用 `checkActionText` 的结构检查）。人工盲评单列。
+- 规模：35 条只够任务定义，训练至少需 ~200 条不同动作；页面验证分类臂后再投入。
