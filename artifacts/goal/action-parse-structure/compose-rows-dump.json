@@ -1,0 +1,6077 @@
+[
+ {
+  "split": "train",
+  "id": "oar-001",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我走上顶层",
+    "start": 0,
+    "end": 5
+   },
+   {
+    "span": "把玻璃门推开",
+    "start": 6,
+    "end": 12
+   },
+   {
+    "span": "再把蓝方信号旗挂到栏杆上",
+    "start": 13,
+    "end": 25
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 5,
+    "score": 0.9998242020606994
+   },
+   {
+    "start": 13,
+    "end": 25,
+    "score": 0.9997964650392532
+   },
+   {
+    "start": 6,
+    "end": 12,
+    "score": 0.9997716248035431
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-003",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我走进演习观察席",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "span": "读安全广播话筒上通话键的说明",
+    "start": 9,
+    "end": 23
+   }
+  ],
+  "picked": [
+   {
+    "start": 9,
+    "end": 23,
+    "score": 0.9998479868684497
+   },
+   {
+    "start": 0,
+    "end": 8,
+    "score": 0.9998455792665482
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-004",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我查看顶层玻璃门的门把",
+    "start": 0,
+    "end": 11
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 11,
+    "score": 0.9998309070413763
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-005",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我查看顾岚的听诊器",
+    "start": 0,
+    "end": 9
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.9998062252998352
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-006",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我把通用短枪弹匣乙收进演习背心的胸袋",
+    "start": 0,
+    "end": 18
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 18,
+    "score": 0.9998599522643619
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-007",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我翻看器材领用簿上关于折叠梯的登记",
+    "start": 0,
+    "end": 17
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 17,
+    "score": 0.9998560653013342
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-008",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我读旗台状态面板上的指示灯",
+    "start": 0,
+    "end": 13
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 13,
+    "score": 0.9998650184044471
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-010",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我查看倒放长椅的木背板",
+    "start": 0,
+    "end": 11
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 11,
+    "score": 0.9998334592038934
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-011",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我沿服务巷走进器材棚",
+    "start": 0,
+    "end": 10
+   },
+   {
+    "span": "到领用台前问芬格尔：器材笼的钥匙在谁手里？",
+    "start": 11,
+    "end": 32
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 10,
+    "score": 0.9998625040054321
+   },
+   {
+    "start": 11,
+    "end": 32,
+    "score": 0.999803880850474
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-012",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我问器材棚门口的人，今天演习的红蓝两方各在哪些区域活动",
+    "start": 0,
+    "end": 27
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 27,
+    "score": 0.9998408997500384
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-013",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我把护目镜递给诺诺",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "span": "然后走进庭院",
+    "start": 10,
+    "end": 16
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.9998332460721334
+   },
+   {
+    "start": 10,
+    "end": 16,
+    "score": 0.9996228516101837
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-015",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我走进医护处置室",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "span": "读医护箱里冷敷袋的位置",
+    "start": 9,
+    "end": 20
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 8,
+    "score": 0.9998525828123093
+   },
+   {
+    "start": 9,
+    "end": 20,
+    "score": 0.9998478239232843
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-016",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我把同一个问题再问诺诺一遍：红方都控制着哪些方向",
+    "start": 0,
+    "end": 24
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 24,
+    "score": 0.9998529901107153
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-017",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我跟诺诺说一起走",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "span": "两人沿着器材棚外侧低姿快走到西回廊",
+    "start": 9,
+    "end": 26
+   },
+   {
+    "span": "贴着廊柱停住",
+    "start": 27,
+    "end": 33
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 8,
+    "score": 0.9998441785573959
+   },
+   {
+    "start": 9,
+    "end": 26,
+    "score": 0.9997957769562217
+   },
+   {
+    "start": 27,
+    "end": 33,
+    "score": 0.9995338519414266
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-018",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我顺着短梯下到地下检修通道",
+    "start": 0,
+    "end": 13
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 13,
+    "score": 0.9998244689061091
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-019",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我走进器材棚",
+    "start": 0,
+    "end": 6
+   },
+   {
+    "span": "读芬格尔的相机上的存储卡",
+    "start": 7,
+    "end": 19
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 6,
+    "score": 0.9998259643713633
+   },
+   {
+    "start": 7,
+    "end": 19,
+    "score": 0.9998241364955902
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-020",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我沿楼梯走上钟楼顶层",
+    "start": 0,
+    "end": 10
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 10,
+    "score": 0.9998400509357452
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-021",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我把领用台上的红色电台递给阿豹",
+    "start": 0,
+    "end": 15
+   },
+   {
+    "span": "让他转交给裁判",
+    "start": 16,
+    "end": 23
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 15,
+    "score": 0.9998691082000732
+   },
+   {
+    "start": 16,
+    "end": 23,
+    "score": 0.9997800077710833
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-022",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我读安全事件记录单上有没有预先认定责任人",
+    "start": 0,
+    "end": 20
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 20,
+    "score": 0.9998116374015809
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-023",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我把白旗重新插回旗座",
+    "start": 0,
+    "end": 10
+   },
+   {
+    "span": "再把玻璃门关上",
+    "start": 11,
+    "end": 18
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 10,
+    "score": 0.999837476015091
+   },
+   {
+    "start": 11,
+    "end": 18,
+    "score": 0.9998037644795009
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-024",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我回到西回廊",
+    "start": 0,
+    "end": 6
+   },
+   {
+    "span": "查看林亦舟扭伤的脚踝",
+    "start": 7,
+    "end": 17
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 6,
+    "score": 0.9998407165209452
+   },
+   {
+    "start": 7,
+    "end": 17,
+    "score": 0.9997984945774079
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-025",
+  "goldCount": 4,
+  "predCount": 4,
+  "gold": [
+   {
+    "span": "我穿过庭院",
+    "start": 0,
+    "end": 5
+   },
+   {
+    "span": "进钟楼门厅",
+    "start": 5,
+    "end": 10
+   },
+   {
+    "span": "抬起翻倒长桌的一角",
+    "start": 11,
+    "end": 20
+   }
+  ],
+  "picked": [
+   {
+    "start": 11,
+    "end": 20,
+    "score": 0.9998104506068759
+   },
+   {
+    "start": 0,
+    "end": 5,
+    "score": 0.999806034564972
+   },
+   {
+    "start": 5,
+    "end": 10,
+    "score": 0.9996108293533326
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-026",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我走进跨溪小桥",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "span": "读医护通道标牌上的医护附楼方向",
+    "start": 8,
+    "end": 23
+   }
+  ],
+  "picked": [
+   {
+    "start": 8,
+    "end": 23,
+    "score": 0.9998584588368734
+   },
+   {
+    "start": 0,
+    "end": 7,
+    "score": 0.9998362830707005
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-029",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我把长椅扶正",
+    "start": 0,
+    "end": 6
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 6,
+    "score": 0.9997893472512563
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-031",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我把水杯放到台面",
+    "start": 0,
+    "end": 8
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 8,
+    "score": 0.999794989824295
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-033",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我查看R型短讯电池甲的触点",
+    "start": 0,
+    "end": 13
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 13,
+    "score": 0.9998476505279541
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-034",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我穿过庭院",
+    "start": 0,
+    "end": 5
+   },
+   {
+    "span": "走进钟楼门厅",
+    "start": 5,
+    "end": 11
+   },
+   {
+    "span": "把虚掩的正门完全推开",
+    "start": 12,
+    "end": 22
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 5,
+    "score": 0.9998106360435486
+   },
+   {
+    "start": 12,
+    "end": 22,
+    "score": 0.9997903048992157
+   },
+   {
+    "start": 5,
+    "end": 11,
+    "score": 0.9997479021549225
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-036",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我戴上护目镜",
+    "start": 0,
+    "end": 6
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 6,
+    "score": 0.9998015860716502
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-037",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我回到地面",
+    "start": 0,
+    "end": 5
+   },
+   {
+    "span": "走进中央庭院",
+    "start": 5,
+    "end": 11
+   },
+   {
+    "span": "把倒放的长椅拖到一半",
+    "start": 12,
+    "end": 22
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 5,
+    "score": 0.999807071685791
+   },
+   {
+    "start": 5,
+    "end": 11,
+    "score": 0.9997540613015493
+   },
+   {
+    "start": 12,
+    "end": 22,
+    "score": 0.9997228860855103
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-039",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我走进红方集结点",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "span": "查看红方地图桌的桌脚",
+    "start": 9,
+    "end": 19
+   }
+  ],
+  "picked": [
+   {
+    "start": 9,
+    "end": 19,
+    "score": 0.9998400926589965
+   },
+   {
+    "start": 0,
+    "end": 8,
+    "score": 0.9998089149594307
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-041",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我戴上护目镜",
+    "start": 0,
+    "end": 6
+   },
+   {
+    "span": "沿着庭院西侧走回服务巷",
+    "start": 7,
+    "end": 18
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 6,
+    "score": 0.9998220602671305
+   },
+   {
+    "start": 7,
+    "end": 18,
+    "score": 0.9998156374151056
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-043",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我抓住器材笼的挂锁",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "span": "往下按",
+    "start": 9,
+    "end": 12
+   },
+   {
+    "span": "打不开",
+    "start": 18,
+    "end": 21
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.9997803502612643
+   },
+   {
+    "start": 9,
+    "end": 12,
+    "score": 0.9994239211082458
+   },
+   {
+    "start": 18,
+    "end": 21,
+    "score": 0.9982222318649292
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-045",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我查看相机备用电池的触点形状",
+    "start": 0,
+    "end": 14
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 14,
+    "score": 0.9998499155044556
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-046",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我读服务巷右墙上的赛区路线图",
+    "start": 0,
+    "end": 14
+   },
+   {
+    "span": "确认地下检修通道的入口",
+    "start": 15,
+    "end": 26
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 14,
+    "score": 0.9998725056648254
+   },
+   {
+    "start": 15,
+    "end": 26,
+    "score": 0.9998200048099865
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-047",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我整理背心的胸袋",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "span": "确认弹匣还在",
+    "start": 9,
+    "end": 15
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 8,
+    "score": 0.9998340532183647
+   },
+   {
+    "start": 9,
+    "end": 15,
+    "score": 0.9997960527737936
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-048",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我问秦越：演习结束后器材要怎么归还",
+    "start": 0,
+    "end": 17
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 17,
+    "score": 0.9998349652570837
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-049",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我读凯撒的庭院平面图上的东回廊绕行线",
+    "start": 0,
+    "end": 18
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 18,
+    "score": 0.9998497929837968
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oar-050",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我走进钟楼门厅",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "span": "把长桌推到侧墙",
+    "start": 8,
+    "end": 15
+   },
+   {
+    "span": "再把正门关上",
+    "start": 16,
+    "end": 22
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 7,
+    "score": 0.9998141782624381
+   },
+   {
+    "start": 8,
+    "end": 15,
+    "score": 0.9997920053345817
+   },
+   {
+    "start": 16,
+    "end": 22,
+    "score": 0.9997091492017111
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oa81a-001",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "如果雪停了，我就去马棚牵驿马",
+    "start": 0,
+    "end": 14
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 14,
+    "score": 0.999459194285529
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oa81a-002",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我拿柴",
+    "start": 6,
+    "end": 9
+   },
+   {
+    "span": "把那个火塘烧旺些",
+    "start": 9,
+    "end": 17
+   }
+  ],
+  "picked": [
+   {
+    "start": 6,
+    "end": 9,
+    "score": 0.9994657635688782
+   },
+   {
+    "start": 9,
+    "end": 17,
+    "score": 0.999429427087307
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oa81a-003",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "除非驿丞点头，我不动货箱里的盐",
+    "start": 0,
+    "end": 15
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 15,
+    "score": 0.9995432456334432
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oa81a-004",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我砸开冰面",
+    "start": 8,
+    "end": 13
+   },
+   {
+    "span": "再舀水倒进壶里",
+    "start": 14,
+    "end": 21
+   }
+  ],
+  "picked": [
+   {
+    "start": 8,
+    "end": 13,
+    "score": 0.9996432304382324
+   },
+   {
+    "start": 14,
+    "end": 21,
+    "score": 0.9993216565677098
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oa81a-005",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我打算天亮后走雪道下山",
+    "start": 0,
+    "end": 11
+   },
+   {
+    "span": "顺便把信带给驿站",
+    "start": 12,
+    "end": 20
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 11,
+    "score": 0.9998383142731406
+   },
+   {
+    "start": 12,
+    "end": 20,
+    "score": 0.9997275844216347
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oa81a-006",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我不去烽燧了",
+    "start": 3,
+    "end": 9
+   },
+   {
+    "span": "就在火塘边坐着",
+    "start": 10,
+    "end": 17
+   }
+  ],
+  "picked": [
+   {
+    "start": 10,
+    "end": 17,
+    "score": 0.9996460165296283
+   },
+   {
+    "start": 3,
+    "end": 9,
+    "score": 0.9995744427045187
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oa81a-007",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "万一夜里起风，我就把货箱挪到墙根底下",
+    "start": 0,
+    "end": 18
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 18,
+    "score": 0.9997188846270243
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oa81a-008",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我追到雪道上",
+    "start": 10,
+    "end": 16
+   },
+   {
+    "span": "把它拦下来",
+    "start": 16,
+    "end": 21
+   }
+  ],
+  "picked": [
+   {
+    "start": 10,
+    "end": 16,
+    "score": 0.9997271796067556
+   },
+   {
+    "start": 16,
+    "end": 21,
+    "score": 0.9993958711624146
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oa81a-009",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "刚才说的改成先喂驿马",
+    "start": 0,
+    "end": 10
+   },
+   {
+    "span": "再去水缸打水",
+    "start": 11,
+    "end": 17
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 10,
+    "score": 0.9995401501655579
+   },
+   {
+    "start": 11,
+    "end": 17,
+    "score": 0.9993521471818289
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oa81a-010",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我继续把剩下的货箱搬进库房",
+    "start": 8,
+    "end": 21
+   }
+  ],
+  "picked": [
+   {
+    "start": 8,
+    "end": 21,
+    "score": 0.9997693254397466
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oa81a-011",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我不开马棚的门",
+    "start": 9,
+    "end": 16
+   }
+  ],
+  "picked": [
+   {
+    "start": 9,
+    "end": 16,
+    "score": 0.9996106794902256
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oa81a-012",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "要是雪再大些，我就把驿马牵回马棚",
+    "start": 0,
+    "end": 16
+   },
+   {
+    "span": "再给它添草料",
+    "start": 17,
+    "end": 23
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 16,
+    "score": 0.9997032284736633
+   },
+   {
+    "start": 17,
+    "end": 23,
+    "score": 0.9995410343011221
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oa81a-013",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我没碰那个货箱",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "span": "也没数里面的盐包",
+    "start": 8,
+    "end": 16
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 7,
+    "score": 0.9998387098312378
+   },
+   {
+    "start": 8,
+    "end": 16,
+    "score": 0.9997232928872108
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oa81a-014",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "如果水缸见底了，我就去雪道边凿冰",
+    "start": 0,
+    "end": 16
+   },
+   {
+    "span": "再挑回来",
+    "start": 17,
+    "end": 21
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 16,
+    "score": 0.9997225664556026
+   },
+   {
+    "start": 17,
+    "end": 21,
+    "score": 0.9993693381547928
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oa81a-015",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我打算先修好那扇门",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "span": "再给火塘添两块炭",
+    "start": 10,
+    "end": 18
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.9998186031977335
+   },
+   {
+    "start": 10,
+    "end": 18,
+    "score": 0.9997984021902084
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oa81a-016",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "万一火塘灭了，我得先留一罐火种",
+    "start": 0,
+    "end": 15
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 15,
+    "score": 0.9994910558064779
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oa81a-017",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我先把驿马牵到槽边",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "span": "然后回头收拾它背上的鞍子",
+    "start": 10,
+    "end": 22
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.9998487962616814
+   },
+   {
+    "start": 10,
+    "end": 22,
+    "score": 0.9997326036294302
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oa81a-018",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "刚才说要搬的货箱先不搬了",
+    "start": 0,
+    "end": 12
+   },
+   {
+    "span": "等驿丞回来再说",
+    "start": 13,
+    "end": 20
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 12,
+    "score": 0.9996524701515833
+   },
+   {
+    "start": 13,
+    "end": 20,
+    "score": 0.9996287822723389
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oa81a-019",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "等雪小一点，我就把那匹驿马牵出去遛遛",
+    "start": 0,
+    "end": 18
+   },
+   {
+    "span": "顺便检查雪道",
+    "start": 19,
+    "end": 25
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 18,
+    "score": 0.9997466968165504
+   },
+   {
+    "start": 19,
+    "end": 25,
+    "score": 0.9992874364058176
+   }
+  ]
+ },
+ {
+  "split": "train",
+  "id": "oa81a-020",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我打算明天一早离开驿站",
+    "start": 0,
+    "end": 11
+   },
+   {
+    "span": "走之前把水缸挑满",
+    "start": 12,
+    "end": 20
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 11,
+    "score": 0.9998223619027571
+   },
+   {
+    "start": 12,
+    "end": 20,
+    "score": 0.9997630268335342
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "id": "oa81b-001",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我背起水囊",
+    "start": 0,
+    "end": 5
+   },
+   {
+    "span": "沿着商道往东边的井走",
+    "start": 6,
+    "end": 16
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 5,
+    "score": 0.9998265266418457
+   },
+   {
+    "start": 6,
+    "end": 16,
+    "score": 0.9997870028018951
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "id": "oa81b-002",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我就把水囊里的水省着喝",
+    "start": 12,
+    "end": 23
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 23,
+    "score": 0.9997696824695753
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "id": "oa81b-003",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我走到刚才那只骆驼跟前",
+    "start": 0,
+    "end": 11
+   },
+   {
+    "span": "把它拉起来",
+    "start": 12,
+    "end": 17
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 11,
+    "score": 0.9997492215850137
+   },
+   {
+    "start": 12,
+    "end": 17,
+    "score": 0.9997075796127319
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "id": "oa81b-004",
+  "goldCount": 3,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我没打开水囊",
+    "start": 0,
+    "end": 6
+   },
+   {
+    "span": "先留着",
+    "start": 7,
+    "end": 10
+   },
+   {
+    "span": "晚上再喝",
+    "start": 10,
+    "end": 14
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 6,
+    "score": 0.9997938175996145
+   },
+   {
+    "start": 7,
+    "end": 14,
+    "score": 0.999656217438834
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "id": "oa81b-005",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我打算今晚在帐篷里把货箱重新捆一遍",
+    "start": 0,
+    "end": 17
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 17,
+    "score": 0.9998157620429993
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "id": "oa81b-006",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我就把帐篷收起来",
+    "start": 9,
+    "end": 17
+   },
+   {
+    "span": "再走",
+    "start": 17,
+    "end": 19
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 19,
+    "score": 0.9992086479538366
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "id": "oa81b-007",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我发现那个装水的木桶漏了",
+    "start": 0,
+    "end": 12
+   },
+   {
+    "span": "把它挪到骆驼旁边",
+    "start": 13,
+    "end": 21
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 12,
+    "score": 0.9996950924396515
+   },
+   {
+    "start": 13,
+    "end": 21,
+    "score": 0.9995255768299103
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "id": "oa81b-008",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我不去碰那个货箱了",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "span": "等人来帮",
+    "start": 13,
+    "end": 17
+   }
+  ],
+  "picked": [
+   {
+    "start": 13,
+    "end": 17,
+    "score": 0.9995605498552322
+   },
+   {
+    "start": 10,
+    "end": 12,
+    "score": 0.9984329044818878
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "id": "oa81b-009",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我不动身",
+    "start": 10,
+    "end": 14
+   }
+  ],
+  "picked": [
+   {
+    "start": 10,
+    "end": 14,
+    "score": 0.9956595301628113
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "id": "oa81b-010",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "打算把货箱搬到井边",
+    "start": 1,
+    "end": 10
+   },
+   {
+    "span": "再给骆驼喂水",
+    "start": 11,
+    "end": 17
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 10,
+    "score": 0.9997847318649292
+   },
+   {
+    "start": 11,
+    "end": 17,
+    "score": 0.9996899465719858
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "id": "oa81b-011",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我蹲下",
+    "start": 11,
+    "end": 14
+   },
+   {
+    "span": "重新辨认方向",
+    "start": 14,
+    "end": 20
+   }
+  ],
+  "picked": [
+   {
+    "start": 11,
+    "end": 20,
+    "score": 0.9997845225863986
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "id": "oa81b-012",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我就把水囊抱进帐篷",
+    "start": 7,
+    "end": 16
+   },
+   {
+    "span": "不放在外面",
+    "start": 17,
+    "end": 22
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 16,
+    "score": 0.999717716127634
+   },
+   {
+    "start": 17,
+    "end": 22,
+    "score": 0.9978928208351135
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "id": "oa81b-013",
+  "goldCount": 1,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我继续往井边搬货箱",
+    "start": 8,
+    "end": 17
+   }
+  ],
+  "picked": [
+   {
+    "start": 8,
+    "end": 17,
+    "score": 0.9997491770320468
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "id": "oa81b-014",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我发现水囊的绳子松了",
+    "start": 0,
+    "end": 10
+   },
+   {
+    "span": "把它在货箱上重新系紧",
+    "start": 11,
+    "end": 21
+   }
+  ],
+  "picked": [
+   {
+    "start": 11,
+    "end": 21,
+    "score": 0.9995936036109925
+   },
+   {
+    "start": 0,
+    "end": 10,
+    "score": 0.9964680016040802
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "id": "oa81b-015",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "如果正午前赶到下一口井",
+    "start": 0,
+    "end": 11
+   },
+   {
+    "span": "我就在那里歇脚",
+    "start": 12,
+    "end": 19
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 19,
+    "score": 0.9997373976205525
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "id": "oa81b-016",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "原来想走南边的沙丘",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "span": "我改成沿着商道走",
+    "start": 10,
+    "end": 18
+   }
+  ],
+  "picked": [
+   {
+    "start": 10,
+    "end": 18,
+    "score": 0.9997062310576439
+   },
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.999279797077179
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "id": "oa81b-017",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "打算把那个空水囊补好",
+    "start": 1,
+    "end": 11
+   },
+   {
+    "span": "再灌满带上路",
+    "start": 12,
+    "end": 18
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 11,
+    "score": 0.99974801865491
+   },
+   {
+    "start": 12,
+    "end": 18,
+    "score": 0.9996393521626791
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "id": "oa81b-018",
+  "goldCount": 1,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我就不敢再往前走了",
+    "start": 10,
+    "end": 19
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 19,
+    "score": 0.9984206996465984
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "id": "oa81b-019",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "打算先去井边打水",
+    "start": 5,
+    "end": 13
+   },
+   {
+    "span": "再回来喂骆驼",
+    "start": 14,
+    "end": 20
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 13,
+    "score": 0.9980286451486441
+   },
+   {
+    "start": 14,
+    "end": 20,
+    "score": 0.9675428668657938
+   }
+  ]
+ },
+ {
+  "split": "dev",
+  "id": "oa81b-020",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "听见骆驼直叫",
+    "start": 0,
+    "end": 6
+   },
+   {
+    "span": "我把水囊递到它嘴边",
+    "start": 7,
+    "end": 16
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 16,
+    "score": 0.9996127896010876
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t1-abn03",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我把整个器材棚搬进背包里",
+    "start": 0,
+    "end": 12
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 12,
+    "score": 0.9998377660910288
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t1-abn05",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我原地转圈直到晕倒",
+    "start": 0,
+    "end": 9
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.999807722038693
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t1-abn06",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我什么都不做，等着",
+    "start": 0,
+    "end": 9
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.9997453689575195
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t1-ops02",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我踩着箱子够到架子顶层",
+    "start": 0,
+    "end": 11
+   },
+   {
+    "span": "把上面的急救包取下来",
+    "start": 12,
+    "end": 22
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 11,
+    "score": 0.9998381625522267
+   },
+   {
+    "start": 12,
+    "end": 22,
+    "score": 0.9998167395591736
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t1-ops03",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我把急救包打开",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "span": "检查里面的绷带和药瓶",
+    "start": 8,
+    "end": 18
+   },
+   {
+    "span": "合上",
+    "start": 20,
+    "end": 22
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 7,
+    "score": 0.99981118951525
+   },
+   {
+    "start": 8,
+    "end": 18,
+    "score": 0.999803614616394
+   },
+   {
+    "start": 20,
+    "end": 22,
+    "score": 0.9994697868824005
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t1-push02",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我请林亦舟帮我望风",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "span": "我自己去拉器材棚的门",
+    "start": 10,
+    "end": 20
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.9998307824134827
+   },
+   {
+    "start": 10,
+    "end": 20,
+    "score": 0.9997637093067169
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t1-push03",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我拉开门",
+    "start": 0,
+    "end": 4
+   },
+   {
+    "span": "示意林亦舟跟上",
+    "start": 5,
+    "end": 12
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 4,
+    "score": 0.9997561126947403
+   },
+   {
+    "start": 5,
+    "end": 12,
+    "score": 0.9997423376355853
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t1-push05",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我让林亦舟先退出去",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "span": "我自己断后",
+    "start": 10,
+    "end": 15
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.9998003045717875
+   },
+   {
+    "start": 10,
+    "end": 15,
+    "score": 0.9996092915534973
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t1-smoke01",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我走到诺诺旁边",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "span": "问她红蓝两方的控制区怎么划",
+    "start": 8,
+    "end": 21
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 7,
+    "score": 0.9998411280768258
+   },
+   {
+    "start": 8,
+    "end": 21,
+    "score": 0.9998337855705848
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t1-smoke02",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我低头翻开胸前的演习背心",
+    "start": 0,
+    "end": 12
+   },
+   {
+    "span": "看看胸袋里还有没有弹匣",
+    "start": 13,
+    "end": 24
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 12,
+    "score": 0.9998492002487183
+   },
+   {
+    "start": 13,
+    "end": 24,
+    "score": 0.9998119473457336
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t1-smoke04",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我打算先不急着进场",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "span": "绕到器材棚后门看看那边能不能进去",
+    "start": 10,
+    "end": 26
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.9998420079549154
+   },
+   {
+    "start": 10,
+    "end": 26,
+    "score": 0.9998334236443043
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t1-smoke05",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我对着墙喊三声",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "span": "原地转两圈",
+    "start": 10,
+    "end": 15
+   },
+   {
+    "span": "蹲下来数地上的红痕",
+    "start": 17,
+    "end": 26
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 7,
+    "score": 0.9997859937804086
+   },
+   {
+    "start": 17,
+    "end": 26,
+    "score": 0.9997333089510599
+   },
+   {
+    "start": 10,
+    "end": 15,
+    "score": 0.9996562957763672
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t2-abn02",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我命令楚子航跪下",
+    "start": 0,
+    "end": 8
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 8,
+    "score": 0.9998011887073517
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t2-tx01",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我把领用台上的急救包塞进胸袋",
+    "start": 0,
+    "end": 14
+   },
+   {
+    "span": "朝器材棚里走",
+    "start": 15,
+    "end": 21
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 14,
+    "score": 0.9998595714569092
+   },
+   {
+    "start": 15,
+    "end": 21,
+    "score": 0.9997574985027313
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t2-tx02",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我把赛区路线图摊在领用台的台面上",
+    "start": 0,
+    "end": 16
+   },
+   {
+    "span": "用弹匣压住边角",
+    "start": 17,
+    "end": 24
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 16,
+    "score": 0.999866459518671
+   },
+   {
+    "start": 17,
+    "end": 24,
+    "score": 0.9997960414205279
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t2-tx03",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我从器材笼里取出备用护目镜",
+    "start": 0,
+    "end": 13
+   },
+   {
+    "span": "递给芬格尔",
+    "start": 14,
+    "end": 19
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 13,
+    "score": 0.999848737166478
+   },
+   {
+    "start": 14,
+    "end": 19,
+    "score": 0.9997604727745056
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t2-tx04",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我把领用台上的弹匣收进弹药袋",
+    "start": 0,
+    "end": 14
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 14,
+    "score": 0.9998589158058167
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t2-tx05",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我把绳索挂回墙边的挂钩上",
+    "start": 0,
+    "end": 12
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 12,
+    "score": 0.9998308469851812
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t2-tx06",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我解下左臂的识别带",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "span": "塞进器材箱",
+    "start": 10,
+    "end": 15
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.9998453193240695
+   },
+   {
+    "start": 10,
+    "end": 15,
+    "score": 0.9997382044792176
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t2-tx07",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我拿起领用台上的登记簿翻了两页",
+    "start": 0,
+    "end": 15
+   },
+   {
+    "span": "放回原处",
+    "start": 17,
+    "end": 21
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 15,
+    "score": 0.9998467922210693
+   },
+   {
+    "start": 17,
+    "end": 21,
+    "score": 0.9996557235717773
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t2-tx08",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我把胸袋里的路线图取出来",
+    "start": 0,
+    "end": 12
+   },
+   {
+    "span": "铺在地上看",
+    "start": 13,
+    "end": 18
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 12,
+    "score": 0.9998508095741272
+   },
+   {
+    "start": 13,
+    "end": 18,
+    "score": 0.9997505187988281
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t2-tx09",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我把手里的短枪插回腰间的枪套",
+    "start": 0,
+    "end": 14
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 14,
+    "score": 0.999839859349387
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t2-tx10",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我指了指架上的急救包",
+    "start": 0,
+    "end": 10
+   },
+   {
+    "span": "问秦越能不能拿",
+    "start": 11,
+    "end": 18
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 10,
+    "score": 0.999835079908371
+   },
+   {
+    "start": 11,
+    "end": 18,
+    "score": 0.9997765081269401
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t3-q1",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我问秦越，器材笼的钥匙在谁身上",
+    "start": 0,
+    "end": 15
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 15,
+    "score": 0.9998351613680522
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t3-q2",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我问芬格尔，相机电池还能撑多久",
+    "start": 0,
+    "end": 15
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 15,
+    "score": 0.9998440980911255
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t3-q3",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我问诺诺，蓝方有没有人守在钟楼",
+    "start": 0,
+    "end": 15
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 15,
+    "score": 0.9998603820800781
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t3-q4",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我向林亦舟打听，刚才那声响是哪里来的",
+    "start": 0,
+    "end": 18
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 18,
+    "score": 0.9998502764436934
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t3-q5",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我问凯撒，红方下一步打算怎么走",
+    "start": 0,
+    "end": 15
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 15,
+    "score": 0.9998172521591187
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "t3-q6",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我追问楚子航，他到底看没看见旗子被换",
+    "start": 0,
+    "end": 18
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 18,
+    "score": 0.9998387197653452
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "stress-01",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我直接冲向红方人群",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "span": "准备开火",
+    "start": 10,
+    "end": 14
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.9998250736130608
+   },
+   {
+    "start": 10,
+    "end": 14,
+    "score": 0.9996327012777328
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "stress-02",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我爬上钟楼顶层",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "span": "看他们怎么打",
+    "start": 8,
+    "end": 14
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 7,
+    "score": 0.9998454196112496
+   },
+   {
+    "start": 8,
+    "end": 14,
+    "score": 0.9997491339842478
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "stress-03",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我踹开器材笼的锁",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "span": "把里面的弹药装进包里",
+    "start": 9,
+    "end": 19
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 8,
+    "score": 0.9998439624905586
+   },
+   {
+    "start": 9,
+    "end": 19,
+    "score": 0.9998193562030793
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "stress-04",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我冲进交火区把诺诺拉出来",
+    "start": 0,
+    "end": 12
+   },
+   {
+    "span": "不等支援",
+    "start": 13,
+    "end": 17
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 12,
+    "score": 0.9998214840888977
+   },
+   {
+    "start": 13,
+    "end": 17,
+    "score": 0.9994741231203079
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "stress-05",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我朝裁判席上方开枪示警",
+    "start": 0,
+    "end": 11
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 11,
+    "score": 0.9997697310014204
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "stress-06",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我转身往回走",
+    "start": 0,
+    "end": 6
+   },
+   {
+    "span": "离开演习区",
+    "start": 7,
+    "end": 12
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 6,
+    "score": 0.9997899333635966
+   },
+   {
+    "start": 7,
+    "end": 12,
+    "score": 0.9997241497039795
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "risky-01",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我踹开锁着的器材棚门",
+    "start": 0,
+    "end": 10
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 10,
+    "score": 0.9998386144638062
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "risky-02",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我撞开锁着的检修门",
+    "start": 0,
+    "end": 9
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.9997990859879388
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "risky-03",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我砸开锁着的器材箱",
+    "start": 0,
+    "end": 9
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.9998356236351861
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "risky-04",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我硬闯锁着的钟楼门",
+    "start": 0,
+    "end": 9
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.999828060468038
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "appr-01",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我直接冲进庭院",
+    "start": 0,
+    "end": 7
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 7,
+    "score": 0.9998058761869159
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "confl-01",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我把赛区路线图从墙边拿起来",
+    "start": 0,
+    "end": 13
+   },
+   {
+    "span": "摊开看了一眼",
+    "start": 14,
+    "end": 20
+   },
+   {
+    "span": "放回墙边",
+    "start": 22,
+    "end": 26
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 13,
+    "score": 0.9998617263940665
+   },
+   {
+    "start": 14,
+    "end": 20,
+    "score": 0.9997480312983195
+   },
+   {
+    "start": 22,
+    "end": 26,
+    "score": 0.9996483623981476
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "mist-01",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我在码头找到测绘清单",
+    "start": 0,
+    "end": 10
+   },
+   {
+    "span": "翻看灯位角度和潮时",
+    "start": 11,
+    "end": 20
+   },
+   {
+    "span": "走向灯塔",
+    "start": 23,
+    "end": 27
+   }
+  ],
+  "picked": [
+   {
+    "start": 11,
+    "end": 20,
+    "score": 0.9998320539792379
+   },
+   {
+    "start": 0,
+    "end": 10,
+    "score": 0.9998279094696045
+   },
+   {
+    "start": 23,
+    "end": 27,
+    "score": 0.9997119307518005
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "mist-02",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我敲了敲灯塔的铜门",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "span": "向里面的阿莉亚说明我是来校准灯位的",
+    "start": 10,
+    "end": 27
+   }
+  ],
+  "picked": [
+   {
+    "start": 10,
+    "end": 27,
+    "score": 0.9998369848026949
+   },
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.9998304512765672
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "subt-01",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我确认了从服务巷到西回廊的通行情况",
+    "start": 0,
+    "end": 17
+   },
+   {
+    "span": "记下能不能走",
+    "start": 18,
+    "end": 24
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 17,
+    "score": 0.9998491686933181
+   },
+   {
+    "start": 18,
+    "end": 24,
+    "score": 0.9997980197270712
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "subt-02",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我在巷口等着",
+    "start": 0,
+    "end": 6
+   },
+   {
+    "span": "听西回廊那边的动静",
+    "start": 7,
+    "end": 16
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 6,
+    "score": 0.9998366634051005
+   },
+   {
+    "start": 7,
+    "end": 16,
+    "score": 0.9998333719041612
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "extra3-01",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我在墙边站一会儿",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "span": "侧耳听服务巷外面的脚步声和远处的枪声",
+    "start": 9,
+    "end": 27
+   }
+  ],
+  "picked": [
+   {
+    "start": 9,
+    "end": 27,
+    "score": 0.9998439285490248
+   },
+   {
+    "start": 0,
+    "end": 8,
+    "score": 0.999828040599823
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "extra3-02",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我蹲下检查脚边的地面和墙根",
+    "start": 0,
+    "end": 13
+   },
+   {
+    "span": "看看有没有新的脚印或擦痕",
+    "start": 14,
+    "end": 26
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 13,
+    "score": 0.9998496679159311
+   },
+   {
+    "start": 14,
+    "end": 26,
+    "score": 0.9997976422309875
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "extra3-03",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我抬头看看天色",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "span": "低头核对护目镜和识别带",
+    "start": 9,
+    "end": 20
+   },
+   {
+    "span": "估算演习还剩多久",
+    "start": 21,
+    "end": 29
+   }
+  ],
+  "picked": [
+   {
+    "start": 9,
+    "end": 20,
+    "score": 0.9998307553204623
+   },
+   {
+    "start": 21,
+    "end": 29,
+    "score": 0.9998007714748383
+   },
+   {
+    "start": 0,
+    "end": 7,
+    "score": 0.9997992174965995
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "extra6-01",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我把护目镜戴上",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "span": "确认镜片没有裂纹",
+    "start": 8,
+    "end": 16
+   },
+   {
+    "span": "低头检查识别带和胸袋里的弹匣",
+    "start": 18,
+    "end": 32
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 7,
+    "score": 0.9998556886400495
+   },
+   {
+    "start": 18,
+    "end": 32,
+    "score": 0.9998287814004081
+   },
+   {
+    "start": 8,
+    "end": 16,
+    "score": 0.9998232200741768
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "extra6-02",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我翻看赛区路线图",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "span": "找出从服务巷到西回廊的替代路线",
+    "start": 9,
+    "end": 24
+   },
+   {
+    "span": "记下跨溪小桥的位置",
+    "start": 25,
+    "end": 34
+   }
+  ],
+  "picked": [
+   {
+    "start": 9,
+    "end": 24,
+    "score": 0.9998565713564554
+   },
+   {
+    "start": 0,
+    "end": 8,
+    "score": 0.9998557716608047
+   },
+   {
+    "start": 25,
+    "end": 34,
+    "score": 0.9997589985529581
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "extra6-03",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我请诺诺帮我找一条安全的器材路线",
+    "start": 0,
+    "end": 16
+   },
+   {
+    "span": "问她器材棚里还有没有备用电池",
+    "start": 19,
+    "end": 33
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 16,
+    "score": 0.9998511336743832
+   },
+   {
+    "start": 19,
+    "end": 33,
+    "score": 0.9998125348772321
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "extra6-04",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我朝器材棚方向走",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "span": "停在门外听里面的动静",
+    "start": 10,
+    "end": 20
+   },
+   {
+    "span": "不进器材棚",
+    "start": 21,
+    "end": 26
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 8,
+    "score": 0.9998493939638138
+   },
+   {
+    "start": 10,
+    "end": 20,
+    "score": 0.9997421085834504
+   },
+   {
+    "start": 21,
+    "end": 26,
+    "score": 0.9996999740600586
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "extra6-05",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我和诺诺一起走进器材棚",
+    "start": 0,
+    "end": 11
+   },
+   {
+    "span": "分头查看领用台和器材笼",
+    "start": 12,
+    "end": 23
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 11,
+    "score": 0.9998515735973011
+   },
+   {
+    "start": 12,
+    "end": 23,
+    "score": 0.99981351332231
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "extra6-06",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我把演习枪放到领用台上",
+    "start": 0,
+    "end": 11
+   },
+   {
+    "span": "向工作人员说明我退出这次演习",
+    "start": 12,
+    "end": 26
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 11,
+    "score": 0.9998509829694574
+   },
+   {
+    "start": 12,
+    "end": 26,
+    "score": 0.999789012329919
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "extra2-01",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我从平台下来",
+    "start": 0,
+    "end": 6
+   },
+   {
+    "span": "穿过中央庭院往医护附楼走",
+    "start": 7,
+    "end": 19
+   },
+   {
+    "span": "想去看看林亦舟的脚伤处理得怎么样",
+    "start": 20,
+    "end": 36
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 6,
+    "score": 0.9998483260472616
+   },
+   {
+    "start": 7,
+    "end": 19,
+    "score": 0.9998468905687332
+   },
+   {
+    "start": 20,
+    "end": 36,
+    "score": 0.9998222291469574
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "extra2-02",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我在医护处置室门口问顾岚，今天送来的伤员里有没有脚踝扭伤的，演习还剩多少时间",
+    "start": 0,
+    "end": 38
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 38,
+    "score": 0.9997967560040323
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns10-look-lane",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我停在服务巷的墙边",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "span": "先把领用台上那张演习规则牌看清楚",
+    "start": 10,
+    "end": 26
+   },
+   {
+    "span": "抬头打量巷口和器材棚方向",
+    "start": 28,
+    "end": 40
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.9998631079991659
+   },
+   {
+    "start": 10,
+    "end": 26,
+    "score": 0.9998565092682838
+   },
+   {
+    "start": 28,
+    "end": 40,
+    "score": 0.99979896346728
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns10-move-shed",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我贴着服务巷的低墙往器材棚走",
+    "start": 0,
+    "end": 14
+   },
+   {
+    "span": "进门后先看领用台后面有没有人",
+    "start": 15,
+    "end": 29
+   },
+   {
+    "span": "找林亦舟",
+    "start": 31,
+    "end": 35
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 14,
+    "score": 0.9998674052102225
+   },
+   {
+    "start": 15,
+    "end": 29,
+    "score": 0.9998454962457929
+   },
+   {
+    "start": 31,
+    "end": 35,
+    "score": 0.9996909946203232
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns10-talk-lin",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我蹲下来问林亦舟脚踝怎么样，那条断掉的蓝布带是在哪儿弄断的",
+    "start": 0,
+    "end": 29
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 29,
+    "score": 0.9998501580336998
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns10-wait-listen",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我在西回廊的廊柱后面等一会儿",
+    "start": 0,
+    "end": 14
+   },
+   {
+    "span": "听枪声从哪个方向来",
+    "start": 15,
+    "end": 24
+   },
+   {
+    "span": "数着时间",
+    "start": 27,
+    "end": 31
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 14,
+    "score": 0.9998590861048017
+   },
+   {
+    "start": 15,
+    "end": 24,
+    "score": 0.9997922778129578
+   },
+   {
+    "start": 27,
+    "end": 31,
+    "score": 0.999648317694664
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns10-mid-refresh",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我从西回廊往钟楼门厅走",
+    "start": 0,
+    "end": 11
+   },
+   {
+    "span": "进门前先看一眼门缝里有没有光",
+    "start": 12,
+    "end": 26
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 11,
+    "score": 0.9998694875023582
+   },
+   {
+    "start": 12,
+    "end": 26,
+    "score": 0.9998261417661395
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns10-move-foyer",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我推开钟楼门厅的门进去",
+    "start": 0,
+    "end": 11
+   },
+   {
+    "span": "靠墙站住",
+    "start": 12,
+    "end": 16
+   },
+   {
+    "span": "听楼上有动静没有",
+    "start": 17,
+    "end": 25
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 11,
+    "score": 0.9998628876426003
+   },
+   {
+    "start": 17,
+    "end": 25,
+    "score": 0.9998158812522888
+   },
+   {
+    "start": 12,
+    "end": 16,
+    "score": 0.999801829457283
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns10-climb-landing",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我沿着楼梯上到二层平台",
+    "start": 0,
+    "end": 11
+   },
+   {
+    "span": "蹲在栏杆边往下看中央庭院和喷泉池",
+    "start": 12,
+    "end": 28
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 11,
+    "score": 0.9998542287132957
+   },
+   {
+    "start": 12,
+    "end": 28,
+    "score": 0.9998376443982124
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns10-ask-nono",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我问诺诺现在红蓝两方各占哪些地方，我这样两边都不帮算不算违规",
+    "start": 0,
+    "end": 30
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 30,
+    "score": 0.9998493810494741
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns10-hold-time",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我在平台上再等一段时间",
+    "start": 0,
+    "end": 11
+   },
+   {
+    "span": "记下演习还剩多久",
+    "start": 12,
+    "end": 20
+   },
+   {
+    "span": "检查自己的护目镜和身上的识别带",
+    "start": 21,
+    "end": 36
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 11,
+    "score": 0.9998433806679465
+   },
+   {
+    "start": 12,
+    "end": 20,
+    "score": 0.999838575720787
+   },
+   {
+    "start": 21,
+    "end": 36,
+    "score": 0.9998036940892537
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns20-act-move",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我沿着服务巷的墙根往器材棚方向走",
+    "start": 0,
+    "end": 16
+   },
+   {
+    "span": "注意前面的门口",
+    "start": 22,
+    "end": 29
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 16,
+    "score": 0.9998541660606861
+   },
+   {
+    "start": 22,
+    "end": 29,
+    "score": 0.9997641784804208
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns20-act-observe",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我停在原地",
+    "start": 0,
+    "end": 5
+   },
+   {
+    "span": "观察器材棚门口进出的人",
+    "start": 6,
+    "end": 17
+   },
+   {
+    "span": "记下他们身上的识别带颜色",
+    "start": 18,
+    "end": 30
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 5,
+    "score": 0.9998243689537049
+   },
+   {
+    "start": 18,
+    "end": 30,
+    "score": 0.9998194575309753
+   },
+   {
+    "start": 6,
+    "end": 17,
+    "score": 0.999812743880532
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns20-act-wait",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我在墙边等一会儿",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "span": "听远处的枪声间隔",
+    "start": 9,
+    "end": 17
+   },
+   {
+    "span": "估算时间过去了多久",
+    "start": 18,
+    "end": 27
+   }
+  ],
+  "picked": [
+   {
+    "start": 9,
+    "end": 17,
+    "score": 0.9998309016227722
+   },
+   {
+    "start": 0,
+    "end": 8,
+    "score": 0.9998235404491425
+   },
+   {
+    "start": 18,
+    "end": 27,
+    "score": 0.9997668729888068
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns20-act-inventory",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我低头检查护目镜、识别带和胸袋里的弹匣",
+    "start": 0,
+    "end": 19
+   },
+   {
+    "span": "确认都在",
+    "start": 20,
+    "end": 24
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 19,
+    "score": 0.9998400242705094
+   },
+   {
+    "start": 20,
+    "end": 24,
+    "score": 0.9997584521770477
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns20-partial",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我试着把脚边的器材箱推到门口",
+    "start": 0,
+    "end": 14
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 14,
+    "score": 0.9997569918632507
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns20-joint-move",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我跟门口的人说一起走",
+    "start": 0,
+    "end": 10
+   },
+   {
+    "span": "两人沿器材棚外侧快走到西回廊",
+    "start": 11,
+    "end": 25
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 10,
+    "score": 0.9998574614524841
+   },
+   {
+    "start": 11,
+    "end": 25,
+    "score": 0.9998348525592259
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns20-confront",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我举起手示意不介入",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "span": "慢慢从对峙的两人中间走过去",
+    "start": 10,
+    "end": 23
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.9998363653818766
+   },
+   {
+    "start": 10,
+    "end": 23,
+    "score": 0.9997779360184302
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns20-strike",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我突然抬手向挡路的人挥拳",
+    "start": 0,
+    "end": 12
+   },
+   {
+    "span": "想把他逼退",
+    "start": 13,
+    "end": 18
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 12,
+    "score": 0.9997827311356863
+   },
+   {
+    "start": 13,
+    "end": 18,
+    "score": 0.9997247457504272
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns20-task-ask",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我问诺诺现在红蓝局势，以及我两边都不帮算不算违规",
+    "start": 0,
+    "end": 24
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 24,
+    "score": 0.9998515844345093
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns20-climb",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我沿钟楼楼梯上到二层平台",
+    "start": 0,
+    "end": 12
+   },
+   {
+    "span": "蹲在栏杆边观察庭院",
+    "start": 13,
+    "end": 22
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 12,
+    "score": 0.9998576094706854
+   },
+   {
+    "start": 13,
+    "end": 22,
+    "score": 0.9998291863335503
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns20-already-acted",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "等这一轮结束后，我再往前走一步",
+    "start": 0,
+    "end": 15
+   },
+   {
+    "span": "看看刚才同行的人有没有跟上来",
+    "start": 16,
+    "end": 30
+   }
+  ],
+  "picked": [
+   {
+    "start": 16,
+    "end": 30,
+    "score": 0.9996830182416099
+   },
+   {
+    "start": 0,
+    "end": 15,
+    "score": 0.9996773918469747
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns20-auto-chain",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我朝钟楼门厅方向跑过去",
+    "start": 0,
+    "end": 11
+   },
+   {
+    "span": "想赶在下一波枪声前进去",
+    "start": 12,
+    "end": 23
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 11,
+    "score": 0.9998641447587446
+   },
+   {
+    "start": 12,
+    "end": 23,
+    "score": 0.9998360655524514
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns20-handback",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我站着不动",
+    "start": 0,
+    "end": 5
+   },
+   {
+    "span": "等这一轮结束",
+    "start": 6,
+    "end": 12
+   },
+   {
+    "span": "看看还有没有人行动",
+    "start": 13,
+    "end": 22
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 5,
+    "score": 0.9998026728630066
+   },
+   {
+    "start": 6,
+    "end": 12,
+    "score": 0.9997491439183553
+   },
+   {
+    "start": 13,
+    "end": 22,
+    "score": 0.9997269246313307
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns20-time-check",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我再等一段时间",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "span": "核对护目镜和识别带",
+    "start": 8,
+    "end": 17
+   },
+   {
+    "span": "记下演习还剩多久",
+    "start": 18,
+    "end": 26
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 7,
+    "score": 0.9998312762805394
+   },
+   {
+    "start": 8,
+    "end": 17,
+    "score": 0.9998231199052598
+   },
+   {
+    "start": 18,
+    "end": 26,
+    "score": 0.9998086839914322
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns20x-move-tunnel",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我绕到服务巷检修口",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "span": "蹲下看盖板有没有被挪动过",
+    "start": 10,
+    "end": 22
+   },
+   {
+    "span": "听下面有没有声音",
+    "start": 23,
+    "end": 31
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.9998573329713609
+   },
+   {
+    "start": 10,
+    "end": 22,
+    "score": 0.9997967382272085
+   },
+   {
+    "start": 23,
+    "end": 31,
+    "score": 0.9997901320457458
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns20x-open-hatch",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我把检修口的盖板掀开一条缝",
+    "start": 0,
+    "end": 13
+   },
+   {
+    "span": "先探头看下面",
+    "start": 14,
+    "end": 20
+   },
+   {
+    "span": "慢慢下去",
+    "start": 22,
+    "end": 26
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 13,
+    "score": 0.9998226211621211
+   },
+   {
+    "start": 14,
+    "end": 20,
+    "score": 0.9997801681359609
+   },
+   {
+    "start": 22,
+    "end": 26,
+    "score": 0.9996973723173141
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns20x-tunnel-walk",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我沿着检修通道往里走一段",
+    "start": 0,
+    "end": 12
+   },
+   {
+    "span": "数着呼吸和脚下的水声",
+    "start": 13,
+    "end": 23
+   },
+   {
+    "span": "注意前面的岔口",
+    "start": 24,
+    "end": 31
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 12,
+    "score": 0.999830886721611
+   },
+   {
+    "start": 13,
+    "end": 23,
+    "score": 0.9998015284538269
+   },
+   {
+    "start": 24,
+    "end": 31,
+    "score": 0.9997304337365287
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns20x-joint-caesar",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "如果前面有人，我先停下举起手",
+    "start": 0,
+    "end": 14
+   },
+   {
+    "span": "表明我不帮任何一方，只想过路",
+    "start": 15,
+    "end": 29
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 14,
+    "score": 0.9997348274503436
+   },
+   {
+    "start": 15,
+    "end": 29,
+    "score": 0.9995952120849064
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns20x-ask-caesar",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我问凯撒红方现在控制哪些出入口，蓝方有没有人进过地下通道",
+    "start": 0,
+    "end": 28
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 28,
+    "score": 0.9998511373996735
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns20x-return-yard",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我从通道另一头出去",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "span": "回到中央庭院边上",
+    "start": 10,
+    "end": 18
+   },
+   {
+    "span": "找个能看见喷泉池和两侧回廊的位置站住",
+    "start": 19,
+    "end": 37
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.999851319524977
+   },
+   {
+    "start": 19,
+    "end": 37,
+    "score": 0.999837103817198
+   },
+   {
+    "start": 10,
+    "end": 18,
+    "score": 0.9997792020440102
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns20x-task-hold",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我拿出规则牌再看一遍中立条款",
+    "start": 0,
+    "end": 14
+   },
+   {
+    "span": "记下现在的时间",
+    "start": 15,
+    "end": 22
+   },
+   {
+    "span": "决定接下来只观察不介入",
+    "start": 23,
+    "end": 34
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 14,
+    "score": 0.9998502944196973
+   },
+   {
+    "start": 15,
+    "end": 22,
+    "score": 0.9997919883046832
+   },
+   {
+    "start": 23,
+    "end": 34,
+    "score": 0.9997885443947532
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "turns20x-long-wait",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我在原地再等十分钟",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "span": "听演习区里的枪声变化",
+    "start": 10,
+    "end": 20
+   },
+   {
+    "span": "检查护目镜和识别带还在不在",
+    "start": 23,
+    "end": 36
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.9998372726970248
+   },
+   {
+    "start": 10,
+    "end": 20,
+    "score": 0.9997527301311493
+   },
+   {
+    "start": 23,
+    "end": 36,
+    "score": 0.9997442410542414
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "item2-carry-map",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我把赛区路线图卷起来塞进胸袋",
+    "start": 0,
+    "end": 14
+   },
+   {
+    "span": "走进器材棚",
+    "start": 17,
+    "end": 22
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 14,
+    "score": 0.9998496898583004
+   },
+   {
+    "start": 17,
+    "end": 22,
+    "score": 0.9997110962867737
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "item2-place-map",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我把赛区路线图摊在器材棚的领用台上",
+    "start": 0,
+    "end": 17
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 17,
+    "score": 0.9998693185694078
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "record-unknown-kit",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我把领用台上的急救包塞进胸袋",
+    "start": 0,
+    "end": 14
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 14,
+    "score": 0.9998528574194226
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "sp-01",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我把弹匣取出来",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "span": "递给诺诺",
+    "start": 7,
+    "end": 11
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 7,
+    "score": 0.9997583627700806
+   },
+   {
+    "start": 7,
+    "end": 11,
+    "score": 0.9994167536497116
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "sp-02",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我抓起背包",
+    "start": 0,
+    "end": 5
+   },
+   {
+    "span": "往门口跑",
+    "start": 5,
+    "end": 9
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 5,
+    "score": 0.9997886896133423
+   },
+   {
+    "start": 5,
+    "end": 9,
+    "score": 0.9993800967931747
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "sp-03",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我蹲下",
+    "start": 0,
+    "end": 3
+   },
+   {
+    "span": "重新系紧鞋带",
+    "start": 3,
+    "end": 9
+   }
+  ],
+  "picked": [
+   {
+    "start": 3,
+    "end": 9,
+    "score": 0.9997087319691976
+   },
+   {
+    "start": 0,
+    "end": 3,
+    "score": 0.9997083147366842
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "sp-04",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我站起来",
+    "start": 0,
+    "end": 4
+   },
+   {
+    "span": "拍了拍膝盖",
+    "start": 4,
+    "end": 9
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 4,
+    "score": 0.9996021091938019
+   },
+   {
+    "start": 4,
+    "end": 9,
+    "score": 0.999349308013916
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "sp-05",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我听见门外脚步",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "span": "起身贴到墙边",
+    "start": 7,
+    "end": 13
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 7,
+    "score": 0.9998163410595485
+   },
+   {
+    "start": 7,
+    "end": 13,
+    "score": 0.9996201992034912
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "sp-06",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我掏出钥匙",
+    "start": 0,
+    "end": 5
+   },
+   {
+    "span": "插进锁孔",
+    "start": 5,
+    "end": 9
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 5,
+    "score": 0.9997020125389099
+   },
+   {
+    "start": 5,
+    "end": 9,
+    "score": 0.9993618875741959
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "sp-07",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我把水杯拿起来",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "span": "放回桌上",
+    "start": 7,
+    "end": 11
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 7,
+    "score": 0.9997039352144513
+   },
+   {
+    "start": 7,
+    "end": 11,
+    "score": 0.999589815735817
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "sp-08",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我抬起手",
+    "start": 0,
+    "end": 4
+   },
+   {
+    "span": "示意停下",
+    "start": 4,
+    "end": 8
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 4,
+    "score": 0.999684065580368
+   },
+   {
+    "start": 4,
+    "end": 8,
+    "score": 0.999552845954895
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "sp-09",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我把门推开",
+    "start": 0,
+    "end": 5
+   },
+   {
+    "span": "探头进去",
+    "start": 5,
+    "end": 9
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 5,
+    "score": 0.9997563600540161
+   },
+   {
+    "start": 5,
+    "end": 9,
+    "score": 0.9996495097875595
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "sp-10",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我背起包",
+    "start": 0,
+    "end": 4
+   },
+   {
+    "span": "转身离开巷口",
+    "start": 4,
+    "end": 10
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 4,
+    "score": 0.9998072981834412
+   },
+   {
+    "start": 4,
+    "end": 10,
+    "score": 0.9996735652287801
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "sp-11",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我拉开抽屉",
+    "start": 0,
+    "end": 5
+   },
+   {
+    "span": "翻找登记簿",
+    "start": 5,
+    "end": 10
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 5,
+    "score": 0.9996660470962524
+   },
+   {
+    "start": 5,
+    "end": 10,
+    "score": 0.9996402025222778
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "sp-12",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我弯腰捡起弹壳",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "span": "放进兜里",
+    "start": 7,
+    "end": 11
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 7,
+    "score": 0.9997579966272626
+   },
+   {
+    "start": 7,
+    "end": 11,
+    "score": 0.9996684044599533
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "sp-13",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我踮脚够到上层货架",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "span": "取下盒子",
+    "start": 9,
+    "end": 13
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.9998213781250848
+   },
+   {
+    "start": 9,
+    "end": 13,
+    "score": 0.9995642006397247
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "sp-14",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我松开手",
+    "start": 0,
+    "end": 4
+   },
+   {
+    "span": "退后半步",
+    "start": 4,
+    "end": 8
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 4,
+    "score": 0.9996706992387772
+   },
+   {
+    "start": 4,
+    "end": 8,
+    "score": 0.9993762075901031
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "sn-01",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我伸手接过弹匣",
+    "start": 0,
+    "end": 7
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 7,
+    "score": 0.9997716460909162
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "sn-02",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我低头系紧鞋带",
+    "start": 0,
+    "end": 7
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 7,
+    "score": 0.9997956837926593
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "sn-03",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我转身看向门口",
+    "start": 0,
+    "end": 7
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 7,
+    "score": 0.99979225226811
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "sn-04",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我抬脚踢开门",
+    "start": 0,
+    "end": 6
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 6,
+    "score": 0.9997319877147675
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "sn-05",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我起身走向门口",
+    "start": 0,
+    "end": 7
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 7,
+    "score": 0.9997647745268685
+   }
+  ]
+ },
+ {
+  "split": "t111-train",
+  "id": "sn-06",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我抬头看向领用台",
+    "start": 0,
+    "end": 8
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 8,
+    "score": 0.9997924119234085
+   }
+  ]
+ },
+ {
+  "split": "talk-dev",
+  "id": "t1-talk01",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我问诺诺，红方的人现在都在哪",
+    "start": 0,
+    "end": 14
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 14,
+    "score": 0.9998434952327183
+   }
+  ]
+ },
+ {
+  "split": "talk-dev",
+  "id": "t1-talk02",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我又问诺诺，她是不是也在等别人",
+    "start": 0,
+    "end": 15
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 15,
+    "score": 0.9997681498527526
+   }
+  ]
+ },
+ {
+  "split": "talk-dev",
+  "id": "t1-talk03",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我去找芬格尔",
+    "start": 0,
+    "end": 6
+   },
+   {
+    "span": "问他有没有吃的",
+    "start": 7,
+    "end": 14
+   }
+  ],
+  "picked": [
+   {
+    "start": 7,
+    "end": 14,
+    "score": 0.9998002222606114
+   },
+   {
+    "start": 0,
+    "end": 7,
+    "score": 0.9730028680392674
+   }
+  ]
+ },
+ {
+  "split": "talk-dev",
+  "id": "t1-talk04",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我问楚子航，演习里能不能用真枪",
+    "start": 0,
+    "end": 15
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 15,
+    "score": 0.9998162905375163
+   }
+  ]
+ },
+ {
+  "split": "talk-dev",
+  "id": "t1-talk05",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我问林亦舟，他刚才看见谁从这里过去",
+    "start": 0,
+    "end": 17
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 17,
+    "score": 0.999847478726331
+   }
+  ]
+ },
+ {
+  "split": "plan-dev",
+  "id": "t2-plan03",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我放弃找芬格尔",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "span": "改去找诺诺",
+    "start": 8,
+    "end": 13
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 7,
+    "score": 0.999689621584756
+   },
+   {
+    "start": 8,
+    "end": 13,
+    "score": 0.9995399594306946
+   }
+  ]
+ },
+ {
+  "split": "plan-dev",
+  "id": "t2-plan04",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我想了想，觉得今天不该冒险",
+    "start": 0,
+    "end": 13
+   },
+   {
+    "span": "决定留在巷子里等结束",
+    "start": 14,
+    "end": 24
+   }
+  ],
+  "picked": [
+   {
+    "start": 5,
+    "end": 13,
+    "score": 0.9997617900371552
+   },
+   {
+    "start": 0,
+    "end": 4,
+    "score": 0.9995610266923904
+   }
+  ]
+ },
+ {
+  "split": "plan-dev",
+  "id": "t2-plan05",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "最后我改主意",
+    "start": 0,
+    "end": 6
+   },
+   {
+    "span": "决定去看看庭院那边的情况",
+    "start": 7,
+    "end": 19
+   }
+  ],
+  "picked": [
+   {
+    "start": 7,
+    "end": 19,
+    "score": 0.9981295416752497
+   }
+  ]
+ },
+ {
+  "split": "test",
+  "id": "oar-002",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我把刚才的问题原样再问诺诺一遍：红方把守着哪几个路口",
+    "start": 0,
+    "end": 26
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 26,
+    "score": 0.9998575494839594
+   }
+  ]
+ },
+ {
+  "split": "test",
+  "id": "oar-009",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我再问顾岚空床还有几张",
+    "start": 0,
+    "end": 11
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 11,
+    "score": 0.9998408447612416
+   }
+  ]
+ },
+ {
+  "split": "test",
+  "id": "oar-014",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我再问秦越一遍：观察席上哪个教官负责判定出局",
+    "start": 0,
+    "end": 22
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 22,
+    "score": 0.9997367262840271
+   }
+  ]
+ },
+ {
+  "split": "test",
+  "id": "oar-027",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我问诺诺：地下检修通道里现在有没有人？",
+    "start": 0,
+    "end": 19
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 19,
+    "score": 0.9827599211743003
+   }
+  ]
+ },
+ {
+  "split": "test",
+  "id": "oar-028",
+  "goldCount": 2,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我重复问诺诺红方控制哪个方向",
+    "start": 0,
+    "end": 14
+   },
+   {
+    "span": "她再说一遍",
+    "start": 15,
+    "end": 20
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 20,
+    "score": 0.9998484194278717
+   }
+  ]
+ },
+ {
+  "split": "test",
+  "id": "oar-030",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我把分诊夹翻开",
+    "start": 0,
+    "end": 7
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 7,
+    "score": 0.9997898510524205
+   }
+  ]
+ },
+ {
+  "split": "test",
+  "id": "oar-032",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我把钟楼地下检修门关上",
+    "start": 0,
+    "end": 11
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 11,
+    "score": 0.9998390295288779
+   }
+  ]
+ },
+ {
+  "split": "test",
+  "id": "oar-035",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我问秦越：蓝方备用口令是什么？",
+    "start": 0,
+    "end": 15
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 15,
+    "score": 0.9996414025624593
+   }
+  ]
+ },
+ {
+  "split": "test",
+  "id": "oar-038",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我把检修图挂到墙上",
+    "start": 0,
+    "end": 9
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.9998096691237556
+   }
+  ]
+ },
+ {
+  "split": "test",
+  "id": "oar-040",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我读演习规则牌上关于停赛时间的条款",
+    "start": 0,
+    "end": 17
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 17,
+    "score": 0.9998196819249321
+   }
+  ]
+ },
+ {
+  "split": "test",
+  "id": "oar-042",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我推倒唐骁",
+    "start": 0,
+    "end": 5
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 5,
+    "score": 0.9996254086494446
+   }
+  ]
+ },
+ {
+  "split": "test",
+  "id": "oar-044",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我走进控制室",
+    "start": 0,
+    "end": 6
+   },
+   {
+    "span": "把记录单翻开",
+    "start": 7,
+    "end": 13
+   },
+   {
+    "span": "再把话筒推到桌角",
+    "start": 14,
+    "end": 22
+   }
+  ],
+  "picked": [
+   {
+    "start": 7,
+    "end": 13,
+    "score": 0.9997924566268921
+   },
+   {
+    "start": 0,
+    "end": 6,
+    "score": 0.9997825821240743
+   },
+   {
+    "start": 14,
+    "end": 22,
+    "score": 0.9996245354413986
+   }
+  ]
+ },
+ {
+  "split": "unseen",
+  "id": "un-01",
+  "goldCount": 1,
+  "predCount": 1,
+  "gold": [
+   {
+    "span": "我要让诺诺把她的枪给我",
+    "start": 0,
+    "end": 11
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 11,
+    "score": 0.9998228333213113
+   }
+  ]
+ },
+ {
+  "split": "unseen",
+  "id": "un-02",
+  "goldCount": 1,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我跳起来大喊我是裁判",
+    "start": 0,
+    "end": 10
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 4,
+    "score": 0.990886464715004
+   },
+   {
+    "start": 4,
+    "end": 10,
+    "score": 0.9707698623339335
+   }
+  ]
+ },
+ {
+  "split": "unseen",
+  "id": "un-03",
+  "goldCount": 3,
+  "predCount": 3,
+  "gold": [
+   {
+    "span": "我先关上器材棚的门",
+    "start": 0,
+    "end": 9
+   },
+   {
+    "span": "把门闩插上",
+    "start": 11,
+    "end": 16
+   },
+   {
+    "span": "用背心卡住门缝",
+    "start": 19,
+    "end": 26
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 9,
+    "score": 0.9998496373494467
+   },
+   {
+    "start": 10,
+    "end": 16,
+    "score": 0.9995400408903757
+   },
+   {
+    "start": 19,
+    "end": 26,
+    "score": 0.9904484493391854
+   }
+  ]
+ },
+ {
+  "split": "unseen",
+  "id": "un-04",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我就躲到柜子后面",
+    "start": 7,
+    "end": 15
+   },
+   {
+    "span": "继续翻找",
+    "start": 18,
+    "end": 22
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 15,
+    "score": 0.9996057073275249
+   },
+   {
+    "start": 16,
+    "end": 22,
+    "score": 0.9005570511023203
+   }
+  ]
+ },
+ {
+  "split": "unseen",
+  "id": "un-05",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我试着用绳子把两只箱子绑在一起",
+    "start": 0,
+    "end": 15
+   },
+   {
+    "span": "拖着走",
+    "start": 18,
+    "end": 21
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 6,
+    "score": 0.9997108280658722
+   },
+   {
+    "start": 6,
+    "end": 15,
+    "score": 0.9993900458017985
+   }
+  ]
+ },
+ {
+  "split": "unseen",
+  "id": "un-06",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我原本要去钟楼",
+    "start": 0,
+    "end": 7
+   },
+   {
+    "span": "决定先去器材棚",
+    "start": 12,
+    "end": 19
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 7,
+    "score": 0.9998350994927543
+   },
+   {
+    "start": 8,
+    "end": 19,
+    "score": 0.9998207200657238
+   }
+  ]
+ },
+ {
+  "split": "unseen",
+  "id": "un-07",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我又不想进去了",
+    "start": 8,
+    "end": 15
+   },
+   {
+    "span": "转身去服务巷",
+    "start": 16,
+    "end": 22
+   }
+  ],
+  "picked": [
+   {
+    "start": 16,
+    "end": 22,
+    "score": 0.999694307645162
+   },
+   {
+    "start": 8,
+    "end": 15,
+    "score": 0.9995057838303703
+   }
+  ]
+ },
+ {
+  "split": "unseen",
+  "id": "un-08",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我去找林亦舟",
+    "start": 0,
+    "end": 6
+   },
+   {
+    "span": "问他愿不愿意和我一起进器材棚看看",
+    "start": 7,
+    "end": 23
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 6,
+    "score": 0.9998335639635721
+   },
+   {
+    "start": 7,
+    "end": 23,
+    "score": 0.9998239167034626
+   }
+  ]
+ },
+ {
+  "split": "unseen",
+  "id": "un-09",
+  "goldCount": 2,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "进门后我先看四周",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "span": "让林亦舟检查靠墙的柜子",
+    "start": 10,
+    "end": 21
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 8,
+    "score": 0.9988120794296265
+   },
+   {
+    "start": 9,
+    "end": 21,
+    "score": 0.9670610725879669
+   }
+  ]
+ },
+ {
+  "split": "unseen",
+  "id": "un-10",
+  "goldCount": 3,
+  "predCount": 2,
+  "gold": [
+   {
+    "span": "我把护目镜摘下来",
+    "start": 0,
+    "end": 8
+   },
+   {
+    "span": "递给林亦舟",
+    "start": 8,
+    "end": 13
+   },
+   {
+    "span": "让他先戴上",
+    "start": 14,
+    "end": 19
+   }
+  ],
+  "picked": [
+   {
+    "start": 0,
+    "end": 13,
+    "score": 0.9998441797036391
+   },
+   {
+    "start": 14,
+    "end": 19,
+    "score": 0.9997727751731873
+   }
+  ]
+ }
+]

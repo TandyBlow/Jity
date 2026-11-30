@@ -1,0 +1,39 @@
+{
+ "splits": {
+  "train": {
+   "rows": 58,
+   "countAccuracy": 1.0,
+   "compoundAccuracy": 1.0
+  },
+  "dev": {
+   "rows": 20,
+   "countAccuracy": 0.85,
+   "compoundAccuracy": 0.9
+  },
+  "t111-train": {
+   "rows": 110,
+   "countAccuracy": 1.0,
+   "compoundAccuracy": 1.0
+  },
+  "talk-dev": {
+   "rows": 5,
+   "countAccuracy": 1.0,
+   "compoundAccuracy": 1.0
+  },
+  "plan-dev": {
+   "rows": 3,
+   "countAccuracy": 1.0,
+   "compoundAccuracy": 1.0
+  },
+  "test": {
+   "rows": 12,
+   "countAccuracy": 0.917,
+   "compoundAccuracy": 0.917
+  },
+  "unseen": {
+   "rows": 10,
+   "countAccuracy": 0.8,
+   "compoundAccuracy": 0.9
+  }
+ }
+}

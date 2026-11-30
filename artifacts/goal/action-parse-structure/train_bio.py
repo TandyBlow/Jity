@@ -40,7 +40,6 @@ def load_rows():
     rows += [json.loads(line) for line in (HERE / 't111-train3.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
     rows += [json.loads(line) for line in (HERE / 't111-train4.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
     rows += [json.loads(line) for line in (HERE / 't111-train5.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
-    rows += [json.loads(line) for line in (HERE / 't111-train6.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
     unseen = []
     for line in (HERE / 'unseen-test.jsonl').read_text(encoding='utf-8').splitlines():
         if not line.strip():
