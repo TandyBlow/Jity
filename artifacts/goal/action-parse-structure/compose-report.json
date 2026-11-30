@@ -1,0 +1,27 @@
+{
+ "dev": {
+  "rows": 20,
+  "countAccuracy": 0.8,
+  "spanTol1": 0.639
+ },
+ "talk-dev": {
+  "rows": 5,
+  "countAccuracy": 1.0,
+  "spanTol1": 0.667
+ },
+ "plan-dev": {
+  "rows": 3,
+  "countAccuracy": 0.667,
+  "spanTol1": 0.5
+ },
+ "test": {
+  "rows": 12,
+  "countAccuracy": 0.917,
+  "spanTol1": 0.933
+ },
+ "unseen": {
+  "rows": 10,
+  "countAccuracy": 0.6,
+  "spanTol1": 0.6
+ }
+}
