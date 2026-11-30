@@ -1310,6 +1310,17 @@
    "note": "135 sentence rows; supported/defect review benchmark"
   },
   {
+   "name": "prose-review-extra-v3",
+   "path": "artifacts/goal/prose-review-bench/extra-real-v3.jsonl",
+   "task": "narration",
+   "world": "dragon",
+   "split": "train (turn-disjoint from bench)",
+   "rows": 77,
+   "bytes": 99966,
+   "sha256": "d447bd564391683cc50eda5e065f52459110a99ff668e08034f7a241b1185f7a",
+   "note": "77 sentences / 16 defect; 17 T111 v3 turns; assistant labels"
+  },
+  {
    "name": "semantic-micro-bench",
    "path": "artifacts/goal/semantic-micro/bench-v1.jsonl",
    "task": "semantic",

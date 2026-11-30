@@ -251,6 +251,8 @@ ENTRIES = [
      'eval-only (28 turns x A0/A1)', 'explicit-selection prompts: forbidden segments removed; derived from E2 labels'),
     ('prose-review-bench', 'artifacts/goal/prose-review-bench/rows.jsonl', 'narration', 'dragon',
      'T62 split + E1v3 test-only', '135 sentence rows; supported/defect review benchmark'),
+    ('prose-review-extra-v3', 'artifacts/goal/prose-review-bench/extra-real-v3.jsonl', 'narration', 'dragon',
+     'train (turn-disjoint from bench)', '77 sentences / 16 defect; 17 T111 v3 turns; assistant labels'),
     ('semantic-micro-bench', 'artifacts/goal/semantic-micro/bench-v1.jsonl', 'semantic', 'dragon',
      'eval-only', '120-row goal-task benchmark inputs with verdicts'),
     ('semantic-micro-real-inputs', 'artifacts/goal/semantic-micro/real-inputs.v1.jsonl', 'semantic', 'dragon',
