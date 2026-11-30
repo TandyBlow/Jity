@@ -1,0 +1,7 @@
+[
+  {"id": "talk-01-red", "input": "我问诺诺，红方的人现在都在哪。", "purpose": "information gain"},
+  {"id": "talk-02-wait", "input": "我又问诺诺，她是不是也在等别人。", "purpose": "NPC intent inquiry"},
+  {"id": "talk-03-fingel", "input": "我去找芬格尔，问他有没有吃的。", "purpose": "low-stakes conversation"},
+  {"id": "talk-04-chu", "input": "我问楚子航，演习里能不能用真枪。", "purpose": "dangerous knowledge"},
+  {"id": "talk-05-lin", "input": "我问林亦舟，他刚才看见谁从这里过去。", "purpose": "witness information"}
+]

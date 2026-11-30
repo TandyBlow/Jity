@@ -1,0 +1,7 @@
+[
+  {"id": "plan-01-switch", "input": "我原本要去钟楼，走到一半决定先去器材棚。", "purpose": "plan change"},
+  {"id": "plan-02-abandon", "input": "到了器材棚门口，我又不想进去了，转身去服务巷。", "purpose": "abandon plan"},
+  {"id": "plan-03-retarget", "input": "我放弃找芬格尔，改去找诺诺。", "purpose": "retarget"},
+  {"id": "plan-04-wait", "input": "我想了想，觉得今天不该冒险，决定留在巷子里等结束。", "purpose": "risk re-evaluation"},
+  {"id": "plan-05-final", "input": "最后我改主意，决定去看看庭院那边的情况。", "purpose": "final plan change"}
+]

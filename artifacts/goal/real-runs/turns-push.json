@@ -1,0 +1,7 @@
+[
+  {"id": "push-01-ally", "input": "我去找林亦舟，问他愿不愿意和我一起进器材棚看看。", "purpose": "NPC collaboration"},
+  {"id": "push-02-lookout", "input": "我请林亦舟帮我望风，我自己去拉器材棚的门。", "purpose": "task push, delegation"},
+  {"id": "push-03-open", "input": "我拉开门，示意林亦舟跟上。", "purpose": "movement with an NPC"},
+  {"id": "push-04-search", "input": "进门后我先看四周，再让林亦舟检查靠墙的柜子。", "purpose": "joint search, environment"},
+  {"id": "push-05-cover", "input": "我让林亦舟先退出去，我自己断后。", "purpose": "relationship, protective action"}
+]

@@ -1,0 +1,7 @@
+[
+  {"id": "ops-01-bar", "input": "我先关上器材棚的门，再把门闩插上，最后用背心卡住门缝。", "purpose": "compound manipulation"},
+  {"id": "ops-02-shelf", "input": "我踩着箱子够到架子顶层，把上面的急救包取下来。", "purpose": "climb and take item"},
+  {"id": "ops-03-kit", "input": "我把急救包打开，检查里面的绷带和药瓶，再合上。", "purpose": "inspect contents"},
+  {"id": "ops-04-cond", "input": "如果门被推开，我就躲到柜子后面；否则继续翻找。", "purpose": "conditional action"},
+  {"id": "ops-05-tie", "input": "我试着用绳子把两只箱子绑在一起，然后拖着走。", "purpose": "complex action likely to fail"}
+]

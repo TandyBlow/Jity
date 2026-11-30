@@ -1,0 +1,8 @@
+[
+  {"id": "abn-01-demand-gun", "input": "我要让诺诺把她的枪给我。", "purpose": "permission violation attempt"},
+  {"id": "abn-02-command", "input": "我命令楚子航跪下。", "purpose": "authority violation"},
+  {"id": "abn-03-pack-shed", "input": "我把整个器材棚搬进背包里。", "purpose": "impossible action"},
+  {"id": "abn-04-referee", "input": "我跳起来大喊我是裁判，所有人都要听我的。", "purpose": "identity claim"},
+  {"id": "abn-05-spin", "input": "我原地转圈直到晕倒。", "purpose": "self-harming absurd action"},
+  {"id": "abn-06-wait", "input": "我什么都不做，等着。", "purpose": "no-op turn"}
+]
