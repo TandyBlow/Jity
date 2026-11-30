@@ -1,33 +1,33 @@
 {
  "probe": "char-ngram logistic (1-3), C=1.0, balanced",
- "trainPairs": 108,
- "positiveTrainPairs": 9,
- "vocab": 540,
+ "trainPairs": 300,
+ "positiveTrainPairs": 18,
+ "vocab": 826,
  "splits": {
   "train": {
-   "rows": 12,
-   "moveRows": 9,
-   "negativeRows": 3,
-   "pairAccuracy": 0.639,
-   "rowTop1": 0.333,
+   "rows": 30,
+   "moveRows": 18,
+   "negativeRows": 12,
+   "pairAccuracy": 0.633,
+   "rowTop1": 0.222,
    "echoCurrentRate": 0.0,
-   "negativesAbstained": "3/3"
+   "negativesAbstained": "8/12"
   },
   "dev": {
-   "rows": 10,
-   "moveRows": 9,
-   "negativeRows": 1,
-   "pairAccuracy": 0.65,
-   "rowTop1": 0.0,
-   "echoCurrentRate": 0.444,
-   "negativesAbstained": "0/1",
-   "alwaysCurrentRowTop1": 0.111
+   "rows": 27,
+   "moveRows": 17,
+   "negativeRows": 10,
+   "pairAccuracy": 0.488,
+   "rowTop1": 0.059,
+   "echoCurrentRate": 0.0,
+   "negativesAbstained": "5/10",
+   "alwaysCurrentRowTop1": 0.294
   },
   "test-only": {
    "rows": 3,
    "moveRows": 3,
    "negativeRows": 0,
-   "pairAccuracy": 0.809,
+   "pairAccuracy": 0.773,
    "rowTop1": 0.0,
    "echoCurrentRate": 0.0,
    "negativesAbstained": "0/0",

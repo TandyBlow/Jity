@@ -5,76 +5,986 @@
   "shed-a": {
    "world": "authored-shed",
    "containers": [
-    {"id": "shed", "name": "器材棚", "kind": "location", "slots": [{"id": "slot_counter", "label": "领用台前"}, {"id": "slot_cage", "label": "器材笼外"}]},
-    {"id": "rack", "name": "墙边器材架", "kind": "location", "slots": [{"id": "slot_hook", "label": "挂钩"}, {"id": "slot_shelf", "label": "顶层"}]},
-    {"id": "counter", "name": "器材领用台", "kind": "item", "slots": [{"id": "slot_top", "label": "台面"}, {"id": "slot_lower", "label": "搁层"}]},
-    {"id": "crate", "name": "器材箱", "kind": "item", "slots": [{"id": "slot_top", "label": "箱内"}]},
-    {"id": "gun", "name": "演习短枪", "kind": "item", "slots": [{"id": "slot_mag", "label": "弹匣位"}]},
-    {"id": "bag", "name": "弹药袋", "kind": "item", "slots": [{"id": "slot_main", "label": "袋内"}]},
-    {"id": "lu", "name": "路明非", "kind": "character", "slots": []},
-    {"id": "lin", "name": "林亦舟", "kind": "character", "slots": []},
-    {"id": "qin", "name": "秦越", "kind": "character", "slots": []}
+    {
+     "id": "shed",
+     "name": "器材棚",
+     "kind": "location",
+     "slots": [
+      {
+       "id": "slot_counter",
+       "label": "领用台前"
+      },
+      {
+       "id": "slot_cage",
+       "label": "器材笼外"
+      }
+     ]
+    },
+    {
+     "id": "rack",
+     "name": "墙边器材架",
+     "kind": "location",
+     "slots": [
+      {
+       "id": "slot_hook",
+       "label": "挂钩"
+      },
+      {
+       "id": "slot_shelf",
+       "label": "顶层"
+      }
+     ]
+    },
+    {
+     "id": "counter",
+     "name": "器材领用台",
+     "kind": "item",
+     "slots": [
+      {
+       "id": "slot_top",
+       "label": "台面"
+      },
+      {
+       "id": "slot_lower",
+       "label": "搁层"
+      }
+     ]
+    },
+    {
+     "id": "crate",
+     "name": "器材箱",
+     "kind": "item",
+     "slots": [
+      {
+       "id": "slot_top",
+       "label": "箱内"
+      }
+     ]
+    },
+    {
+     "id": "gun",
+     "name": "演习短枪",
+     "kind": "item",
+     "slots": [
+      {
+       "id": "slot_mag",
+       "label": "弹匣位"
+      }
+     ]
+    },
+    {
+     "id": "qin_gun",
+     "name": "秦越的短枪",
+     "kind": "item",
+     "slots": [
+      {
+       "id": "slot_mag",
+       "label": "弹匣位"
+      }
+     ]
+    },
+    {
+     "id": "bag",
+     "name": "弹药袋",
+     "kind": "item",
+     "slots": [
+      {
+       "id": "slot_main",
+       "label": "袋内"
+      }
+     ]
+    },
+    {
+     "id": "lu",
+     "name": "路明非",
+     "kind": "character",
+     "slots": []
+    },
+    {
+     "id": "lin",
+     "name": "林亦舟",
+     "kind": "character",
+     "slots": []
+    },
+    {
+     "id": "qin",
+     "name": "秦越",
+     "kind": "character",
+     "slots": []
+    }
    ],
    "items": [
-    {"id": "kit", "name": "急救包", "position": {"containerId": "counter", "slotId": "slot_top"}},
-    {"id": "goggles", "name": "护目镜", "position": {"containerId": "lu", "slotId": null}},
-    {"id": "rope", "name": "绳索", "position": {"containerId": "rack", "slotId": "slot_hook"}},
-    {"id": "clip", "name": "弹匣", "position": {"containerId": "gun", "slotId": "slot_mag"}}
+    {
+     "id": "kit",
+     "name": "急救包",
+     "position": {
+      "containerId": "counter",
+      "slotId": "slot_top"
+     }
+    },
+    {
+     "id": "goggles",
+     "name": "护目镜",
+     "position": {
+      "containerId": "lu",
+      "slotId": null
+     }
+    },
+    {
+     "id": "spare",
+     "name": "备用护目镜",
+     "position": {
+      "containerId": "counter",
+      "slotId": "slot_lower"
+     }
+    },
+    {
+     "id": "rope",
+     "name": "绳索",
+     "position": {
+      "containerId": "rack",
+      "slotId": "slot_hook"
+     }
+    },
+    {
+     "id": "clip",
+     "name": "弹匣",
+     "position": {
+      "containerId": "gun",
+      "slotId": "slot_mag"
+     }
+    },
+    {
+     "id": "qin_gun",
+     "name": "秦越的短枪",
+     "position": {
+      "containerId": "qin",
+      "slotId": null
+     }
+    },
+    {
+     "id": "bag",
+     "name": "弹药袋",
+     "position": {
+      "containerId": "lu",
+      "slotId": null
+     }
+    }
    ]
   },
   "tower-b": {
    "world": "authored-tower",
    "containers": [
-    {"id": "tower", "name": "灯塔一层", "kind": "location", "slots": [{"id": "slot_stairs", "label": "梯口"}]},
-    {"id": "lamp_room", "name": "灯室", "kind": "location", "slots": [{"id": "slot_rail", "label": "栏杆边"}]},
-    {"id": "dock", "name": "码头", "kind": "location", "slots": []},
-    {"id": "desk", "name": "值班桌", "kind": "item", "slots": [{"id": "slot_top", "label": "桌面"}]},
-    {"id": "locker", "name": "储物柜", "kind": "item", "slots": [{"id": "slot_top", "label": "柜内"}]},
-    {"id": "satchel", "name": "挎包", "kind": "item", "slots": [{"id": "slot_main", "label": "包内"}]},
-    {"id": "stove", "name": "油炉", "kind": "item", "slots": [{"id": "slot_burner", "label": "炉膛"}]},
-    {"id": "hook", "name": "墙钩", "kind": "item", "slots": []},
-    {"id": "keeper", "name": "守塔人", "kind": "character", "slots": []},
-    {"id": "visitor", "name": "访客", "kind": "character", "slots": []}
+    {
+     "id": "tower",
+     "name": "灯塔一层",
+     "kind": "location",
+     "slots": [
+      {
+       "id": "slot_stairs",
+       "label": "梯口"
+      }
+     ]
+    },
+    {
+     "id": "lamp_room",
+     "name": "灯室",
+     "kind": "location",
+     "slots": [
+      {
+       "id": "slot_rail",
+       "label": "栏杆边"
+      }
+     ]
+    },
+    {
+     "id": "dock",
+     "name": "码头",
+     "kind": "location",
+     "slots": []
+    },
+    {
+     "id": "desk",
+     "name": "值班桌",
+     "kind": "item",
+     "slots": [
+      {
+       "id": "slot_top",
+       "label": "桌面"
+      }
+     ]
+    },
+    {
+     "id": "locker",
+     "name": "储物柜",
+     "kind": "item",
+     "slots": [
+      {
+       "id": "slot_top",
+       "label": "柜内"
+      }
+     ]
+    },
+    {
+     "id": "satchel",
+     "name": "挎包",
+     "kind": "item",
+     "slots": [
+      {
+       "id": "slot_main",
+       "label": "包内"
+      }
+     ]
+    },
+    {
+     "id": "stove",
+     "name": "油炉",
+     "kind": "item",
+     "slots": [
+      {
+       "id": "slot_burner",
+       "label": "炉膛"
+      }
+     ]
+    },
+    {
+     "id": "hook",
+     "name": "墙钩",
+     "kind": "item",
+     "slots": []
+    },
+    {
+     "id": "crate_b",
+     "name": "木箱",
+     "kind": "item",
+     "slots": [
+      {
+       "id": "slot_top",
+       "label": "箱内"
+      }
+     ]
+    },
+    {
+     "id": "keeper",
+     "name": "守塔人",
+     "kind": "character",
+     "slots": []
+    },
+    {
+     "id": "visitor",
+     "name": "访客",
+     "kind": "character",
+     "slots": []
+    }
    ],
    "items": [
-    {"id": "logbook", "name": "灯塔日志", "position": {"containerId": "desk", "slotId": "slot_top"}},
-    {"id": "key", "name": "铜钥匙", "position": {"containerId": "keeper", "slotId": null}},
-    {"id": "oilcan", "name": "灯油壶", "position": {"containerId": "locker", "slotId": "slot_top"}},
-    {"id": "lantern", "name": "提灯", "position": {"containerId": "lamp_room", "slotId": "slot_rail"}},
-    {"id": "binoculars", "name": "望远镜", "position": {"containerId": "keeper", "slotId": null}}
+    {
+     "id": "logbook",
+     "name": "灯塔日志",
+     "position": {
+      "containerId": "desk",
+      "slotId": "slot_top"
+     }
+    },
+    {
+     "id": "key",
+     "name": "铜钥匙",
+     "position": {
+      "containerId": "keeper",
+      "slotId": null
+     }
+    },
+    {
+     "id": "oilcan",
+     "name": "灯油壶",
+     "position": {
+      "containerId": "locker",
+      "slotId": "slot_top"
+     }
+    },
+    {
+     "id": "lantern",
+     "name": "提灯",
+     "position": {
+      "containerId": "lamp_room",
+      "slotId": "slot_rail"
+     }
+    },
+    {
+     "id": "binoculars",
+     "name": "望远镜",
+     "position": {
+      "containerId": "keeper",
+      "slotId": null
+     }
+    },
+    {
+     "id": "satchel",
+     "name": "挎包",
+     "position": {
+      "containerId": "desk",
+      "slotId": null
+     }
+    },
+    {
+     "id": "crate_b",
+     "name": "木箱",
+     "position": {
+      "containerId": "dock",
+      "slotId": null
+     }
+    }
    ]
   }
  },
  "rows": [
-  {"id": "shed-a-01", "scene": "shed-a", "split": "train", "fact": "路明非把急救包塞进胸袋（达到目的）。", "target": [{"entityId": "kit", "containerId": "lu"}], "note": "carry on person"},
-  {"id": "shed-a-02", "scene": "shed-a", "split": "train", "fact": "路明非把急救包放在领用台的台面上（达到目的）。", "target": [{"entityId": "kit", "containerId": "counter", "slotId": "slot_top"}], "note": "put on furniture slot"},
-  {"id": "shed-a-03", "scene": "shed-a", "split": "train", "fact": "路明非把急救包递给林亦舟，林亦舟接过去（达到目的）。", "target": [{"entityId": "kit", "containerId": "lin"}], "note": "hand to person"},
-  {"id": "shed-a-04", "scene": "shed-a", "split": "train", "fact": "路明非把护目镜递给林亦舟，林亦舟戴上（达到目的）。", "target": [{"entityId": "goggles", "containerId": "lin"}], "note": "wear"},
-  {"id": "shed-a-05", "scene": "shed-a", "split": "train", "fact": "林亦舟把护目镜摘下来放进器材箱（达到目的）。", "target": [{"entityId": "goggles", "containerId": "crate", "slotId": "slot_top"}], "note": "into container item"},
-  {"id": "shed-a-06", "scene": "shed-a", "split": "train", "fact": "秦越把绳索挂回墙边的挂钩上（达到目的）。", "target": [{"entityId": "rope", "containerId": "rack", "slotId": "slot_hook"}], "note": "hang back on slot"},
-  {"id": "shed-a-07", "scene": "shed-a", "split": "train", "fact": "路明非把弹匣装进演习短枪（达到目的）。", "target": [{"entityId": "clip", "containerId": "gun", "slotId": "slot_mag"}], "note": "insert into item slot"},
-  {"id": "shed-a-08", "scene": "shed-a", "split": "train", "fact": "路明非把弹匣从短枪里取出来，放进弹药袋（达到目的）。", "target": [{"entityId": "clip", "containerId": "bag", "slotId": "slot_main"}], "note": "take out and stow"},
-  {"id": "shed-a-09", "scene": "shed-a", "split": "train", "fact": "路明非拿起急救包看了看，又放回领用台上（达到目的）。", "target": [], "note": "negative: round trip, no net move"},
-  {"id": "shed-a-10", "scene": "shed-a", "split": "train", "fact": "路明非把急救包递向秦越，秦越摆手没有接（没有成功）。", "target": [], "note": "negative: refused handoff"},
-  {"id": "shed-a-11", "scene": "shed-a", "split": "train", "fact": "路明非伸手去拿领用台上的急救包，被秦越按住，没拿到（没有成功）。", "target": [], "note": "negative: blocked take"},
-  {"id": "shed-a-12", "scene": "shed-a", "split": "train", "fact": "林亦舟把急救包从领用台上拿起来，拎在手里（达到目的）。", "target": [{"entityId": "kit", "containerId": "lin"}], "note": "pick up and hold"},
-
-  {"id": "tower-b-01", "scene": "tower-b", "split": "dev", "fact": "守塔人把灯塔日志塞进挎包（达到目的）。", "target": [{"entityId": "logbook", "containerId": "satchel", "slotId": "slot_main"}], "note": "carry into bag item"},
-  {"id": "tower-b-02", "scene": "tower-b", "split": "dev", "fact": "访客把日志从挎包里取出来，摊在值班桌上（达到目的）。", "items": ["logbook"], "target": [{"entityId": "logbook", "containerId": "desk", "slotId": "slot_top"}], "note": "take out and place; short reference 日志"},
-  {"id": "tower-b-03", "scene": "tower-b", "split": "dev", "fact": "守塔人把铜钥匙递给访客（达到目的）。", "target": [{"entityId": "key", "containerId": "visitor"}], "note": "hand to person"},
-  {"id": "tower-b-04", "scene": "tower-b", "split": "dev", "fact": "访客把铜钥匙放进储物柜（达到目的）。", "target": [{"entityId": "key", "containerId": "locker", "slotId": "slot_top"}], "note": "into container"},
-  {"id": "tower-b-05", "scene": "tower-b", "split": "dev", "fact": "守塔人拎起灯油壶，往油炉里添油（达到目的）。", "target": [], "note": "negative: fill/use, vessel goes back"},
-  {"id": "tower-b-06", "scene": "tower-b", "split": "dev", "fact": "守塔人把灯油壶从储物柜拿到值班桌上（达到目的）。", "target": [{"entityId": "oilcan", "containerId": "desk", "slotId": "slot_top"}], "note": "relocate"},
-  {"id": "tower-b-07", "scene": "tower-b", "split": "dev", "fact": "访客把提灯从灯室栏杆边移到值班桌上（达到目的）。", "target": [{"entityId": "lantern", "containerId": "desk", "slotId": "slot_top"}], "note": "relocate"},
-  {"id": "tower-b-08", "scene": "tower-b", "split": "dev", "fact": "守塔人把提灯递给访客（达到目的）。", "target": [{"entityId": "lantern", "containerId": "visitor"}], "note": "hand to person"},
-  {"id": "tower-b-09", "scene": "tower-b", "split": "dev", "fact": "守塔人把望远镜挂回墙钩上（达到目的）。", "target": [{"entityId": "binoculars", "containerId": "hook"}], "note": "hang on hook"},
-  {"id": "tower-b-10", "scene": "tower-b", "split": "dev", "fact": "访客从墙钩上取下望远镜（达到目的）。", "target": [{"entityId": "binoculars", "containerId": "visitor"}], "note": "take down"},
-  {"id": "tower-b-11", "scene": "tower-b", "split": "dev", "fact": "访客想拿走值班桌上的日志，守塔人按住不让拿（没有成功）。", "target": [], "note": "negative: blocked take"},
-  {"id": "tower-b-12", "scene": "tower-b", "split": "dev", "fact": "守塔人翻开日志看了一眼，又合上（达到目的）。", "target": [], "note": "negative: read only"}
+  {
+   "id": "shed-a-01",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "路明非把急救包塞进胸袋（达到目的）。",
+   "target": [
+    {
+     "entityId": "kit",
+     "containerId": "lu"
+    }
+   ],
+   "note": "carry on person"
+  },
+  {
+   "id": "shed-a-02",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "路明非把急救包放在领用台的台面上（达到目的）。",
+   "target": [
+    {
+     "entityId": "kit",
+     "containerId": "counter",
+     "slotId": "slot_top"
+    }
+   ],
+   "note": "put on furniture slot"
+  },
+  {
+   "id": "shed-a-03",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "路明非把急救包递给林亦舟，林亦舟接过去（达到目的）。",
+   "target": [
+    {
+     "entityId": "kit",
+     "containerId": "lin"
+    }
+   ],
+   "note": "hand to person"
+  },
+  {
+   "id": "shed-a-04",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "路明非把护目镜递给林亦舟，林亦舟戴上（达到目的）。",
+   "target": [
+    {
+     "entityId": "goggles",
+     "containerId": "lin"
+    }
+   ],
+   "note": "wear"
+  },
+  {
+   "id": "shed-a-05",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "林亦舟把护目镜摘下来放进器材箱（达到目的）。",
+   "target": [
+    {
+     "entityId": "goggles",
+     "containerId": "crate",
+     "slotId": "slot_top"
+    }
+   ],
+   "note": "into container item"
+  },
+  {
+   "id": "shed-a-06",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "秦越把绳索挂回墙边的挂钩上（达到目的）。",
+   "target": [
+    {
+     "entityId": "rope",
+     "containerId": "rack",
+     "slotId": "slot_hook"
+    }
+   ],
+   "note": "hang back on slot"
+  },
+  {
+   "id": "shed-a-07",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "路明非把弹匣装进演习短枪（达到目的）。",
+   "target": [
+    {
+     "entityId": "clip",
+     "containerId": "gun",
+     "slotId": "slot_mag"
+    }
+   ],
+   "note": "insert into item slot"
+  },
+  {
+   "id": "shed-a-08",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "路明非把弹匣从短枪里取出来，放进弹药袋（达到目的）。",
+   "target": [
+    {
+     "entityId": "clip",
+     "containerId": "bag",
+     "slotId": "slot_main"
+    }
+   ],
+   "note": "take out and stow"
+  },
+  {
+   "id": "shed-a-09",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "路明非拿起急救包看了看，又放回领用台上（达到目的）。",
+   "target": [],
+   "note": "negative: round trip, no net move"
+  },
+  {
+   "id": "shed-a-10",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "路明非把急救包递向秦越，秦越摆手没有接（没有成功）。",
+   "target": [],
+   "note": "negative: refused handoff"
+  },
+  {
+   "id": "shed-a-11",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "路明非伸手去拿领用台上的急救包，被秦越按住，没拿到（没有成功）。",
+   "target": [],
+   "note": "negative: blocked take"
+  },
+  {
+   "id": "shed-a-12",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "林亦舟把急救包从领用台上拿起来，拎在手里（达到目的）。",
+   "target": [
+    {
+     "entityId": "kit",
+     "containerId": "lin"
+    }
+   ],
+   "note": "pick up and hold"
+  },
+  {
+   "id": "tower-b-01",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "守塔人把灯塔日志塞进挎包（达到目的）。",
+   "target": [
+    {
+     "entityId": "logbook",
+     "containerId": "satchel",
+     "slotId": "slot_main"
+    }
+   ],
+   "note": "carry into bag item"
+  },
+  {
+   "id": "tower-b-02",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "访客把日志从挎包里取出来，摊在值班桌上（达到目的）。",
+   "items": [
+    "logbook"
+   ],
+   "target": [
+    {
+     "entityId": "logbook",
+     "containerId": "desk",
+     "slotId": "slot_top"
+    }
+   ],
+   "note": "take out and place; short reference 日志"
+  },
+  {
+   "id": "tower-b-03",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "守塔人把铜钥匙递给访客（达到目的）。",
+   "target": [
+    {
+     "entityId": "key",
+     "containerId": "visitor"
+    }
+   ],
+   "note": "hand to person"
+  },
+  {
+   "id": "tower-b-04",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "访客把铜钥匙放进储物柜（达到目的）。",
+   "target": [
+    {
+     "entityId": "key",
+     "containerId": "locker",
+     "slotId": "slot_top"
+    }
+   ],
+   "note": "into container"
+  },
+  {
+   "id": "tower-b-05",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "守塔人拎起灯油壶，往油炉里添油（达到目的）。",
+   "target": [],
+   "note": "negative: fill/use, vessel goes back"
+  },
+  {
+   "id": "tower-b-06",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "守塔人把灯油壶从储物柜拿到值班桌上（达到目的）。",
+   "target": [
+    {
+     "entityId": "oilcan",
+     "containerId": "desk",
+     "slotId": "slot_top"
+    }
+   ],
+   "note": "relocate"
+  },
+  {
+   "id": "tower-b-07",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "访客把提灯从灯室栏杆边移到值班桌上（达到目的）。",
+   "target": [
+    {
+     "entityId": "lantern",
+     "containerId": "desk",
+     "slotId": "slot_top"
+    }
+   ],
+   "note": "relocate"
+  },
+  {
+   "id": "tower-b-08",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "守塔人把提灯递给访客（达到目的）。",
+   "target": [
+    {
+     "entityId": "lantern",
+     "containerId": "visitor"
+    }
+   ],
+   "note": "hand to person"
+  },
+  {
+   "id": "tower-b-09",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "守塔人把望远镜挂回墙钩上（达到目的）。",
+   "target": [
+    {
+     "entityId": "binoculars",
+     "containerId": "hook"
+    }
+   ],
+   "note": "hang on hook"
+  },
+  {
+   "id": "tower-b-10",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "访客从墙钩上取下望远镜（达到目的）。",
+   "target": [
+    {
+     "entityId": "binoculars",
+     "containerId": "visitor"
+    }
+   ],
+   "note": "take down"
+  },
+  {
+   "id": "tower-b-11",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "访客想拿走值班桌上的日志，守塔人按住不让拿（没有成功）。",
+   "target": [],
+   "note": "negative: blocked take",
+   "items": [
+    "logbook"
+   ]
+  },
+  {
+   "id": "tower-b-12",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "守塔人翻开日志看了一眼，又合上（达到目的）。",
+   "target": [],
+   "note": "negative: read only",
+   "items": [
+    "logbook"
+   ]
+  },
+  {
+   "id": "shed-a-13",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "路明非把备用护目镜从领用台搁层取出来，递给林亦舟（达到目的）。",
+   "target": [
+    {
+     "entityId": "spare",
+     "containerId": "lin"
+    }
+   ],
+   "note": "take from slot and hand"
+  },
+  {
+   "id": "shed-a-14",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "林亦舟把备用护目镜别在腰上（达到目的）。",
+   "target": [],
+   "note": "negative: already on lin"
+  },
+  {
+   "id": "shed-a-15",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "路明非把绳索从挂钩上取下来，绕成一圈收进器材箱（达到目的）。",
+   "target": [
+    {
+     "entityId": "rope",
+     "containerId": "crate",
+     "slotId": "slot_top"
+    }
+   ],
+   "note": "coil and stow"
+  },
+  {
+   "id": "shed-a-16",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "秦越把急救包从领用台拿起来，放进弹药袋（达到目的）。",
+   "target": [
+    {
+     "entityId": "kit",
+     "containerId": "bag",
+     "slotId": "slot_main"
+    }
+   ],
+   "note": "into carried container"
+  },
+  {
+   "id": "shed-a-17",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "路明非把弹药袋整个递给秦越（达到目的）。",
+   "target": [
+    {
+     "entityId": "bag",
+     "containerId": "qin"
+    }
+   ],
+   "note": "container itself changes holder"
+  },
+  {
+   "id": "shed-a-18",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "路明非把急救包放回领用台的搁层（达到目的）。",
+   "target": [
+    {
+     "entityId": "kit",
+     "containerId": "counter",
+     "slotId": "slot_lower"
+    }
+   ],
+   "note": "put back on other slot"
+  },
+  {
+   "id": "shed-a-19",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "林亦舟把弹匣从弹药袋里摸出来，压进短枪（达到目的）。",
+   "target": [
+    {
+     "entityId": "clip",
+     "containerId": "gun",
+     "slotId": "slot_mag"
+    }
+   ],
+   "note": "out of bag into gun"
+  },
+  {
+   "id": "shed-a-20",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "路明非想把绳索挂回挂钩，但挂钩断了，只好把绳索搭在器材架上（达到目的）。",
+   "target": [
+    {
+     "entityId": "rope",
+     "containerId": "rack"
+    }
+   ],
+   "note": "fallback container without slot"
+  },
+  {
+   "id": "shed-a-21",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "如果林亦舟没戴护目镜，路明非就把备用护目镜递给他；林亦舟已经戴着，路明非没有递（达到目的）。",
+   "target": [],
+   "note": "negative: condition not met"
+  },
+  {
+   "id": "shed-a-22",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "秦越把急救包塞进器材箱，又拿出来看了看，最后放回箱里（达到目的）。",
+   "target": [
+    {
+     "entityId": "kit",
+     "containerId": "crate",
+     "slotId": "slot_top"
+    }
+   ],
+   "note": "taken out and returned"
+  },
+  {
+   "id": "shed-a-23",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "路明非把弹匣递给秦越，秦越接过去插进自己的短枪（达到目的）。",
+   "target": [
+    {
+     "entityId": "clip",
+     "containerId": "qin_gun",
+     "slotId": "slot_mag"
+    }
+   ],
+   "note": "handed then inserted into another gun"
+  },
+  {
+   "id": "shed-a-24",
+   "scene": "shed-a",
+   "split": "train",
+   "fact": "路明非把急救包在手里掂了掂，又塞回胸袋（达到目的）。",
+   "target": [],
+   "note": "negative: same container"
+  },
+  {
+   "id": "tower-b-13",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "访客把铜钥匙从储物柜里取出来，揣进兜里（达到目的）。",
+   "target": [
+    {
+     "entityId": "key",
+     "containerId": "visitor"
+    }
+   ],
+   "note": "take and pocket"
+  },
+  {
+   "id": "tower-b-14",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "守塔人把灯油壶放进储物柜里（达到目的）。",
+   "target": [
+    {
+     "entityId": "oilcan",
+     "containerId": "locker",
+     "slotId": "slot_top"
+    }
+   ],
+   "note": "into locker"
+  },
+  {
+   "id": "tower-b-15",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "访客把提灯挂到灯室栏杆上（达到目的）。",
+   "target": [
+    {
+     "entityId": "lantern",
+     "containerId": "lamp_room",
+     "slotId": "slot_rail"
+    }
+   ],
+   "note": "hang back on rail"
+  },
+  {
+   "id": "tower-b-16",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "守塔人把日志从挎包里拿出来，读给访客听（达到目的）。",
+   "target": [
+    {
+     "entityId": "logbook",
+     "containerId": "keeper"
+    }
+   ],
+   "note": "out of bag into hand"
+  },
+  {
+   "id": "tower-b-17",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "守塔人把日志合上，放回值班桌（达到目的）。",
+   "target": [
+    {
+     "entityId": "logbook",
+     "containerId": "desk",
+     "slotId": "slot_top"
+    }
+   ],
+   "note": "back on desk",
+   "items": [
+    "logbook"
+   ]
+  },
+  {
+   "id": "tower-b-18",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "访客把望远镜递给守塔人（达到目的）。",
+   "target": [
+    {
+     "entityId": "binoculars",
+     "containerId": "keeper"
+    }
+   ],
+   "note": "hand to person"
+  },
+  {
+   "id": "tower-b-19",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "守塔人把铜钥匙在手里转了一圈，又放回口袋（达到目的）。",
+   "target": [],
+   "note": "negative: same person"
+  },
+  {
+   "id": "tower-b-20",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "访客把挎包斜挎到肩上（达到目的）。",
+   "target": [
+    {
+     "entityId": "satchel",
+     "containerId": "visitor"
+    }
+   ],
+   "note": "wear container item"
+  },
+  {
+   "id": "tower-b-21",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "守塔人把灯油壶拎到码头，放在木箱上（达到目的）。",
+   "target": [
+    {
+     "entityId": "oilcan",
+     "containerId": "crate_b",
+     "slotId": "slot_top"
+    }
+   ],
+   "note": "cross-location into crate"
+  },
+  {
+   "id": "tower-b-22",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "访客把提灯放在灯塔一层的梯口（达到目的）。",
+   "target": [
+    {
+     "entityId": "lantern",
+     "containerId": "tower",
+     "slotId": "slot_stairs"
+    }
+   ],
+   "note": "put at location slot"
+  },
+  {
+   "id": "tower-b-23",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "访客想把铜钥匙塞进挎包，挎包已经满了，只好攥在手里（没有成功）。",
+   "target": [],
+   "note": "negative: failed to stow"
+  },
+  {
+   "id": "tower-b-24",
+   "scene": "tower-b",
+   "split": "dev",
+   "fact": "守塔人把日志塞进挎包，挎包挂在值班桌旁（达到目的）。",
+   "target": [
+    {
+     "entityId": "logbook",
+     "containerId": "satchel",
+     "slotId": "slot_main"
+    }
+   ],
+   "note": "into bag item"
+  }
  ],
  "real": [
-  {"id": "real-map-carry", "split": "test-only", "world": "dragon-raja-free-day", "source": "results/product/evidence/smoke-item-default-20261130.json turn 1 (point_round_3_1)", "fact": "路明非：把赛区路线图卷起来塞进胸袋（达到目的）走进器材棚。（达到目的）；去向=lu:shed", "target": [{"entityId": "map", "containerId": "lu"}], "note": "carry; committed position stayed lane"},
-  {"id": "real-map-place", "split": "test-only", "world": "dragon-raja-free-day", "source": "results/product/evidence/smoke-item-default-20261130.json turn 2 (point_round_22_1)", "fact": "路明非：把赛区路线图摊在器材棚的领用台上。（达到目的）", "target": [{"entityId": "map", "containerId": "supply_counter", "slotId": "slot_top"}], "note": "place on counter; committed position stayed lane"},
-  {"id": "real-flowerbox-pickup", "split": "test-only", "world": "dragon-raja-free-day", "source": "results/product/evidence/09-acceptance-rules-n27-final.json turn 1 (point_round_3_2)", "fact": "唐骁：拿起南端石花槽。（达到目的）", "target": [{"entityId": "flower_box", "containerId": "tang"}], "note": "NPC pickup; committed position stayed yard"}
+  {
+   "id": "real-map-carry",
+   "split": "test-only",
+   "world": "dragon-raja-free-day",
+   "source": "results/product/evidence/smoke-item-default-20261130.json turn 1 (point_round_3_1)",
+   "fact": "路明非：把赛区路线图卷起来塞进胸袋（达到目的）走进器材棚。（达到目的）；去向=lu:shed",
+   "target": [
+    {
+     "entityId": "map",
+     "containerId": "lu"
+    }
+   ],
+   "note": "carry; committed position stayed lane"
+  },
+  {
+   "id": "real-map-place",
+   "split": "test-only",
+   "world": "dragon-raja-free-day",
+   "source": "results/product/evidence/smoke-item-default-20261130.json turn 2 (point_round_22_1)",
+   "fact": "路明非：把赛区路线图摊在器材棚的领用台上。（达到目的）",
+   "target": [
+    {
+     "entityId": "map",
+     "containerId": "supply_counter",
+     "slotId": "slot_top"
+    }
+   ],
+   "note": "place on counter; committed position stayed lane"
+  },
+  {
+   "id": "real-flowerbox-pickup",
+   "split": "test-only",
+   "world": "dragon-raja-free-day",
+   "source": "results/product/evidence/09-acceptance-rules-n27-final.json turn 1 (point_round_3_2)",
+   "fact": "唐骁：拿起南端石花槽。（达到目的）",
+   "target": [
+    {
+     "entityId": "flower_box",
+     "containerId": "tang"
+    }
+   ],
+   "note": "NPC pickup; committed position stayed yard"
+  }
  ]
 }
