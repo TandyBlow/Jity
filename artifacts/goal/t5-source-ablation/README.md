@@ -34,8 +34,8 @@ training sources; evaluate every arm on both held-out sets.
 ## Blind check (interleaved, 2 judges per set)
 
 Runtime set (rt vs both, 38 mixed items): judge A rt 4/19 / both 1/19; judge B
-rt 8/19 / both 1/19. Both judges put the mixed model at 1/19; the charF1 drop
-(0.472→0.379) is a real quality drop, not overlap.
+rt 8/19 / both 1/19; a third pass rt 6/19 / both 1/19. All three put the mixed
+model at 1/19; the charF1 drop (0.472→0.379) is a real quality drop, not overlap.
 
 T66 set (t66 vs both, 30 mixed items): judge A 4/15 vs 4/15; judge B 3/15 vs
 1/15. Agreement 26/30. The charF1 rise from mixing (0.547→0.601) does not show

@@ -78,7 +78,8 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Injury attribution add-data (T103) | `artifacts/goal/injury-extra/` | 60 authored rows (role 16, temporal 16, negation 14, pretense 14; 40 train / 20 dev). Full audit 8/12, all convention violations; 19 labels fixed by T47 rules (self=no→severity none; past/healed→self no). Char probe T47+40 on T55: self 0.717→0.750, other 0.217→0.183, severity 0.650→0.650. No material cross-world gain; convention/representation is the bottleneck. |
 | Local T5 fine-tune (T104) | `artifacts/goal/t5-narration/` | 77M T5 on T66 (30 train), unseen dev-market (15): charF1 0.265 → **0.599** (6 epochs), length 18.1 → 89.6, 4/15 in band; mixed blind **FT 6/15 vs base 0/15**, two judges agree 30/30. A real quality gain; 1.7B LoRA remains the HPC plan. |
 | Runtime T5 fine-tune (T105) | `artifacts/goal/t5-runtime/` | 21 runtime pairs train, 19 held-out sessions: charF1 0.281 → **0.454** (10 epochs), length 20.2 → 73.1, 4/19 in band; mixed blind **FT 5/19 vs base 4/19**, two judges agree 38/38. charF1 gain is mostly overlap/format; runtime quality still low. |
-| Source ablation (T106) | `artifacts/goal/t5-source-ablation/` | Three 77M T5 arms: t66-only, runtime-only, both. T66 dev: both **0.601** > t66 0.547 > rt 0.336. Runtime test: rt **0.472** > t66 0.393 > both 0.379. Interleaved blind: runtime rt 4–8/19 vs both **1/19** (both judges), T66 t66 3–4/15 vs both 1–4/15. Mixing authored data into runtime SFT hurts quality; sources are asymmetric. |
+| Source ablation (T106) | `artifacts/goal/t5-source-ablation/` | Three 77M T5 arms: t66-only, runtime-only, both. T66 dev: both **0.601** > t66 0.547 > rt 0.336. Runtime test: rt **0.472** > t66 0.393 > both 0.379. Interleaved blind: runtime rt 4–8/19 vs both **1/19** (two judges; third 6/19), T66 t66 3–4/15 vs both 1–4/15. Mixing authored data into runtime SFT hurts quality; sources are asymmetric. |
+| Real prose as SFT targets (T107) | `artifacts/goal/t5-real-prose/` | 49 accepted runtime prose variants (20 turns) as targets vs T105's 21 teacher pairs, same 19 test prompts: charF1 vs T61 target 0.303 vs **0.454**; vs real variants 0.298 vs 0.332; blind **T105 5–6/19 vs T107 0/19** (two judges, 37/38). Self-distilled prose is not a teacher-target substitute; row count is not the lever. |
 | Compound source transfer (T108) | `artifacts/goal/open-probe-compound/` | Char n-gram probe on T81 authored (40) vs T63 real (50): authored→authored dev **0.750/0.839**; authored→real test **0.167** (predicts all 12 compound); real→real test 0.667 (12 rows, 2 positives); real 5-fold 0.82/0.80; real→authored 0.800/0.875. Authored data does not transfer to real inputs; real data transfers. |
 
 ## 2026-11-29 parallel batches (T46–T54)
@@ -247,8 +248,13 @@ modified. Each item names the code, the evidence, and the acceptance check.
   **FT 5/19 vs base 4/19**, two judges 38/38. charF1 gain is mostly overlap/format.
 - **Source ablation** (T106): `t5-source-ablation/` — t66-only 0.547/0.393 (T66 dev /
   runtime test), rt-only 0.336/0.472, both 0.601/0.379. Interleaved blind: runtime
-  rt 4–8/19 vs both **1/19** (both judges); T66 t66 3–4/15 vs both 1–4/15. Mixing
-  authored data into runtime training hurts runtime quality; sources are asymmetric.
+  rt 4–8/19 vs both **1/19** (three judges: 4, 8, 6 vs 1, 1, 1); T66 t66 3–4/15 vs
+  both 1–4/15. Mixing authored data into runtime training hurts runtime quality;
+  sources are asymmetric.
+- **Real prose as SFT targets** (T107): `t5-real-prose/` — 49 accepted runtime prose
+  variants vs T105's 21 teacher pairs on the same 19 prompts: charF1 0.303 vs 0.454
+  (T61 target), 0.298 vs 0.332 (real variants); blind **0/19 vs 5–6/19** (two
+  judges, 37/38). Self-distilled prose is not a teacher-target substitute.
 - **Compound source transfer** (T108): `open-probe-compound/` — char probe on T81
   authored vs T63 real: authored→real test 0.167 (predicts all compound), real→authored
   0.80, real 5-fold 0.82. Same asymmetry on the semantic side; authored data

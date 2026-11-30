@@ -1,0 +1,12 @@
+{
+ "n": 19,
+ "charF1": 0.303,
+ "realF1": 0.298,
+ "realN": 16,
+ "lenMean": 82.1,
+ "inBand": 1,
+ "trainRows": 49,
+ "testRows": 19,
+ "epochs": 10,
+ "lr": 0.0005
+}
