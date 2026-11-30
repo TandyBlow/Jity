@@ -78,6 +78,7 @@ modified. Each item names the code, the evidence, and the acceptance check.
 | Injury attribution add-data (T103) | `artifacts/goal/injury-extra/` | 60 authored rows (role 16, temporal 16, negation 14, pretense 14; 40 train / 20 dev). Full audit 8/12, all convention violations; 19 labels fixed by T47 rules (self=no→severity none; past/healed→self no). Char probe T47+40 on T55: self 0.717→0.750, other 0.217→0.183, severity 0.650→0.650. No material cross-world gain; convention/representation is the bottleneck. |
 | Local T5 fine-tune (T104) | `artifacts/goal/t5-narration/` | 77M T5 on T66 (30 train), unseen dev-market (15): charF1 0.265 → **0.599** (6 epochs), length 18.1 → 89.6, 4/15 in band; mixed blind **FT 6/15 vs base 0/15**, two judges agree 30/30. A real quality gain; 1.7B LoRA remains the HPC plan. |
 | Runtime T5 fine-tune (T105) | `artifacts/goal/t5-runtime/` | 21 runtime pairs train, 19 held-out sessions: charF1 0.281 → **0.454** (10 epochs), length 20.2 → 73.1, 4/19 in band; mixed blind **FT 5/19 vs base 4/19**, two judges agree 38/38. charF1 gain is mostly overlap/format; runtime quality still low. |
+| Source ablation (T106) | `artifacts/goal/t5-source-ablation/` | Three 77M T5 arms: t66-only, runtime-only, both. T66 dev: both **0.601** > t66 0.547 > rt 0.336. Runtime test: rt **0.472** > t66 0.393 > both 0.379. Interleaved blind: runtime rt 4–8/19 vs both **1/19** (both judges), T66 t66 3–4/15 vs both 1–4/15. Mixing authored data into runtime SFT hurts quality; sources are asymmetric. |
 
 ## 2026-11-29 parallel batches (T46–T54)
 
@@ -243,6 +244,10 @@ modified. Each item names the code, the evidence, and the acceptance check.
 - **Runtime T5 fine-tune** (T105): `t5-runtime/` — 21 runtime pairs train, 19 held-out
   sessions: charF1 0.281 → **0.454**, length 20.2 → 73.1, 4/19 in band; mixed blind
   **FT 5/19 vs base 4/19**, two judges 38/38. charF1 gain is mostly overlap/format.
+- **Source ablation** (T106): `t5-source-ablation/` — t66-only 0.547/0.393 (T66 dev /
+  runtime test), rt-only 0.336/0.472, both 0.601/0.379. Interleaved blind: runtime
+  rt 4–8/19 vs both **1/19** (both judges); T66 t66 3–4/15 vs both 1–4/15. Mixing
+  authored data into runtime training hurts runtime quality; sources are asymmetric.
 - **I45 reproducibility** (T74): `design/research/T74-i45-reproducibility.md` — same
   prompts rerun on the chat endpoint give 22/45 facts, 33/45 length, 16/45 joint;
   per-row verdict agreement 38/45. Raw `/completion` is off-distribution (echo/loops)

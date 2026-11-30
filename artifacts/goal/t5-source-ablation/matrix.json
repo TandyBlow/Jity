@@ -1,0 +1,38 @@
+{
+ "t66-on-t66": {
+  "n": 15,
+  "charF1": 0.547,
+  "lenMean": 97.3,
+  "inBand": 0
+ },
+ "t66-on-rt": {
+  "n": 19,
+  "charF1": 0.393,
+  "lenMean": 66.7,
+  "inBand": 0
+ },
+ "rt-on-t66": {
+  "n": 15,
+  "charF1": 0.336,
+  "lenMean": 173.5,
+  "inBand": 0
+ },
+ "rt-on-rt": {
+  "n": 19,
+  "charF1": 0.472,
+  "lenMean": 106.8,
+  "inBand": 5
+ },
+ "both-on-t66": {
+  "n": 15,
+  "charF1": 0.601,
+  "lenMean": 73.6,
+  "inBand": 3
+ },
+ "both-on-rt": {
+  "n": 19,
+  "charF1": 0.379,
+  "lenMean": 104.9,
+  "inBand": 1
+ }
+}
