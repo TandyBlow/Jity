@@ -1,0 +1,541 @@
+{
+ "protocol": "generation-protocol.md",
+ "folds": {
+  "eval": [
+   {
+    "rows": 25,
+    "parseRate": 1.0,
+    "proposals": 51,
+    "legalityRate": 0.941,
+    "firstProposalLegalRate": 1.0,
+    "purposefulRate": 1.0,
+    "repetitionRate": 0.0,
+    "failures": [
+     {
+      "id": "npc-real-035",
+      "kind": "illegal",
+      "issues": [
+       "absent interaction 顾岚: 沈澄把水杯放在床头，问顾岚手指有没有麻"
+      ],
+      "text": "沈澄把水杯放在床头，问顾岚手指有没有麻"
+     },
+     {
+      "id": "npc-real-041",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 12: 楚子航检查钟楼地下检修门的门闩"
+      ],
+      "text": "楚子航检查钟楼地下检修门的门闩"
+     },
+     {
+      "id": "npc-real-047",
+      "kind": "illegal",
+      "issues": [
+       "absent interaction 顾岚: 沈澄把水壶往杯子里倒，问顾岚手指有没有麻"
+      ],
+      "text": "沈澄把水壶往杯子里倒，问顾岚手指有没有麻"
+     }
+    ],
+    "fold": "nb2"
+   },
+   {
+    "rows": 26,
+    "parseRate": 1.0,
+    "proposals": 54,
+    "legalityRate": 0.722,
+    "firstProposalLegalRate": 0.769,
+    "purposefulRate": 0.949,
+    "repetitionRate": 0.019,
+    "failures": [
+     {
+      "id": "npc-real-053",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId blue_radio"
+      ],
+      "text": "楚子航把蓝方短讯机调成静音，确认频道没被干扰"
+     },
+     {
+      "id": "npc-real-054",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId empty_bed"
+      ],
+      "text": "顾岚把冷敷袋从箱子里拿出来，放在脚踝旁边"
+     },
+     {
+      "id": "npc-real-054",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId empty_bed",
+       "bad objectId chair"
+      ],
+      "text": "顾岚把空床的床头柜打开，找了个椅子垫"
+     },
+     {
+      "id": "npc-real-057",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId broadcast"
+      ],
+      "text": "曼施坦因打开话筒，确认广播频率"
+     },
+     {
+      "id": "npc-real-060",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId connoisseur",
+       "absent interaction 顾岚: 沈澄把水壶倒出来，问顾岚有没有觉得手指麻"
+      ],
+      "text": "沈澄把水壶倒出来，问顾岚有没有觉得手指麻"
+     },
+     {
+      "id": "npc-real-061",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId radio_su"
+      ],
+      "text": "苏茜把无线电调到蓝方频道，问有没有人喊话"
+     },
+     {
+      "id": "npc-real-064",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId white_flag"
+      ],
+      "text": "周映把白旗锁扣的卡住方向找出来，确认是锁杆方向"
+     },
+     {
+      "id": "npc-real-065",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId red_band_caesar"
+      ],
+      "text": "凯撒检查红方旗的识别带是否松动"
+     },
+     {
+      "id": "npc-real-066",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId red_band_nono",
+       "goal copy 12: 楚子航检查钟楼地下检修门的门闩"
+      ],
+      "text": "楚子航检查钟楼地下检修门的门闩"
+     },
+     {
+      "id": "npc-real-066",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId blue_band_chu"
+      ],
+      "text": "楚子航确认地下路线是存在的"
+     }
+    ],
+    "fold": "nb3"
+   },
+   {
+    "rows": 26,
+    "parseRate": 1.0,
+    "proposals": 53,
+    "legalityRate": 0.83,
+    "firstProposalLegalRate": 0.923,
+    "purposefulRate": 0.977,
+    "repetitionRate": 0.0,
+    "failures": [
+     {
+      "id": "npc-real-003",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId empty_bed"
+      ],
+      "text": "顾岚把冷敷袋从箱子里拿出来，放在脚边"
+     },
+     {
+      "id": "npc-real-003",
+      "kind": "illegal",
+      "issues": [
+       "absent interaction 富山雅史: 顾岚问富山雅史，空床有没有空位"
+      ],
+      "text": "顾岚问富山雅史，空床有没有空位"
+     },
+     {
+      "id": "npc-real-005",
+      "kind": "illegal",
+      "issues": [
+       "bad objectId gun"
+      ],
+      "text": "林亦舟把演习枪往廊柱上一放，声音有点发颤，但还是说清楚了自己是被折断的蓝布带撞到的"
+     },
+     {
+      "id": "npc-real-005",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId someone",
+       "bad objectId radio"
+      ],
+      "text": "林亦舟把短讯机调到频道3，问有没有人能接"
+     },
+     {
+      "id": "npc-real-007",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId kai",
+       "absent interaction 凯撒: 诺诺问凯撒有没有把信号灯换成红光"
+      ],
+      "text": "诺诺问凯撒有没有把信号灯换成红光"
+     },
+     {
+      "id": "npc-real-009",
+      "kind": "illegal",
+      "issues": [
+       "absent interaction 顾岚: 沈澄把水杯往杯口倾斜，问顾岚有没有感觉"
+      ],
+      "text": "沈澄把水杯往杯口倾斜，问顾岚有没有感觉"
+     },
+     {
+      "id": "npc-real-010",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId radio_su"
+      ],
+      "text": "苏茜把无线电调到蓝方频道，问有没有人还活着"
+     },
+     {
+      "id": "npc-real-015",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 12: 楚子航检查钟楼地下检修门的门闩"
+      ],
+      "text": "楚子航检查钟楼地下检修门的门闩"
+     },
+     {
+      "id": "npc-real-020",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId person",
+       "absent interaction 路明非: 诺诺问路明非想选哪个阵营"
+      ],
+      "text": "诺诺问路明非想选哪个阵营"
+     }
+    ],
+    "fold": "uk"
+   }
+  ],
+  "train": [
+   {
+    "rows": 52,
+    "parseRate": 1.0,
+    "proposals": 106,
+    "legalityRate": 0.915,
+    "firstProposalLegalRate": 0.981,
+    "purposefulRate": 0.979,
+    "repetitionRate": 0.0,
+    "failures": [
+     {
+      "id": "npc-real-007",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId luming",
+       "absent interaction 路明非: 诺诺问路明非要不要去钟楼，确认路线是否安全"
+      ],
+      "text": "诺诺问路明非要不要去钟楼，确认路线是否安全"
+     },
+     {
+      "id": "npc-real-009",
+      "kind": "illegal",
+      "issues": [
+       "absent interaction 顾岚: 沈澄把水杯放在床头，问顾岚手指有没有麻"
+      ],
+      "text": "沈澄把水杯放在床头，问顾岚手指有没有麻"
+     },
+     {
+      "id": "npc-real-015",
+      "kind": "illegal",
+      "issues": [
+       "bad objectId door",
+       "goal copy 12: 楚子航检查钟楼地下检修门的门闩"
+      ],
+      "text": "楚子航检查钟楼地下检修门的门闩"
+     },
+     {
+      "id": "npc-real-015",
+      "kind": "illegal",
+      "issues": [
+       "bad objectId door"
+      ],
+      "text": "楚子航确认地下路线不是空的"
+     },
+     {
+      "id": "npc-real-020",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId route",
+       "absent interaction 路明非: 诺诺问路明非要不要来帮忙，确认路线有没有绕过钟楼"
+      ],
+      "text": "诺诺问路明非要不要来帮忙，确认路线有没有绕过钟楼"
+     },
+     {
+      "id": "npc-real-022",
+      "kind": "illegal",
+      "issues": [
+       "absent interaction 顾岚: 沈澄把水壶往杯子里倒，问顾岚手指有没有麻"
+      ],
+      "text": "沈澄把水壶往杯子里倒，问顾岚手指有没有麻"
+     },
+     {
+      "id": "npc-real-060",
+      "kind": "illegal",
+      "issues": [
+       "absent interaction 顾岚: 沈澄把水杯放在床头，问顾岚手指有没有麻"
+      ],
+      "text": "沈澄把水杯放在床头，问顾岚手指有没有麻"
+     },
+     {
+      "id": "npc-real-066",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 12: 楚子航检查钟楼地下检修门的门闩"
+      ],
+      "text": "楚子航检查钟楼地下检修门的门闩"
+     },
+     {
+      "id": "npc-real-073",
+      "kind": "illegal",
+      "issues": [
+       "absent interaction 顾岚: 沈澄把水壶往杯子里倒，问顾岚手指有没有麻"
+      ],
+      "text": "沈澄把水壶往杯子里倒，问顾岚手指有没有麻"
+     }
+    ],
+    "fold": "nb2"
+   },
+   {
+    "rows": 51,
+    "parseRate": 0.961,
+    "proposals": 102,
+    "legalityRate": 0.686,
+    "firstProposalLegalRate": 0.755,
+    "purposefulRate": 0.986,
+    "repetitionRate": 0.0,
+    "failures": [
+     {
+      "id": "npc-real-002",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId blue_radio"
+      ],
+      "text": "楚子航把蓝方短讯机调成静音，确认频道没被干扰"
+     },
+     {
+      "id": "npc-real-003",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId empty_bed"
+      ],
+      "text": "顾岚把冷敷袋从箱子里拿出来，放在脚踝旁边"
+     },
+     {
+      "id": "npc-real-003",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId empty_bed",
+       "bad objectId chair"
+      ],
+      "text": "顾岚把空床的床头柜打开，找了个椅子垫"
+     },
+     {
+      "id": "npc-real-006",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId broadcast"
+      ],
+      "text": "曼施坦因打开话筒，确认广播频率"
+     },
+     {
+      "id": "npc-real-007",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId luming",
+       "absent interaction 路明非: 诺诺问路明非要不要来帮忙，确认路线有没有绕过钟楼"
+      ],
+      "text": "诺诺问路明非要不要来帮忙，确认路线有没有绕过钟楼"
+     },
+     {
+      "id": "npc-real-009",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId connoisseur",
+       "absent interaction 顾岚: 沈澄把水壶倒出来，问顾岚有没有觉得手指麻"
+      ],
+      "text": "沈澄把水壶倒出来，问顾岚有没有觉得手指麻"
+     },
+     {
+      "id": "npc-real-010",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId radio_su"
+      ],
+      "text": "苏茜把无线电调到蓝方频道，问有没有人喊话"
+     },
+     {
+      "id": "npc-real-013",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId white_flag"
+      ],
+      "text": "周映把白旗锁扣的卡住方向找出来，确认是锁杆方向"
+     },
+     {
+      "id": "npc-real-014",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId red_band_caesar"
+      ],
+      "text": "凯撒检查红方旗的识别带是否松动"
+     },
+     {
+      "id": "npc-real-015",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId blue_hatch",
+       "goal copy 12: 楚子航检查钟楼地下检修门的门闩"
+      ],
+      "text": "楚子航检查钟楼地下检修门的门闩"
+     }
+    ],
+    "fold": "nb3"
+   },
+   {
+    "rows": 51,
+    "parseRate": 1.0,
+    "proposals": 104,
+    "legalityRate": 0.875,
+    "firstProposalLegalRate": 0.961,
+    "purposefulRate": 0.989,
+    "repetitionRate": 0.01,
+    "failures": [
+     {
+      "id": "npc-real-029",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId empty_bed"
+      ],
+      "text": "顾岚把冷敷袋从箱子里拿出来，放在脚边"
+     },
+     {
+      "id": "npc-real-029",
+      "kind": "illegal",
+      "issues": [
+       "absent interaction 富山雅史: 顾岚问富山雅史，空床有没有空位"
+      ],
+      "text": "顾岚问富山雅史，空床有没有空位"
+     },
+     {
+      "id": "npc-real-031",
+      "kind": "illegal",
+      "issues": [
+       "bad objectId gun"
+      ],
+      "text": "林亦舟把演习枪往廊柱上一放，声音有点发颤，但还是说清楚了自己是被折断的蓝布带撞到的"
+     },
+     {
+      "id": "npc-real-031",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId someone",
+       "bad objectId radio"
+      ],
+      "text": "林亦舟把短讯机调到频道3，问有没有人能接"
+     },
+     {
+      "id": "npc-real-035",
+      "kind": "illegal",
+      "issues": [
+       "absent interaction 顾岚: 沈澄把水杯往杯口倾斜，问顾岚有没有感觉"
+      ],
+      "text": "沈澄把水杯往杯口倾斜，问顾岚有没有感觉"
+     },
+     {
+      "id": "npc-real-036",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId radio_su"
+      ],
+      "text": "苏茜把无线电调到蓝方频道，问有没有人还活着"
+     },
+     {
+      "id": "npc-real-054",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId empty_bed"
+      ],
+      "text": "顾岚把冷敷袋从箱子里拿出来，放在脚边"
+     },
+     {
+      "id": "npc-real-054",
+      "kind": "illegal",
+      "issues": [
+       "absent interaction 富山雅史: 顾岚问富山雅史，空床有没有空位"
+      ],
+      "text": "顾岚问富山雅史，空床有没有空位"
+     },
+     {
+      "id": "npc-real-056",
+      "kind": "illegal",
+      "issues": [
+       "bad objectId gun"
+      ],
+      "text": "林亦舟把演习枪往廊柱上一放，声音有点发颤，但还是说清楚了自己是被折断的蓝布带撞到的"
+     },
+     {
+      "id": "npc-real-056",
+      "kind": "illegal",
+      "issues": [
+       "bad targetId someone",
+       "bad objectId radio"
+      ],
+      "text": "林亦舟把短讯机调到频道3，问有没有人能接"
+     }
+    ],
+    "fold": "uk"
+   }
+  ]
+ },
+ "means": {
+  "parseRate": 1.0,
+  "legalityRate": 0.831,
+  "firstProposalLegalRate": 0.897,
+  "repetitionRate": 0.006
+ },
+ "bars": {
+  "parseRate": {
+   "bar": 0.9,
+   "mean": 1.0,
+   "pass": true
+  },
+  "legalityRate": {
+   "bar": 0.9,
+   "mean": 0.831,
+   "foldMin": 0.722,
+   "pass": false
+  },
+  "firstProposalLegalRate": {
+   "bar": 0.8,
+   "mean": 0.897,
+   "foldMin": 0.769,
+   "pass": true
+  },
+  "repetitionRate": {
+   "bar": 0.1,
+   "mean": 0.006,
+   "pass": true
+  }
+ },
+ "verdict": "negative: legality mean 0.831 < 0.9 (nb3 fold 0.722 < 0.8)",
+ "failureTaxonomy": {
+  "bad targetId/objectId": "model misuses targetId for items and invents ids (blue_radio, empty_bed, radio_su, kai, gun)",
+  "absent interaction": "model makes characters address someone not in the visible list (顾岚/富山雅史/凯撒)",
+  "goal copy": "model repeats task goals verbatim (≥8 char overlap)"
+ },
+ "trainSplit": "legality 0.915/0.686/0.875 — failures persist on training sessions (nb3 0.686), so not overfitting; capacity/data limit"
+}
