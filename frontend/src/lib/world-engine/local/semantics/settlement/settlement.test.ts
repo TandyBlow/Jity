@@ -227,6 +227,30 @@ describe('common-group results', () => {
     expect(String(allowed.error ?? '')).not.toContain('results_unknown_entity');
   });
 
+  it('does not treat a determiner phrase as an introduced name', async () => {
+    // 2026-11-30 unknown-object run: «转向另一件待办» matched the 向+name
+    // pattern and aborted the group with results_unknown_entity:另一件.
+    const answer = JSON.stringify({
+      judgments: [
+        { memberId: 'a', label: 'no_change', reason: '甲待着。', effects: [] },
+        { memberId: 'b', label: 'achieved', reason: '乙转向另一件待办。', effects: [] },
+      ],
+      facts: [{ text: '乙转向另一件待办。', memberIds: ['b'] }],
+    });
+    const input = {
+      groupId: 'g1',
+      members: [
+        { memberId: 'a', actionText: '甲看着。', rollRefs: [] },
+        { memberId: 'b', actionText: '乙先转向另一件待办。', rollRefs: [] },
+      ],
+      workingState: world(),
+    } as unknown as Json;
+    const outcome = await createSettlementHandlers({ engine: new ScriptedEngine([answer]) }).results('g1', input);
+    expect(outcome.fallback).toBe(false);
+    const detail = outcome.evidence.detail as { facts?: { text: string }[] };
+    expect((detail.facts ?? []).some((fact) => fact.text.includes('另一件'))).toBe(true);
+  });
+
   it('uses the model blocked judgment for an unknown-name fact instead of failing', async () => {
     const answer = JSON.stringify({
       judgments: [

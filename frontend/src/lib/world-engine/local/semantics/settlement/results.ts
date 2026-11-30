@@ -356,7 +356,7 @@ export async function runResults(
   }
 }
 
-const STOP_NAMES = /^(他|她|它|自己|裁判|大家)/u;
+const STOP_NAMES = /^(他|她|它|自己|裁判|大家|另|这|那|其|哪|每|某)/u;
 
 /** A fact may not name an entity the world does not register. The player can
  * introduce a name in the action text ("递给阿豹"); the model once settled that

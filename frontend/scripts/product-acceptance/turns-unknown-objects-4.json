@@ -1,0 +1,6 @@
+[
+  {"id": "uo-01-unregistered-kit", "purpose": "未知物品：急救包", "input": "我把领用台上的急救包塞进胸袋。"},
+  {"id": "uo-06-unknown-person", "purpose": "未登记人物：阿豹", "input": "我把备用护目镜递给阿豹。"},
+  {"id": "uo-09-large-item", "purpose": "登记但不合理：医疗箱塞胸袋", "input": "我把医疗箱塞进胸袋。"},
+  {"id": "uo-16-generic-item", "purpose": "泛称未绑定：弹匣/短枪", "input": "我把弹匣装进短枪。"}
+]
