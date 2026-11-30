@@ -1,0 +1,63 @@
+{
+ "structuralBar": 0.95,
+ "rows": {
+  "eval": {
+   "n": 43,
+   "structuralPass": 1.0
+  },
+  "train": {
+   "n": 158,
+   "structuralPass": 1.0
+  }
+ },
+ "run": {
+  "job": "285075",
+  "model": "qwen3-0.6b",
+  "lora": "r16",
+  "lr": 2e-05,
+  "epochs": 5,
+  "max_len": 4096,
+  "eval_rows": 43,
+  "eval_inputs": 25,
+  "train_rows": 158,
+  "train_inputs": 101
+ },
+ "intentPreservation": {
+  "bar": 0.7,
+  "manualPass": 32,
+  "manualTotal": 43,
+  "rate": 0.744,
+  "method": "single reviewer: core verb+object of input must appear in prediction; not an independent panel"
+ },
+ "newEntityViolations": {
+  "bar": 0.1,
+  "count": 1,
+  "total": 43,
+  "rate": 0.023,
+  "instances": [
+   "ax-106: 过往车辆（演习世界无此内容）"
+  ]
+ },
+ "structural": {
+  "bar": 0.95,
+  "eval": 1.0,
+  "train": 1.0
+ },
+ "blindPreference": {
+  "bar": 2.0,
+  "status": "deferred: 程序回退臂动作未捕获，无盲评数据"
+ },
+ "verdict": "partial: 判据 1-3 达标；判据 4 未评，不判通过、不接产品",
+ "failureNotes": [
+  "warning_shot-no_gear 产出「枪口对准自己」——高利害输入上不可信",
+  "prove 条件（18 行）常被套用 danger/gear 模板（ax-148/159/172）",
+  "模板化开头比例高（先确认伤员…/先贴墙…/先戴护目镜…）",
+  "train exactMatch 19/158（12%），eval exactMatch 1/43——非记忆式过拟合"
+ ],
+ "exactMatch": {
+  "train": 19,
+  "eval": 1,
+  "trainRows": 158,
+  "evalRows": 43
+ }
+}

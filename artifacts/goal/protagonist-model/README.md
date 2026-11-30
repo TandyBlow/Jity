@@ -299,3 +299,24 @@ numpy 多项 LR（800 epochs、L2 1e-4）；request-40 三个运行时投影变�
   facts 与条件一致、动作非空）。
 - 条件分布：injured 106 / no_gear 48 / danger_known 29 / prove 18（ready 无 adjust，
   符合标注规则）。数据门槛达到，下一步 HPC 训练（`adjust-generator-protocol.md`）。
+
+## adjust 生成器首跑（2026-12-01，HPC 285075）
+
+- 数据：`adjust-train.jsonl`，按输入分组 train 158 行（101 输入）/ eval 43 行（25 输入）。
+- 模型：Qwen3-0.6B LoRA r16，lr 2e-5，max_len 4096，epochs 5，thinking 关闭，贪心解码。
+- 留出输入（43 行）判定：
+
+| 判据 | 门槛 | 结果 | 判定 |
+| --- | --- | --- | --- |
+| 意图保留（核心动词+对象） | ≥0.7 | 32/43 = 0.744 | 过（单评审） |
+| 不新增世界实体 | ≤0.1 | 1/43 = 0.023（"过往车辆"） | 过 |
+| 结构合法 | ≥0.95 | 1.0 | 过 |
+| 对程序回退臂盲评 | 2:1 | 未评（回退臂动作未捕获） | 缺数据 |
+
+- 结论：**partial**——判据 1–3 达标，判据 4 未评，不判通过、不接产品。
+- 失败类型：①高利害输入失真（"开枪示警"→"枪口对准自己"）；②prove 条件
+  （18 行）常套 danger/gear 模板；③模板化开头明显；④exactMatch train 19/158、
+  eval 1/43，非记忆式过拟合。
+- 报告：`adjust-gen-report.json`；预测留档 `.local/adjust-gen/preds-{eval,train}.json`。
+- 下一步：盲评需在页面捕获程序回退臂动作（等内存窗口）；prove 补数据；通过后才做
+  GGUF 导出与端口接线。
