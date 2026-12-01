@@ -133,4 +133,9 @@ export interface SettlementEvent {
 - **S5 增量（2026-12-01）**：事件存在时，事件覆盖的成员交给 delta 阶段的文本改为
   `cleanEventText(event.action.text)`（剥离 `去向/环境/信息/涉及` 标记子句），字段只来自
   事件——文本不再作为这些成员的语义来源；叙事路径仍读 resultsText（后续阶段）。
+- **评审缺陷修复（2026-12-01）**：①子行动拆分为逐条事件（order 排序、dependsOn→
+  relatedEventIds、共享 sourceFactId），不再按成员压缩；②位置只接受 `occurred=yes 且
+  goalOutcome=achieved` 的去向，行动发生但目标失败不再提交位置；③`cleanEventText` 只剥离
+  事件已承载的 `去向`，`环境/信息/涉及` 保留在文本中直到事件承接（防信息丢失）；④任务
+  核验器按支持事实的 `fN` 源绑定事件（组内过滤），不再按演员取第一条。
 - **S6** 未开始；独立研究。
