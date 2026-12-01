@@ -596,7 +596,7 @@ async function openWithLease(
     try {
       const opened = await LocalGameSession.open(
         store, { worldId: world.worldId, initial: world.template }, model,
-        { ...(takeoverId ? { sessionId: takeoverId } : {}), narrationSourceOf, narrationInputsOf: () => model.narrationInputs(), onCommit, ...(taskLedgerOf ? { taskLedgerOf } : {}), ...(onRestoreTaskLedger ? { onRestoreTaskLedger } : {}), ...(goalTaskLedgerOf ? { goalTaskLedgerOf } : {}), ...(onRestoreGoalTaskLedger ? { onRestoreGoalTaskLedger } : {}), ...(forceHandback ? { forceHandback } : {}), ...(roll ? { roll } : {}) },
+        { ...(takeoverId ? { sessionId: takeoverId } : {}), narrationSourceOf, narrationInputsOf: () => model.narrationInputs(), onCommit, ...(taskLedgerOf ? { taskLedgerOf } : {}), ...(onRestoreTaskLedger ? { onRestoreTaskLedger } : {}), ...(goalTaskLedgerOf ? { goalTaskLedgerOf } : {}), ...(onRestoreGoalTaskLedger ? { onRestoreGoalTaskLedger } : {}), ...(forceHandback ? { forceHandback } : {}), ...(roll ? { roll } : {}), ...(eventsArmEnabled() ? { events: true } : {}) },
       );
       if (opened.created) await opened.session.start();
       // A restored save does not carry the in-memory narration snapshots; seed
@@ -616,6 +616,10 @@ async function openWithLease(
   }
   throw lastError;
 }
+
+/** D-149: ?events=1 turns on confirmed settlement events (experimental). */
+const eventsArmEnabled = (): boolean =>
+  typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('events') === '1';
 
 /** ?seed=N replaces the dice source so an A/B pair sees the same rolls. */
 function seededD20(seed: number): () => number {
@@ -1684,7 +1688,7 @@ export default function WorldLocalPage() {
           if (!archived) throw openError;
           await store.delete(world.worldId, { force: true });
           setWarning('旧存档无法恢复，已保留原始副本并开始新的一局。');
-          session = await LocalGameSession.create(world.template, model, { worldId: world.worldId, storage: store, onCommit: recordCommitEvent, ...(seededRoll ? { roll: seededRoll } : {}) });
+          session = await LocalGameSession.create(world.template, model, { worldId: world.worldId, storage: store, onCommit: recordCommitEvent, ...(seededRoll ? { roll: seededRoll } : {}), ...(eventsArmEnabled() ? { events: true } : {}) });
           await session.start();
         }
         sessionRef.current = session;
