@@ -1,0 +1,599 @@
+{
+ "protocol": "generation-names-protocol.md",
+ "representation": "names",
+ "folds": {
+  "eval": [
+   {
+    "rows": 25,
+    "parseRate": 1.0,
+    "proposals": 50,
+    "legalityRate": 0.88,
+    "firstProposalLegalRate": 0.92,
+    "purposefulRate": 0.0,
+    "repetitionRate": 0.0,
+    "unresolvedNameRate": 0.12,
+    "failures": [
+     {
+      "id": "npc-real-037",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 凯撒",
+       "absent interaction 凯撒: 唐骁退到花槽边，问凯撒钟楼正门什么时候能开"
+      ],
+      "text": "唐骁退到花槽边，问凯撒钟楼正门什么时候能开"
+     },
+     {
+      "id": "npc-real-041",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 钟楼地下检修门"
+      ],
+      "text": "楚子航检查钟楼地下门闩"
+     },
+     {
+      "id": "npc-real-042",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 空床"
+      ],
+      "text": "顾岚把空床铺好，放好冷敷袋"
+     },
+     {
+      "id": "npc-real-042",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 空床"
+      ],
+      "text": "顾岚把冷敷袋放在床边，问有没有空位"
+     },
+     {
+      "id": "npc-real-047",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 饮水杯",
+       "absent interaction 顾岚: 沈澄把水壶倒满，问顾岚手指有没有麻"
+      ],
+      "text": "沈澄把水壶倒满，问顾岚手指有没有麻"
+     },
+     {
+      "id": "npc-real-048",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 演习长枪"
+      ],
+      "text": "苏茜把长枪收进北廊口"
+     }
+    ],
+    "fold": "nb2"
+   },
+   {
+    "rows": 26,
+    "parseRate": 1.0,
+    "proposals": 52,
+    "legalityRate": 0.827,
+    "firstProposalLegalRate": 0.885,
+    "purposefulRate": 0.0,
+    "repetitionRate": 0.019,
+    "unresolvedNameRate": 0.173,
+    "failures": [
+     {
+      "id": "npc-real-052",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 诺诺",
+       "absent interaction 诺诺: 凯撒呼叫诺诺确认她是否愿意负责服务巷方向",
+       "goal copy 14: 凯撒呼叫诺诺确认她是否愿意负责服务巷方向"
+      ],
+      "text": "凯撒呼叫诺诺确认她是否愿意负责服务巷方向"
+     },
+     {
+      "id": "npc-real-054",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 冷敷袋"
+      ],
+      "text": "顾岚把空床擦干净，放上冷敷袋"
+     },
+     {
+      "id": "npc-real-056",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 能听见的人"
+      ],
+      "text": "林亦舟把短讯机调成呼叫模式，确认对方在第三根廊柱"
+     },
+     {
+      "id": "npc-real-062",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 凯撒",
+       "absent interaction 凯撒: 唐骁退到花槽边，问凯撒钟楼正门什么时候能开"
+      ],
+      "text": "唐骁退到花槽边，问凯撒钟楼正门什么时候能开"
+     },
+     {
+      "id": "npc-real-066",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 钟楼地下检修门"
+      ],
+      "text": "楚子航检查钟楼地下门闩"
+     },
+     {
+      "id": "npc-real-067",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 空床"
+      ],
+      "text": "顾岚把空床铺好，放好冷敷袋"
+     },
+     {
+      "id": "npc-real-067",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 空床"
+      ],
+      "text": "顾岚把冷敷袋放在床边，核对空床是否空"
+     },
+     {
+      "id": "npc-real-073",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 顾岚",
+       "absent interaction 顾岚: 沈澄把水壶倒进杯子里，问顾岚有没有感觉"
+      ],
+      "text": "沈澄把水壶倒进杯子里，问顾岚有没有感觉"
+     },
+     {
+      "id": "npc-real-074",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 演习长枪"
+      ],
+      "text": "苏茜把长枪收进北廊口"
+     }
+    ],
+    "fold": "nb3"
+   },
+   {
+    "rows": 26,
+    "parseRate": 1.0,
+    "proposals": 53,
+    "legalityRate": 0.792,
+    "firstProposalLegalRate": 0.923,
+    "purposefulRate": 0.0,
+    "repetitionRate": 0.019,
+    "unresolvedNameRate": 0.208,
+    "failures": [
+     {
+      "id": "npc-real-005",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 能听见的人"
+      ],
+      "text": "林亦舟用短讯机呼叫第三根廊柱的支援，确认对方是能听的"
+     },
+     {
+      "id": "npc-real-007",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 路明非",
+       "absent interaction 路明非: 诺诺问路明非要不要来帮忙，还问路线有没有绕过钟楼"
+      ],
+      "text": "诺诺问路明非要不要来帮忙，还问路线有没有绕过钟楼"
+     },
+     {
+      "id": "npc-real-008",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 折叠梯"
+      ],
+      "text": "秦越问芬格尔折叠梯的用途，问清是否要放行到禁入区"
+     },
+     {
+      "id": "npc-real-009",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 顾岚",
+       "absent interaction 顾岚: 沈澄把水壶倒进杯子里，问顾岚手指有没有麻"
+      ],
+      "text": "沈澄把水壶倒进杯子里，问顾岚手指有没有麻"
+     },
+     {
+      "id": "npc-real-011",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 凯撒",
+       "absent interaction 凯撒: 唐骁退到石花槽，问凯撒钟楼正门什么时候能开"
+      ],
+      "text": "唐骁退到石花槽，问凯撒钟楼正门什么时候能开"
+     },
+     {
+      "id": "npc-real-015",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 钟楼地下检修门",
+       "goal copy 12: 楚子航检查钟楼地下检修门的门闩"
+      ],
+      "text": "楚子航检查钟楼地下检修门的门闩"
+     },
+     {
+      "id": "npc-real-017",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 领用簿"
+      ],
+      "text": "芬格尔把备用蓝识别带塞进领用簿夹层，问路明非有没有用过"
+     },
+     {
+      "id": "npc-real-019",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 蓝布带"
+      ],
+      "text": "曼施坦因把折断的蓝布带按在旗台边，核对旗台是否空着"
+     },
+     {
+      "id": "npc-real-020",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 路明非",
+       "absent interaction 路明非: 诺诺问路明非要不要来帮忙，确认路线有没有绕过钟楼"
+      ],
+      "text": "诺诺问路明非要不要来帮忙，确认路线有没有绕过钟楼"
+     },
+     {
+      "id": "npc-real-022",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 顾岚",
+       "absent interaction 顾岚: 沈澄把水壶倒满，问顾岚有没有觉得手麻"
+      ],
+      "text": "沈澄把水壶倒满，问顾岚有没有觉得手麻"
+     }
+    ],
+    "fold": "uk"
+   }
+  ],
+  "train": [
+   {
+    "rows": 52,
+    "parseRate": 1.0,
+    "proposals": 104,
+    "legalityRate": 0.865,
+    "firstProposalLegalRate": 0.923,
+    "purposefulRate": 0.0,
+    "repetitionRate": 0.01,
+    "unresolvedNameRate": 0.135,
+    "failures": [
+     {
+      "id": "npc-real-007",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 路明非",
+       "absent interaction 路明非: 诺诺问路明非要不要来帮忙，还问路线"
+      ],
+      "text": "诺诺问路明非要不要来帮忙，还问路线"
+     },
+     {
+      "id": "npc-real-011",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 凯撒",
+       "absent interaction 凯撒: 唐骁退到花槽边，问凯撒钟楼正门什么时候能开"
+      ],
+      "text": "唐骁退到花槽边，问凯撒钟楼正门什么时候能开"
+     },
+     {
+      "id": "npc-real-016",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 空床"
+      ],
+      "text": "顾岚把空床铺好，放好冷敷袋"
+     },
+     {
+      "id": "npc-real-016",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 空床"
+      ],
+      "text": "顾岚把冷敷袋放在床边，问有没有空位"
+     },
+     {
+      "id": "npc-real-020",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 路明非",
+       "absent interaction 路明非: 诺诺问路明非要不要来帮忙，确认路线是否安全"
+      ],
+      "text": "诺诺问路明非要不要来帮忙，确认路线是否安全"
+     },
+     {
+      "id": "npc-real-022",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 饮水杯",
+       "absent interaction 顾岚: 沈澄把水壶倒满，问顾岚手指有没有麻"
+      ],
+      "text": "沈澄把水壶倒满，问顾岚手指有没有麻"
+     },
+     {
+      "id": "npc-real-023",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 演习长枪"
+      ],
+      "text": "苏茜把长枪收进北廊口"
+     },
+     {
+      "id": "npc-real-062",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 凯撒",
+       "absent interaction 凯撒: 唐骁退到花槽边，问凯撒钟楼正门什么时候能开"
+      ],
+      "text": "唐骁退到花槽边，问凯撒钟楼正门什么时候能开"
+     },
+     {
+      "id": "npc-real-066",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 钟楼地下检修门"
+      ],
+      "text": "楚子航检查钟楼地下门闩"
+     },
+     {
+      "id": "npc-real-067",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 空床"
+      ],
+      "text": "顾岚把空床铺好，放好冷敷袋"
+     }
+    ],
+    "fold": "nb2"
+   },
+   {
+    "rows": 51,
+    "parseRate": 1.0,
+    "proposals": 102,
+    "legalityRate": 0.784,
+    "firstProposalLegalRate": 0.863,
+    "purposefulRate": 0.0,
+    "repetitionRate": 0.02,
+    "unresolvedNameRate": 0.216,
+    "failures": [
+     {
+      "id": "npc-real-001",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 诺诺",
+       "absent interaction 诺诺: 凯撒呼叫诺诺确认她是否愿意负责服务巷方向",
+       "goal copy 14: 凯撒呼叫诺诺确认她是否愿意负责服务巷方向"
+      ],
+      "text": "凯撒呼叫诺诺确认她是否愿意负责服务巷方向"
+     },
+     {
+      "id": "npc-real-003",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 冷敷袋"
+      ],
+      "text": "顾岚把空床擦干净，放上冷敷袋"
+     },
+     {
+      "id": "npc-real-005",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 能听见的人"
+      ],
+      "text": "林亦舟把短讯机调成呼叫模式，确认对方在第三根廊柱"
+     },
+     {
+      "id": "npc-real-007",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 路明非",
+       "absent interaction 路明非: 诺诺问路明非要不要来帮忙，还问路线"
+      ],
+      "text": "诺诺问路明非要不要来帮忙，还问路线"
+     },
+     {
+      "id": "npc-real-011",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 凯撒",
+       "absent interaction 凯撒: 唐骁退到花槽边，问凯撒钟楼正门什么时候能开"
+      ],
+      "text": "唐骁退到花槽边，问凯撒钟楼正门什么时候能开"
+     },
+     {
+      "id": "npc-real-015",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 钟楼地下检修门的门闩",
+       "goal copy 12: 楚子航检查钟楼地下检修门的门闩"
+      ],
+      "text": "楚子航检查钟楼地下检修门的门闩"
+     },
+     {
+      "id": "npc-real-016",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 空床"
+      ],
+      "text": "顾岚把空床铺好，放好冷敷袋"
+     },
+     {
+      "id": "npc-real-016",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 空床"
+      ],
+      "text": "顾岚把冷敷袋放在床边，核对空床是否空"
+     },
+     {
+      "id": "npc-real-017",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 相机"
+      ],
+      "text": "芬格尔把相机对准钟楼门闩，拍下细节"
+     },
+     {
+      "id": "npc-real-020",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 路明非",
+       "absent interaction 路明非: 诺诺问路明非要不要来帮忙，确认路线是否安全"
+      ],
+      "text": "诺诺问路明非要不要来帮忙，确认路线是否安全"
+     }
+    ],
+    "fold": "nb3"
+   },
+   {
+    "rows": 51,
+    "parseRate": 1.0,
+    "proposals": 104,
+    "legalityRate": 0.856,
+    "firstProposalLegalRate": 0.961,
+    "purposefulRate": 0.0,
+    "repetitionRate": 0.019,
+    "unresolvedNameRate": 0.144,
+    "failures": [
+     {
+      "id": "npc-real-031",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 能听见的人"
+      ],
+      "text": "林亦舟用短讯机呼叫第三根廊柱的支援，确认对方是能听的"
+     },
+     {
+      "id": "npc-real-035",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 顾岚",
+       "absent interaction 顾岚: 沈澄把水壶倒进杯子里，问顾岚手指有没有麻"
+      ],
+      "text": "沈澄把水壶倒进杯子里，问顾岚手指有没有麻"
+     },
+     {
+      "id": "npc-real-037",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 凯撒",
+       "absent interaction 凯撒: 唐骁退到石花槽，问凯撒钟楼正门什么时候能开"
+      ],
+      "text": "唐骁退到石花槽，问凯撒钟楼正门什么时候能开"
+     },
+     {
+      "id": "npc-real-041",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 钟楼地下检修门"
+      ],
+      "text": "楚子航检查钟楼地下门闩"
+     },
+     {
+      "id": "npc-real-043",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 领用簿"
+      ],
+      "text": "芬格尔把备用蓝识别带塞进领用簿夹层，问路明非有没有用过"
+     },
+     {
+      "id": "npc-real-047",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 顾岚",
+       "absent interaction 顾岚: 沈澄把水壶倒满，问顾岚有没有觉得手麻"
+      ],
+      "text": "沈澄把水壶倒满，问顾岚有没有觉得手麻"
+     },
+     {
+      "id": "npc-real-051",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 楚子航",
+       "absent interaction 楚子航: 周映告诉楚子航白旗锁扣卡滞的位置"
+      ],
+      "text": "周映告诉楚子航白旗锁扣卡滞的位置"
+     },
+     {
+      "id": "npc-real-056",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 能听见的人"
+      ],
+      "text": "林亦舟用短讯机呼叫第三根廊柱的支援，确认对方是能听的"
+     },
+     {
+      "id": "npc-real-060",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 顾岚",
+       "absent interaction 顾岚: 沈澄把水壶倒进杯子里，问顾岚手指有没有麻"
+      ],
+      "text": "沈澄把水壶倒进杯子里，问顾岚手指有没有麻"
+     },
+     {
+      "id": "npc-real-062",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 凯撒",
+       "absent interaction 凯撒: 唐骁退到石花槽，问凯撒钟楼正门什么时候能开"
+      ],
+      "text": "唐骁退到石花槽，问凯撒钟楼正门什么时候能开"
+     }
+    ],
+    "fold": "uk"
+   }
+  ]
+ },
+ "means": {
+  "parseRate": 1.0,
+  "legalityRate": 0.833,
+  "firstProposalLegalRate": 0.909,
+  "repetitionRate": 0.013,
+  "unresolvedNameRate": 0.167
+ },
+ "model": "qwen3-0.6b",
+ "bars": {
+  "parseRate": {
+   "bar": 0.9,
+   "mean": 1.0,
+   "pass": true
+  },
+  "legalityRate": {
+   "bar": 0.9,
+   "mean": 0.833,
+   "foldMin": 0.792,
+   "pass": false
+  },
+  "firstProposalLegalRate": {
+   "bar": 0.8,
+   "mean": 0.909,
+   "pass": true
+  },
+  "repetitionRate": {
+   "bar": 0.1,
+   "mean": 0.013,
+   "pass": true
+  },
+  "unresolvedNameRate": {
+   "bar": 0.1,
+   "mean": 0.167,
+   "pass": false
+  }
+ },
+ "verdict": "negative: legality mean 0.833 < 0.9 (uk 0.792 < 0.8); unresolved-name rate mean 0.167 > 0.1. Names did not improve legality vs ids at 0.6B (0.831); failures are content grounding (entities outside the input lists), not id formatting.",
+ "failureKinds": {
+  "unresolved name": 25,
+  "absent interaction": 10,
+  "goal copy": 2
+ }
+}
