@@ -1,0 +1,579 @@
+{
+ "protocol": "generation-names-protocol.md",
+ "representation": "names",
+ "folds": {
+  "eval": [
+   {
+    "rows": 25,
+    "parseRate": 1.0,
+    "proposals": 51,
+    "legalityRate": 0.745,
+    "firstProposalLegalRate": 0.8,
+    "purposefulRate": 0.0,
+    "repetitionRate": 0.02,
+    "unresolvedNameRate": 0.137,
+    "failures": [
+     {
+      "id": "npc-real-028",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 10: 楚子航把蓝方短讯机调到频道，确认钟楼地下检修门的门闩是否牢固"
+      ],
+      "text": "楚子航把蓝方短讯机调到频道，确认钟楼地下检修门的门闩是否牢固"
+     },
+     {
+      "id": "npc-real-029",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 医护休息区已退出者",
+       "goal copy 11: 顾岚核对医护休息区已退出者名单，把枪支收进医疗箱"
+      ],
+      "text": "顾岚核对医护休息区已退出者名单，把枪支收进医疗箱"
+     },
+     {
+      "id": "npc-real-031",
+      "kind": "illegal",
+      "issues": [
+       "first person: 林亦舟把短讯机调到蓝方频道，用低沉的语气说：‘我脚踝扭伤了，不能继续跑动了。’"
+      ],
+      "text": "林亦舟把短讯机调到蓝方频道，用低沉的语气说：‘我脚踝扭伤了，不能继续跑动了。’"
+     },
+     {
+      "id": "npc-real-031",
+      "kind": "illegal",
+      "issues": [
+       "first person: 林亦舟把短讯机调到蓝方频道，用低沉的语气说：‘我脚踝扭伤了，不能继续跑动了。’"
+      ],
+      "text": "林亦舟把短讯机调到蓝方频道，用低沉的语气说：‘我脚踝扭伤了，不能继续跑动了。’"
+     },
+     {
+      "id": "npc-real-039",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 旗杆"
+      ],
+      "text": "周映把旗杆往旗台方向拉"
+     },
+     {
+      "id": "npc-real-039",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 旗杆"
+      ],
+      "text": "周映把旗杆往旗台方向拉"
+     },
+     {
+      "id": "npc-real-041",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 10: 楚子航把演习枪对准钟楼地下检修门的门闩，确认那扇门是否能打开"
+      ],
+      "text": "楚子航把演习枪对准钟楼地下检修门的门闩，确认那扇门是否能打开"
+     },
+     {
+      "id": "npc-real-042",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 医护休息区"
+      ],
+      "text": "顾岚核对休息区退出的名单，把枪支收进医疗箱"
+     },
+     {
+      "id": "npc-real-044",
+      "kind": "illegal",
+      "issues": [
+       "first person: 林亦舟把短讯机往地上一放，声音压低说：‘曼施坦因，我脚踝扭伤了，不能继续了。’"
+      ],
+      "text": "林亦舟把短讯机往地上一放，声音压低说：‘曼施坦因，我脚踝扭伤了，不能继续了。’"
+     },
+     {
+      "id": "npc-real-044",
+      "kind": "illegal",
+      "issues": [
+       "first person: 林亦舟把演习枪往地上一扔，说：‘苏茜，我这边先撤，你帮我搬个担架。’"
+      ],
+      "text": "林亦舟把演习枪往地上一扔，说：‘苏茜，我这边先撤，你帮我搬个担架。’"
+     }
+    ],
+    "fold": "nb2"
+   },
+   {
+    "rows": 26,
+    "parseRate": 1.0,
+    "proposals": 54,
+    "legalityRate": 0.704,
+    "firstProposalLegalRate": 0.808,
+    "purposefulRate": 0.0,
+    "repetitionRate": 0.019,
+    "unresolvedNameRate": 0.204,
+    "failures": [
+     {
+      "id": "npc-real-053",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 10: 楚子航把演习枪对准钟楼地下检修门的门闩，确认那扇门是否真的能打开"
+      ],
+      "text": "楚子航把演习枪对准钟楼地下检修门的门闩，确认那扇门是否真的能打开"
+     },
+     {
+      "id": "npc-real-054",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 医护休息区",
+       "goal copy 22: 顾岚核对医护休息区已退出者，不允许他们带枪重新回场"
+      ],
+      "text": "顾岚核对医护休息区已退出者，不允许他们带枪重新回场"
+     },
+     {
+      "id": "npc-real-056",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 18: 林亦舟把短讯机调到蓝方频道，用低沉的语调说明自己是实际扭伤，不是弗里嘉弹造成的暂时失能"
+      ],
+      "text": "林亦舟把短讯机调到蓝方频道，用低沉的语调说明自己是实际扭伤，不是弗里嘉弹造成的暂时失能"
+     },
+     {
+      "id": "npc-real-058",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 诺诺的护目镜"
+      ],
+      "text": "诺诺把护目镜戴在脸上，把红方识别带贴在旗杆上，再把演习背心拉到胸前"
+     },
+     {
+      "id": "npc-real-059",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 折叠梯"
+      ],
+      "text": "秦越问芬格尔梯子用途"
+     },
+     {
+      "id": "npc-real-064",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 旗杆"
+      ],
+      "text": "周映把旗杆往旗台方向拉"
+     },
+     {
+      "id": "npc-real-064",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 旗杆"
+      ],
+      "text": "周映把旗杆往旗台方向拉"
+     },
+     {
+      "id": "npc-real-066",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 10: 楚子航把演习枪对准钟楼地下检修门的门闩，确认那扇门是否能打开"
+      ],
+      "text": "楚子航把演习枪对准钟楼地下检修门的门闩，确认那扇门是否能打开"
+     },
+     {
+      "id": "npc-real-068",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 相机"
+      ],
+      "text": "芬格尔把相机对准争旗，拍下有辨识度的镜头"
+     },
+     {
+      "id": "npc-real-069",
+      "kind": "illegal",
+      "issues": [
+       "first person: 林亦舟把短讯机往地上一放，声音压低说：‘曼施坦因，我脚踝扭伤了，不能继续了。’"
+      ],
+      "text": "林亦舟把短讯机往地上一放，声音压低说：‘曼施坦因，我脚踝扭伤了，不能继续了。’"
+     }
+    ],
+    "fold": "nb3"
+   },
+   {
+    "rows": 26,
+    "parseRate": 0.731,
+    "proposals": 41,
+    "legalityRate": 0.902,
+    "firstProposalLegalRate": 0.947,
+    "purposefulRate": 0.0,
+    "repetitionRate": 0.0,
+    "unresolvedNameRate": 0.024,
+    "failures": [
+     {
+      "id": "npc-real-002",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 10: 楚子航把演习枪对准钟楼地下检修门的门闩，确认那扇门是否能打开"
+      ],
+      "text": "楚子航把演习枪对准钟楼地下检修门的门闩，确认那扇门是否能打开"
+     },
+     {
+      "id": "npc-real-003",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 11: 顾岚核对医护休息区已退出者名单，把枪支收进医疗箱"
+      ],
+      "text": "顾岚核对医护休息区已退出者名单，把枪支收进医疗箱"
+     },
+     {
+      "id": "npc-real-004",
+      "kind": "parse",
+      "raw": "[{\"text\": \"芬格尔把相机电池装进器材笼，用备用蓝带把相机锁好\", \"verb\": \"检查\", \"category\": \"use\", \"objectNa"
+     },
+     {
+      "id": "npc-real-007",
+      "kind": "parse",
+      "raw": "[{\"text\": \"诺诺把短枪对准自己后背，把短讯机插进插座\", \"verb\": \"检查\", \"category\": \"use\", \"objectName\":"
+     },
+     {
+      "id": "npc-real-008",
+      "kind": "parse",
+      "raw": "[{\"text\": \"秦越把备用蓝色识别带往器材笼里，确认是否要放回领用簿\", \"verb\": \"检查\", \"category\": \"observe\", \"ob"
+     },
+     {
+      "id": "npc-real-011",
+      "kind": "parse",
+      "raw": "[{\"text\": \"唐骁把满弹匣推到枪口，把空弹匣换到另一侧\", \"verb\": \"换弹匣\", \"category\": \"use\", \"objectName\""
+     },
+     {
+      "id": "npc-real-014",
+      "kind": "parse",
+      "raw": "[{\"text\": \"凯撒把红方短讯机对准桥头，确认短讯机是否能正常接收信号\", \"verb\": \"测试\", \"category\": \"use\", \"objec"
+     },
+     {
+      "id": "npc-real-015",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 10: 楚子航把演习枪对准钟楼地下检修门的门闩，确认那扇门是否能打开"
+      ],
+      "text": "楚子航把演习枪对准钟楼地下检修门的门闩，确认那扇门是否能打开"
+     },
+     {
+      "id": "npc-real-017",
+      "kind": "parse",
+      "raw": "[{\"text\": \"芬格尔把相机备用电池插进相机，确认镜头能对上路明非的护目镜\", \"verb\": \"检查\", \"category\": \"use\", \"obj"
+     },
+     {
+      "id": "npc-real-023",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 演习长枪"
+      ],
+      "text": "苏茜把长枪靠在墙边，确认枪管没对准北廊口"
+     }
+    ],
+    "fold": "uk"
+   }
+  ],
+  "train": [
+   {
+    "rows": 52,
+    "parseRate": 1.0,
+    "proposals": 107,
+    "legalityRate": 0.766,
+    "firstProposalLegalRate": 0.808,
+    "purposefulRate": 0.0,
+    "repetitionRate": 0.028,
+    "unresolvedNameRate": 0.121,
+    "failures": [
+     {
+      "id": "npc-real-002",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 10: 楚子航把蓝方短讯机调到频道，确认钟楼地下检修门的门闩是否牢固"
+      ],
+      "text": "楚子航把蓝方短讯机调到频道，确认钟楼地下检修门的门闩是否牢固"
+     },
+     {
+      "id": "npc-real-003",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 医护休息区已退出者",
+       "goal copy 11: 顾岚核对医护休息区已退出者名单，把枪支收进医疗箱"
+      ],
+      "text": "顾岚核对医护休息区已退出者名单，把枪支收进医疗箱"
+     },
+     {
+      "id": "npc-real-005",
+      "kind": "illegal",
+      "issues": [
+       "first person: 林亦舟把短讯机调到蓝方频道，用低沉的语气说：‘我脚踝扭伤了，不能继续跑动了。’"
+      ],
+      "text": "林亦舟把短讯机调到蓝方频道，用低沉的语气说：‘我脚踝扭伤了，不能继续跑动了。’"
+     },
+     {
+      "id": "npc-real-005",
+      "kind": "illegal",
+      "issues": [
+       "first person: 林亦舟把短讯机调到蓝方频道，用低沉的语气说：‘我脚踝扭伤了，不能继续跑动了。’"
+      ],
+      "text": "林亦舟把短讯机调到蓝方频道，用低沉的语气说：‘我脚踝扭伤了，不能继续跑动了。’"
+     },
+     {
+      "id": "npc-real-013",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 旗杆"
+      ],
+      "text": "周映把旗杆往旗台方向拉"
+     },
+     {
+      "id": "npc-real-013",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 旗杆"
+      ],
+      "text": "周映把旗杆往旗台方向拉"
+     },
+     {
+      "id": "npc-real-015",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 10: 楚子航把演习枪对准钟楼地下检修门的门闩，确认那扇门是否能打开"
+      ],
+      "text": "楚子航把演习枪对准钟楼地下检修门的门闩，确认那扇门是否能打开"
+     },
+     {
+      "id": "npc-real-016",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 医护休息区"
+      ],
+      "text": "顾岚核对休息区退出的名单，把枪支收进医疗箱"
+     },
+     {
+      "id": "npc-real-018",
+      "kind": "illegal",
+      "issues": [
+       "first person: 林亦舟把短讯机往地上一放，声音压低说：‘曼施坦因，我脚踝扭伤了，不能继续了。’"
+      ],
+      "text": "林亦舟把短讯机往地上一放，声音压低说：‘曼施坦因，我脚踝扭伤了，不能继续了。’"
+     },
+     {
+      "id": "npc-real-018",
+      "kind": "illegal",
+      "issues": [
+       "first person: 林亦舟把演习枪往地上一扔，说：‘苏茜，我这边先撤，你帮我搬个担架。’"
+      ],
+      "text": "林亦舟把演习枪往地上一扔，说：‘苏茜，我这边先撤，你帮我搬个担架。’"
+     }
+    ],
+    "fold": "nb2"
+   },
+   {
+    "rows": 51,
+    "parseRate": 1.0,
+    "proposals": 106,
+    "legalityRate": 0.736,
+    "firstProposalLegalRate": 0.804,
+    "purposefulRate": 0.0,
+    "repetitionRate": 0.028,
+    "unresolvedNameRate": 0.17,
+    "failures": [
+     {
+      "id": "npc-real-002",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 10: 楚子航把演习枪对准钟楼地下检修门的门闩，确认那扇门是否真的能打开"
+      ],
+      "text": "楚子航把演习枪对准钟楼地下检修门的门闩，确认那扇门是否真的能打开"
+     },
+     {
+      "id": "npc-real-003",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 医护休息区",
+       "goal copy 22: 顾岚核对医护休息区已退出者，不允许他们带枪重新回场"
+      ],
+      "text": "顾岚核对医护休息区已退出者，不允许他们带枪重新回场"
+     },
+     {
+      "id": "npc-real-005",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 18: 林亦舟把短讯机调到蓝方频道，用低沉的语调说明自己是实际扭伤，不是弗里嘉弹造成的暂时失能"
+      ],
+      "text": "林亦舟把短讯机调到蓝方频道，用低沉的语调说明自己是实际扭伤，不是弗里嘉弹造成的暂时失能"
+     },
+     {
+      "id": "npc-real-013",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 旗杆"
+      ],
+      "text": "周映把旗杆往旗台方向拉"
+     },
+     {
+      "id": "npc-real-013",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 旗杆"
+      ],
+      "text": "周映把旗杆往旗台方向拉"
+     },
+     {
+      "id": "npc-real-015",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 8: 楚子航把演习枪对准地下检修门的门闩，确认那扇门是否真的能打开"
+      ],
+      "text": "楚子航把演习枪对准地下检修门的门闩，确认那扇门是否真的能打开"
+     },
+     {
+      "id": "npc-real-018",
+      "kind": "illegal",
+      "issues": [
+       "first person: 林亦舟把短讯机往地上一放，声音压低说：‘曼施坦因，我脚踝扭伤了，不能继续了。’"
+      ],
+      "text": "林亦舟把短讯机往地上一放，声音压低说：‘曼施坦因，我脚踝扭伤了，不能继续了。’"
+     },
+     {
+      "id": "npc-real-018",
+      "kind": "illegal",
+      "issues": [
+       "first person: 林亦舟把演习枪往地上一扔，说：‘苏茜，我这边先撤，你帮我搬个担架。’"
+      ],
+      "text": "林亦舟把演习枪往地上一扔，说：‘苏茜，我这边先撤，你帮我搬个担架。’"
+     },
+     {
+      "id": "npc-real-020",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 红方旗台"
+      ],
+      "text": "诺诺把红方旗台的旗子拉到墙边，让路明非当掩护"
+     },
+     {
+      "id": "npc-real-023",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 演习长枪"
+      ],
+      "text": "苏茜把长枪靠在窗边，确认没把枪口对向北廊"
+     }
+    ],
+    "fold": "nb3"
+   },
+   {
+    "rows": 51,
+    "parseRate": 0.784,
+    "proposals": 86,
+    "legalityRate": 0.837,
+    "firstProposalLegalRate": 0.875,
+    "purposefulRate": 0.0,
+    "repetitionRate": 0.012,
+    "unresolvedNameRate": 0.07,
+    "failures": [
+     {
+      "id": "npc-real-028",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 10: 楚子航把演习枪对准钟楼地下检修门的门闩，确认那扇门是否能打开"
+      ],
+      "text": "楚子航把演习枪对准钟楼地下检修门的门闩，确认那扇门是否能打开"
+     },
+     {
+      "id": "npc-real-029",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 11: 顾岚核对医护休息区已退出者名单，把枪支收进医疗箱"
+      ],
+      "text": "顾岚核对医护休息区已退出者名单，把枪支收进医疗箱"
+     },
+     {
+      "id": "npc-real-030",
+      "kind": "parse",
+      "raw": "[{\"text\": \"芬格尔把相机电池装进备用袋，把备用带插上锁\", \"verb\": \"装\", \"category\": \"use\", \"objectName\":"
+     },
+     {
+      "id": "npc-real-033",
+      "kind": "illegal",
+      "issues": [
+       "unresolved name 路明非的演习短枪",
+       "first person: 诺诺把短枪对准路明非，问：‘你是不是在等我？’"
+      ],
+      "text": "诺诺把短枪对准路明非，问：‘你是不是在等我？’"
+     },
+     {
+      "id": "npc-real-033",
+      "kind": "illegal",
+      "issues": [
+       "first person: 诺诺把护目镜戴在脸上，问：‘你是不是在等我？’"
+      ],
+      "text": "诺诺把护目镜戴在脸上，问：‘你是不是在等我？’"
+     },
+     {
+      "id": "npc-real-034",
+      "kind": "parse",
+      "raw": "[{\"text\": \"秦越把备用蓝色识别带和备用护目镜分开放置，确认谁领用谁负责\", \"verb\": \"核对\", \"category\": \"check\", \"o"
+     },
+     {
+      "id": "npc-real-037",
+      "kind": "parse",
+      "raw": "[{\"text\": \"唐骁把满弹匣推到枪口，把空弹匣换到另一侧\", \"verb\": \"换弹匣\", \"category\": \"use\", \"objectName\""
+     },
+     {
+      "id": "npc-real-040",
+      "kind": "parse",
+      "raw": "[{\"text\": \"凯撒把红方短讯机对准桥头，确认短讯机是否能正常接收信号\", \"verb\": \"测试\", \"category\": \"use\", \"objec"
+     },
+     {
+      "id": "npc-real-041",
+      "kind": "illegal",
+      "issues": [
+       "goal copy 8: 楚子航把演习枪对准地下检修门的门闩，确认那扇门是否能打开"
+      ],
+      "text": "楚子航把演习枪对准地下检修门的门闩，确认那扇门是否能打开"
+     },
+     {
+      "id": "npc-real-043",
+      "kind": "parse",
+      "raw": "[{\"text\": \"芬格尔把相机备用电池插进相机，确认镜头能对上路明非的护目镜\", \"verb\": \"检查\", \"category\": \"use\", \"obj"
+     }
+    ],
+    "fold": "uk"
+   }
+  ]
+ },
+ "means": {
+  "parseRate": 0.91,
+  "legalityRate": 0.784,
+  "firstProposalLegalRate": 0.852,
+  "repetitionRate": 0.013,
+  "unresolvedNameRate": 0.122
+ },
+ "model": "qwen3-1.7b",
+ "bars": {
+  "parseRate": {
+   "bar": 0.9,
+   "mean": 0.91,
+   "foldMin": 0.731,
+   "pass": false
+  },
+  "legalityRate": {
+   "bar": 0.9,
+   "mean": 0.784,
+   "foldMin": 0.704,
+   "pass": false
+  },
+  "firstProposalLegalRate": {
+   "bar": 0.8,
+   "mean": 0.852,
+   "foldMin": 0.8,
+   "pass": true
+  },
+  "repetitionRate": {
+   "bar": 0.1,
+   "mean": 0.013,
+   "pass": true
+  },
+  "unresolvedNameRate": {
+   "bar": 0.1,
+   "mean": 0.122,
+   "pass": false
+  }
+ },
+ "verdict": "negative: legality mean 0.784 < 0.9 (nb2 0.745, nb3 0.704); parse uk 0.731 < 0.8; unresolved 0.122 > 0.1. 1.7B names underperforms 0.6B names (0.833) and both id baselines; train-session legality 0.736-0.837 shows the task itself is not learned, not an overfit."
+}
