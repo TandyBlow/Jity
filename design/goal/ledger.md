@@ -566,3 +566,4 @@ G1 之后新增：
 - D-149 结构化事件实施（2026-12-01）：S1 完成（events.ts + 10 项单测：occurred 与 goalOutcome 分离、顺序/因果、未知实体/容器、重复事件、悬空引用）；S2 机制完成、默认关闭（commit 请求可选 events；transport 校验后持久化 record.events，非法事件进 eventIssues 并告警；controller 的 events 选项开启时构建并附加；关闭时冻结 fixture 不变，147 文件/1669 测试全绿；旧存档缺省空）。S3（位置更新消费事件）未开始。
 - D-149 S3（2026-12-01）：位置更新消费事件去向完成、默认关闭。事件 action 增加 destination；StagedUnit 保留结构化 actions；events 选项开启时 schedule 注入 updates 输入、parseUpdatesInput 容错解析、StageContext 携带；程序位置路径与 micro 端口优先事件、文本回退、冲突告警。关闭时行为不变（138 文件/1672 测试全绿）。阶段验收（输入长度/解析次数/推理次数/耗时/内存/语义错误）待做，通过后默认开启并进入 S4。
 - D-149 S3 脚本级验收（2026-12-01）：`events-acceptance.test.ts` 3 项通过——控制器级events 关/开位置一致（hall/hall）、updates 调用 1/1、输入长度 2166→2510（双写增 344）；runner programScene：无事件时文本标记驱动位置且不调模型，有事件时结构化去向优先于冲突文本标记且不调模型。139 文件/1675 测试全绿。真实会话对照待页面；默认仍关闭。
+- D-149 S5 前置（2026-12-01）：`eventMarker/eventMarkers` 由事件渲染旧 `去向=` 标记；controller 在双写期对照事件与结算文本的去向并告警不一致。139 文件/1676 测试全绿。
