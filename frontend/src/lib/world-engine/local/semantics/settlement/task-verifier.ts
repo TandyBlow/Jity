@@ -2,7 +2,7 @@
  * This call asks whether the cited fact actually satisfies the task goal
  * condition; attempts, partial progress and copied goal text must not pass.
  * It is an in-pipeline semantic judgement, not a keyword rule. */
-import type { EntityDelta, Id, WorldState } from '../../../types';
+import type { EntityDelta, Id, SettlementEvent, WorldState } from '../../../types';
 import type { InferenceEngine } from '../../../runtime/engine';
 import type { SettlementOptions } from './types';
 import type { ModelCallEvidence } from './types';
@@ -31,7 +31,24 @@ export interface VerifierContext {
   engine: InferenceEngine;
   state: WorldState;
   results: Record<Id, string>;
+  /** D-149 S4: confirmed events; the verifier prompt gets structured fields. */
+  events?: SettlementEvent[];
   options: SettlementOptions;
+}
+
+/** Structured event line for the verifier prompt: fields first, text last. */
+export function eventBasisLine(state: WorldState, event: SettlementEvent): string {
+  const name = (id: Id): string => state.initial.characters[id]?.name
+    ?? state.initial.items[id]?.name ?? state.initial.locations[id]?.name ?? id;
+  const parts = [
+    `事件：${name(event.actorId)} kind=${event.action.kind}`,
+    `occurred=${event.occurred} goalOutcome=${event.goalOutcome}`,
+  ];
+  if (event.action.objectIds.length) parts.push(`对象=${event.action.objectIds.map(name).join('、')}`);
+  if (event.action.targetIds.length) parts.push(`目标=${event.action.targetIds.map(name).join('、')}`);
+  if (event.action.destination) parts.push(`去向=${name(event.action.destination.containerId)}`);
+  if (event.details) parts.push(`细节=${event.details}`);
+  return parts.join('；');
 }
 
 export interface VerifierResult {
@@ -108,7 +125,10 @@ export async function verifyTaskAchievements(
     const row = index.get(support.taskId);
     const goal = row?.task.goal ?? support.taskId;
     const owner = ctx.state.initial.characters[support.characterId]?.name ?? support.characterId;
-    const fact = `依据：${basisText(support)}`;
+    const event = ctx.events?.find((row) => row.memberId === support.characterId);
+    const structured = event ? `
+  ${eventBasisLine(ctx.state, event)}` : '';
+    const fact = `依据：${basisText(support)}${structured}`;
     return `- ${owner}（${support.characterId}）任务 ${support.taskId}：${goal}\n  ${fact}`;
   });
   const prompt = [

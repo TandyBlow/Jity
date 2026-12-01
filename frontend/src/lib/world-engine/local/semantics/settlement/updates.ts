@@ -1530,7 +1530,7 @@ async function stageTasks(ctx: StageContext): Promise<StageOutcome> {
           affectedRows.some(({ task, ownerId }) => task.id === support.taskId && ownerId === support.characterId));
         if (allowed.length) {
           const checked = await verifyTaskAchievements({
-            engine: ctx.engine, state: ctx.state, results: ctx.results, options: ctx.options,
+            engine: ctx.engine, state: ctx.state, results: ctx.results, options: ctx.options, events: ctx.events,
           }, allowed);
           const accepted = checked.judgments.filter((row) => row.satisfied === 'yes');
           if (accepted.length) {
