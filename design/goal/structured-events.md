@@ -109,6 +109,11 @@ export interface SettlementEvent {
   `console.warn`；旧存档缺省为空。`ControllerDriver` 新增 `events` 选项（默认关闭）：
   开启时在 preview 阶段由暂存组结果构建事件、对工作态校验后附加；关闭时请求与既有
   冻结 fixture 完全一致（147 个测试文件全绿，1669 通过）。
-- **S3 未开始**：位置更新消费事件字段（schedule 的 updates 输入、`parseUpdatesInput`、
-  `StageContext`、micro 位置端口）。
+- **S3 机制完成（默认关闭）**：`SettlementEvent.action` 增加可选 `destination`
+  （来自行动泳道的结构化去向）；暂存单元保留 `actions`；`events` 选项开启时 schedule
+  把事件注入 updates 输入，`parseUpdatesInput` 解析并丢弃畸形条目（告警），`StageContext`
+  携带事件；位置程序路径与 micro 端口优先读事件去向，文本标记仅作回退；事件与文本去向
+  不一致时告警。关闭时行为不变（138 文件/1672 测试全绿）。
+- **S3 阶段验收待做**：迁移前后输入长度、重复解析次数、推理次数、耗时、内存、语义错误
+  对照；通过后把默认开启并进入 S4。
 - **S4/S5/S6** 未开始；S6 为独立研究。
