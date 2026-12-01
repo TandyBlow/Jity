@@ -1638,8 +1638,9 @@ export default function WorldLocalPage() {
           // A save can carry an advance left open by a failed turn. The next
           // submit would be refused as turn_in_progress (2603 run: ready, then
           // submit_refused). Cancel it once at load and keep everything that
-          // was already committed.
-          if (session.snapshot.transport.advance) {
+          // was already committed. A user pause is not a failed turn: keep the
+          // frozen work so resume can finish it.
+          if (session.snapshot.transport.advance && !session.snapshot.transport.control.paused) {
             try {
               await Promise.race([
                 session.cancel('restored_unfinished'),
