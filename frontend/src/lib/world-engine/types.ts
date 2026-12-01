@@ -56,6 +56,8 @@ export interface SettlementEvent {
   action: { kind: string; text: string; objectIds: Id[]; targetIds: Id[]; locationId?: Id;
     destination?: { entityId: Id; containerId: Id; slotId: Id | null } };
   occurred: ActionOccurred; goalOutcome: GoalOutcome;
+  /** The settled fact this event was built from (fN within its group). */
+  sourceFactId?: string;
   relatedEventIds?: Id[]; details?: string;
 }
 export interface ManifestItem { memberId: Id; actionContentHash: Digest; targetsContentHash: Digest | null; resultContentHash: Digest | null; candidatesContentHash: Digest | null }

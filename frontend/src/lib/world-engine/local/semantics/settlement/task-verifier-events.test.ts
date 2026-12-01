@@ -9,7 +9,7 @@ const state = () => buildInitialState(structuredClone(SHORT_STATE.initial) as un
 const event: SettlementEvent = {
   id: 'ev1', pointId: 'p', groupId: 'g', sequence: 0, memberId: 'person_a', actorId: 'person_a',
   action: { kind: 'guard', text: '林川守在走廊。（达到目的）', objectIds: [], targetIds: ['person_c'] },
-  occurred: 'yes', goalOutcome: 'achieved', details: '守住了门',
+  occurred: 'yes', goalOutcome: 'achieved', sourceFactId: 'f1', details: '守住了门',
 };
 
 describe('task verifier event context (D-149 S4)', () => {
@@ -32,12 +32,16 @@ describe('task verifier event context (D-149 S4)', () => {
       },
       dispose: async () => {},
     } as never;
+    const wrongFactEvent: SettlementEvent = { ...event, id: 'ev_other', sourceFactId: 'f2',
+      action: { ...event.action, kind: 'observe' }, details: '别的事实' };
     const result = await verifyTaskAchievements(
-      { engine, state: state(), results: { person_a: '林川守在走廊。（达到目的）' }, events: [event], options: {} },
+      { engine, state: state(), results: { person_a: '林川守在走廊。（达到目的）' }, events: [wrongFactEvent, event], options: {} },
       [{ characterId: 'person_a', taskId: 'task_watch', basis: 'f1' }],
     );
     expect(result.judgments[0].satisfied).toBe('no');
     expect(captured).toContain('事件：林川 kind=guard');
     expect(captured).toContain('occurred=yes goalOutcome=achieved');
+    // The same-actor event from another fact is present but must not be cited.
+    expect(captured).not.toContain('kind=observe');
   });
 });

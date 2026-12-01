@@ -59,14 +59,37 @@ describe('settlement events (D-149)', () => {
     expect(eventMarkers([event])).toEqual(['去向=box:person_a']);
     const blocked = { ...event, occurred: 'blocked' as const };
     expect(eventMarker(blocked)).toBeNull();
+    expect(eventMarker({ ...event, goalOutcome: 'failed' as const })).toBeNull();
     expect(validateSettlementEvents(world, [event])).toEqual([]);
   });
 
   it('strips marker clauses from the text the delta stages see (S5)', () => {
     expect(cleanEventText('周宁把盒子递给林川。（达到目的）；去向=box:person_a；涉及=person_a'))
-      .toBe('周宁把盒子递给林川。（达到目的）');
+      .toBe('周宁把盒子递给林川。（达到目的）；涉及=person_a');
     expect(cleanEventText('林川检查盒子。（没有变化）；信息=box:盒底有编号'))
-      .toBe('林川检查盒子。（没有变化）');
+      .toBe('林川检查盒子。（没有变化）；信息=box:盒底有编号');
+  });
+
+  it('splits sub-actions into ordered, dependency-linked events', () => {
+    const [first, second] = buildPointEvents('point_x', [{
+      groupId: 'group_1',
+      results: { person_c: '周宁先开门再进去。（只完成一部分）' },
+      actions: [{ memberId: 'person_c', structured: {
+        category: 'move',
+        subActions: [
+          { id: 'sa2', text: '周宁走进门厅。', category: 'move', order: 2, dependsOn: ['sa1'],
+            destination: { entityId: 'person_c', containerId: 'hall', slotId: null } },
+          { id: 'sa1', text: '周宁推开走廊门。', category: 'use', order: 1, dependsOn: [] },
+        ],
+      } }],
+    }]);
+    expect([first.id, second.id]).toEqual(['ev_group_1_person_c_sa1', 'ev_group_1_person_c_sa2']);
+    expect(first.sequence).toBe(0);
+    expect(second.sequence).toBe(1);
+    expect(second.relatedEventIds).toEqual(['ev_group_1_person_c_sa1']);
+    expect(first.sourceFactId).toBe('f1');
+    expect(second.sourceFactId).toBe('f1');
+    expect(second.action.destination?.containerId).toBe('hall');
   });
 
   it('rejects unknown ids, duplicate events, disorder and dangling relations', () => {

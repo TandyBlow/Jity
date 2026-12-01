@@ -64,32 +64,72 @@ export function buildSettlementEvents(
 }
 
 /** Point-level events across settled groups: one global sequence, unique ids. */
+export interface StagedAction {
+  memberId: Id;
+  structured?: {
+    category?: string; itemIds?: Id[]; targetIds?: Id[];
+    destination?: { entityId: Id; containerId: Id; slotId: Id | null } | null;
+    subActions?: Array<{
+      id: string; text: string; category?: string; targetIds?: Id[]; itemIds?: Id[];
+      destination?: { entityId: Id; containerId: Id; slotId: Id | null } | null;
+      order?: number; dependsOn?: string[];
+    }>;
+  };
+}
+
+/** Point-level events across settled groups. One member with sub-actions yields
+ * one event per sub-action (ordered, dependency-linked); simple actions keep a
+ * single event. `sourceFactId` binds the event to the settled fact so task
+ * verification can cite the exact event. */
 export function buildPointEvents(
   pointId: Id,
-  groups: Array<{
-    groupId: Id; results: Record<Id, string>;
-    actions?: Array<{ memberId: Id; structured?: { category?: string; itemIds?: Id[]; targetIds?: Id[];
-      destination?: { entityId: Id; containerId: Id; slotId: Id | null } | null } }>;
-  }>,
+  groups: Array<{ groupId: Id; results: Record<Id, string>; actions?: StagedAction[] }>,
 ): SettlementEvent[] {
   const events: SettlementEvent[] = [];
   for (const group of groups) {
     const byMember = new Map((group.actions ?? []).map((row) => [row.memberId, row.structured]));
-    const sources = Object.entries(group.results)
-      .filter(([, text]) => typeof text === 'string' && text.trim())
-      .map(([memberId, text]) => {
-        const structured = byMember.get(memberId);
-        return {
-          id: `ev_${group.groupId}_${memberId}`, memberId, text,
-          ...(structured?.category ? { actionKind: structured.category } : {}),
-          ...(structured?.itemIds?.length ? { objectIds: structured.itemIds } : {}),
-          ...(structured?.targetIds?.length ? { targetIds: structured.targetIds } : {}),
+    const entries = Object.entries(group.results)
+      .filter(([, text]) => typeof text === 'string' && text.trim());
+    entries.forEach(([memberId, text], index) => {
+      const structured = byMember.get(memberId);
+      const markers = readOutcomes(text);
+      const factId = `f${index + 1}`;
+      const subs = structured?.subActions ?? [];
+      if (subs.length) {
+        const idOf = (subId: string): string => `ev_${group.groupId}_${memberId}_${subId}`;
+        const ordered = [...subs].sort((left, right) => (left.order ?? 0) - (right.order ?? 0));
+        for (const sub of ordered) {
+          events.push({
+            id: idOf(sub.id), pointId, groupId: group.groupId, sequence: events.length,
+            memberId, actorId: memberId,
+            action: {
+              kind: sub.category ?? structured?.category ?? 'unknown',
+              text: sub.text ?? '',
+              objectIds: sub.itemIds ?? [],
+              targetIds: sub.targetIds ?? [],
+              ...(sub.destination ? { destination: sub.destination } : {}),
+            },
+            occurred: markers.occurred, goalOutcome: markers.goalOutcome,
+            sourceFactId: factId,
+            ...(sub.dependsOn?.length ? { relatedEventIds: sub.dependsOn.map(idOf) } : {}),
+          });
+        }
+        return;
+      }
+      events.push({
+        id: `ev_${group.groupId}_${memberId}`, pointId, groupId: group.groupId, sequence: events.length,
+        memberId, actorId: memberId,
+        action: {
+          kind: structured?.category ?? 'unknown',
+          text,
+          objectIds: structured?.itemIds ?? [],
+          targetIds: structured?.targetIds ?? [],
           ...(structured?.destination ? { destination: structured.destination } : {}),
-        };
+        },
+        occurred: markers.occurred, goalOutcome: markers.goalOutcome,
+        sourceFactId: factId,
       });
-    for (const event of buildSettlementEvents(pointId, group.groupId, sources)) {
-      events.push({ ...event, sequence: events.length });
-    }
+    });
   }
   return events;
 }
@@ -133,7 +173,7 @@ export function validateSettlementEvents(state: WorldState, events: SettlementEv
  * rendered from these markers instead of being parsed into them. */
 export function eventMarker(event: SettlementEvent): string | null {
   const destination = event.action.destination;
-  if (!destination || event.occurred !== 'yes') return null;
+  if (!destination || event.occurred !== 'yes' || event.goalOutcome !== 'achieved') return null;
   const slot = destination.slotId ? `/${destination.slotId}` : '';
   return `去向=${destination.entityId}:${destination.containerId}${slot}`;
 }
@@ -142,9 +182,9 @@ export function eventMarkers(events: SettlementEvent[]): string[] {
   return events.map(eventMarker).filter((marker): marker is string => Boolean(marker));
 }
 
-/** D-149 S5: the fact text as the delta stages should see it — marker clauses
- * removed; the fields they conveyed live on the event. */
-const MARKER_CLAUSE = /；?(?:去向|环境|信息|涉及)[=＝][^；。]*/gu;
+/** D-149 S5: only the destination marker is stripped — the event carries it.
+ * Environment/information/涉及 clauses stay until events carry those fields. */
+const MARKER_CLAUSE = /；?去向[=＝][^；。]*/gu;
 export function cleanEventText(text: string): string {
   return text.replace(MARKER_CLAUSE, '').replace(/[；;]，?$/u, '').trim();
 }

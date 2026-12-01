@@ -125,7 +125,11 @@ export async function verifyTaskAchievements(
     const row = index.get(support.taskId);
     const goal = row?.task.goal ?? support.taskId;
     const owner = ctx.state.initial.characters[support.characterId]?.name ?? support.characterId;
-    const event = ctx.events?.find((row) => row.memberId === support.characterId);
+    // Bind to the exact settled fact the support cites (fN ids), not the actor.
+    const basisIds = new Set(support.basis.split('+').map((id) => id.trim()).filter((id) => /^f\d+$/u.test(id)));
+    const event = basisIds.size
+      ? ctx.events?.find((row) => row.sourceFactId != null && basisIds.has(row.sourceFactId))
+      : undefined;
     const structured = event ? `
   ${eventBasisLine(ctx.state, event)}` : '';
     const fact = `依据：${basisText(support)}${structured}`;

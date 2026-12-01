@@ -48,7 +48,7 @@ export function eventDestinations(
     state.initial.characters[id] ?? state.initial.items[id] ?? state.initial.locations[id]);
   for (const event of events) {
     const destination = event.action.destination;
-    if (!destination || event.occurred !== 'yes') continue;
+    if (!destination || event.occurred !== 'yes' || event.goalOutcome !== 'achieved') continue;
     if (!state.characters[destination.entityId] && !state.items[destination.entityId]) continue;
     if (!known(destination.containerId)) continue;
     map.set(destination.entityId, { containerId: destination.containerId, slotId: destination.slotId });
@@ -1540,7 +1540,8 @@ async function stageTasks(ctx: StageContext): Promise<StageOutcome> {
           affectedRows.some(({ task, ownerId }) => task.id === support.taskId && ownerId === support.characterId));
         if (allowed.length) {
           const checked = await verifyTaskAchievements({
-            engine: ctx.engine, state: ctx.state, results: ctx.results, options: ctx.options, events: ctx.events,
+            engine: ctx.engine, state: ctx.state, results: ctx.results, options: ctx.options,
+            events: ctx.groupId ? ctx.events.filter((event) => event.groupId === ctx.groupId) : [],
           }, allowed);
           const accepted = checked.judgments.filter((row) => row.satisfied === 'yes');
           if (accepted.length) {
