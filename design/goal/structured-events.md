@@ -1,91 +1,100 @@
-# 统一结构化事件（D-148 实施方案草案）
+# 统一事件表示（D-148/D-149 修订版）
 
-状态：**草案，待用户确认**。目标：模型之间用结构化事件协作，自然语言只保留给对白、
-人格、任务描述与文学表达；已结算的行动、实体关系、结果与状态变化不再序列化成句子
-供下游模型重新解析。
+状态：**修订稿，按用户 2026-12-01 意见重写**。方向：保留细粒度能力拆分，模型之间用
+共享的结构化事件协作，消除重复语言理解；自然语言仍用于对白、知识内容、人格、任务
+目标与开放式事件细节。
 
-## 1. 现状盘点（自然语言再解析点）
+## 1. 三种数据的分工（不再混在一个 WorldEvent 里）
 
-| 位置 | 现状 |
-| --- | --- |
-| `semantics/settlement/types.ts:224` `MicroResultsAnswer.facts[]` | 事件只以 `text` 字符串承载（含 `去向=/环境=/信息=` 标记），另有零星结构化字段 |
-| `semantics/settlement/types.ts:233` `MicroUpdatesRequest.results: Record<Id, string>` | 位置更新模型的输入是结算文本 |
-| `micro/updates.ts:24-34` `factsText` | 把文本截断到 50 字拼进模型输入 |
-| `micro/updates.ts:76` `readDestinations(...)`、`:101-105` `destinationOfFact` | 从文本正则解析去向后再喂模型 |
-| `micro/results.ts:29` | 构建事实时其实已有结构化 `destination: {entityId, containerId}`，随后被拍平成文本 |
-| `semantics/settlement/results.ts:661-662` | 结算提示要求模型在文本末尾写 `环境=`/`去向=` 标记 |
-| `semantics/settlement/fact-destinations.ts:18`、`fact-environments.ts`、`fact-informations.ts` | 下游用正则从文本重建这些字段 |
-| `semantics/settlement/updates.ts:2462` `readPositionChanges` | 已有结构化 `positions/changes` 入口（可承接事件字段） |
-| `local/prompt.ts`（叙事 brief） | 以文本呈现事实——对叙事是合理消费，不在本方案改造范围 |
+| 概念 | 含义 | 现有类型 / 产出者 |
+| --- | --- | --- |
+| **Action（行动）** | 人物**准备**做什么（声明、意图、结构化行动） | `ActionStructure`（action lane），已有 |
+| **Event（事件）** | 实际**发生了什么**：行动是否发生、目标是否达成、参与者、对象、顺序与因果 | 本方案新增 `SettlementEvent`；由**结算组件**在对点确认后产出 |
+| **Delta（状态增量）** | 世界**如何变化**：位置、外貌、任务、知识、人格、理智 | 复用引擎既有 `EntityDelta` / `TimelinePoint` / `SettlementGroup`；由**各状态更新模型**按各自字段产出 |
 
-结论：结构化信息在**生成端存在**（micro results 已算出 destination、outcome、
-memberIds），在**传递端被拍平**，在**消费端被正则重建**。这是可消除的重复语言理解。
+原则：结算组件只产出**已确认事件**；**不要求结算模型预测全部状态变化**。位置、任务、
+知识、外貌、人格、理智的增量分别由对应更新模型读取“事件 + 世界状态”后输出。
+不新建第二套状态表示。
 
-## 2. 事件 schema（草案）
+## 2. SettlementEvent（草案）
 
 ```ts
-export type EventOutcome = 'achieved' | 'partial' | 'failed' | 'blocked' | 'unaffected' | 'unknown';
+export type ActionOccurred = 'yes' | 'no' | 'blocked' | 'unknown';
+// 目标达成与行动发生分开记录：推门发生了，门没开（occurred=yes, goalOutcome=failed）。
+export type GoalOutcome = 'achieved' | 'partial' | 'failed' | 'no_change' | 'unjudged';
 
-export interface WorldEvent {
-  id: Id;                // 事件 id（点内唯一）
+export interface SettlementEvent {
+  id: Id;
   pointId: Id;
-  memberId: Id;          // 结算组成员
+  groupId: Id;                 // 共同结算组
+  sequence: number;            // 点内顺序（复合/多人共享结算）
+  memberId: Id;                // 结算组成员（被结算的 actor）
   actorId: Id;
-  action: { category: string; text: string };   // text 仅作展示/叙事材料
-  objectIds: Id[];
-  targetIds: Id[];
-  outcome: EventOutcome;
-  effects: {
-    positions?: Array<{ entityId: Id; containerId: Id; slotId?: Id | null }>;
-    environment?: Array<{ entityId: Id; state: string }>;
-    appearances?: Array<{ entityId: Id; text: string }>;
-    tasksAchieved?: Id[];
-    subtasksAdded?: Task[];
-    knowledge?: Array<{ holderId: Id; entityId: Id; text: string }>;
-    sanity?: Array<{ entityId: Id; value: number }>;
-    personality?: Array<{ entityId: Id; text: string }>;
+  participants?: Id[];         // 协助、阻挡、被交付对象等
+  action: {
+    kind: string;              // 由行动解析给出（transfer / move / observe / …）
+    text: string;              // 展示与叙事材料，不供字段模型再解析
+    objectIds: Id[];
+    targetIds: Id[];
+    locationId?: Id;
   };
-  notes?: string;        // 残余自由文本，不供字段消费
+  occurred: ActionOccurred;    // 行动是否发生
+  goalOutcome: GoalOutcome;    // 目标是否达成；unjudged ≠ no_change ≠ failed
+  relatedEventIds?: Id[];      // 复合行动/因果链（推门 → 门开）
+  details?: string;            // 开放式细节：对白、知识内容、事件描述
 }
 ```
 
-约束：
-- `WorldEvent` 是**结算期派生表示**，首版不写入 `WorldState`、不进快照、不改
-  stateDigest；仅随证据落盘。是否持久化见开放问题。
-- 校验器 `validateWorldEvent(event, state, scanned)`：实体存在、位置合法、outcome
-  合法、effects 与 state 一致；不合法的事件拒绝，不修补。
-- `action.text` 与 `notes` 供叙事/日志；字段模型禁止读取它们做判断。
+- 顺序与因果：事件按 `sequence` 排序；`relatedEventIds` 表达复合行动的依赖。
+- 多人共同结算：同一 `groupId` 下多个事件；`participants` 记录交互对象。
+- 三个否定状态必须区分：`unjudged`（尚未判断）、`no_change`（判断过，无变化）、
+  `failed`（明确失败）；`occurred=no` 与 `occurred=blocked` 亦分开。
 
-## 3. 迁移阶段（每阶段独立提交与测试）
+## 3. 持久化（已确认事件）
 
-S1. 定义 `WorldEvent` + `validateWorldEvent` + 单测；无运行时行为变化。
-S2. 结算双写：结果组件在产出文本的同时产出 `events`（先把现有结构化字段与文本标记
-    解析结果提升为事件）；证据同时记录 events 与文本；加一致性断言（事件字段 vs
-    文本标记解析）在测试与证据中，任何不一致必须记录。
-S3. 消费端切换：位置更新（含 micro movement head）先读 `events[].effects.positions`；
-    文本标记路径仅在事件缺失时作过渡回退（同一函数内、有测试），模型输入不再截断
-    自然语言事实。任务/知识消费者同理。
-S4. 源头结构化：结算模型（LLM 或微模型）按 schema 直接输出 effects；文本标记只作
-    展示。此阶段把 S3 的文本回退删除。
-S5. 共享编码器 + 多输出头实验：位置/环境/任务等独立任务共享一份事件+状态投影编码，
-    各自出字段；与独立模型对照（参数量、耗时、错误累积）。
+- 已确认事件**随对应时间点持久化**：`PersistedRecord` 增加可选
+  `events: Record<pointId, SettlementEvent[]>`；**不写入 `WorldState`**，不改
+  `TimelinePoint.entityDeltas`，不改变 `stateDigest` 口径——避免两个世界状态来源。
+- **临时模型候选不进入正式历史**：只有通过校验并随点提交的事件才写入记录。
+- 旧存档兼容：缺 `events` 的记录按 legacy 点处理（消费端走既有文本路径，可正常游玩）；
+  不为旧点伪造事件。新点必须带事件。
+- 历史回放、存档恢复、叙事重生成可读取事件；事件不是状态权威，状态权威仍是提交的
+  WorldState 与 EntityDelta。
 
-因果顺序：outcome 判定 →（位置/环境/任务/知识等并行读取同一事件）→ 叙事。
-彼此独立的字段任务并行共享输入。
+## 4. 消费端迁移（统一规范，逐个组件）
 
-## 4. 验收与判据
+顺序：**结算与位置更新优先**，再任务、知识、外貌、人格、理智，最后叙事。
 
-- 每阶段：全量 vitest 绿、真实会话证据重放（`engine-differential` 264 点不受影响）、
-  结算字段与文本标记一致性 100%（过渡期）。
-- S3 效果：movement head 的错误率不高于文本路径（同一冻结集对照）；调用耗时与
-  输入长度记录。
-- S5 判据：共享编码器各头不劣于独立模型（准确率差 ≤2pp），总参数与耗时下降。
+- 位置更新模型：读 `event.occurred`、`action.objectIds/locationId`、`participants`
+  与相关状态 → 输出位置增量（`EntityDelta.positionSet`）。不再从文本解析 `去向=`。
+- 任务模型：读 `goalOutcome`、`action.*`、`details` 与任务台账 → 输出任务增删。
+- 知识模型：读 `details`（知识内容本身可以是开放式文本）→ 输出知识增量。
+- 外貌/人格/理智：读事件与状态 → 各自输出增量。
+- 叙事：读事件 + 增量 + 状态；事件文本与 `details` 作为文学材料。
 
-## 5. 开放问题（需用户确认）
+短期允许**双写**：结算同时产出事件与旧文本标记；旧文本只作展示与兼容。最终旧文本与
+标记由结构化数据派生，不再作为语义信息来源。**迁移期不扩充任何自然语言匹配规则**，
+现有文本解析只减不增。
 
-1. **持久化**：事件只进证据（推荐，digests 不变），还是写入快照（可重放事件，
-   但改存档格式与摘要）？
-2. **迁移范围**：先做 S1–S3（结算→位置更新一条链，最快见效），还是六类任务一次
-   性统一 schema？
-3. **源头结构化时机**：S4 的结算模型输出 schema 是走结构化解码/JSON 约束，还是先
-   用现有文本解析双写一段时间再切换？
+## 5. 实施阶段
+
+| 阶段 | 内容 | 验收 |
+| --- | --- | --- |
+| S1 | `SettlementEvent` 类型 + 校验器 + 单测 | 结构校验、三否定状态、顺序/因果字段 |
+| S2 | 结算产出已确认事件 + 双写文本 + 持久化 `events` | 事件与文本一致性（过渡期断言）；旧存档可载入 |
+| S3 | 位置更新消费事件字段（程序路径 + micro port） | 与文本路径同集对照：位置错误不增 |
+| S4 | 任务/知识/外貌/人格/理智逐个迁移 | 各字段对照不劣化 |
+| S5 | 结算模型直接输出事件字段；文本由事件派生 | 文本/标记不再作语义来源 |
+| S6 | 共享编码器 + 多输出头（独立研究，不预设采用） | 各头准确率差 ≤2pp 且参数/耗时下降 |
+
+## 6. 验收指标（不只查回归）
+
+迁移前后对比：模型输入长度、重复解析次数、推理次数、实际耗时、内存占用、语义错误
+（位置/任务/知识逐字段）。真实会话证据重放（`engine-differential` 264 点）必须保持
+一致；全量 vitest 通过。
+
+## 7. 范围限制
+
+- 不借此重写整个引擎；复用 `EntityDelta`/`TimelinePoint`/`SettlementGroup`。
+- 不减少游戏能力、不合并微模型；因果依赖顺序执行，独立职责共享输入。
+- 不在迁移期新增自然语言匹配规则；旧解析器只用于临时兼容并逐步删除。
