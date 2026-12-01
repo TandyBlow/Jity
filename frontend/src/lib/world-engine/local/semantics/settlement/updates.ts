@@ -62,14 +62,18 @@ function programScenePositions(state: WorldState, results: Record<Id, string>, s
   const facts = resultFacts(results);
   if (facts.some((fact) => APPEARANCE_WORDS.some((word) => fact.text.includes(word)))) return null;
   const destinationConflicts: DestinationConflict[] = [];
-  const hints = readDestinations(facts.map((fact) => fact.text), destinationConflicts);
+  const structuredHints = eventDestinations(state, events);
+  // Event-covered facts skip the text-marker parse (no repeated understanding).
+  const covered = new Set(events.filter((event) => event.action.destination).map((event) => event.memberId));
+  const hints = readDestinations(
+    facts.filter((fact) => !covered.has(fact.memberId)).map((fact) => fact.text), destinationConflicts);
   if (destinationConflicts.length) console.warn(`[world-local conflict] ${JSON.stringify(destinationConflicts)}`);
-  for (const [entityId, structured] of eventDestinations(state, events)) {
+  for (const [entityId, destination] of structuredHints) {
     const text = hints.get(entityId);
-    if (text && (text.containerId !== structured.containerId || (text.slotId ?? null) !== structured.slotId)) {
-      console.warn(`[world-local events] destination mismatch ${entityId}: text=${text.containerId} event=${structured.containerId}`);
+    if (text && (text.containerId !== destination.containerId || (text.slotId ?? null) !== destination.slotId)) {
+      console.warn(`[world-local events] destination mismatch ${entityId}: text=${text.containerId} event=${destination.containerId}`);
     }
-    hints.set(entityId, structured);
+    hints.set(entityId, destination);
   }
   if (!hints.size) return null;
   const scannedSet = new Set(scanned);
