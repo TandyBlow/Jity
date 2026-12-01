@@ -569,3 +569,4 @@ G1 之后新增：
 - D-149 S5 前置（2026-12-01）：`eventMarker/eventMarkers` 由事件渲染旧 `去向=` 标记；controller 在双写期对照事件与结算文本的去向并告警不一致。139 文件/1676 测试全绿。
 - D-149 S4 首个消费端（2026-12-01）：任务核验器接收事件（VerifierContext.events），prompt 以结构化字段行（kind/occurred/goalOutcome/对象/目标/去向/细节）先于原文；事件缺省时prompt 不变。140 文件/1678 测试全绿。micro 任务核验与知识/外貌/人格/理智待迁移。
 - D-149 S5 增量（2026-12-01）：events 存在时 `parseUpdatesInput` 用 `cleanEventText` 把事件覆盖成员的 results 替换为无标记文本，字段只来自事件；无事件时行为不变。140 文件/1679 测试全绿。叙事路径仍读 resultsText，待后续。
+- D-147 首个专用生成实验启动（2026-12-01）：Randeng-T5-77M（编码器—解码器）adjust 生成，按预登记 `adjust-t5-protocol.md` 提交 HPC（模型 310MB safetensors 上传中）；同数据/切分/判据 1–3，报告参数与耗时。事件迁移 S1–S5 机制已落地（默认关），不再阻塞该线。
