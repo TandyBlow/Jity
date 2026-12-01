@@ -1,0 +1,60 @@
+{
+ "structuralBar": 0.95,
+ "rows": {
+  "eval": {
+   "n": 43,
+   "structuralPass": 0.93
+  },
+  "train": {
+   "n": 158,
+   "structuralPass": 1.0
+  }
+ },
+ "model": {
+  "name": "IDEA-CCNL/Randeng-T5-77M-MultiTask-Chinese",
+  "params": 77440384,
+  "lr": 0.0001,
+  "epochs": 10,
+  "batch": 8,
+  "max_in": 384,
+  "max_out": 96,
+  "greedy": true
+ },
+ "bars": {
+  "intentPreservation": {
+   "bar": 0.7,
+   "manualPass": 38,
+   "manualTotal": 43,
+   "rate": 0.884,
+   "pass": true,
+   "method": "single reviewer: core verb+object must appear; same method as the Qwen baseline"
+  },
+  "newEntityViolations": {
+   "bar": 0.1,
+   "count": 0,
+   "total": 43,
+   "rate": 0.0,
+   "pass": true,
+   "note": "one garbled phrase 穿戴点, not a world entity"
+  },
+  "structural": {
+   "bar": 0.95,
+   "eval": 0.93,
+   "train": 1.0,
+   "pass": false,
+   "failures": [
+    "ax-114",
+    "ax-115",
+    "ax-159: first-person 我"
+   ]
+  }
+ },
+ "verdict": "negative on the structural bar (0.93 < 0.95): 3/43 outputs contain 我; intent 0.884 (vs Qwen3-0.6B LoRA 0.744) and new-entity 0 clear. 77.4M params vs 600M; 201 generations in 28.3s on HPC.",
+ "baseline": {
+  "qwen3-0.6b-lora": {
+   "intent": 0.744,
+   "structural": 1.0,
+   "newEntity": 0.023
+  }
+ }
+}
