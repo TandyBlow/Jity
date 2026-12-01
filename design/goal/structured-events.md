@@ -130,4 +130,7 @@ export interface SettlementEvent {
   任务，单列研究。
 - 既有的 `local/structured-events.ts` 是无消费端的兼容视图，已标注由 D-149 的
   `events.ts` 取代（按仓库规则不删除）。
-- **S5/S6** 未开始；S6 为独立研究。
+- **S5 增量（2026-12-01）**：事件存在时，事件覆盖的成员交给 delta 阶段的文本改为
+  `cleanEventText(event.action.text)`（剥离 `去向/环境/信息/涉及` 标记子句），字段只来自
+  事件——文本不再作为这些成员的语义来源；叙事路径仍读 resultsText（后续阶段）。
+- **S6** 未开始；独立研究。
