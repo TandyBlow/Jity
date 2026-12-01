@@ -1924,8 +1924,9 @@ export default function WorldLocalPage() {
       const status = await session.submit(text);
       console.info('[world-local] turn status', status);
       // A fix_request stop can leave the advance open; the next submit is then
-      // refused as turn_in_progress forever (G3 run: turn 2 waited 330 s).
-      if (status.kind === 'stop' && session.snapshot.transport.advance) {
+      // refused as turn_in_progress forever (G3 run: turn 2 waited 330 s). A
+      // paused stop is not a failure: its frozen work must survive.
+      if (status.kind === 'stop' && status.reason !== 'paused' && session.snapshot.transport.advance) {
         try {
           await Promise.race([session.cancel('turn_failed'), new Promise((resolve) => setTimeout(resolve, 15_000))]);
         } catch (cancelError) { console.warn('[world-local] cancel after stopped turn failed', cancelError); }
@@ -1952,7 +1953,9 @@ export default function WorldLocalPage() {
         setPhase('ready');
         return;
       }
-      if (status.kind === 'stop') setMessage(`本轮停止：${status.reason}`);
+      if (status.kind === 'stop') setMessage(status.reason === 'paused'
+        ? '当前已暂停；点“继续”完成本回合后再提交这一句。'
+        : `本轮停止：${status.reason}`);
       // A stop that committed nothing must not leave an empty turn behind. The
       // kernel can refuse a submit while the previous point's narration is still
       // being finished (narration_pending / cache_missing); finish that work,
