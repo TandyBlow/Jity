@@ -24,6 +24,7 @@ import { isGlobalFact, projectPoint, type PointProjection } from './projection';
 import { PersonalityLedger } from '../../micro/personality-ledger';
 import { APPEARANCE_WORDS, FAILURE_WORDS, MOVEMENT_WORDS, matchLocation, readDestinations, type DestinationConflict } from './fact-destinations';
 import { readEnvironments } from './fact-environments';
+import { cleanEventText } from './events';
 import type { SettlementStage } from './support';
 
 interface UpdatesInput {
@@ -873,6 +874,15 @@ function parseUpdatesInput(input: Json): UpdatesInput | { error: string } {
     });
     if (wellFormed.length !== data.events.length) console.warn(`[world-local events] dropped ${data.events.length - wellFormed.length} malformed updates events`);
     events = wellFormed;
+    // S5: event-covered members hand the stages the event text, not the raw
+    // marked text; fields come from the event from here on.
+    if (events.length) {
+      const byMember = new Map(events.map((event) => [event.memberId, cleanEventText(event.action.text)]));
+      for (const memberId of Object.keys(results)) {
+        const cleaned = byMember.get(memberId);
+        if (cleaned != null) results[memberId] = cleaned;
+      }
+    }
   }
   return { groupId, mode, stage, results, events, workingState: world };
 }

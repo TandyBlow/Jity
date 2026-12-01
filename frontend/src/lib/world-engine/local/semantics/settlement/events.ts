@@ -141,3 +141,10 @@ export function eventMarker(event: SettlementEvent): string | null {
 export function eventMarkers(events: SettlementEvent[]): string[] {
   return events.map(eventMarker).filter((marker): marker is string => Boolean(marker));
 }
+
+/** D-149 S5: the fact text as the delta stages should see it — marker clauses
+ * removed; the fields they conveyed live on the event. */
+const MARKER_CLAUSE = /；?(?:去向|环境|信息|涉及)[=＝][^；。]*/gu;
+export function cleanEventText(text: string): string {
+  return text.replace(MARKER_CLAUSE, '').replace(/[；;]，?$/u, '').trim();
+}

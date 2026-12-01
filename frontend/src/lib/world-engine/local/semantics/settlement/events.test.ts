@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { SHORT_STATE } from '../../../runtime/b3-short-samples';
 import type { InitialState } from '../../../types';
 import { buildInitialState } from '../../state';
-import { buildPointEvents, buildSettlementEvents, eventMarker, eventMarkers, readOutcomes, validateSettlementEvents } from './events';
+import { buildPointEvents, buildSettlementEvents, cleanEventText, eventMarker, eventMarkers, readOutcomes, validateSettlementEvents } from './events';
 
 const state = () => buildInitialState(structuredClone(SHORT_STATE.initial) as unknown as InitialState);
 
@@ -60,6 +60,13 @@ describe('settlement events (D-149)', () => {
     const blocked = { ...event, occurred: 'blocked' as const };
     expect(eventMarker(blocked)).toBeNull();
     expect(validateSettlementEvents(world, [event])).toEqual([]);
+  });
+
+  it('strips marker clauses from the text the delta stages see (S5)', () => {
+    expect(cleanEventText('周宁把盒子递给林川。（达到目的）；去向=box:person_a；涉及=person_a'))
+      .toBe('周宁把盒子递给林川。（达到目的）');
+    expect(cleanEventText('林川检查盒子。（没有变化）；信息=box:盒底有编号'))
+      .toBe('林川检查盒子。（没有变化）');
   });
 
   it('rejects unknown ids, duplicate events, disorder and dangling relations', () => {
