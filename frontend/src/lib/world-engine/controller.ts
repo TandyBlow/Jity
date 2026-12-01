@@ -11,6 +11,7 @@
 import { WorldApiError, WorldTimeoutError, type WorldTransport } from './transport';
 import { readControllerRecovery, recoverPoint, RecoveryStopped, type RecoveryLease } from './recovery';
 import { PointNarrationQueue } from './local/point-narration/queue';
+import { buildPointEvents, validateSettlementEvents } from './local/semantics/settlement/events';
 import {
   assembleCandidates, errorReaction, foldIdentity, initialNarrationAssembly, mergeUpdatesStages, PROGRAM_ROLL_RULE, scheduleNext, timeScanCandidates, workingStateKey,
   type AllocationPlan, type ControllerMemory, type Decision, type HarnessCommand, type ModelTask, type PlannedPoint, type RollRule, type SourceAnalysis, type UpdatesCall,
@@ -75,6 +76,9 @@ export interface DriverOptions {
    * the model. Direct controller callers still default off; the page passes
    * true and `?schedHandback=off` keeps the model arm as the control. */
   forceHandback?: boolean;
+  /** D-149 S2: build settlement events and attach them to commit requests.
+   * Off by default during migration; evidence and fixtures stay unchanged. */
+  events?: boolean;
 }
 
 export type DriverStatus =
@@ -135,6 +139,7 @@ export class ControllerDriver {
   private readonly splitPointUpdates: boolean;
   private readonly turnBudgetMs: number | null;
   private readonly forceHandback: boolean;
+  private readonly emitEvents: boolean;
   private readonly narration: PointNarrationQueue | null;
   private narrationBootstrapped = false;
   private narrationDirty = false;
@@ -155,6 +160,7 @@ export class ControllerDriver {
     this.splitPointUpdates = options?.splitPointUpdates ?? false;
     this.turnBudgetMs = options?.turnBudgetMs ?? null;
     this.forceHandback = options?.forceHandback ?? false;
+    this.emitEvents = options?.events ?? false;
     this.narration = options?.narrationOverlap
       ? new PointNarrationQueue({
         transport: io.transport,
@@ -849,7 +855,16 @@ export class ControllerDriver {
     this.adoptState(outcome.response);
     const data = (outcome.response as unknown as { data: { workingState: unknown; pointProjection: unknown } }).data;
     this.memory.workingState = { key: workingStateKey(this.state.work!), state: structuredClone(data.workingState) as never };
-    this.memory.commitPayload = { point: structuredClone(data.pointProjection) as never, settlementGroups: this.memory.staged.map((s) => s.candidates) };
+    const stagedEvents = this.emitEvents ? buildPointEvents(work.pointId,
+      this.memory.staged.map((unit) => ({ groupId: unit.groupId, results: unit.results ?? {} }))) : [];
+    const eventIssues = stagedEvents.length
+      ? validateSettlementEvents(data.workingState as never, stagedEvents) : [];
+    if (eventIssues.length) {
+      console.warn(`[world-local events] ${work.pointId}: ${eventIssues.map((issue) => issue.code).join(',')}`);
+    }
+    this.memory.commitPayload = { point: structuredClone(data.pointProjection) as never,
+      settlementGroups: this.memory.staged.map((s) => s.candidates),
+      ...(stagedEvents.length && !eventIssues.length ? { events: stagedEvents } : {}) };
     this.memory.updatesApplied = this.memory.updatesCalls.length;
     this.memory.lastModel = null;
     this.nextRequestId();

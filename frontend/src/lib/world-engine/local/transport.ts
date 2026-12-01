@@ -7,8 +7,9 @@ import { WorldApiError, type WorldTransport } from '../transport';
 import type {
   ClaimSummary, ControlState, CurrentClaim, DataMap, Digest, EntityDelta, ErrorCode, ErrorResponse,
   Id, InitialState, InitialTemplate, Json, NarrationStatus, PointWork, RequestMap, RollOutcome, RollSpec,
-  Scope, SettlementGroup, Success, Successor, Task, TimelinePoint, TimeAdvance, WorldContext, WorldOperation, WorldState,
+  Scope, SettlementEvent, SettlementGroup, Success, Successor, Task, TimelinePoint, TimeAdvance, WorldContext, WorldOperation, WorldState,
 } from '../types';
+import { validateSettlementEvents, type EventIssue } from './semantics/settlement/events';
 import { canonicalDigest, canonicalJson } from './canonical';
 import {
   applyPoint, buildInitialState, buildTimelinePoint, clone, KernelViolation, normalizeInitialState,
@@ -53,6 +54,10 @@ interface PersistedRecord {
   allocations: Record<string, Record<string, Id>>; allocationSeq: number;
   idempotency: Record<string, { hash: string; response: unknown }>;
   rollSeq: number; rolls: Record<string, RollRecord>;
+  /** D-149: confirmed settlement events per point (history, not world state). */
+  events?: Record<Id, SettlementEvent[]>;
+  /** Events rejected by validation at commit time (evidence only). */
+  eventIssues?: Record<Id, EventIssue[]>;
 }
 
 interface LocalOptions {
@@ -330,6 +335,7 @@ function createRecord(initial: InitialTemplate, worldId: Id): PersistedRecord {
       gate: { status: 'pending', generation: 1, issuedAtEpochMilli: now(), expiresAtEpochMilli: now() + CLAIM_TTL } },
     lease: { leaseToken: `lease_${worldId}_1`, fenceEpoch: 1, expiresAtEpochMilli: now() + LEASE_TTL },
     leaseEpoch: 1, narrations: {}, allocations: {}, allocationSeq: 0, idempotency: {}, rollSeq: 0, rolls: {},
+    events: {}, eventIssues: {},
   };
   newNarration(record, rootPointId);
   return record;
@@ -733,6 +739,15 @@ async function handleCommitPoint(record: PersistedRecord, request: RequestMap['c
   if (commitConflicts.length) console.warn(`[world-local conflict] ${JSON.stringify(commitConflicts.map((row) => ({ entity: row.entityId, kept: row.kept, dropped: row.dropped })))}`);
   if (!same(point.entityDeltas, merged)) refuse('request_malformed', 'point deltas differ from the merged settlement');
   const newState = applyPoint(record.state, point);
+  if (request.events?.length) {
+    const issues = validateSettlementEvents(newState, request.events);
+    if (issues.length) {
+      record.eventIssues![request.pointId] = issues;
+      console.warn(`[world-local events] ${request.pointId}: ${issues.map((issue) => issue.code).join(',')}`);
+    } else {
+      record.events![request.pointId] = clone(request.events);
+    }
+  }
   record.state = newState;
   record.version += 1;
   record.points[point.id] = clone(point);
@@ -868,6 +883,9 @@ export class LocalWorldTransport implements WorldTransport {
   private writeTail: Promise<void> = Promise.resolve();
 
   private constructor(record: PersistedRecord, options: LocalOptions = {}) {
+    // Old saves carry no events; history reads treat them as legacy points.
+    record.events ??= {};
+    record.eventIssues ??= {};
     this.record = record;
     this.options = options;
     this.roll = options.roll ?? (() => {

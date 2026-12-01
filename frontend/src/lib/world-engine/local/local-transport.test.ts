@@ -60,7 +60,7 @@ describe('LocalWorldTransport', () => {
         ...order.map((actor) => ({ slotKey: `group:${actor}`, kind: 'group' as const })),
       ],
     };
-    const driver = new ControllerDriver({ transport, model: scriptedModel(log) }, memory);
+    const driver = new ControllerDriver({ transport, model: scriptedModel(log) }, memory, undefined, { events: true });
     const status = await driver.run();
     expect(status.kind).not.toBe('error');
     expect(log.some((entry) => entry.startsWith('narration:'))).toBe(true);
@@ -71,6 +71,11 @@ describe('LocalWorldTransport', () => {
     expect(snapshot.narrations.p1.status).toBe('ready');
     expect(snapshot.round?.cursor).toBe(order.length);
     expect(snapshot.control.phase).toBe('complete');
+    // D-149: the committed point carries confirmed settlement events.
+    const events = snapshot.events?.p1 ?? [];
+    expect(events.length).toBe(1);
+    expect(events[0]).toMatchObject({ pointId: 'p1', memberId: 'person_c', occurred: 'unknown', goalOutcome: 'unjudged' });
+    expect(events[0].action.text).toContain('周宁从走廊走进门厅');
   });
 });
 

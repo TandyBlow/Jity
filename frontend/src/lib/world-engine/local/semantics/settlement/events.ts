@@ -1,31 +1,11 @@
 /** D-149: confirmed settlement events. Action = what was attempted, Event =
  * what actually happened (occurred vs goal outcome), Delta = EntityDelta from
  * the per-field update models. Events never carry state changes themselves. */
-import type { Id, WorldState } from '../../../types';
+import type {
+  ActionOccurred, GoalOutcome, Id, SettlementEvent, WorldState,
+} from '../../../types';
 
-export type ActionOccurred = 'yes' | 'no' | 'blocked' | 'unknown';
-export type GoalOutcome = 'achieved' | 'partial' | 'failed' | 'no_change' | 'unjudged';
-
-export interface SettlementEvent {
-  id: string;
-  pointId: Id;
-  groupId: Id;
-  sequence: number;
-  memberId: Id;
-  actorId: Id;
-  participants?: Id[];
-  action: {
-    kind: string;
-    text: string;
-    objectIds: Id[];
-    targetIds: Id[];
-    locationId?: Id;
-  };
-  occurred: ActionOccurred;
-  goalOutcome: GoalOutcome;
-  relatedEventIds?: Id[];
-  details?: string;
-}
+export type { ActionOccurred, GoalOutcome, SettlementEvent } from '../../../types';
 
 /** Text-marker compatibility for S2 dual-write; S5 lets the settlement emit
  * fields directly and this parser becomes text output instead of input. */
@@ -79,6 +59,22 @@ export function buildSettlementEvents(
       ...(source.details ? { details: source.details } : {}),
     };
   });
+}
+
+/** Point-level events across settled groups: one global sequence, unique ids. */
+export function buildPointEvents(
+  pointId: Id, groups: Array<{ groupId: Id; results: Record<Id, string> }>,
+): SettlementEvent[] {
+  const events: SettlementEvent[] = [];
+  for (const group of groups) {
+    const sources = Object.entries(group.results)
+      .filter(([, text]) => typeof text === 'string' && text.trim())
+      .map(([memberId, text]) => ({ id: `ev_${group.groupId}_${memberId}`, memberId, text }));
+    for (const event of buildSettlementEvents(pointId, group.groupId, sources)) {
+      events.push({ ...event, sequence: events.length });
+    }
+  }
+  return events;
 }
 
 export interface EventIssue { code: string; detail: string }

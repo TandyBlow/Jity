@@ -6,7 +6,7 @@
 import contract from '../../../../design/world-protocol/v2/api-contract.json';
 import type {
   ClientAction, Conclusion, ControlState, CurrentClaim, EntityDelta, ErrorCode, ErrorResponse, Id,
-  InitialTemplate, Json, PointWork, RequestMap, RollRef, RollSpec, Scope, SettlementGroup,
+  InitialTemplate, Json, PointWork, RequestMap, RollRef, RollSpec, Scope, SettlementEvent, SettlementGroup,
   TimeAdvance, TimelinePoint, WorldContext, WorldOperation, WorldState,
 } from './types';
 
@@ -274,7 +274,7 @@ export interface ControllerMemory {
    * of the round: a session opened mid-transition has no local history. */
   roundChanges: { roundId: Id; points: { pointId: Id; timeAdvance: TimeAdvance; entityDeltas: Record<Id, EntityDelta> }[] } | null;
   successorTime: TimeAdvance | null;
-  commitPayload: { point: TimelinePoint; settlementGroups: SettlementGroup[] } | null;
+  commitPayload: { point: TimelinePoint; settlementGroups: SettlementGroup[]; events?: SettlementEvent[] } | null;
   initialTemplate: InitialTemplate | null;
 }
 
@@ -778,6 +778,7 @@ function pointDecision(view: ScheduleView): Decision {
         protocolVersion: 2, requestId: memory.requestId, ...bind,
         advanceId: world!.advance.advanceId!, roundId: roundIdOf(world!), pointId: work!.pointId,
         point: memory.commitPayload.point, settlementGroups: memory.commitPayload.settlementGroups,
+        ...(memory.commitPayload.events?.length ? { events: memory.commitPayload.events } : {}),
       } as RequestMap['commit_point'],
       scope: worldScope(view),
     };

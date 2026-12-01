@@ -46,6 +46,17 @@ export interface Working { cursor: number; actedIds: Id[]; visitedIds: Id[]; set
 export interface PendingGroup { groupId: Id; sourceId: Id; memberIds: Id[]; targetIds: Id[]; frontierIds: Id[]; closed: boolean }
 export interface PointWork { pointId: Id; kind: 'normal' | 'instant' | 'linked'; timeAdvance: TimeAdvance; timeLocked: boolean; sealed: boolean; prefixDigest: Digest | null; predecessorWorkDigest: Digest | null; timeScanComplete: boolean; baseline: Baseline; phase: 'select_actor' | 'build_group' | 'settle_group'; working: Working; settledUnits: { unitId: Id; groupId: Id; memberIds: Id[]; contentHash: Digest }[]; pendingGroup: PendingGroup | null; successor: Successor | null }
 export interface SettlementGroup { groupId: Id | null; actorIds: Id[]; positions: Record<Id, Position>; appearances: Record<Id, Change[]>; tasksAchieved: Record<Id, Id[]>; subtasksAdded: Record<Id, Task[]>; personalities: Record<Id, Change[]>; sanities: Record<Id, number>; taskCoverageIds: Id[]; personalityCoverageIds: Id[] }
+/** D-149: confirmed settlement events. Occurrence and goal outcome are
+ * separate; deltas stay in EntityDelta/SettlementGroup. */
+export type ActionOccurred = 'yes' | 'no' | 'blocked' | 'unknown';
+export type GoalOutcome = 'achieved' | 'partial' | 'failed' | 'no_change' | 'unjudged';
+export interface SettlementEvent {
+  id: Id; pointId: Id; groupId: Id; sequence: number; memberId: Id; actorId: Id;
+  participants?: Id[];
+  action: { kind: string; text: string; objectIds: Id[]; targetIds: Id[]; locationId?: Id };
+  occurred: ActionOccurred; goalOutcome: GoalOutcome;
+  relatedEventIds?: Id[]; details?: string;
+}
 export interface ManifestItem { memberId: Id; actionContentHash: Digest; targetsContentHash: Digest | null; resultContentHash: Digest | null; candidatesContentHash: Digest | null }
 export interface GroupSource { pointId: Id; groupId: Id; sourceEpoch: number; sourceAttempt: number; manifest: ManifestItem[] }
 export interface RollRef { sourceId: Id; targetId: Id; triggerKey: Id; rollId: Id }
@@ -97,7 +108,7 @@ export interface RequestMap {
   allocate_ids: LeaseBound & { allocationKey: Id; slots: { slotKey: Id; kind: 'advance' | 'input' | 'round' | 'group' | 'task' | 'change' | 'point' | 'trigger'; scope?: Id | null }[] };
   preview_point: PreviewRequest;
   create_rolls: CheckpointRequest & { rolls: RollSpec[] };
-  commit_point: CheckpointRequest & { advanceId: Id; roundId: Id; pointId: Id; point: TimelinePoint; settlementGroups: SettlementGroup[] };
+  commit_point: CheckpointRequest & { advanceId: Id; roundId: Id; pointId: Id; point: TimelinePoint; settlementGroups: SettlementGroup[]; events?: SettlementEvent[] };
   list_points: { after?: number | null; limit?: number };
   get_state: { point?: Id | null };
   narration_claim: WriteRequest & NarrationBinding & { pointId: Id; currentClaim?: CurrentClaim | null };
