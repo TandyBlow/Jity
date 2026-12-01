@@ -98,3 +98,17 @@ export interface SettlementEvent {
 - 不借此重写整个引擎；复用 `EntityDelta`/`TimelinePoint`/`SettlementGroup`。
 - 不减少游戏能力、不合并微模型；因果依赖顺序执行，独立职责共享输入。
 - 不在迁移期新增自然语言匹配规则；旧解析器只用于临时兼容并逐步删除。
+
+## 8. 实施状态（2026-12-01）
+
+- **S1 完成**：`semantics/settlement/events.ts`（`SettlementEvent`、`readOutcomes`、
+  `buildSettlementEvents`、`buildPointEvents`、`validateSettlementEvents`）+ 单测
+  （occurred/goalOutcome 分离、顺序、因果引用、未知实体/容器、重复事件、悬空引用）。
+- **S2 机制完成（默认关闭）**：`commit_point` 请求可选 `events`；`LocalWorldTransport`
+  校验后持久化到 `record.events[pointId]`，非法事件记入 `record.eventIssues` 并
+  `console.warn`；旧存档缺省为空。`ControllerDriver` 新增 `events` 选项（默认关闭）：
+  开启时在 preview 阶段由暂存组结果构建事件、对工作态校验后附加；关闭时请求与既有
+  冻结 fixture 完全一致（147 个测试文件全绿，1669 通过）。
+- **S3 未开始**：位置更新消费事件字段（schedule 的 updates 输入、`parseUpdatesInput`、
+  `StageContext`、micro 位置端口）。
+- **S4/S5/S6** 未开始；S6 为独立研究。
