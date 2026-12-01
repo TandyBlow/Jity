@@ -573,3 +573,4 @@ G1 之后新增：
 - D-147 T5-77M adjust 结果（2026-12-01，HPC 285315）：Randeng-T5-77M（77.4M）——意图保留 38/43=0.884（过，Qwen 600M LoRA 为 0.744）、新增实体 0/43（过）、结构合法 0.93<0.95（3 条第三人称泄漏）→ **按协议判负，仅差结构一条**。201 行生成 28.3s，参数约 Qwen 的 1/8。下一步候选：补“我”泄漏困难样本或运行时结构拒收（拒收非改写），需预登记。
 - D-149 真实验收（2026-12-01）：真实页面单回合 A/B（rules 臂）——events 轮 transport.events 13 条（p1 1/p2 12）、基线空；head point/位置/时间一致，eventIssues 空；证据 artifacts/goal/events-acceptance/。规则臂的 harness FAILED=program_text_not_model 预期。默认仍关；开启门槛＝≥10 回合+默认旁白臂同口径对拍。
 - D-149 评审缺陷修复（2026-12-01）：子行动逐条事件（顺序/因果/sourceFactId）；去向只接受 occurred=yes+achieved；cleanEventText 只剥去向（环境/信息/涉及保留）；任务核验按 fN 源绑定事件并组内过滤。140 文件/1681 测试全绿（一次并行抖动后复跑通过）。
+- D-149 10 回合默认旁白臂 A/B（2026-12-01，pi 子进程）：events 轮 105 事件/16 点、基线 0；head/位置/时间零差异，eventIssues 空；两轮均因 t7（刷新后首回合）FAILED——`turn_timeout, internal_note_in_prose, no_entry_added, over_300s`，正文显示“这一句没有结算成功”并挂起 330 s，t8–t10 正常。事件开关门槛达成（事件/状态零差异）；t7 是刷新后首回合的产品缺陷（两臂一致，与事件无关），单独立项。证据 `events-acceptance/real-10turn-*`。

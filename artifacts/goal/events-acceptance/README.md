@@ -23,3 +23,26 @@
 source_program`——这是规则臂的预期标签，不代表事件缺陷；本对拍验证的是**事件开关与结算
 一致性**，不是模型叙事质量。默认仍关闭 `events`；开启门槛＝多回合（≥10）与默认旁白臂的
 同口径对拍。
+
+## ≥10 回合默认旁白臂 A/B（2026-12-01，pi 子进程）
+
+同一 10 回合夹具（含 t6 结算中刷新），默认旁白臂 `qwen3-1.7b-narr-v3`，两轮：
+
+| 项 | events 轮 | 基线轮 |
+| --- | --- | --- |
+| `transport.events` | **16 点 / 105 条** | `{}` / 0 |
+| `eventIssues` | `{}` | `{}` |
+| head / version | `point_round_178_2` / 17 | 相同 |
+| lu 位置 / 时间 | `foyer` · 15:29 | 相同 |
+| 失败回合 | t6（刷新标签）、t7 | 相同 |
+
+**结论（事件开关）**：10 回合、默认旁白臂下事件与状态零差异，事件持久化正常（105 条，
+无 eventIssues）；事件开关的门槛达成。但两轮 **harness 状态均 FAILED**：t7（刷新后第一回合）
+稳定复现 `turn_timeout, prose_not_identical_to_record, no_entry_added, internal_note_in_prose,
+very_short_text, history_delta_0, over_300s`——正文显示“这一句没有结算成功；已结算的部分
+仍然保留，可以重试。”并挂起 330 s；t8–t10 恢复正常提交。该缺陷与事件无关（两臂一致），
+是**刷新后首回合**的产品缺陷，需单独立项。
+
+证据：`real-10turn-events-20261201.json` / `real-10turn-baseline-20261201.json`
+（各 1.6 MB）。臂记录不含 `events=1` 查询串，两轮 `__worldArm` 相同；唯一可观察差异是
+`transport.events`。JS heap ready ≈ 74–78 MB（WASM/GGUF 不在 JS 堆内）。
