@@ -333,6 +333,16 @@ export class LocalGameSession {
       if (Array.isArray(savedIds) && savedIds.length === session.commands.length) {
         session.commandPointIds = savedIds.map((id) => (typeof id === 'string' ? id : null));
       }
+      // A reload mid-settlement commits the player point, but the command map
+      // was saved with that slot empty; the open advance still names the point.
+      const openAdvance = restoredRecord.advance;
+      const lastSlot = session.commandPointIds.length - 1;
+      if (openAdvance && session.commandPointIds.length === session.commands.length
+        && lastSlot >= 0 && !session.commandPointIds[lastSlot]) {
+        const committed = Object.values(restoredRecord.points ?? {}).find((point) =>
+          point.trigger === 'player' && point.advanceId === openAdvance.advanceId);
+        if (committed) session.commandPointIds[lastSlot] = committed.id;
+      }
       // The resume's own allocation is a write like any other: checkpoint it so
       // the rebuilt identity survives another refresh.
       session.revision = stored?.revision ?? 0;

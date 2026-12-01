@@ -7,6 +7,8 @@ import type { ModelTask } from '../schedule';
 import type { InitialTemplate, Json } from '../types';
 import { SHORT_STATE } from '../runtime/b3-short-samples';
 import { LocalGameSession, type LocalSessionEvent } from './session';
+import { LocalWorldTransport } from './transport';
+import { restoredEntries } from './history';
 import type { TaskLedgerSnapshot } from './micro/task-proposer';
 import type { GoalTaskLedgerSnapshot } from './micro/goal-verifier';
 import {
@@ -420,6 +422,80 @@ describe('LocalGameSession durability', () => {
     expect(again).not.toBeNull();
     expect(again!.persistence.blocked).toBeNull();
     expect(resumeBuckets(again!.snapshot.transport)).toBe(allocations);
+  });
+
+  it('recovers a reload after the player point committed but its prose died with the page', async () => {
+    const backend = new MemoryProgressBackend();
+    const store = createLocalProgressStore(backend);
+    const log: string[] = [];
+    const crashing = scriptedModel(log, {
+      plan: (input) => {
+        const round = (input as { round?: { roundId?: string } }).round;
+        return [
+          { pointId: `point_${round?.roundId ?? 'round'}_1`, kind: 'normal',
+            timeAdvance: { boundary: 'elapsed', duration: { amount: 1, unit: 'minute' } }, actorIds: ['person_c'] },
+          { pointId: `point_${round?.roundId ?? 'round'}_2`, kind: 'instant',
+            timeAdvance: { boundary: 'instant', duration: { amount: 0, unit: 'second' } }, actorIds: ['person_a'] },
+        ];
+      },
+      targets: () => ({ targets: [] }),
+      crashOn: (task, key) => task === 'action' && key === 'person_a' ? new Error('simulated_refresh') : null,
+    });
+    const session = await LocalGameSession.create(template(), crashing, {
+      storage: store, sessionId: 'tab_a', leaseHeartbeat: false, leaseTtlMs: 1_000, roll: () => 13,
+    });
+    await session.start();
+    await expect(session.submit('我打开盒盖。')).rejects.toThrow('simulated_refresh');
+    const saved = await store.load(session.worldId);
+    const savedRecord = saved!.snapshot.transport;
+    const headId = savedRecord.headPointId;
+    expect(savedRecord.points[headId].trigger).toBe('player');
+    expect(savedRecord.advance).not.toBeNull();
+
+    // 1) The page died before the committed point's narration finished.
+    const record = structuredClone(savedRecord);
+    const generation = record.narrations[headId].generation;
+    record.narrations[headId] = { status: 'pending', text: null, generation, claim: null };
+    const transport = await LocalWorldTransport.restore(record);
+    const base = {
+      protocolVersion: 2 as const, worldId: record.worldId,
+      leaseToken: record.lease!.leaseToken, fenceEpoch: record.lease!.fenceEpoch,
+      expectedPointId: record.headPointId, expectedVersion: record.version,
+      expectedCheckpointRevision: record.control.revision,
+      operation: 'cancel' as const, advanceId: record.advance!.advanceId, roundId: record.round!.roundId,
+    };
+    // A live cancel still waits for the prose it is writing.
+    await expect(transport.execute('round_conclusion_cancel',
+      { ...base, requestId: 'cancel_live', cancelReason: 'player_cancelled' }, { worldId: record.worldId }))
+      .rejects.toMatchObject({ response: { error: { code: 'narration_blocked' } } });
+    // A restored turn's claim died with the page; abandoning it is allowed.
+    await transport.execute('round_conclusion_cancel',
+      { ...base, requestId: 'cancel_restored', cancelReason: 'restored_unfinished' }, { worldId: record.worldId });
+    const after = transport.snapshot();
+    expect(after.advance).toBeNull();
+    expect(after.narrations[headId]).toMatchObject({ status: 'failed', text: null, claim: null, generation: generation + 1 });
+
+    // 2) The reloaded session rebuilds the command→point map from the open advance.
+    const snapshot = structuredClone(saved!.snapshot);
+    snapshot.commands = ['我打开盒盖。'];
+    snapshot.commandPointIds = [null];
+    snapshot.transport.narrations[headId] = { status: 'pending', text: null, generation, claim: null };
+    const restored = await LocalGameSession.restore(snapshot, scriptedModel([]), { leaseHeartbeat: false });
+    expect(restored.snapshot.commandPointIds).toEqual([headId]);
+    const entries = restoredEntries(restored.snapshot);
+    expect(entries).toHaveLength(1);
+    expect(entries[0].unfinished).toBeUndefined();
+    expect(entries[0].input).toBe('我打开盒盖。');
+
+    // 3) Load-time recovery: abandon the old turn, write its saved prose, then play.
+    const cancelled = await restored.cancel('restored_unfinished');
+    expect(cancelled.kind).not.toBe('error');
+    expect(restored.snapshot.transport.advance).toBeNull();
+    const finished = await restored.start();
+    expect(finished.kind).not.toBe('error');
+    expect(restored.snapshot.transport.narrations[headId].status).toBe('ready');
+    const next = await restored.submit('我退回走廊。');
+    expect(next).not.toEqual({ kind: 'stop', reason: 'turn_in_progress' });
   });
 
   it('finishes the round after a refresh at the continuation boundary', async () => {

@@ -799,12 +799,14 @@ function handleCancel(record: PersistedRecord, request: RequestMap['round_conclu
   checkChain(record, request.advanceId, request.roundId);
   // A failed narration is terminal: the round can be closed, and a later
   // regenerate retries the text. A pending/missing head still blocks cancel,
-  // except at the hard turn deadline: 300 s wins over an unfinished line, the
-  // claim is abandoned and the player can regenerate the text.
+  // except at the hard turn deadline (300 s wins over an unfinished line) and
+  // when a reload left the turn unfinished (the old claim died with the page).
+  // Both abandon the claim; the text is regenerated afterwards.
   const headStatus = headEntry(record).status;
   if (headStatus !== 'ready' && headStatus !== 'failed') {
-    const deadline = request.cancelReason === 'turn_deadline' && headStatus === 'pending';
-    if (!deadline) refuse('narration_blocked', 'the head narration is not ready');
+    const abandonPending = (request.cancelReason === 'turn_deadline' || request.cancelReason === 'restored_unfinished')
+      && headStatus === 'pending';
+    if (!abandonPending) refuse('narration_blocked', 'the head narration is not ready');
     const entry = headEntry(record);
     entry.claim = null;
     entry.status = 'failed';

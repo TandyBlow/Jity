@@ -7,6 +7,10 @@
  */
 import type { LocalGameSnapshot, NarrationSourceNote } from './session';
 
+/** Note for a restored entry whose committed narration never became ready;
+ * the page clears it once the text is written. */
+export const MISSING_NARRATION_NOTE = '这一回合的正文没有保存成功，刷新后无法显示原文。';
+
 export interface RestoredTurn {
   key: number;
   input: string;
@@ -58,7 +62,7 @@ export function restoredEntries(snapshot: LocalGameSnapshot): RestoredTurn[] {
     // among them does not relabel the player's accepted prose as a draft.
     const source = parts[0]?.source;
     const note = parts.length === 0
-      ? '这一回合的正文没有保存成功，刷新后无法显示原文。'
+      ? MISSING_NARRATION_NOTE
       : sources.includes('draft')
         ? '这一回合里有旧存档留下的未核对草稿（当前版本不会再产生这种段落）。'
         : sources.includes('program')

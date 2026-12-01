@@ -35,7 +35,7 @@ import { SessionLeaseHeldError } from '@/lib/world-engine/local/persistence/type
 import type { GenerationEvidence, ModelLoadEvidence } from '@/lib/world-engine/local/runtime-diagnostics/types';
 import { createProductSync, type ProductSync } from '@/lib/world-engine/local/progress-sync/product';
 import type { ProgressConflictError } from '@/lib/world-engine/local/progress-sync/types';
-import { restoredEntries, type RestoredTurn } from '@/lib/world-engine/local/history';
+import { MISSING_NARRATION_NOTE, restoredEntries, type RestoredTurn } from '@/lib/world-engine/local/history';
 import { HistoryPanel, NarrationView, ProgressStatus, historyEntriesFromPoints, type HistoryEntry, type NarrationState, type SaveStatus, type SyncState } from '@/components/world-local';
 import { locationName, roomOf, visibleCharacters } from '@/lib/world-engine/local/prompt';
 import { loadStaticWorld, StaticWorldError } from '@/lib/world-engine/local/world-loader';
@@ -1566,7 +1566,9 @@ export default function WorldLocalPage() {
               // Evidence: the turn record carries the same per-point prose the
               // article renders, so a driver can compare them verbatim.
               if (record) record.points = ordered.map((part) => ({ ...part }));
-              return { ...entry, points: ordered, text: joinPointTexts(ordered), acceptedMs: atMs, ms: atMs };
+              return { ...entry, points: ordered, text: joinPointTexts(ordered),
+                note: entry.note === MISSING_NARRATION_NOTE ? null : entry.note,
+                acceptedMs: atMs, ms: atMs };
             }));
             setPhase('ready');
           },
@@ -1622,6 +1624,9 @@ export default function WorldLocalPage() {
         }
         let session: LocalGameSession;
         let restored = false;
+        // Prose for the last committed point that the previous page never
+        // finished; written after the narration model loads, before ready.
+        let finishSavedNarration = false;
         try {
           session = await openWithLease(store, world, model, () => alive, () => narrationSourcesRef.current, recordCommitEvent,
             microTaskProposer ? () => microTaskProposer.exportLedger() ?? undefined : undefined,
@@ -1651,9 +1656,7 @@ export default function WorldLocalPage() {
           const savedNarration = session.snapshot.transport.narrations[savedHead];
           if (savedNarration && savedNarration.status !== 'ready' && session.snapshot.transport.advance == null) {
             setStage('正在补写上一回合的正文…');
-            void session.start().catch((narrationError) => {
-              console.warn('[world-local] finishing the saved narration failed', narrationError);
-            });
+            finishSavedNarration = true;
           }
         } catch (openError) {
           if (openError instanceof SessionLeaseHeldError) {
@@ -1749,6 +1752,14 @@ export default function WorldLocalPage() {
         if (!alive) { await semantic.dispose(); await narrationLoading.catch(() => undefined); return; }
         await narrationLoading;
         if (!alive) { await narration?.dispose(); return; }
+        // A submit during the saved point's prose write is refused as
+        // narration_blocked; finish that write before the page reports ready.
+        if (finishSavedNarration) {
+          try {
+            await Promise.race([session.start(), new Promise<void>((resolve) => setTimeout(resolve, 60_000))]);
+          } catch (narrationError) { console.warn('[world-local] finishing the saved narration failed', narrationError); }
+          if (!alive) return;
+        }
         // 微型模型的会话要在断网前建好，否则离线回合会退回 LLM
         if (microParam) {
           const models = [
