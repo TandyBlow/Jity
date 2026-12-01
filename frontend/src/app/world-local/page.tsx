@@ -2232,10 +2232,13 @@ export default function WorldLocalPage() {
       const status = paused ? await session.resume() : await session.pause();
       setPaused(Boolean(session.snapshot.transport.control.paused));
       setMessage(status.kind === 'stop' ? `本轮停止：${status.reason}` : paused ? '已继续。' : '已暂停；冻结的行动与骰点会保留。');
+      // A resume can commit the rest of the frozen turn; the side view must
+      // show the settled state, not the pre-pause snapshot.
+      await refresh();
     } catch (e) {
       setError(e instanceof Error ? `${e.name}: ${e.message}` : String(e));
     }
-  }, [paused]);
+  }, [paused, refresh]);
 
   /** Delete and regenerate one committed point's narration from the committed
    * record only; a later refresh rebuilds the reading column from the snapshot. */
