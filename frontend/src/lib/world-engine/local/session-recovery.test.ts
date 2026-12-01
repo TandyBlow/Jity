@@ -439,7 +439,9 @@ describe('LocalGameSession durability', () => {
         ];
       },
       targets: () => ({ targets: [] }),
-      crashOn: (task, key) => task === 'action' && key === 'person_a' ? new Error('simulated_refresh') : null,
+      // Both points of the advance commit; the reload interrupts the
+      // continuation call that would close the round.
+      crashOn: (task) => task === 'continuation' ? new Error('simulated_refresh') : null,
     });
     const session = await LocalGameSession.create(template(), crashing, {
       storage: store, sessionId: 'tab_a', leaseHeartbeat: false, leaseTtlMs: 1_000, roll: () => 13,
@@ -449,8 +451,15 @@ describe('LocalGameSession durability', () => {
     const saved = await store.load(session.worldId);
     const savedRecord = saved!.snapshot.transport;
     const headId = savedRecord.headPointId;
-    expect(savedRecord.points[headId].trigger).toBe('player');
     expect(savedRecord.advance).not.toBeNull();
+    const advanceId = savedRecord.advance!.advanceId;
+    const advancePoints = Object.values(savedRecord.points)
+      .filter((point) => point.advanceId === advanceId)
+      .sort((left, right) => left.sequence - right.sequence);
+    // One command owns one advance; the turn's first point is its point.
+    expect(advancePoints.length).toBeGreaterThan(1);
+    const firstPointId = advancePoints[0].id;
+    expect(firstPointId).not.toBe(headId);
 
     // 1) The page died before the committed point's narration finished.
     const record = structuredClone(savedRecord);
@@ -481,7 +490,7 @@ describe('LocalGameSession durability', () => {
     snapshot.commandPointIds = [null];
     snapshot.transport.narrations[headId] = { status: 'pending', text: null, generation, claim: null };
     const restored = await LocalGameSession.restore(snapshot, scriptedModel([]), { leaseHeartbeat: false });
-    expect(restored.snapshot.commandPointIds).toEqual([headId]);
+    expect(restored.snapshot.commandPointIds).toEqual([firstPointId]);
     const entries = restoredEntries(restored.snapshot);
     expect(entries).toHaveLength(1);
     expect(entries[0].unfinished).toBeUndefined();
@@ -494,6 +503,12 @@ describe('LocalGameSession durability', () => {
     const finished = await restored.start();
     expect(finished.kind).not.toBe('error');
     expect(restored.snapshot.transport.narrations[headId].status).toBe('ready');
+    // A save from a page that cancelled before mapping its command keeps the
+    // null slot; with no open advance the ordered counts still rebuild it.
+    const stale = structuredClone(restored.snapshot);
+    stale.commandPointIds = [null];
+    const repaired = await LocalGameSession.restore(stale, scriptedModel([]), { leaseHeartbeat: false });
+    expect(repaired.snapshot.commandPointIds).toEqual([firstPointId]);
     const next = await restored.submit('我退回走廊。');
     expect(next).not.toEqual({ kind: 'stop', reason: 'turn_in_progress' });
   });

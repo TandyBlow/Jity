@@ -10,9 +10,9 @@ function snapshot(): LocalGameSnapshot {
       // The opening/root point lives in pointStates, not in `points`; only real
       // player and automatic points appear here.
       points: {
-        p1: { id: 'p1', sequence: 1, trigger: 'player' },
-        p2: { id: 'p2', sequence: 2, trigger: 'player' },
-        auto: { id: 'auto', sequence: 3, trigger: 'automatic' },
+        p1: { id: 'p1', sequence: 1, trigger: 'player', advanceId: 'a1' },
+        p2: { id: 'p2', sequence: 2, trigger: 'player', advanceId: 'a2' },
+        auto: { id: 'auto', sequence: 3, trigger: 'automatic', advanceId: 'a2' },
       },
       narrations: {
         p1: { status: 'pending', text: null },
@@ -42,8 +42,8 @@ describe('restoredEntries', () => {
       narrationSources: { p1: { source: 'model' }, auto: { source: 'draft' } },
       transport: {
         points: {
-          p1: { id: 'p1', sequence: 1, trigger: 'player' },
-          auto: { id: 'auto', sequence: 2, trigger: 'automatic' },
+          p1: { id: 'p1', sequence: 1, trigger: 'player', advanceId: 'a1' },
+          auto: { id: 'auto', sequence: 2, trigger: 'automatic', advanceId: 'a1' },
         },
         narrations: {
           p1: { status: 'ready', text: '巷口的绳已经放下。' },
@@ -84,8 +84,8 @@ describe('restoredEntries', () => {
       narrationSources: { p1: { source: 'model' }, p3: { source: 'model' } },
       transport: {
         points: {
-          p1: { id: 'p1', sequence: 1, trigger: 'player' },
-          p3: { id: 'p3', sequence: 3, trigger: 'player' },
+          p1: { id: 'p1', sequence: 1, trigger: 'player', advanceId: 'a1' },
+          p3: { id: 'p3', sequence: 3, trigger: 'player', advanceId: 'a3' },
         },
         narrations: {
           p1: { status: 'ready', text: '绳已经放下。' },
@@ -98,6 +98,31 @@ describe('restoredEntries', () => {
     expect(entries[1].text).toBe('');
     expect(entries[1].unfinished).toBe(true);
     expect(entries[2].text).toBe('他退回巷口。');
+  });
+
+  it('joins every point of one advance even when both carry the player trigger', () => {
+    const withSplit = {
+      commands: ['我推开钟楼门厅的门。', '我退回走廊。'],
+      commandPointIds: ['p1', 'p4'],
+      narrationSources: { p1: { source: 'model' } },
+      transport: {
+        points: {
+          p1: { id: 'p1', sequence: 1, trigger: 'player', advanceId: 'a1' },
+          rest: { id: 'rest', sequence: 2, trigger: 'player', advanceId: 'a1' },
+          p4: { id: 'p4', sequence: 3, trigger: 'player', advanceId: 'a2' },
+        },
+        narrations: {
+          p1: { status: 'ready', text: '门厅里没有别人。' },
+          rest: { status: 'ready', text: '诺诺停在楼梯口。' },
+          p4: { status: 'ready', text: '走廊里很安静。' },
+        },
+      },
+    } as unknown as LocalGameSnapshot;
+    const entries = restoredEntries(withSplit);
+    expect(entries.map((entry) => entry.input)).toEqual(['我推开钟楼门厅的门。', '我退回走廊。']);
+    expect(entries[0].points?.map((part) => part.pointId)).toEqual(['p1', 'rest']);
+    expect(entries[0].text).toBe('门厅里没有别人。\n\n诺诺停在楼梯口。');
+    expect(entries[1].text).toBe('走廊里很安静。');
   });
 
   it('returns an empty history for an empty save instead of inventing turns', () => {

@@ -7,7 +7,7 @@
  * instead of replaying frozen actions or dice. */
 import { ControllerDriver, initialMemory, type DriverStatus, type WorldModelPort } from '../controller';
 import type { ControllerMemory, ModelTask } from '../schedule';
-import type { Id, InitialTemplate, Json, RequestMap, Scope, Success, WorldOperation, WorldState } from '../types';
+import type { Id, InitialTemplate, Json, RequestMap, Scope, Success, TimelinePoint, WorldOperation, WorldState } from '../types';
 import type { WorldTransport } from '../transport';
 import { LocalWorldTransport } from './transport';
 import { DEFAULT_LEASE_TTL_MS } from './persistence/store';
@@ -333,15 +333,42 @@ export class LocalGameSession {
       if (Array.isArray(savedIds) && savedIds.length === session.commands.length) {
         session.commandPointIds = savedIds.map((id) => (typeof id === 'string' ? id : null));
       }
-      // A reload mid-settlement commits the player point, but the command map
-      // was saved with that slot empty; the open advance still names the point.
-      const openAdvance = restoredRecord.advance;
-      const lastSlot = session.commandPointIds.length - 1;
-      if (openAdvance && session.commandPointIds.length === session.commands.length
-        && lastSlot >= 0 && !session.commandPointIds[lastSlot]) {
-        const committed = Object.values(restoredRecord.points ?? {}).find((point) =>
-          point.trigger === 'player' && point.advanceId === openAdvance.advanceId);
-        if (committed) session.commandPointIds[lastSlot] = committed.id;
+      // A reload mid-settlement (or a save from an older page) can leave the
+      // command->point map stale: a command whose point committed keeps a null
+      // slot. One command owns one advance; its first point is the command's
+      // point.
+      if (session.commandPointIds.length === session.commands.length) {
+        const points = Object.values(restoredRecord.points ?? {})
+          .sort((left, right) => left.sequence - right.sequence);
+        const mapped = new Set(session.commandPointIds.filter((id): id is string => id != null));
+        // The open advance names the point its command committed, even when an
+        // earlier command's null slot is a genuine failure.
+        const openAdvance = restoredRecord.advance;
+        const lastSlot = session.commandPointIds.length - 1;
+        if (openAdvance && lastSlot >= 0 && !session.commandPointIds[lastSlot]) {
+          const committed = points.find((point) => point.advanceId === openAdvance.advanceId
+            && !mapped.has(point.id));
+          if (committed) { session.commandPointIds[lastSlot] = committed.id; mapped.add(committed.id); }
+        }
+        // Pair the remaining advances with the remaining null slots when the
+        // counts match: a failed command leaves an extra null, which breaks
+        // the equality.
+        const byId = new Map(points.map((point) => [point.id, point]));
+        const mappedAdvances = new Set([...mapped]
+          .map((id) => byId.get(id)?.advanceId).filter((id): id is Id => id != null));
+        const firstOfAdvance = new Map<Id, TimelinePoint>();
+        for (const point of points) {
+          if (!firstOfAdvance.has(point.advanceId)) firstOfAdvance.set(point.advanceId, point);
+        }
+        const missing = [...firstOfAdvance.entries()]
+          .filter(([advance, point]) => !mappedAdvances.has(advance) && !mapped.has(point.id))
+          .map(([, point]) => point)
+          .sort((left, right) => left.sequence - right.sequence);
+        const nullSlots = session.commandPointIds
+          .map((id, index) => (id == null ? index : -1)).filter((index) => index >= 0);
+        if (missing.length > 0 && missing.length === nullSlots.length) {
+          for (let index = 0; index < nullSlots.length; index++) session.commandPointIds[nullSlots[index]] = missing[index].id;
+        }
       }
       // The resume's own allocation is a write like any other: checkpoint it so
       // the rebuilt identity survives another refresh.

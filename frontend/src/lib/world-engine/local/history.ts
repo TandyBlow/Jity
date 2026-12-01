@@ -35,19 +35,36 @@ export interface RestoredTurn {
 
 export function restoredEntries(snapshot: LocalGameSnapshot): RestoredTurn[] {
   const record = snapshot.transport as unknown as {
-    points?: Record<string, { id: string; sequence: number; trigger: string }>;
+    points?: Record<string, { id: string; sequence: number; trigger: string; advanceId?: string }>;
     narrations?: Record<string, { status: string; text: string | null }>;
     advance?: { inputText?: string | null; intentStatus?: string } | null;
   };
   const allPoints = Object.values(record.points ?? {}).sort((a, b) => a.sequence - b.sequence);
   const points = allPoints.filter((point) => point.trigger === 'player');
 
-  const entryFor = (point: { id: string; sequence: number }, index: number): RestoredTurn => {
-    // A turn owns its player point plus every automatic point up to the next
-    // player point. Joining their committed narrations keeps the whole turn.
+  // A turn owns every point of its advance: the player's solo point and the
+  // round points that follow it. Only used when the save has a command map.
+  const advanceGroup = (point: { id: string; advanceId?: string }): typeof allPoints => {
+    const start = allPoints.findIndex((row) => row.id === point.id);
+    if (start < 0) return [];
+    const group: typeof allPoints = [];
+    for (let index = start; index < allPoints.length; index++) {
+      if (allPoints[index].advanceId !== point.advanceId) break;
+      group.push(allPoints[index]);
+    }
+    return group;
+  };
+
+  // Legacy saves have no command map; the next player-triggered point bounds
+  // the turn. A round can settle the player alone first (both points then
+  // carry the round's trigger), so the map branch above uses the advance.
+  const triggerGroup = (point: { id: string; sequence: number }): typeof allPoints => {
     const start = allPoints.findIndex((row) => row.id === point.id);
     const end = allPoints.findIndex((row) => row.trigger === 'player' && row.sequence > point.sequence);
-    const group = allPoints.slice(start, end < 0 ? allPoints.length : end);
+    return allPoints.slice(start, end < 0 ? allPoints.length : end);
+  };
+
+  const entryFor = (point: { id: string; sequence: number }, index: number, group: typeof allPoints): RestoredTurn => {
     const parts = group.map((row) => {
       const narration = record.narrations?.[row.id];
       const ready = narration?.status === 'ready' && Boolean(narration.text);
@@ -97,11 +114,11 @@ export function restoredEntries(snapshot: LocalGameSnapshot): RestoredTurn[] {
           ms: null, draftMs: null, acceptedMs: null, programMs: null, mixedMs: null, restored: true as const,
         };
       }
-      return entryFor(point, index);
+      return entryFor(point, index, advanceGroup(point));
     });
   }
 
-  const entries: RestoredTurn[] = points.map((point, index) => entryFor(point, index));
+  const entries: RestoredTurn[] = points.map((point, index) => entryFor(point, index, triggerGroup(point)));
   // A submitted command with no committed point is an unfinished turn. It must
   // still be visible after a reload (and must never be shown as prose): the
   // player can see that the sentence was not lost, and retry it.
