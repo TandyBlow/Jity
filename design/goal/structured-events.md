@@ -133,6 +133,10 @@ export interface SettlementEvent {
 - **S5 增量（2026-12-01）**：事件存在时，事件覆盖的成员交给 delta 阶段的文本改为
   `cleanEventText(event.action.text)`（剥离 `去向/环境/信息/涉及` 标记子句），字段只来自
   事件——文本不再作为这些成员的语义来源；叙事路径仍读 resultsText（后续阶段）。
+- **S5 源侧前置（2026-12-01，真实 10 回合证据）**：本次 105 条事件仍由文本标记派生
+  （`readOutcomes`）；简单行动事件的 `action.text` 是该成员的完整结果文本（含 `去向=`），
+  子行动事件 0 条。此时把叙事改成读事件只是换个通道，不减少解析；叙事迁移的前置是结算源
+  直接输出结构化字段（S5 源侧）。在此之前叙事继续读 resultsText。
 - **评审缺陷修复（2026-12-01）**：①子行动拆分为逐条事件（order 排序、dependsOn→
   relatedEventIds、共享 sourceFactId），不再按成员压缩；②位置只接受 `occurred=yes 且
   goalOutcome=achieved` 的去向，行动发生但目标失败不再提交位置；③`cleanEventText` 只剥离
