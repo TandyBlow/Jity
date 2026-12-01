@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { SHORT_STATE } from '../../../runtime/b3-short-samples';
 import type { InitialState } from '../../../types';
 import { buildInitialState } from '../../state';
-import { buildPointEvents, buildSettlementEvents, readOutcomes, validateSettlementEvents } from './events';
+import { buildPointEvents, buildSettlementEvents, eventMarker, eventMarkers, readOutcomes, validateSettlementEvents } from './events';
 
 const state = () => buildInitialState(structuredClone(SHORT_STATE.initial) as unknown as InitialState);
 
@@ -44,6 +44,21 @@ describe('settlement events (D-149)', () => {
     expect(event.action.objectIds).toEqual(['box']);
     expect(event.action.targetIds).toEqual(['person_a']);
     expect(event.action.destination).toEqual({ entityId: 'box', containerId: 'person_a', slotId: null });
+    expect(validateSettlementEvents(world, [event])).toEqual([]);
+  });
+
+  it('renders the legacy 去向 marker from the event itself', () => {
+    const world = state();
+    const [event] = buildPointEvents('point_x', [{
+      groupId: 'group_1',
+      results: { person_c: '周宁把盒子递给林川。（达到目的）' },
+      actions: [{ memberId: 'person_c', structured: { category: 'assist', itemIds: ['box'], targetIds: ['person_a'],
+        destination: { entityId: 'box', containerId: 'person_a', slotId: null } } }],
+    }]);
+    expect(eventMarker(event)).toBe('去向=box:person_a');
+    expect(eventMarkers([event])).toEqual(['去向=box:person_a']);
+    const blocked = { ...event, occurred: 'blocked' as const };
+    expect(eventMarker(blocked)).toBeNull();
     expect(validateSettlementEvents(world, [event])).toEqual([]);
   });
 

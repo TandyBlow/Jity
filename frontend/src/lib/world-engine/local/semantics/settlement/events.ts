@@ -127,3 +127,17 @@ export function validateSettlementEvents(state: WorldState, events: SettlementEv
   }
   return issues;
 }
+
+/** S5 prep: derive the legacy `去向=` marker from the event itself. During
+ * dual-write this is compared against the settlement text; later the text is
+ * rendered from these markers instead of being parsed into them. */
+export function eventMarker(event: SettlementEvent): string | null {
+  const destination = event.action.destination;
+  if (!destination || event.occurred !== 'yes') return null;
+  const slot = destination.slotId ? `/${destination.slotId}` : '';
+  return `去向=${destination.entityId}:${destination.containerId}${slot}`;
+}
+
+export function eventMarkers(events: SettlementEvent[]): string[] {
+  return events.map(eventMarker).filter((marker): marker is string => Boolean(marker));
+}

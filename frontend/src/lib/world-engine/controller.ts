@@ -12,6 +12,7 @@ import { WorldApiError, WorldTimeoutError, type WorldTransport } from './transpo
 import { readControllerRecovery, recoverPoint, RecoveryStopped, type RecoveryLease } from './recovery';
 import { PointNarrationQueue } from './local/point-narration/queue';
 import { buildPointEvents, validateSettlementEvents } from './local/semantics/settlement/events';
+import { readDestinations } from './local/semantics/settlement/fact-destinations';
 import {
   assembleCandidates, errorReaction, foldIdentity, initialNarrationAssembly, mergeUpdatesStages, PROGRAM_ROLL_RULE, scheduleNext, timeScanCandidates, workingStateKey,
   type AllocationPlan, type ControllerMemory, type Decision, type HarnessCommand, type ModelTask, type PlannedPoint, type RollRule, type SourceAnalysis, type UpdatesCall,
@@ -861,6 +862,21 @@ export class ControllerDriver {
       ? validateSettlementEvents(data.workingState as never, stagedEvents) : [];
     if (eventIssues.length) {
       console.warn(`[world-local events] ${work.pointId}: ${eventIssues.map((issue) => issue.code).join(',')}`);
+    }
+    // Dual-write consistency: event-derived markers must agree with the text.
+    const textDestinations = new Map<string, { containerId: string; slotId: string | null }>();
+    for (const unit of this.memory.staged) {
+      for (const text of Object.values(unit.results ?? {})) {
+        for (const [entityId, destination] of readDestinations([text])) textDestinations.set(entityId, destination);
+      }
+    }
+    for (const event of stagedEvents) {
+      const destination = event.action.destination;
+      if (!destination) continue;
+      const text = textDestinations.get(destination.entityId);
+      if (text && (text.containerId !== destination.containerId || (text.slotId ?? null) !== destination.slotId)) {
+        console.warn(`[world-local events] dual-write mismatch ${destination.entityId}: text=${text.containerId} event=${destination.containerId}`);
+      }
     }
     this.memory.commitPayload = { point: structuredClone(data.pointProjection) as never,
       settlementGroups: this.memory.staged.map((s) => s.candidates),
