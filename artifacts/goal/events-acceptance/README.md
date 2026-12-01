@@ -34,7 +34,7 @@ source_program`——这是规则臂的预期标签，不代表事件缺陷；�
 | `eventIssues` | `{}` | `{}` |
 | head / version | `point_round_178_2` / 17 | 相同 |
 | lu 位置 / 时间 | `foyer` · 15:29 | 相同 |
-| 失败回合 | t6（刷新标签）、t7 | 相同 |
+| 失败回合 | t7（t6 仅带 `mid_settle_refresh` 标记） | 相同 |
 
 **结论（事件开关）**：10 回合、默认旁白臂下事件与状态零差异，事件持久化正常（105 条，
 无 eventIssues）；事件开关的门槛达成。但两轮 **harness 状态均 FAILED**：t7（刷新后第一回合）
@@ -44,5 +44,35 @@ very_short_text, history_delta_0, over_300s`——正文显示“这一句没有
 是**刷新后首回合**的产品缺陷，需单独立项。
 
 证据：`real-10turn-events-20261201.json` / `real-10turn-baseline-20261201.json`
-（各 1.6 MB）。臂记录不含 `events=1` 查询串，两轮 `__worldArm` 相同；唯一可观察差异是
-`transport.events`。JS heap ready ≈ 74–78 MB（WASM/GGUF 不在 JS 堆内）。
+（各 21.9 MB / 21.8 MB；1.6 MB 的两份是单回合 rules 臂）。臂记录不含 `events=1` 查询串，
+两轮 `__worldArm` 相同；唯一可观察差异是 `transport.events`。JS heap ready ≈ 74–78 MB
+（WASM/GGUF 不在 JS 堆内）。
+
+## t7 修复（2026-12-01，提交 `59cc0730` + `f63968bd`）
+
+根因：中局刷新后 `advance` 留在存档、已提交点的正文仍是 pending；load 时
+`cancel('restored_unfinished')` 被 `narration_blocked` 拒绝并空转 20 次，下一句被判
+`turn_in_progress`；同时 command→point 映射停在 null（submit 的 finally 未执行），
+历史显示“这一句没有结算成功”。另发现：同一回合两个点的 `trigger` 都是 `player`，
+恢复历史以“下一个 player 点”为边界，刷新后每回合丢掉同回合另外 12 人的正文。
+
+修复：该 cancel 原因允许丢弃随页面死掉的 narration claim；restore 用 open advance
+与“每命令一 advance”的计数规则重建映射；按 advance 分组成回合；ready 前补写该点正文并
+清掉旧注记。
+
+复跑（默认旁白臂，与上表同口径）：
+
+```bash
+cd frontend && npm run build
+npx next start -p 3182
+node scripts/product-acceptance/accept-world-local.mjs \
+  --base http://127.0.0.1:3182 --turns scripts/product-acceptance/turns-10.json \
+  --out ../artifacts/goal/events-acceptance/real-10turn-recoveryfix-20261201.json --intent 10-turn
+```
+
+验收点：t7 无 `turn_timeout / internal_note_in_prose / history_delta_0`，`proseIdentity.equal`
+为真，history 6→7；其余回合不变。
+
+**复跑状态**：2026-12-01 在 pi 子进程启动后即被内存 reaper 终止（0 回合，
+`real-10turn-recoveryfix-20261201.json` 为 `status=IN_PROGRESS` 的预检存根）；未自行重跑，
+等内存窗口或用户指令。
