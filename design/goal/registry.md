@@ -14,7 +14,7 @@
 | `artifacts/goal/npc-generation/runtime-inputs.jsonl` | 77 | 真实 BehaviorGenerator 输入 | 已用 |
 | `artifacts/goal/npc-generation/runtime-proposals.jsonl` | 77 行 / 161 提案 | 手写提案（匹配+生成开发集） | 生成线双负 |
 | `artifacts/goal/npc-generation/gen-fold-*.jsonl` | 77×3 | id 表示切分（会话留一） | 已用 |
-| `artifacts/goal/npc-generation/gen-names-*.jsonl` | 77×3 | 名称表示切分 | 285089 待取回 |
+| `artifacts/goal/npc-generation/gen-names-*.jsonl` | 77×3 | 名称表示切分 | 285089/285258 均判负 |
 | `artifacts/goal/narration-selection-e2/labels-abn{,-2,-3}.jsonl` | 28 回合 / 431 片段 | E2 三分类选择器 | 正结果 |
 | `artifacts/goal/prose-review-bench/rows.jsonl` | 135 | E5 审查器 | 负结果 |
 | `artifacts/goal/prose-review-bench/extra-real-v3.jsonl` | 77 | E5 第二轮 | 负结果 |
@@ -48,7 +48,9 @@
 
 ## 阻塞与待办（截至 2026-12-01）
 
-- 进行中：NPC 名称表示 0.6B（HPC 285089），HPC SSH 不可达，取回待网络恢复。
-- 待内存窗口：两设备分叉复跑、离线/服务器关闭、默认叙事 + runtime-lr 冒烟、
-  adjust 生成器盲评所需的回退臂动作捕获。
+- 待内存窗口：t7 刷新缺陷修复后的 10 回合默认旁白臂复跑（`?events=1` 门槛）、两设备分叉复跑、
+  离线/服务器关闭、默认叙事 + runtime-lr 冒烟、adjust 生成器盲评所需的回退臂动作捕获。
 - 待用户决定：物品位置数据规模成本（大规模数据生成前报价）。
+- 研究排队：adjust T5-77M 结构泄漏（3 条第一人称）后续需先预登记（困难负例或运行时结构拒收）；
+  叙事消费事件的前置是结算源直接输出结构化字段（S5 源侧）。
+- HPC：本轮未提交新作业；下次训练前先探活。
