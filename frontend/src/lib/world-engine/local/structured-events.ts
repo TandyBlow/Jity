@@ -1,6 +1,7 @@
 /** Read-only structured events derived from settled result facts and the
  * committed state delta. This is a compatibility view: it never mutates
- * WorldState and can always be rebuilt from the facts. */
+ * WorldState and can always be rebuilt from the facts. Deprecated by D-149:
+ * new code uses semantics/settlement/events.ts (SettlementEvent). */
 import type { Id, WorldState } from '../types';
 
 export type EventResult = 'completed' | 'partial' | 'failed' | 'blocked' | 'unaffected';

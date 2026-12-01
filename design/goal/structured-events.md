@@ -123,4 +123,11 @@ export interface SettlementEvent {
 - **S4 首个消费端（2026-12-01）**：任务核验器读取事件字段——`VerifierContext.events` +
   `eventBasisLine`（kind/occurred/goalOutcome/对象/目标/去向/细节先于原文），事件开启时
   进入 verifier prompt；micro 任务核验与知识/外貌/人格/理智待迁移。
+- **S4 范围澄清（2026-12-01）**：外貌/人格/理智/知识是 **Delta 生产者**，其输入文本
+  与 `event.action.text` 相同；迁移它们的收益在于渠道统一而非新增字段，随 S5 一起做
+  （文本由事件派生后，这些阶段直接读事件文本，不再读 results Record）。知识备注
+  （told/read）目前无运行时生产者（`knowledgeNotesOf` 从未接线），需要独立的知识模型
+  任务，单列研究。
+- 既有的 `local/structured-events.ts` 是无消费端的兼容视图，已标注由 D-149 的
+  `events.ts` 取代（按仓库规则不删除）。
 - **S5/S6** 未开始；S6 为独立研究。
