@@ -4,6 +4,7 @@
  * No world apply, dice, canonical digests or ID generation here; requests
  * bind only to served state and scenario-seeded/preallocated identities. */
 import contract from '../../../../design/world-protocol/v2/api-contract.json';
+import { buildPointEvents } from './local/semantics/settlement/events';
 import type {
   ClientAction, Conclusion, ControlState, CurrentClaim, EntityDelta, ErrorCode, ErrorResponse, Id,
   InitialTemplate, Json, PointWork, RequestMap, RollRef, RollSpec, Scope, SettlementEvent, SettlementGroup,
@@ -105,7 +106,11 @@ export interface SourceAnalysis {
   rolled: { targetId: Id; triggerKey: Id; rule: RollRule; rollId: Id | null; admitted: boolean | null; reacted: boolean }[];
 }
 
-export interface StagedUnit { groupId: Id; actorIds: Id[]; candidates: SettlementGroup; results: Record<Id, string> }
+export interface StagedUnit {
+  groupId: Id; actorIds: Id[]; candidates: SettlementGroup; results: Record<Id, string>;
+  /** Structured action lane fields kept with the unit (D-149 S3). */
+  actions?: Array<{ memberId: Id; structured?: import('./local/semantics/actions/structure').ActionStructure }>;
+}
 
 export interface ModelResolution { task: ModelTask; key: string; output: Json }
 
@@ -294,6 +299,8 @@ export interface ScheduleView { world: WorldContext | null; control: ControlStat
    * model port can freeze per-point result material. Scenario harnesses keep
    * their historical input fixtures without this field. */
   narrationOverlap?: boolean;
+  /** D-149 S3: pass confirmed settlement events into the updates input. */
+  events?: boolean;
   /** G5 产品门：自动轮身份就绪屏障（DriverOptions.identityGate）。缺省
    * 关闭——B3 harness 的自动轮身份走自己的预分配队列，不受此门约束。 */
   identityGate?: boolean;
@@ -904,8 +911,12 @@ function selectActorDecision(view: ScheduleView): Decision {
       const results = memory.roundResults && Object.keys(memory.roundResults).length
         ? memory.roundResults
         : Object.assign({}, ...memory.staged.map((unit) => unit.results));
+      const events = view.events
+        ? buildPointEvents(work!.pointId, memory.staged.map((unit) => ({ groupId: unit.groupId, results: unit.results, actions: unit.actions })))
+        : [];
       return updatesModelCall(view, `point_rest:${work!.pointId}`, {
         groupId: work!.pointId, mode: 'group', results, workingState: asJson(memory.workingState!.state),
+        ...(events.length ? { events: asJson(events) } : {}),
       });
     }
     return updatesModelCall(view, `time_scan:${work!.pointId}`, { mode: 'time_scan', workingState: asJson(memory.workingState!.state) });
@@ -1115,7 +1126,12 @@ function settleDecision(view: ScheduleView): Decision {
   const blocked = modelBlocked(view, 'updates');
   if (blocked) return blocked;
   // §7.1：更新读已确认结果——results 是上一步模型产出、随本批次结算的事实。
-  return updatesModelCall(view, pending.groupId, { groupId: pending.groupId, mode: 'group', results: asJson(memory.lastResults), workingState: memory.workingState ? asJson(memory.workingState.state) : null });
+  const groupEvents = view.events && memory.workingState
+    ? buildPointEvents(work!.pointId, memory.staged.map((unit) => ({ groupId: unit.groupId, results: unit.results, actions: unit.actions })))
+    : [];
+  return updatesModelCall(view, pending.groupId, { groupId: pending.groupId, mode: 'group', results: asJson(memory.lastResults),
+    workingState: memory.workingState ? asJson(memory.workingState.state) : null,
+    ...(groupEvents.length ? { events: asJson(groupEvents) } : {}) });
 }
 
 // ---------- memory readers ----------

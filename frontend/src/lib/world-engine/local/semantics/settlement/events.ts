@@ -29,6 +29,7 @@ export interface EventSource {
   objectIds?: Id[];
   targetIds?: Id[];
   locationId?: Id;
+  destination?: { entityId: Id; containerId: Id; slotId: Id | null };
   relatedEventIds?: Id[];
   details?: string;
 }
@@ -52,6 +53,7 @@ export function buildSettlementEvents(
         objectIds: source.objectIds ?? [],
         targetIds: source.targetIds ?? [],
         ...(source.locationId ? { locationId: source.locationId } : {}),
+        ...(source.destination ? { destination: source.destination } : {}),
       },
       occurred: source.occurred ?? markers.occurred,
       goalOutcome: source.goalOutcome ?? markers.goalOutcome,
@@ -63,13 +65,28 @@ export function buildSettlementEvents(
 
 /** Point-level events across settled groups: one global sequence, unique ids. */
 export function buildPointEvents(
-  pointId: Id, groups: Array<{ groupId: Id; results: Record<Id, string> }>,
+  pointId: Id,
+  groups: Array<{
+    groupId: Id; results: Record<Id, string>;
+    actions?: Array<{ memberId: Id; structured?: { category?: string; itemIds?: Id[]; targetIds?: Id[];
+      destination?: { entityId: Id; containerId: Id; slotId: Id | null } | null } }>;
+  }>,
 ): SettlementEvent[] {
   const events: SettlementEvent[] = [];
   for (const group of groups) {
+    const byMember = new Map((group.actions ?? []).map((row) => [row.memberId, row.structured]));
     const sources = Object.entries(group.results)
       .filter(([, text]) => typeof text === 'string' && text.trim())
-      .map(([memberId, text]) => ({ id: `ev_${group.groupId}_${memberId}`, memberId, text }));
+      .map(([memberId, text]) => {
+        const structured = byMember.get(memberId);
+        return {
+          id: `ev_${group.groupId}_${memberId}`, memberId, text,
+          ...(structured?.category ? { actionKind: structured.category } : {}),
+          ...(structured?.itemIds?.length ? { objectIds: structured.itemIds } : {}),
+          ...(structured?.targetIds?.length ? { targetIds: structured.targetIds } : {}),
+          ...(structured?.destination ? { destination: structured.destination } : {}),
+        };
+      });
     for (const event of buildSettlementEvents(pointId, group.groupId, sources)) {
       events.push({ ...event, sequence: events.length });
     }

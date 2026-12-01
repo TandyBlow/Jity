@@ -8,7 +8,7 @@
  * all six UpdatesCall entries in canonical order. This is the exact shape
  * schedule.ts/controller.ts already consume.
  */
-import type { Change, EntityDelta, Id, Json, WorldState } from '../../../types';
+import type { Change, EntityDelta, Id, Json, SettlementEvent, WorldState } from '../../../types';
 import type { InferenceEngine } from '../../../runtime/engine';
 import type { UpdatesCall, UpdatesStage } from '../../../schedule';
 import { callJson, JsonCallError, joinedMs, joinedRaw } from './engine-call';
@@ -31,19 +31,46 @@ interface UpdatesInput {
   mode: 'group' | 'time_scan';
   stage: UpdatesStage | null;
   results: Record<Id, string>;
+  events: SettlementEvent[];
   workingState: WorldState;
 }
 
 
+/** D-149: structured destination hints from confirmed events. Only events
+ * whose action actually occurred carry a destination; the delta stays with
+ * the position stage. Text markers remain the compatibility fallback. */
+export function eventDestinations(
+  state: WorldState, events: SettlementEvent[],
+): Map<Id, { containerId: Id; slotId: Id | null }> {
+  const map = new Map<Id, { containerId: Id; slotId: Id | null }>();
+  const known = (id: Id): boolean => Boolean(
+    state.initial.characters[id] ?? state.initial.items[id] ?? state.initial.locations[id]);
+  for (const event of events) {
+    const destination = event.action.destination;
+    if (!destination || event.occurred !== 'yes') continue;
+    if (!state.characters[destination.entityId] && !state.items[destination.entityId]) continue;
+    if (!known(destination.containerId)) continue;
+    map.set(destination.entityId, { containerId: destination.containerId, slotId: destination.slotId });
+  }
+  return map;
+}
+
 /** Structured scene stage: facts that carry `去向=` and no appearance cue are
  * applied directly. A movement word without a hint (and without an explicit
  * failure) is uncertain, so the LLM answers instead. */
-function programScenePositions(state: WorldState, results: Record<Id, string>, scanned: Id[]): Array<{ entityId: Id; containerId: Id; slotId: Id | null }> | null {
+function programScenePositions(state: WorldState, results: Record<Id, string>, scanned: Id[], events: SettlementEvent[] = []): Array<{ entityId: Id; containerId: Id; slotId: Id | null }> | null {
   const facts = resultFacts(results);
   if (facts.some((fact) => APPEARANCE_WORDS.some((word) => fact.text.includes(word)))) return null;
   const destinationConflicts: DestinationConflict[] = [];
   const hints = readDestinations(facts.map((fact) => fact.text), destinationConflicts);
   if (destinationConflicts.length) console.warn(`[world-local conflict] ${JSON.stringify(destinationConflicts)}`);
+  for (const [entityId, structured] of eventDestinations(state, events)) {
+    const text = hints.get(entityId);
+    if (text && (text.containerId !== structured.containerId || (text.slotId ?? null) !== structured.slotId)) {
+      console.warn(`[world-local events] destination mismatch ${entityId}: text=${text.containerId} event=${structured.containerId}`);
+    }
+    hints.set(entityId, structured);
+  }
   if (!hints.size) return null;
   const scannedSet = new Set(scanned);
   const rows: Array<{ entityId: Id; containerId: Id; slotId: Id | null }> = [];
@@ -83,7 +110,8 @@ async function stagePositionLocal(ctx: StageContext, scanned: Id[], appearanceId
     for (const entityId of scanned) {
       const fact = facts.find((row) => row.memberId === entityId);
       if (!fact) continue;
-      const hint = readDestinations([fact.text]).get(entityId);
+      const eventHint = eventDestinations(ctx.state, ctx.events).get(entityId);
+      const hint = eventHint ?? readDestinations([fact.text]).get(entityId);
       if (hint) {
         changes[entityId] = { positionSet: { containerId: hint.containerId, slotId: hint.slotId, relativeTo: null } };
         moved.push(entityId);
@@ -155,6 +183,7 @@ interface StageContext {
   groupId: Id | null;
   state: WorldState;
   results: Record<Id, string>;
+  events: SettlementEvent[];
   mode: 'group' | 'time_scan';
   newAchieved: Set<Id>;
   recoveredAchieved: Set<Id>;
@@ -496,6 +525,7 @@ export class UpdatesRunner {
       groupId: parsed.groupId,
       state: parsed.workingState,
       results: parsed.results,
+      events: parsed.events,
       mode: parsed.mode,
       newAchieved: effectiveNew,
       recoveredAchieved: recovered,
@@ -826,7 +856,21 @@ function parseUpdatesInput(input: Json): UpdatesInput | { error: string } {
   } else if (mode === 'group') {
     return { error: 'updates_missing_results' };
   }
-  return { groupId, mode, stage, results, workingState: world };
+  let events: SettlementEvent[] = [];
+  if (data.events != null) {
+    if (!Array.isArray(data.events)) return { error: 'updates_events_not_array' };
+    const wellFormed = data.events.filter((entry): entry is SettlementEvent => {
+      if (!isRecord(entry)) return false;
+      const action = entry.action;
+      return typeof entry.id === 'string' && typeof entry.memberId === 'string'
+        && typeof entry.actorId === 'string' && typeof entry.occurred === 'string'
+        && typeof entry.goalOutcome === 'string' && isRecord(action)
+        && typeof action.kind === 'string' && typeof action.text === 'string';
+    });
+    if (wellFormed.length !== data.events.length) console.warn(`[world-local events] dropped ${data.events.length - wellFormed.length} malformed updates events`);
+    events = wellFormed;
+  }
+  return { groupId, mode, stage, results, events, workingState: world };
 }
 
 function sameCurrentPosition(state: WorldState, entityId: Id, next: { containerId: Id; slotId?: Id | null; relativeTo?: { entityId: Id; relation: string } | null }): boolean {
@@ -983,7 +1027,7 @@ async function stagePositionBase(ctx: StageContext): Promise<StageOutcome> {
     return { changes: {}, detail: { scannedEntityIds: [], positionScope: scope, skipped: 'no_affected_position' }, fallback: false, calls: [] };
   }
   if (ctx.options.programScene && ctx.results) {
-    const rows = programScenePositions(ctx.state, ctx.results, scanned);
+    const rows = programScenePositions(ctx.state, ctx.results, scanned, ctx.events);
     if (rows) {
       const read = readPositionChanges({ changes: rows }, ctx.state, new Set(scanned));
       const missing = missingMoves(ctx.state, ctx.results, read.changes);
@@ -1017,6 +1061,7 @@ async function stagePositionBase(ctx: StageContext): Promise<StageOutcome> {
       const micro = await ctx.options.microUpdates({
         groupId: ctx.groupId,
         results: ctx.results,
+        events: ctx.events,
         state: ctx.state,
         scanned,
         appearance: appearanceIds,

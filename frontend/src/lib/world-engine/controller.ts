@@ -225,7 +225,7 @@ export class ControllerDriver {
   }
 
   private scheduleView(narrationBusy: boolean, command?: HarnessCommand) {
-    return { world: this.state.world, control: this.state.control, work: this.state.work, memory: this.memory, ...(command ? { command } : {}), activeInput: this.state.activeInput, identityGate: this.identityGate, forceHandback: this.forceHandback, narrationBusy, narrationOverlap: this.narration != null };
+    return { world: this.state.world, control: this.state.control, work: this.state.work, memory: this.memory, ...(command ? { command } : {}), activeInput: this.state.activeInput, identityGate: this.identityGate, forceHandback: this.forceHandback, narrationBusy, narrationOverlap: this.narration != null, events: this.emitEvents };
   }
 
   /** Refresh the controller's served head/control after the queue wrote a
@@ -856,7 +856,7 @@ export class ControllerDriver {
     const data = (outcome.response as unknown as { data: { workingState: unknown; pointProjection: unknown } }).data;
     this.memory.workingState = { key: workingStateKey(this.state.work!), state: structuredClone(data.workingState) as never };
     const stagedEvents = this.emitEvents ? buildPointEvents(work.pointId,
-      this.memory.staged.map((unit) => ({ groupId: unit.groupId, results: unit.results ?? {} }))) : [];
+      this.memory.staged.map((unit) => ({ groupId: unit.groupId, results: unit.results ?? {}, actions: unit.actions }))) : [];
     const eventIssues = stagedEvents.length
       ? validateSettlementEvents(data.workingState as never, stagedEvents) : [];
     if (eventIssues.length) {
@@ -1080,7 +1080,9 @@ export class ControllerDriver {
         break;
       case 'checkpoint_stage_unit':
         this.memory.restoredUnit = null;
-        this.memory.staged.push({ groupId: req.groupId as Id, actorIds: (req.candidates as { actorIds: Id[] }).actorIds, candidates: req.candidates as never, results: req.results as Record<Id, string> });
+        this.memory.staged.push({ groupId: req.groupId as Id, actorIds: (req.candidates as { actorIds: Id[] }).actorIds,
+          candidates: req.candidates as never, results: req.results as Record<Id, string>,
+          actions: this.memory.groupActions.map(({ memberId, structured }) => ({ memberId, ...(structured ? { structured } : {}) })) });
         this.memory.roundResults = { ...(this.memory.roundResults ?? {}), ...(req.results as Record<Id, string>) };
         this.memory.lastResults = null;
         this.memory.updatesCalls = [];

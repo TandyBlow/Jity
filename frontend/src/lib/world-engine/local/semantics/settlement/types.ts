@@ -235,6 +235,8 @@ export type MicroResultsFn = (request: MicroResultsRequest) => Promise<MicroResu
 export interface MicroUpdatesRequest {
   groupId: Id | null;
   results: Record<Id, string>;
+  /** D-149: confirmed events; when present the port prefers their fields. */
+  events?: import('../../../types').SettlementEvent[];
   state: WorldState;
   /** Projection's affected movable entities, already validated. */
   scanned: Id[];

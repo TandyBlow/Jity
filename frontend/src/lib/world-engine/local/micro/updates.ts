@@ -5,7 +5,7 @@
 import type { Id } from '../../types';
 import type { MicroUpdatesFn, MicroUpdatesRequest } from '../semantics/settlement/types';
 import { resultFacts } from '../semantics/settlement/support';
-import { destinationOfFact } from '../semantics/settlement/updates';
+import { destinationOfFact, eventDestinations } from '../semantics/settlement/updates';
 import { readDestinations } from '../semantics/settlement/fact-destinations';
 import { getMicroTokenizer } from './shared';
 import { createMicroRuntime, scoreSingle } from './runtime';
@@ -73,7 +73,9 @@ export function createMicroUpdates(options: MicroUpdatesOptions = {}): MicroUpda
       entities: request.scanned.length, inferences: request.scanned.length, ms: Math.round(performance.now() - started),
       loadMs: Math.round(runtime.stats().loadMs), source, moved, ...(reason ? { reason } : {}),
     });
-    const hints = readDestinations(Object.values(request.results));
+    const hints = request.events?.length
+      ? eventDestinations(request.state, request.events)
+      : readDestinations(Object.values(request.results));
     if (!moved.length) {
       // A missed move must not erase an explicit structured destination.
       if (hints.size) {

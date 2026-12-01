@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { SHORT_STATE } from '../../../runtime/b3-short-samples';
 import type { InitialState } from '../../../types';
 import { buildInitialState } from '../../state';
-import { buildSettlementEvents, readOutcomes, validateSettlementEvents } from './events';
+import { buildPointEvents, buildSettlementEvents, readOutcomes, validateSettlementEvents } from './events';
 
 const state = () => buildInitialState(structuredClone(SHORT_STATE.initial) as unknown as InitialState);
 
@@ -28,6 +28,23 @@ describe('settlement events (D-149)', () => {
     expect(events[1]).toMatchObject({ occurred: 'yes', goalOutcome: 'achieved', participants: ['person_c'],
       action: { objectIds: ['box'] }, details: '盒盖打开了', relatedEventIds: ['ev1'] });
     expect(validateSettlementEvents(world, events)).toEqual([]);
+  });
+
+  it('carries structured action fields from the staged unit', () => {
+    const world = state();
+    const [event] = buildPointEvents('point_x', [{
+      groupId: 'group_1',
+      results: { person_c: '周宁把盒子递给林川。（达到目的）' },
+      actions: [{ memberId: 'person_c', structured: {
+        category: 'assist', itemIds: ['box'], targetIds: ['person_a'],
+        destination: { entityId: 'box', containerId: 'person_a', slotId: null },
+      } }],
+    }]);
+    expect(event.action.kind).toBe('assist');
+    expect(event.action.objectIds).toEqual(['box']);
+    expect(event.action.targetIds).toEqual(['person_a']);
+    expect(event.action.destination).toEqual({ entityId: 'box', containerId: 'person_a', slotId: null });
+    expect(validateSettlementEvents(world, [event])).toEqual([]);
   });
 
   it('rejects unknown ids, duplicate events, disorder and dangling relations', () => {

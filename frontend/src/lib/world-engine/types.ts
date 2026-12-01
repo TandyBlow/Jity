@@ -53,7 +53,8 @@ export type GoalOutcome = 'achieved' | 'partial' | 'failed' | 'no_change' | 'unj
 export interface SettlementEvent {
   id: Id; pointId: Id; groupId: Id; sequence: number; memberId: Id; actorId: Id;
   participants?: Id[];
-  action: { kind: string; text: string; objectIds: Id[]; targetIds: Id[]; locationId?: Id };
+  action: { kind: string; text: string; objectIds: Id[]; targetIds: Id[]; locationId?: Id;
+    destination?: { entityId: Id; containerId: Id; slotId: Id | null } };
   occurred: ActionOccurred; goalOutcome: GoalOutcome;
   relatedEventIds?: Id[]; details?: string;
 }
