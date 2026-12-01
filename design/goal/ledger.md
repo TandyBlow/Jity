@@ -561,3 +561,4 @@ G1 之后新增：
 - brief 输入卫生（2026-12-01）：`环境=<id>:<文本>` 与 `涉及=<ids>` 标记映射为显示名（此前原样把 item/character id 喂给模型，与 `去向=` 同类）；单测覆盖；全量 vitest 1665 通过。仍存在“初始外观与变化并存”的语义问题（见 narration-appearance 预登记）。
 - id 泄漏面复核（2026-12-01）：扫描 7 个会话全部录制 prompt 的 facts 段，snake_case id 只出现在 `去向=`/`环境=` 两类标记中（slot_* 为去向值内部片段）；两类现均已处理，观测数据中无其它 id 泄漏点。
 - 投影修复锁定（2026-12-01）：新增 `projection.test.ts`，断言“视角持有物解析到所在房间并进入 scene.objects”，旧实现（containerId===room）必失败；全量 vitest 1666 通过。
+- 方向调整 D-148（2026-12-01，用户指令）：四类复杂度分开治理；保留细粒度拆分，模型间改用共享结构化事件协作（因果依赖顺序执行、独立任务共享输入）；探索共享编码器+多输出头。**统一事件表示的优先级高于继续训练新微模型**。现状盘点：micro results 生成端已有结构化 destination/outcome，但被拍平成 `facts[].text`，updates 端用 `Record<Id,string>` 和正则重建；方案草案 `design/goal/structured-events.md`（S1 schema+校验 → S2 结算双写 → S3 消费端切字段 → S4 源头结构化 → S5 共享编码器实验）；T5-77M adjust 实验已预登记但按此优先级暂缓提交。待用户确认 持久化、迁移范围与源头结构化时机三个问题。
