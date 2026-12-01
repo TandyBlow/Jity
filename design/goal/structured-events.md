@@ -120,4 +120,7 @@ export interface SettlementEvent {
   无事件时文本标记照常驱动位置且不调用模型；有事件时结构化去向优先生效（与冲突文本
   标记对照，位置取事件值）且不调用模型。**真实会话对照仍待页面窗口**；默认保持关闭，
   通过真实会话验收后开启并进入 S4。
-- **S4/S5/S6** 未开始；S6 为独立研究。
+- **S4 首个消费端（2026-12-01）**：任务核验器读取事件字段——`VerifierContext.events` +
+  `eventBasisLine`（kind/occurred/goalOutcome/对象/目标/去向/细节先于原文），事件开启时
+  进入 verifier prompt；micro 任务核验与知识/外貌/人格/理智待迁移。
+- **S5/S6** 未开始；S6 为独立研究。
