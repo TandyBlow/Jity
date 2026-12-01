@@ -1126,8 +1126,12 @@ function settleDecision(view: ScheduleView): Decision {
   const blocked = modelBlocked(view, 'updates');
   if (blocked) return blocked;
   // §7.1：更新读已确认结果——results 是上一步模型产出、随本批次结算的事实。
-  const groupEvents = view.events && memory.workingState
-    ? buildPointEvents(work!.pointId, memory.staged.map((unit) => ({ groupId: unit.groupId, results: unit.results, actions: unit.actions })))
+  const groupEvents = view.events
+    ? buildPointEvents(work!.pointId, [{
+      groupId: pending.groupId,
+      results: (memory.lastResults ?? {}) as Record<Id, string>,
+      actions: memory.groupActions.map(({ memberId, structured }) => ({ memberId, ...(structured ? { structured } : {}) })),
+    }])
     : [];
   return updatesModelCall(view, pending.groupId, { groupId: pending.groupId, mode: 'group', results: asJson(memory.lastResults),
     workingState: memory.workingState ? asJson(memory.workingState.state) : null,
