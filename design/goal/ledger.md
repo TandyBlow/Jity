@@ -571,3 +571,4 @@ G1 之后新增：
 - D-149 S5 增量（2026-12-01）：events 存在时 `parseUpdatesInput` 用 `cleanEventText` 把事件覆盖成员的 results 替换为无标记文本，字段只来自事件；无事件时行为不变。140 文件/1679 测试全绿。叙事路径仍读 resultsText，待后续。
 - D-147 首个专用生成实验启动（2026-12-01）：Randeng-T5-77M（编码器—解码器）adjust 生成，按预登记 `adjust-t5-protocol.md` 提交 HPC（模型 310MB safetensors 上传中）；同数据/切分/判据 1–3，报告参数与耗时。事件迁移 S1–S5 机制已落地（默认关），不再阻塞该线。
 - D-147 T5-77M adjust 结果（2026-12-01，HPC 285315）：Randeng-T5-77M（77.4M）——意图保留 38/43=0.884（过，Qwen 600M LoRA 为 0.744）、新增实体 0/43（过）、结构合法 0.93<0.95（3 条第三人称泄漏）→ **按协议判负，仅差结构一条**。201 行生成 28.3s，参数约 Qwen 的 1/8。下一步候选：补“我”泄漏困难样本或运行时结构拒收（拒收非改写），需预登记。
+- D-149 真实验收（2026-12-01）：真实页面单回合 A/B（rules 臂）——events 轮 transport.events 13 条（p1 1/p2 12）、基线空；head point/位置/时间一致，eventIssues 空；证据 artifacts/goal/events-acceptance/。规则臂的 harness FAILED=program_text_not_model 预期。默认仍关；开启门槛＝≥10 回合+默认旁白臂同口径对拍。
