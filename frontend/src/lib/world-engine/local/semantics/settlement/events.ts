@@ -124,28 +124,33 @@ export function buildPointEvents(
       const markers = readOutcomes(text);
       const factId = `f${index + 1}`;
       const subs = structured?.subActions ?? [];
+      const memberFacts = groupFacts.filter((fact) => fact.actorId === memberId);
       if (subs.length) {
         const idOf = (subId: string): string => `ev_${group.groupId}_${memberId}_${subId}`;
         const ordered = [...subs].sort((left, right) => (left.order ?? 0) - (right.order ?? 0));
+        // The prompt asks for one fact per sub-action, listed in array order;
+        // pair by that order so each step keeps its own confirmed direction.
+        const paired = memberFacts.length === subs.length;
         for (const sub of ordered) {
+          const fact = paired ? memberFacts[subs.indexOf(sub)] : undefined;
+          const direction = fact ? factDirection(fact.outcome) : markers;
           events.push({
             id: idOf(sub.id), pointId, groupId: group.groupId, sequence: events.length,
             memberId, actorId: memberId,
             action: {
               kind: sub.category ?? structured?.category ?? 'unknown',
-              text: sub.text ?? '',
+              text: (fact?.text ?? sub.text ?? '').trim(),
               objectIds: sub.itemIds ?? [],
               targetIds: sub.targetIds ?? [],
               ...(sub.destination ? { destination: sub.destination } : {}),
             },
-            occurred: markers.occurred, goalOutcome: markers.goalOutcome,
+            occurred: direction.occurred, goalOutcome: direction.goalOutcome,
             sourceFactId: factId,
             ...(sub.dependsOn?.length ? { relatedEventIds: sub.dependsOn.map(idOf) } : {}),
           });
         }
         return;
       }
-      const memberFacts = groupFacts.filter((fact) => fact.actorId === memberId);
       if (memberFacts.length) {
         memberFacts.forEach((fact, factIndex) => {
           const direction = factDirection(fact.outcome);

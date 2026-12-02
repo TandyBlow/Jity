@@ -106,6 +106,24 @@ describe('settlement events (D-149)', () => {
     expect(events[1].relatedEventIds).toEqual(['ev_group_1_person_c_sa1']);
   });
 
+  it('pairs one fact per sub-action and keeps each step direction', () => {
+    const events = buildPointEvents('point_x', [{
+      groupId: 'group_1', results: { person_c: '周宁先开门再进去。（达到目的）' },
+      actions: [{ memberId: 'person_c', structured: { category: 'move', subActions: [
+        { id: 'sa1', text: '周宁推开走廊门。', category: 'use', order: 1 },
+        { id: 'sa2', text: '周宁走进门厅。', category: 'move', order: 2, dependsOn: ['sa1'] },
+      ] } }],
+    }], [
+      { groupId: 'group_1', text: '周宁推开走廊门，门开了。（达到目的）', memberIds: ['person_c'], actorId: 'person_c', outcome: 'completed' },
+      { groupId: 'group_1', text: '周宁走进门厅，只走了半步。（只完成一部分）', memberIds: ['person_c'], actorId: 'person_c', outcome: 'partial' },
+    ]);
+    expect(events).toHaveLength(2);
+    expect(events[0]).toMatchObject({ id: 'ev_group_1_person_c_sa1', occurred: 'yes', goalOutcome: 'achieved' });
+    expect(events[1]).toMatchObject({ id: 'ev_group_1_person_c_sa2', occurred: 'yes', goalOutcome: 'partial' });
+    expect(events[0].action.text).toBe('周宁推开走廊门，门开了。（达到目的）');
+    expect(events[1].relatedEventIds).toEqual(['ev_group_1_person_c_sa1']);
+  });
+
   it('strips marker clauses from the text the delta stages see (S5)', () => {
     expect(cleanEventText('周宁把盒子递给林川。（达到目的）；去向=box:person_a；涉及=person_a'))
       .toBe('周宁把盒子递给林川。（达到目的）；涉及=person_a');
