@@ -141,6 +141,12 @@ export interface SettlementEvent {
   路明非）成员文本含两个不同结果标记（`达到目的` 与 `只完成一部分`），事件按首个标记记为
   achieved；有子行动时所有子事件也共享成员级结果。逐事实/逐子行动结果无法从文本无损恢复，
   需结算源按事实输出（S5）；文本转换器不再增加解析规则。
+- **S5 管线接入（2026-12-02，预登记）**：results 任务已输出逐事实 `facts[]`
+  （text/outcome/actor/target/action），`settledFacts()` 也已保留；丢失点是
+  `normalizeResults` 压平成文本、事件端再用 `readOutcomes` 解析。S5 首步把逐事实行送进
+  事件构建器（不改提示词/schema，仅 `?events=1` 臂），协议与判据见
+  `artifacts/goal/structured-events-s5/protocol.md`；若模型未给逐事实 outcome，再进入
+  输出端 schema 调整。
 - **评审缺陷修复（2026-12-01）**：①子行动拆分为逐条事件（order 排序、dependsOn→
   relatedEventIds、共享 sourceFactId），不再按成员压缩；②位置只接受 `occurred=yes 且
   goalOutcome=achieved` 的去向，行动发生但目标失败不再提交位置；③`cleanEventText` 只剥离
