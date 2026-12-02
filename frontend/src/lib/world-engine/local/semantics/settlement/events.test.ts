@@ -63,6 +63,49 @@ describe('settlement events (D-149)', () => {
     expect(validateSettlementEvents(world, [event])).toEqual([]);
   });
 
+  it('gives every confirmed fact its own event and direction (S5)', () => {
+    const world = state();
+    const events = buildPointEvents('point_x', [{
+      groupId: 'group_1',
+      results: { person_c: '周宁停在门厅。\n抬头打量楼梯。' },
+      actions: [{ memberId: 'person_c', structured: {
+        category: 'assist', itemIds: ['box'], targetIds: ['person_a'],
+        destination: { entityId: 'box', containerId: 'person_a', slotId: null },
+      } }],
+    }], [
+      { groupId: 'group_1', text: '周宁停在门厅。（达到目的）', memberIds: ['person_c'], actorId: 'person_c', outcome: 'completed' },
+      { groupId: 'group_1', text: '抬头打量楼梯。（只完成一部分）', memberIds: ['person_c'], actorId: 'person_c', outcome: 'partial' },
+    ]);
+    expect(events).toHaveLength(2);
+    expect(events[0]).toMatchObject({ occurred: 'yes', goalOutcome: 'achieved', sourceFactId: 'f1' });
+    expect(events[1]).toMatchObject({ occurred: 'yes', goalOutcome: 'partial', sourceFactId: 'f1' });
+    // The action lane's destination belongs to the member's move, not to every fact.
+    expect(events[0].action.destination).toEqual({ entityId: 'box', containerId: 'person_a', slotId: null });
+    expect(events[1].action.destination).toBeUndefined();
+    expect(validateSettlementEvents(world, events)).toEqual([]);
+  });
+
+  it('falls back to the text marker when no fact row belongs to the member', () => {
+    const [event] = buildPointEvents('point_x', [{
+      groupId: 'group_1', results: { person_c: '周宁推门（被阻止）' },
+    }], [{ groupId: 'group_1', text: '别的组', memberIds: ['person_a'], actorId: 'person_a', outcome: 'completed' }]);
+    expect(event).toMatchObject({ occurred: 'blocked', goalOutcome: 'failed' });
+  });
+
+  it('keeps dependency-linked sub-action events when the action lane carries them', () => {
+    const events = buildPointEvents('point_x', [{
+      groupId: 'group_1', results: { person_c: '周宁先开门再进去。（只完成一部分）' },
+      actions: [{ memberId: 'person_c', structured: { category: 'move', subActions: [
+        { id: 'sa1', text: '周宁推开走廊门。', category: 'use', order: 1 },
+        { id: 'sa2', text: '周宁走进门厅。', category: 'move', order: 2, dependsOn: ['sa1'] },
+      ] } }],
+    }], [
+      { groupId: 'group_1', text: '周宁推开走廊门。（达到目的）', memberIds: ['person_c'], actorId: 'person_c', outcome: 'completed' },
+    ]);
+    expect(events.map((event) => event.id)).toEqual(['ev_group_1_person_c_sa1', 'ev_group_1_person_c_sa2']);
+    expect(events[1].relatedEventIds).toEqual(['ev_group_1_person_c_sa1']);
+  });
+
   it('strips marker clauses from the text the delta stages see (S5)', () => {
     expect(cleanEventText('周宁把盒子递给林川。（达到目的）；去向=box:person_a；涉及=person_a'))
       .toBe('周宁把盒子递给林川。（达到目的）；涉及=person_a');

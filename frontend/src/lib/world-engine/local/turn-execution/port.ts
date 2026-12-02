@@ -171,6 +171,8 @@ export interface SettlementModelPort extends WorldModelPort {
 
 /** One settled result record, as committed by the results stage. */
 export interface SettledFact {
+  /** The results call's group; the event builder matches facts to staged groups. */
+  groupId: string;
   text: string;
   memberIds: string[];
   actorId: string;
@@ -281,6 +283,7 @@ export function createSettlementModelPort(
     }
     if (task === 'results' && !outcome.error) {
       const settled = outcome.evidence.detail as {
+        groupId?: string;
         facts?: SettledFact[];
         droppedFacts?: { memberIds?: string[]; reason?: string; original?: string }[];
         outcomeAdjusted?: { actorId?: string; written?: string; derived?: string; why?: string }[];
@@ -292,6 +295,7 @@ export function createSettlementModelPort(
       } | null;
       if (Array.isArray(settled?.facts)) {
         record.facts = settled.facts.map((fact) => ({
+          groupId: String(settled.groupId ?? ''),
           text: String(fact.text),
           memberIds: (fact.memberIds ?? []).map(String),
           actorId: String(fact.actorId),
@@ -429,6 +433,8 @@ export function createSettlementModelPort(
       const detailRecord = detail != null && typeof detail === 'object' && !Array.isArray(detail)
         ? detail as Record<string, unknown> : {};
       const structured = Array.isArray(detailRecord.facts) ? detailRecord.facts : [];
+      const groupId = typeof (input as { groupId?: unknown }).groupId === 'string'
+        ? String((input as { groupId?: unknown }).groupId) : '';
       for (const row of structured) {
         if (row == null || typeof row !== 'object') continue;
         const fact = row as Partial<SettledFact>;
@@ -437,6 +443,7 @@ export function createSettlementModelPort(
         if (typeof fact.actorId !== 'string' || !fact.actorId) continue;
         if (typeof fact.outcome !== 'string') continue;
         settledRecords.push({
+          groupId,
           text: fact.text.trim(),
           memberIds: fact.memberIds.map(String),
           actorId: fact.actorId,

@@ -80,6 +80,9 @@ export interface DriverOptions {
   /** D-149 S2: build settlement events and attach them to commit requests.
    * Off by default during migration; evidence and fixtures stay unchanged. */
   events?: boolean;
+  /** D-149 S5: per-fact structured results of the current settlement. The
+   * event builder prefers them over parsing the joined result text. */
+  eventFacts?: () => import('./local/semantics/settlement/events').EventFact[];
 }
 
 export type DriverStatus =
@@ -141,6 +144,7 @@ export class ControllerDriver {
   private readonly turnBudgetMs: number | null;
   private readonly forceHandback: boolean;
   private readonly emitEvents: boolean;
+  private readonly eventFacts: (() => import('./local/semantics/settlement/events').EventFact[]) | null;
   private readonly narration: PointNarrationQueue | null;
   private narrationBootstrapped = false;
   private narrationDirty = false;
@@ -162,6 +166,7 @@ export class ControllerDriver {
     this.turnBudgetMs = options?.turnBudgetMs ?? null;
     this.forceHandback = options?.forceHandback ?? false;
     this.emitEvents = options?.events ?? false;
+    this.eventFacts = options?.eventFacts ?? null;
     this.narration = options?.narrationOverlap
       ? new PointNarrationQueue({
         transport: io.transport,
@@ -226,7 +231,7 @@ export class ControllerDriver {
   }
 
   private scheduleView(narrationBusy: boolean, command?: HarnessCommand) {
-    return { world: this.state.world, control: this.state.control, work: this.state.work, memory: this.memory, ...(command ? { command } : {}), activeInput: this.state.activeInput, identityGate: this.identityGate, forceHandback: this.forceHandback, narrationBusy, narrationOverlap: this.narration != null, events: this.emitEvents };
+    return { world: this.state.world, control: this.state.control, work: this.state.work, memory: this.memory, ...(command ? { command } : {}), activeInput: this.state.activeInput, identityGate: this.identityGate, forceHandback: this.forceHandback, narrationBusy, narrationOverlap: this.narration != null, events: this.emitEvents, eventFacts: this.eventFacts?.() ?? [] };
   }
 
   /** Refresh the controller's served head/control after the queue wrote a
@@ -857,7 +862,8 @@ export class ControllerDriver {
     const data = (outcome.response as unknown as { data: { workingState: unknown; pointProjection: unknown } }).data;
     this.memory.workingState = { key: workingStateKey(this.state.work!), state: structuredClone(data.workingState) as never };
     const stagedEvents = this.emitEvents ? buildPointEvents(work.pointId,
-      this.memory.staged.map((unit) => ({ groupId: unit.groupId, results: unit.results ?? {}, actions: unit.actions }))) : [];
+      this.memory.staged.map((unit) => ({ groupId: unit.groupId, results: unit.results ?? {}, actions: unit.actions })),
+      this.eventFacts?.() ?? []) : [];
     const eventIssues = stagedEvents.length
       ? validateSettlementEvents(data.workingState as never, stagedEvents) : [];
     if (eventIssues.length) {

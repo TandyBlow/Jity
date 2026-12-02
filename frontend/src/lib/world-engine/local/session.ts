@@ -10,6 +10,7 @@ import type { ControllerMemory, ModelTask } from '../schedule';
 import type { Id, InitialTemplate, Json, RequestMap, Scope, Success, TimelinePoint, WorldOperation, WorldState } from '../types';
 import type { WorldTransport } from '../transport';
 import { LocalWorldTransport } from './transport';
+import type { EventFact } from './semantics/settlement/events';
 import { DEFAULT_LEASE_TTL_MS } from './persistence/store';
 import { rebuildSessionMemory, type LocalSchedulerCheckpoint, type ResumeServedState } from './persistence/resume';
 import { verifySessionSnapshot } from './state-invariants';
@@ -218,6 +219,9 @@ export class LocalGameSession {
     // the model must freeze a point's result text before the next point
     // overwrites its mutable cache (see onPointCommitted).
     const productModel = model;
+    // S5: the settlement port keeps per-fact structured results; the event
+    // builder prefers them over re-parsing the joined result text.
+    const settledFactsOf = (productModel as { settledFacts?: unknown }).settledFacts;
     this.driver = new ControllerDriver({
       transport: durable, model: this.gate,
       onCommit: (event) => {
@@ -226,7 +230,10 @@ export class LocalGameSession {
         const pointId = (event.request as { pointId?: Id }).pointId;
         if (pointId) productModel.onPointCommitted?.(pointId);
       },
-    }, seed, state ?? { world: null }, { narrationOverlap: options.narrationOverlap ?? true, splitPointUpdates: options.splitPointUpdates ?? true, turnBudgetMs: options.turnBudgetMs ?? 240_000, forceHandback: options.forceHandback ?? false, events: options.events ?? false });
+    }, seed, state ?? { world: null }, { narrationOverlap: options.narrationOverlap ?? true, splitPointUpdates: options.splitPointUpdates ?? true, turnBudgetMs: options.turnBudgetMs ?? 240_000, forceHandback: options.forceHandback ?? false, events: options.events ?? false,
+      ...(typeof settledFactsOf === 'function'
+        ? { eventFacts: () => (productModel as unknown as { settledFacts(): EventFact[] }).settledFacts() }
+        : {}) });
     if (this.storage && options.leaseHeartbeat !== false) this.startHeartbeat();
   }
 

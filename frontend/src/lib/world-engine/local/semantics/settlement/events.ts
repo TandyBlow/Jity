@@ -77,19 +77,48 @@ export interface StagedAction {
   };
 }
 
+/** One structured settled fact from the results lane (S5). The text is the
+ * confirmed fact; the outcome is the model's per-fact direction, so a member
+ * with several facts no longer shares one member-level result. */
+export interface EventFact {
+  groupId: Id;
+  text: string;
+  memberIds: Id[];
+  actorId: Id;
+  targetId?: Id;
+  action?: string;
+  outcome: string;
+}
+
+/** ResultOutcome -> the event's two axes. Unknown values stay unjudged rather
+ * than borrowing the text marker. */
+function factDirection(outcome: string): { occurred: ActionOccurred; goalOutcome: GoalOutcome } {
+  switch (outcome) {
+    case 'completed': return { occurred: 'yes', goalOutcome: 'achieved' };
+    case 'partial': return { occurred: 'yes', goalOutcome: 'partial' };
+    case 'failed': return { occurred: 'yes', goalOutcome: 'failed' };
+    case 'blocked': return { occurred: 'blocked', goalOutcome: 'failed' };
+    case 'unaffected': return { occurred: 'yes', goalOutcome: 'no_change' };
+    default: return { occurred: 'unknown', goalOutcome: 'unjudged' };
+  }
+}
+
 /** Point-level events across settled groups. One member with sub-actions yields
- * one event per sub-action (ordered, dependency-linked); simple actions keep a
- * single event. `sourceFactId` binds the event to the settled fact so task
- * verification can cite the exact event. */
+ * one event per sub-action (ordered, dependency-linked); a member's confirmed
+ * facts yield one event per fact with that fact's own direction. Simple text
+ * results without either keep a single event. `sourceFactId` binds the event to
+ * the member's result row so task verification can cite it. */
 export function buildPointEvents(
   pointId: Id,
   groups: Array<{ groupId: Id; results: Record<Id, string>; actions?: StagedAction[] }>,
+  facts: EventFact[] = [],
 ): SettlementEvent[] {
   const events: SettlementEvent[] = [];
   for (const group of groups) {
     const byMember = new Map((group.actions ?? []).map((row) => [row.memberId, row.structured]));
     const entries = Object.entries(group.results)
       .filter(([, text]) => typeof text === 'string' && text.trim());
+    const groupFacts = facts.filter((fact) => fact.groupId === group.groupId && fact.text.trim());
     entries.forEach(([memberId, text], index) => {
       const structured = byMember.get(memberId);
       const markers = readOutcomes(text);
@@ -114,6 +143,30 @@ export function buildPointEvents(
             ...(sub.dependsOn?.length ? { relatedEventIds: sub.dependsOn.map(idOf) } : {}),
           });
         }
+        return;
+      }
+      const memberFacts = groupFacts.filter((fact) => fact.actorId === memberId);
+      if (memberFacts.length) {
+        memberFacts.forEach((fact, factIndex) => {
+          const direction = factDirection(fact.outcome);
+          events.push({
+            id: `ev_${group.groupId}_${memberId}_${factIndex + 1}`,
+            pointId, groupId: group.groupId, sequence: events.length,
+            memberId, actorId: memberId,
+            action: {
+              kind: structured?.category ?? 'unknown',
+              text: fact.text,
+              objectIds: structured?.itemIds ?? [],
+              targetIds: structured?.targetIds ?? [],
+              // The action lane's destination belongs to the member's move;
+              // keep it on the first fact so a compound result does not claim
+              // the same move twice.
+              ...(factIndex === 0 && structured?.destination ? { destination: structured.destination } : {}),
+            },
+            occurred: direction.occurred, goalOutcome: direction.goalOutcome,
+            sourceFactId: factId,
+          });
+        });
         return;
       }
       events.push({

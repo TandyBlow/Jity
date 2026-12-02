@@ -301,6 +301,9 @@ export interface ScheduleView { world: WorldContext | null; control: ControlStat
   narrationOverlap?: boolean;
   /** D-149 S3: pass confirmed settlement events into the updates input. */
   events?: boolean;
+  /** D-149 S5: per-fact structured results for the point being settled; the
+   * event builder prefers them over parsing the joined result text. */
+  eventFacts?: import('./local/semantics/settlement/events').EventFact[];
   /** G5 产品门：自动轮身份就绪屏障（DriverOptions.identityGate）。缺省
    * 关闭——B3 harness 的自动轮身份走自己的预分配队列，不受此门约束。 */
   identityGate?: boolean;
@@ -912,7 +915,7 @@ function selectActorDecision(view: ScheduleView): Decision {
         ? memory.roundResults
         : Object.assign({}, ...memory.staged.map((unit) => unit.results));
       const events = view.events
-        ? buildPointEvents(work!.pointId, memory.staged.map((unit) => ({ groupId: unit.groupId, results: unit.results, actions: unit.actions })))
+        ? buildPointEvents(work!.pointId, memory.staged.map((unit) => ({ groupId: unit.groupId, results: unit.results, actions: unit.actions })), view.eventFacts ?? [])
         : [];
       return updatesModelCall(view, `point_rest:${work!.pointId}`, {
         groupId: work!.pointId, mode: 'group', results, workingState: asJson(memory.workingState!.state),
