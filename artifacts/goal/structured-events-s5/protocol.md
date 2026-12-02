@@ -55,6 +55,6 @@
 
 1. **首跑**（`real-10turn-s5-facts-20261202.json`，构建缺 `settledFacts` 委托）：事件全走子动作/文本，119 条；stateDigest 与基线一致。仅作控制组。
 2. **配对跑**（`real-10turn-s5-paired-20261202.json`）：事实行已进构建器——无子动作成员走事实分支（如 `ev_group_25_nono_1`，fact outcome blocked→failed）；lu 的 2 个子动作只拿到 1 条 fact，数量不匹配走文本标记，而该轮 fact 没写标记 → 事件 `unknown/unjudged`，其去向（lu→shed）被“achieved 才生效”的门禁挡掉。121 条事件、eventIssues 0、stateDigest 与基线一致、t7 正常。
-3. **成员级回退跑**（`real-10turn-s5-memberdir-20261202.json`）：单条 fact 的方向应用到该成员全部子动作，验证中。
+3. **成员级回退跑**（`real-10turn-s5-memberdir-20261202.json`）：**通过全部判据**——COMPLETED、10/10、failures 0；最终 `stateDigest` 与基线一致（`2797bf8f…`，sa1 的去向进门禁未改变状态）；119 条事件 / 18 点、eventIssues 0；`point_round_23_1` 的路明非得到两条方向不同的事件（sa1 achieved 带去向 lu→shed/slot_counter，sa2 partial）；t7 problems 空（accepted 12.1 s，done 71.3 s）；t6 刷新恢复 history 5→6。该轮模型对 lu 写了两条 fact，配对生效。
 4. **模型行为**：Qwen3-0.6B 在多数成员上只写 1 条 fact（即使 action lane 冻结了多个子动作），提示词已要求“按实际发生的子动作分别写”；逐子动作方向要模型遵守该要求，或在输出端 schema 约束（S5 后半）。
 5. **证据**：harness 现记录 `calls[].facts` 与 `submission.settledFacts`（`6db71576`），后续可从证据文件直接核对逐事实方向。

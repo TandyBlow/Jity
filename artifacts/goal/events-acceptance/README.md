@@ -103,3 +103,24 @@ node scripts/product-acceptance/accept-world-local.mjs \
   指向错误目录，`servedChunk*` 未记录。修法是给 `integration.json` 补 `product.serve`。
 - 12-01 14:37 的首跑（构建早于计数规则/暂停修复）同样 COMPLETED 且 t7 problems 空；文件留在本地
   未入库（`real-10turn-recoveryfix-20261201*.json`）。
+
+## S5 逐事实事件验收（2026-12-02，pi 子进程）
+
+results 任务本来就有逐事实 `facts[]`（text/outcome/actor/target）；之前 `normalizeResults`
+把它压平成文本，事件端再用 `readOutcomes` 解析标记。S5 首步把事实行接入事件构建器
+（`82fe1040`/`cf86ddf3` + 子动作配对 `cbf0c2b4`/`5cfa9dd0`），仅 `?events=1` 臂。
+
+| 项 | 结果 |
+| --- | --- |
+| harness | COMPLETED，10/10，failures 0 |
+| 最终 `stateDigest` | `2797bf8f…`（与基线一致；事件去向进门禁未改变状态） |
+| `transport.events` | 119 条 / 18 点 |
+| `eventIssues` | `{}` |
+| 复合成员 | `point_round_23_1` 路明非：sa1 achieved（去向 lu→shed/slot_counter）、sa2 partial |
+| t7 | problems `[]`，accepted 12.1 s，done 71.3 s |
+| t6 刷新恢复 | restored=true，history 5→6 |
+
+证据：`real-10turn-s5-memberdir-20261202.json`（22.3 MB）。判据与三次跑的过程见
+`../structured-events-s5/protocol.md`。模型行为不稳定：首两次跑多数成员只写一条成员级
+fact（子动作方向无法拆分，已按“未验证/模型未拆分”记录），本次对路明非写了两条后配对生效。
+逐子动作方向要稳定，需要模型遵守“按子动作分别写 fact”或在输出端 schema 约束（S5 后半）。
