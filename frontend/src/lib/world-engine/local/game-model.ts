@@ -457,6 +457,10 @@ export class LocalGameModel implements WorldModelPort {
   }
 
   endSubmission(): PortSubmission | null { return this.settlement.endSubmission(); }
+  /** S5: per-fact structured results of the current settlement. The settlement
+   * port records them; the driver uses them to build events without re-parsing
+   * the joined result text. */
+  settledFacts() { return this.settlement.settledFacts(); }
   settlementSummary(): SettlementPortSummary { return this.settlement.summary(); }
   resetSettlement(): void { this.settlement.reset(); }
 
