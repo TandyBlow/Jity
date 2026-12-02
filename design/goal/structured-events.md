@@ -147,6 +147,10 @@ export interface SettlementEvent {
   事件构建器（不改提示词/schema，仅 `?events=1` 臂），协议与判据见
   `artifacts/goal/structured-events-s5/protocol.md`；若模型未给逐事实 outcome，再进入
   输出端 schema 调整。
+- **默认开启（2026-12-02）**：同构建 10 回合 A/B（默认旁白臂）两臂 COMPLETED、最终
+  `stateDigest` 相同、eventIssues 0、t7 正常；S5 逐事实臂同判据通过（复合成员 lu 得到
+  achieved/partial 两条事件）。页面默认改为事件开启，`?events=0` 保留文本标记对照臂，
+  `__worldArm.events` 记录实际开关；冻结 8 场景门禁结果记入 ledger。
 - **评审缺陷修复（2026-12-01）**：①子行动拆分为逐条事件（order 排序、dependsOn→
   relatedEventIds、共享 sourceFactId），不再按成员压缩；②位置只接受 `occurred=yes 且
   goalOutcome=achieved` 的去向，行动发生但目标失败不再提交位置；③`cleanEventText` 只剥离

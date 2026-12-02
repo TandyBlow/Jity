@@ -617,9 +617,10 @@ async function openWithLease(
   throw lastError;
 }
 
-/** D-149: ?events=1 turns on confirmed settlement events (experimental). */
+/** D-149: confirmed settlement events are the default after the 10-turn A/B;
+ * ?events=0 keeps the text-marker control arm. */
 const eventsArmEnabled = (): boolean =>
-  typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('events') === '1';
+  typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('events') !== '0';
 
 /** ?seed=N replaces the dice source so an A/B pair sees the same rolls. */
 function seededD20(seed: number): () => number {
@@ -1156,6 +1157,7 @@ export default function WorldLocalPage() {
           webllmLocal: arm.webllmLocal === true,
           webllmCache: arm.webllmCache ?? 'indexeddb',
           micro: microParam, microContinuation: microParam ? microContinuationMode : null,
+          events: eventsArmEnabled(),
         };
         // Experimental micro workflow: rules + int8 scorer for targets, behind
         // ?micro=1. The LLM path stays the default; stats land on window for

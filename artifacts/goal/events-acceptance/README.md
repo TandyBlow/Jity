@@ -106,6 +106,8 @@ node scripts/product-acceptance/accept-world-local.mjs \
 
 ## S5 逐事实事件验收（2026-12-02，pi 子进程）
 
+（该轮用 `?events=1`；默认已在 2026-12-02 切换为开启，`?events=0` 为文本标记对照臂。）
+
 results 任务本来就有逐事实 `facts[]`（text/outcome/actor/target）；之前 `normalizeResults`
 把它压平成文本，事件端再用 `readOutcomes` 解析标记。S5 首步把事实行接入事件构建器
 （`82fe1040`/`cf86ddf3` + 子动作配对 `cbf0c2b4`/`5cfa9dd0`），仅 `?events=1` 臂。
