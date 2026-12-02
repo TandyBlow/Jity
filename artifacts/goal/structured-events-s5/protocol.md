@@ -58,3 +58,14 @@
 3. **成员级回退跑**（`real-10turn-s5-memberdir-20261202.json`）：**通过全部判据**——COMPLETED、10/10、failures 0；最终 `stateDigest` 与基线一致（`2797bf8f…`，sa1 的去向进门禁未改变状态）；119 条事件 / 18 点、eventIssues 0；`point_round_23_1` 的路明非得到两条方向不同的事件（sa1 achieved 带去向 lu→shed/slot_counter，sa2 partial）；t7 problems 空（accepted 12.1 s，done 71.3 s）；t6 刷新恢复 history 5→6。该轮模型对 lu 写了两条 fact，配对生效。
 4. **模型行为**：Qwen3-0.6B 在多数成员上只写 1 条 fact（即使 action lane 冻结了多个子动作），提示词已要求“按实际发生的子动作分别写”；逐子动作方向要模型遵守该要求，或在输出端 schema 约束（S5 后半）。
 5. **证据**：harness 现记录 `calls[].facts` 与 `submission.settledFacts`（`6db71576`），后续可从证据文件直接核对逐事实方向。
+
+## 后续实验（未开始）
+
+**问题**：0.6B 在多子动作成员上常只写一条 fact（3 次跑中 2 次），逐子动作方向不稳定。
+**候选**：动态结果 schema——当成员冻结了子动作时，`facts.minItems` 取各成员 `max(1, 子动作数)`
+之和（JSON 语法层施压），提示词不变；URL 臂 `?factsPerSubAction=1` 隔离，默认不动。
+**对照**：现行 schema。
+**评价**：子动作与 fact 数匹配率、事件方向与文本/判断一致率、stateDigest 与基线一致、
+eventIssues、耗时；先 2–3 回合小批验证，再 10 回合。
+**判据**：匹配率 ≥0.8 且 stateDigest 不变、无新校验异常，才谈默认；否则记录模型能力不足，
+转专用 results 模型/训练数据方向，不改文本规则。
