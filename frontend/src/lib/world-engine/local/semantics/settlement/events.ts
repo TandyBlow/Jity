@@ -130,10 +130,13 @@ export function buildPointEvents(
         const ordered = [...subs].sort((left, right) => (left.order ?? 0) - (right.order ?? 0));
         // The prompt asks for one fact per sub-action, listed in array order;
         // pair by that order so each step keeps its own confirmed direction.
+        // One member-level fact (the common 0.6B answer) applies to every
+        // step; other count mismatches keep the text marker.
         const paired = memberFacts.length === subs.length;
+        const memberDirection = memberFacts.length === 1 ? factDirection(memberFacts[0].outcome) : markers;
         for (const sub of ordered) {
           const fact = paired ? memberFacts[subs.indexOf(sub)] : undefined;
-          const direction = fact ? factDirection(fact.outcome) : markers;
+          const direction = fact ? factDirection(fact.outcome) : memberDirection;
           events.push({
             id: idOf(sub.id), pointId, groupId: group.groupId, sequence: events.length,
             memberId, actorId: memberId,

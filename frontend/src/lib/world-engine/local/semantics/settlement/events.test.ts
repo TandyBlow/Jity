@@ -124,6 +124,20 @@ describe('settlement events (D-149)', () => {
     expect(events[1].relatedEventIds).toEqual(['ev_group_1_person_c_sa1']);
   });
 
+  it('applies one member-level fact to every sub-action step', () => {
+    const events = buildPointEvents('point_x', [{
+      groupId: 'group_1', results: { person_c: '周宁先开门再进去。（只完成一部分）' },
+      actions: [{ memberId: 'person_c', structured: { category: 'move', subActions: [
+        { id: 'sa1', text: '周宁推开走廊门。', category: 'use', order: 1 },
+        { id: 'sa2', text: '周宁走进门厅。', category: 'move', order: 2, dependsOn: ['sa1'] },
+      ] } }],
+    }], [
+      { groupId: 'group_1', text: '周宁先开门再进去，只走了半步。', memberIds: ['person_c'], actorId: 'person_c', outcome: 'partial' },
+    ]);
+    expect(events.map((event) => event.goalOutcome)).toEqual(['partial', 'partial']);
+    expect(events[0].action.text).toBe('周宁推开走廊门。');
+  });
+
   it('strips marker clauses from the text the delta stages see (S5)', () => {
     expect(cleanEventText('周宁把盒子递给林川。（达到目的）；去向=box:person_a；涉及=person_a'))
       .toBe('周宁把盒子递给林川。（达到目的）；涉及=person_a');
