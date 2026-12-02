@@ -980,6 +980,10 @@ try {
             continuationCalls: record.submission.continuationCalls ?? null,
             continuationDecision: record.submission.continuationDecision ?? null,
             stops: record.submission.stops ?? null,
+            // S5 evidence: per-fact structured results, bounded so one group
+            // cannot bloat the turn record.
+            settledFacts: Array.isArray(record.submission.settledFacts)
+              ? record.submission.settledFacts.slice(0, 40) : (record.submission.settledFacts ?? null),
             calls: (record.submission.calls ?? []).map((call) => ({
               task: call.task, key: call.key, stage: call.stage ?? null, ms: call.ms ?? null,
               promptChars: call.promptChars ?? null,
@@ -989,6 +993,7 @@ try {
               fallback: Boolean(call.fallback), error: call.error ?? null,
               calls: call.calls ?? null, stages: call.stages ?? null, coverage: call.coverage ?? null,
               stageMs: call.stageMs ?? null,
+              facts: Array.isArray(call.facts) ? call.facts.slice(0, 20) : (call.facts ?? null),
               raw: typeof call.raw === 'string' ? call.raw.slice(0, 4000) : (call.raw ?? null),
               rawChars: typeof call.raw === 'string' ? call.raw.length : null,
               attempts: Array.isArray(call.attempts) ? call.attempts.map((attempt) => ({
