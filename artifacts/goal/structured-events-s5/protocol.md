@@ -39,7 +39,8 @@
   1. 最终 `stateDigest` 与 2026-12-02 基线相同（`2797bf8f…`）；
   2. `eventIssues` 为空；
   3. 事件总数 ≥ 119（每事实一条，不低于按成员压缩的数量）；
-  4. 复合成员（`point_round_23_1` 路明非）出现两个方向不同的事件；
+  4. 复合成员（`point_round_23_1` 路明非）出现两个方向不同的事件；若模型只写一条
+     成员级 fact，该条记为“未验证/模型未拆分”，不计通过；
   5. 逐回合可读正文 <60 s，整回合 <300 s。
 - 失败处理：任一不满足则回退到文本解析并记录原因；若问题是模型未给逐事实 outcome，
   再进入 S5 后半（模型输出端 schema 调整），不靠文本规则补。
@@ -49,3 +50,11 @@
 - 不改 results 提示词、JSON schema、模型权重；
 - 不加新的文本匹配规则；
 - 不切默认 `?events`，不合并主干。
+
+## 实跑观察（2026-12-02）
+
+1. **首跑**（`real-10turn-s5-facts-20261202.json`，构建缺 `settledFacts` 委托）：事件全走子动作/文本，119 条；stateDigest 与基线一致。仅作控制组。
+2. **配对跑**（`real-10turn-s5-paired-20261202.json`）：事实行已进构建器——无子动作成员走事实分支（如 `ev_group_25_nono_1`，fact outcome blocked→failed）；lu 的 2 个子动作只拿到 1 条 fact，数量不匹配走文本标记，而该轮 fact 没写标记 → 事件 `unknown/unjudged`，其去向（lu→shed）被“achieved 才生效”的门禁挡掉。121 条事件、eventIssues 0、stateDigest 与基线一致、t7 正常。
+3. **成员级回退跑**（`real-10turn-s5-memberdir-20261202.json`）：单条 fact 的方向应用到该成员全部子动作，验证中。
+4. **模型行为**：Qwen3-0.6B 在多数成员上只写 1 条 fact（即使 action lane 冻结了多个子动作），提示词已要求“按实际发生的子动作分别写”；逐子动作方向要模型遵守该要求，或在输出端 schema 约束（S5 后半）。
+5. **证据**：harness 现记录 `calls[].facts` 与 `submission.settledFacts`（`6db71576`），后续可从证据文件直接核对逐事实方向。
