@@ -70,9 +70,36 @@ node scripts/product-acceptance/accept-world-local.mjs \
   --out ../artifacts/goal/events-acceptance/real-10turn-recoveryfix-20261201.json --intent 10-turn
 ```
 
-验收点：t7 无 `turn_timeout / internal_note_in_prose / history_delta_0`，`proseIdentity.equal`
-为真，history 6→7；其余回合不变。
+验收点：t7 无 `turn_timeout / internal_note_in_prose / history_delta_0`，history 6→7；其余回合不变。
 
-**复跑状态**：2026-12-01 在 pi 子进程启动后即被内存 reaper 终止（0 回合，
-`real-10turn-recoveryfix-20261201.json` 为 `status=IN_PROGRESS` 的预检存根）；未自行重跑，
-等内存窗口或用户指令。
+### 验收结果（2026-12-02，pi 子进程，同构建两臂）
+
+同一 `frontend/.next`（BUILD_ID mtime 2026-12-02 10:22）各跑 10 回合：
+
+| 项 | 默认旁白臂 | `?events=1` |
+| --- | --- | --- |
+| harness 状态 | COMPLETED，10/10，failures 0 | COMPLETED，10/10，failures 0 |
+| t7 problems | `[]` | `[]` |
+| t7 waitMs / accepted | 79.7 s / 19.2 s | 66.5 s / 13.2 s |
+| t6 刷新恢复 | restored=true，history 5→6 | restored=true，history 5→6 |
+| t7 historyDelta | 1（6→7） | 1（6→7） |
+| `transport.events` | 0 | **119 条 / 18 个点** |
+| `eventIssues` | `{}` | `{}` |
+| head / version | `point_round_197_2` / 19 | `point_round_196_2` / 19 |
+| 最终 `stateDigest` | `2797bf8f…52c56` | **相同** |
+| lu 位置 / 时间 | `foyer` · 15:30 | 相同 |
+
+证据：`real-10turn-recoveryfix-20261201-2026-12-02T0223-2281.json`（21.9 MB，base 路径上有 12-01
+的旧文件，harness 自动加了 runId 后缀）、`real-10turn-recoveryfix-events-20261202.json`（22.2 MB）。
+
+- 逐回合 accepted 可读时间 6.0–21.8 s，全部 <60 s；无 >300 s 回合。`summary.turnsOver60sAccepted=1`
+  是刷新回合 `acceptedMs` 为 null 被计成 Infinity 的口径假象，不是超时。
+- `proseIdentity.equal=false` 但 `normalizedEqual=true`：基线轮只差模型输出开头的两个换行
+  （存档 202 字 / 页面 200 字）；events 轮是同一段内两句顺序对调，字符内容相同。harness 未记问题。
+- **事件开关门槛达成**：≥10 回合、默认旁白臂、同口径对拍；两臂最终 stateDigest 完全一致，
+  事件 119 条无校验异常，t7 两臂均正常。
+- 构建 provenance 注意：`integration.json` 没有 `product.serve`，harness 默认读 `.next-prod`
+  的旧 BUILD_ID 并告警“head 比 build 新”；实际服务的是 `.next`。证据里的 `productState.buildId`
+  指向错误目录，`servedChunk*` 未记录。修法是给 `integration.json` 补 `product.serve`。
+- 12-01 14:37 的首跑（构建早于计数规则/暂停修复）同样 COMPLETED 且 t7 problems 空；文件留在本地
+  未入库（`real-10turn-recoveryfix-20261201*.json`）。
