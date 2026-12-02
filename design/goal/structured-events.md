@@ -137,6 +137,10 @@ export interface SettlementEvent {
   （`readOutcomes`）；简单行动事件的 `action.text` 是该成员的完整结果文本（含 `去向=`），
   子行动事件 0 条。此时把叙事改成读事件只是换个通道，不减少解析；叙事迁移的前置是结算源
   直接输出结构化字段（S5 源侧）。在此之前叙事继续读 resultsText。
+- **复合事实的结果归属（2026-12-02）**：真实 105 条事件中 1 条（`point_round_23_1` 的
+  路明非）成员文本含两个不同结果标记（`达到目的` 与 `只完成一部分`），事件按首个标记记为
+  achieved；有子行动时所有子事件也共享成员级结果。逐事实/逐子行动结果无法从文本无损恢复，
+  需结算源按事实输出（S5）；文本转换器不再增加解析规则。
 - **评审缺陷修复（2026-12-01）**：①子行动拆分为逐条事件（order 排序、dependsOn→
   relatedEventIds、共享 sourceFactId），不再按成员压缩；②位置只接受 `occurred=yes 且
   goalOutcome=achieved` 的去向，行动发生但目标失败不再提交位置；③`cleanEventText` 只剥离
