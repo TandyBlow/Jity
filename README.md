@@ -53,7 +53,15 @@ The research worlds provide predefined content for testing these interactions. J
 <p align="center">
   <img src="docs/assets/readme/world-local.jpg" alt="Current Jity browser-local interface after a real player action, showing narrative, current tasks, saved checkpoints and local persistence" width="100%">
 </p>
-<p align="center"><em>Actual /world-local console replaying the state from a recorded Qwen3-1.7B experiment. The displayed prose is an editorial adaptation of that turn for presentation, not verbatim model output or a new live inference run. The scene illustration is newly generated artwork for the service alley.</em> <a href="https://github.com/TandyBlow/Jity/blob/agent/results/product/evidence/scenarios-20261201.json">Source: Dec. 1 experiment, turn 1</a></p>
+<p align="center"><em>Jity /world-local · Campus service alley · Qwen3-1.7B narration · November 24 playtest replay.</em> <a href="https://github.com/TandyBlow/Jity/blob/agent/artifacts/goal/narration/run130-default-v13-5turn.json">Experiment record</a></p>
+<details>
+<summary>West corridor · Qwen3-4B narration</summary>
+
+<p align="center"><img src="docs/assets/readme/world-webllm-4b.jpg" alt="West corridor playtest replay showing Qwen3-4B model narration and the saved world state" width="100%"></p>
+<p align="center"><em>Qwen3-4B via WebLLM · Historical playtest replay.</em> <a href="https://github.com/TandyBlow/Jity/blob/agent/artifacts/goal/narration/run93-webllm-4b-10turn.json">Experiment record</a></p>
+
+</details>
+
 
 <details>
 <summary>Earlier server-backed prototype — repository acceptance screenshot</summary>
