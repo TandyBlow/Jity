@@ -53,7 +53,7 @@ The research worlds provide predefined content for testing these interactions. J
 <p align="center">
   <img src="docs/assets/readme/world-local.jpg" alt="Current Jity browser-local interface after a real player action, showing narrative, current tasks, saved checkpoints and local persistence" width="100%">
 </p>
-<p align="center"><em>Actual /world-local console, with the original Jity dark-and-gold styling restored. Captured on December 9, 2026 after submitting a player action in the diagnostic rules-based narration configuration, not the thesis's generative configuration. The local scene illustration is newly generated artwork for the service alley.</em></p>
+<p align="center"><em>Actual /world-local console replaying the state from a recorded Qwen3-1.7B experiment. The displayed prose is an editorial adaptation of that turn for presentation, not verbatim model output or a new live inference run. The scene illustration is newly generated artwork for the service alley.</em> <a href="https://github.com/TandyBlow/Jity/blob/agent/results/product/evidence/scenarios-20261201.json">Source: Dec. 1 experiment, turn 1</a></p>
 
 <details>
 <summary>Earlier server-backed prototype — repository acceptance screenshot</summary>
