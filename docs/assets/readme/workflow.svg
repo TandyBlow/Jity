@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="490" viewBox="0 0 1060 490" role="img" aria-label="Browser-based game workflow: input, semantic processing, joint resolution, state commit, narrative generation, player feedback">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#68749e"/></marker></defs>
+<rect width="1060" height="490" rx="20" fill="#f5f3ec"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="40" y="45" font-size="15" letter-spacing="2" fill="#626b91" font-weight="bold">BROWSER RUNTIME</text>
+<g stroke="#68749e" stroke-width="2" fill="none" marker-end="url(#arrow)">
+<path d="M268 125H305"/><path d="M548 125H585"/><path d="M828 125H861V238H828"/><path d="M585 238H548"/><path d="M305 238H268"/><path d="M154 277V360H335"/><path d="M706 277V360H735"/><path d="M861 238V416H825"/>
+</g>
+<g>
+<rect x="40" y="86" width="228" height="78" rx="12" fill="#e6e9f4" stroke="#c5cce0"/>
+<rect x="305" y="86" width="243" height="78" rx="12" fill="#e6e9f4" stroke="#c5cce0"/>
+<rect x="585" y="86" width="243" height="78" rx="12" fill="#e6e9f4" stroke="#c5cce0"/>
+<rect x="585" y="199" width="243" height="78" rx="12" fill="#303b62"/>
+<rect x="305" y="199" width="243" height="78" rx="12" fill="#f5e6cd" stroke="#dfc5a0"/>
+<rect x="40" y="199" width="228" height="78" rx="12" fill="#e6e9f4" stroke="#c5cce0"/>
+</g>
+<g font-size="17" font-weight="bold" fill="#26304c" text-anchor="middle">
+<text x="154" y="115">Player input</text><text x="426" y="115">Actions &amp; targets</text><text x="706" y="115">Joint resolution</text>
+<text x="706" y="228" fill="#fff9ee">State commit</text><text x="426" y="228">Narrative generation</text><text x="154" y="228">Story &amp; next turn</text>
+</g>
+<g font-size="13" fill="#515b76" text-anchor="middle">
+<text x="154" y="138">Open-ended Chinese text</text><text x="426" y="138">Task models / generative model</text><text x="706" y="138">Rules, model proposals, checks</text>
+<text x="706" y="251" fill="#dbe1f1">TypeScript world engine</text><text x="426" y="251">Committed facts and viewpoint</text><text x="154" y="251">Streamed narrative</text>
+</g>
+<rect x="335" y="319" width="400" height="82" rx="12" fill="#fffdf7" stroke="#b9bfce"/>
+<g text-anchor="middle"><text x="535" y="348" font-size="17" font-weight="bold" fill="#26304c">Persistent world state</text><text x="535" y="371" font-size="14" fill="#515b76">Entities · Tasks · Timeline · IndexedDB</text><text x="535" y="388" font-size="12" fill="#727b96">Local save, replay and branch recovery</text></g>
+<rect x="825" y="391" width="195" height="51" rx="10" fill="#e6e9f4" stroke="#c5cce0"/>
+<text x="922" y="412" font-size="15" fill="#26304c" text-anchor="middle" font-weight="bold">Optional save sync</text><text x="922" y="430" font-size="12" fill="#515b76" text-anchor="middle">No game-state authority</text>
+<text x="40" y="461" font-size="13" fill="#626b91">Conceptual overview · Model proposals do not directly mutate the world state.</text>
+</g></svg>
