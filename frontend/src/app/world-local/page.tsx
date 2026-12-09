@@ -780,6 +780,12 @@ export default function WorldLocalPage() {
   const [phase, setPhase] = useState<Phase>('loading');
   const [message, setMessage] = useState('正在载入本地世界与模型…');
   const [entries, setEntries] = useState<TurnEntry[]>([]);
+  const storyScrollRef = useRef<HTMLDivElement>(null);
+  const followStoryRef = useRef(true);
+  useEffect(() => {
+    const element = storyScrollRef.current;
+    if (element && followStoryRef.current) element.scrollTop = element.scrollHeight;
+  }, [entries]);
   /** The current turn's evidence record; the same object lives in the window
    * array, so later callbacks update it in place. */
   const turnRecordRef = useRef<WorldTurnRecord | null>(null);
@@ -2289,10 +2295,11 @@ export default function WorldLocalPage() {
     : { phase: 'idle', text: '', pointId: null };
 
   return (
-    <main className={styles.page}>
+    <main className={styles.page} data-scene={view?.place === '西侧服务巷' ? 'campus-service-alley' : undefined}>
       <PhoneEvidencePanel />
       <header className={styles.header}>
-        <div>
+        <div className={styles.brandGroup}>
+          <div className={styles.brand} aria-label="Jity">Jity <span>LOCAL NARRATIVE CONSOLE</span></div>
           <h1 className={styles.title}>{worldTitle}</h1>
           <div className={styles.subtitle}>全部在浏览器本地运行 · 服务器只负责存档</div>
         </div>
@@ -2306,96 +2313,106 @@ export default function WorldLocalPage() {
       </header>
 
       <section className={styles.layout}>
-        <div>
-          {(busy || lastEntry?.failed) && (
-            <NarrationView state={narrationState} onRegenerate={() => void regenerateNarration()}
-              regenerateDisabledReason={busy || phase === 'loading' ? '结算或加载中，稍后再试' : null} />
-          )}
-          <div className={styles.card}>
-            <div className={styles.statusRow}>
-              <span>{view?.time ?? '—'} · {view?.place ?? '—'}</span>
-              <span>
-                {phase === 'thinking'
-                  ? `${stage ? `结算中：${stage}` : '结算中…'}${busy ? ` · 已等待 ${Math.round((performance.now() - submittedAtRef.current) / 1000)}s · 语义 ${turnRecordRef.current?.semanticPrompts?.length ?? 0} 次 · 微模型 ${turnRecordRef.current?.microStats?.length ?? 0} 行` : ''}`
-                  : phase === 'streaming'
-                    ? `正在写正文…${busy ? ` · 已等待 ${Math.round((performance.now() - submittedAtRef.current) / 1000)}s` : ''}`
-                    : phase === 'loading' ? `${message} · 已等待 ${loadSeconds}s` : message}
-                {busy && <button onClick={() => void cancelTurn()} className={`${styles.ghostButton} ${styles.inlineButton}`}>{'取消本轮'}</button>}
-                {phase === 'loading' && <button onClick={() => void cancelTurn()} className={`${styles.ghostButton} ${styles.inlineButton}`}>{'取消加载'}</button>}
-              </span>
-            </div>
-            <div className={styles.entries}>
-              {entries.length === 0 && <div className={styles.empty}>{phase === 'loading' ? `正在加载本地模型，第一次会久一些（已等待 ${loadSeconds}s，上限 600s）。` : '等待输入…'}</div>}
-              {entries.map((entry) => (
-                <article key={entry.key} className={styles.entry}>
-                  <div className={styles.entryMeta}>
-                    你：{entry.input}
-                    {entry.acceptedMs != null ? ` · 正文完成 ${(entry.acceptedMs / 1000).toFixed(1)}s（原样显示，未经核对）` : ''}
-                    {entry.draftMs != null ? ` · 正文出现 ${(entry.draftMs / 1000).toFixed(1)}s` : ''}
-                    {entry.acceptedMs == null && entry.programMs != null ? ` · 旧存档：程序成文 ${(entry.programMs / 1000).toFixed(1)}s` : ''}
-                    {entry.acceptedMs == null && entry.mixedMs != null ? ` · 旧存档：模型+程序句 ${(entry.mixedMs / 1000).toFixed(1)}s` : ''}
-                    {entry.acceptedMs == null && entry.programMs == null && entry.draftMs != null ? ` · 草稿 ${(entry.draftMs / 1000).toFixed(1)}s（未核对）` : ''}
-                  </div>
-                  {entry.points && entry.points.length > 0 ? (
-                    <div className={styles.points}>
-                      {entry.points.filter((part) => !isBookkeepingText(part.text)).map((part) => (
-                        <div key={part.pointId}>
-                          <div className={styles.partText}>{part.text}</div>
-                          <div className={`${styles.partSource} ${part.source === 'model' ? styles.partSourceModel : styles.partSourceLegacy}`}>
-                            {part.source === 'model' ? '模型正文（原样显示，未做内容核对）'
-                              : part.source === 'program' ? '旧存档：程序按已结算事实成文'
-                                : part.source === 'mixed' ? '旧存档：模型句与程序句混合'
-                                  : part.source === 'draft' ? '旧存档：未通过旧检查的草稿'
-                                    : '来源未记录'}
-                          </div>
-                          {part.segments && part.segments.length > 1 ? (
-                            <div className={styles.segments}>
-                              {part.segments.map((segment) => (
-                                <span key={segment.id} className={styles.segment}>
-                                  {segment.kind}:{segment.source === 'model' ? '模型' : segment.source === 'draft' ? '旧草稿' : segment.source === 'program' ? '旧程序' : segment.source}
-                                </span>
-                              ))}
-                            </div>
-                          ) : null}
-                        </div>
-                      ))}
+        <div className={styles.story}>
+          <div className={styles.storyScroll} ref={storyScrollRef} onScroll={(event) => {
+            const el = event.currentTarget;
+            followStoryRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80;
+          }}>
+            {(busy || lastEntry?.failed) && (
+              <NarrationView state={narrationState} onRegenerate={() => void regenerateNarration()}
+                regenerateDisabledReason={busy || phase === 'loading' ? '结算或加载中，稍后再试' : null} />
+            )}
+            <div className={styles.card}>
+              <div className={styles.statusRow}>
+                <span>{view?.time ?? '—'} · {view?.place ?? '—'}</span>
+                <span>
+                  {phase === 'thinking'
+                    ? `${stage ? `结算中：${stage}` : '结算中…'}${busy ? ` · 已等待 ${Math.round((performance.now() - submittedAtRef.current) / 1000)}s · 语义 ${turnRecordRef.current?.semanticPrompts?.length ?? 0} 次 · 微模型 ${turnRecordRef.current?.microStats?.length ?? 0} 行` : ''}`
+                    : phase === 'streaming'
+                      ? `正在写正文…${busy ? ` · 已等待 ${Math.round((performance.now() - submittedAtRef.current) / 1000)}s` : ''}`
+                      : phase === 'loading' ? `${message} · 已等待 ${loadSeconds}s` : message}
+                  {busy && <button onClick={() => void cancelTurn()} className={`${styles.ghostButton} ${styles.inlineButton}`}>{'取消本轮'}</button>}
+                  {phase === 'loading' && <button onClick={() => void cancelTurn()} className={`${styles.ghostButton} ${styles.inlineButton}`}>{'取消加载'}</button>}
+                </span>
+              </div>
+              <div className={styles.entries}>
+                {entries.length === 0 && <div className={styles.empty}>{phase === 'loading' ? `正在加载本地模型，第一次会久一些（已等待 ${loadSeconds}s，上限 600s）。` : '等待输入…'}</div>}
+                {entries.map((entry) => (
+                  <article key={entry.key} className={styles.entry}>
+                    <div className={styles.entryMeta}>
+                      你：{entry.input}
+                      {entry.acceptedMs != null ? ` · 正文完成 ${(entry.acceptedMs / 1000).toFixed(1)}s（原样显示，未经核对）` : ''}
+                      {entry.draftMs != null ? ` · 正文出现 ${(entry.draftMs / 1000).toFixed(1)}s` : ''}
+                      {entry.acceptedMs == null && entry.programMs != null ? ` · 旧存档：程序成文 ${(entry.programMs / 1000).toFixed(1)}s` : ''}
+                      {entry.acceptedMs == null && entry.mixedMs != null ? ` · 旧存档：模型+程序句 ${(entry.mixedMs / 1000).toFixed(1)}s` : ''}
+                      {entry.acceptedMs == null && entry.programMs == null && entry.draftMs != null ? ` · 草稿 ${(entry.draftMs / 1000).toFixed(1)}s（未核对）` : ''}
                     </div>
-                  ) : (
-                    <div className={styles.partText}>{entry.text || (entry.failed || entry.cancelled || entry.restored ? '' : '…')}</div>
-                  )}
-                  {entry.failed && <div className={styles.failed}>{entry.note ?? '本回合没有完成。'}</div>}
-                  {entry.cancelled && <div className={styles.failed}>本轮已取消，上方文字不计入正文。</div>}
-                  {entry.note && <div className={styles.note}>{entry.note}</div>}
-                </article>
-              ))}
+                    {entry.points && entry.points.length > 0 ? (
+                      <div className={styles.points}>
+                        {entry.points.filter((part) => !isBookkeepingText(part.text)).map((part) => (
+                          <div key={part.pointId}>
+                            <div className={styles.partText}>{part.text}</div>
+                            <div className={`${styles.partSource} ${part.source === 'model' ? styles.partSourceModel : styles.partSourceLegacy}`}>
+                              {part.source === 'model' ? '模型正文（原样显示，未做内容核对）'
+                                : part.source === 'program' ? '旧存档：程序按已结算事实成文'
+                                  : part.source === 'mixed' ? '旧存档：模型句与程序句混合'
+                                    : part.source === 'draft' ? '旧存档：未通过旧检查的草稿'
+                                      : '来源未记录'}
+                            </div>
+                            {part.segments && part.segments.length > 1 ? (
+                              <div className={styles.segments}>
+                                {part.segments.map((segment) => (
+                                  <span key={segment.id} className={styles.segment}>
+                                    {segment.kind}:{segment.source === 'model' ? '模型' : segment.source === 'draft' ? '旧草稿' : segment.source === 'program' ? '旧程序' : segment.source}
+                                  </span>
+                                ))}
+                              </div>
+                            ) : null}
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className={styles.partText}>{entry.text || (entry.failed || entry.cancelled || entry.restored ? '' : '…')}</div>
+                    )}
+                    {entry.failed && <div className={styles.failed}>{entry.note ?? '本回合没有完成。'}</div>}
+                    {entry.cancelled && <div className={styles.failed}>本轮已取消，上方文字不计入正文。</div>}
+                    {entry.note && <div className={styles.note}>{entry.note}</div>}
+                  </article>
+                ))}
+              </div>
             </div>
+
+            {leaseBlocked && <div className={styles.notice}>
+              存档没有被改动。另一个标签页（或刚关闭的页面）还持有写入权。
+              <button onClick={() => window.location.reload()} className={`${styles.ghostButton} ${styles.inlineButtonWide}`}>{'重试'}</button>
+              <button onClick={() => void takeOverLease()} className={`${styles.ghostButton} ${styles.inlineButtonTight}`}>{'在这个标签页接管'}</button>
+            </div>}
+            {durable === false && <div className={styles.notice}>这个浏览器没有可用的本地数据库，本局进度只保存在内存里，刷新会丢。</div>}
+            {warning && <div className={`${styles.notice} ${styles.noticeWrap}`}>{warning}</div>}
+            {isolationWarning && <div className={`${styles.notice} ${styles.noticeError} ${styles.noticeWrap}`}>{isolationWarning}</div>}
+            {error && <div className={`${styles.notice} ${styles.noticeError} ${styles.noticeWrap}`}>{error}</div>}
+
           </div>
 
-          {leaseBlocked && <div className={styles.notice}>
-            存档没有被改动。另一个标签页（或刚关闭的页面）还持有写入权。
-            <button onClick={() => window.location.reload()} className={`${styles.ghostButton} ${styles.inlineButtonWide}`}>{'重试'}</button>
-            <button onClick={() => void takeOverLease()} className={`${styles.ghostButton} ${styles.inlineButtonTight}`}>{'在这个标签页接管'}</button>
-          </div>}
-          {durable === false && <div className={styles.notice}>这个浏览器没有可用的本地数据库，本局进度只保存在内存里，刷新会丢。</div>}
-          {warning && <div className={`${styles.notice} ${styles.noticeWrap}`}>{warning}</div>}
-          {isolationWarning && <div className={`${styles.notice} ${styles.noticeError} ${styles.noticeWrap}`}>{isolationWarning}</div>}
-          {error && <div className={`${styles.notice} ${styles.noticeError} ${styles.noticeWrap}`}>{error}</div>}
-
           <div className={styles.composer}>
-            <textarea value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) void submit(); }} rows={3}
-              placeholder="输入你要做的事，例如：我沿着车道向西回廊快走，贴着墙，注意听枪声。"
-              className={styles.input} />
-            <div className={styles.composerRow}>
-              <span className={styles.hint}>Ctrl/⌘ + Enter 提交 · 模型只读取已结算状态</span>
-              <button onClick={() => void submit()} disabled={busy || phase === 'loading' || !input.trim()}
+            <label className={styles.composerLabel} htmlFor="world-player-action">你的行动</label>
+            <div className={styles.composerControls}>
+              <textarea id="world-player-action" value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { followStoryRef.current = true; void submit(); } }} rows={3}
+                placeholder="输入你要做的事，例如：我沿着车道向西回廊快走，贴着墙，注意听枪声。"
+                className={styles.input} />
+              <button onClick={() => { followStoryRef.current = true; void submit(); }} disabled={busy || phase === 'loading' || !input.trim()}
                 className={`${styles.submit} ${busy || phase === 'loading' ? styles.submitBusy : styles.submitReady}`}>
                 {busy ? '结算中…' : '行动'}
               </button>
+            </div>
+            <div className={styles.composerRow}>
+              <span className={styles.hint}>Ctrl/⌘ + Enter 提交 · 模型只读取已结算状态</span>
             </div>
           </div>
         </div>
 
         <aside className={styles.side}>
+          <div className={styles.contextTitle}>Context Memory <span>世界状态</span></div>
           <div className={styles.sideCard}>
             <div className={styles.sideTitle}>{view?.name ?? '路明非'}</div>
             <div>精神值：{view?.sanity ?? '—'}</div>

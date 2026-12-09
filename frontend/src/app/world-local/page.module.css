@@ -1,94 +1,10 @@
 /* The playable page's layout. Inline styles are avoided so the stylesheet
    invariants (raw colours/font sizes/heights) stay enforceable. */
-.page {
-  max-width: 920px;
-  margin: 0 auto;
-  padding: 28px 20px 60px;
-  font-family: system-ui, "Noto Serif CJK SC", serif;
-  color: var(--wl-ink);
-  background: var(--wl-page);
-  min-height: 100vh;
-}
-
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  border-bottom: 1px solid var(--wl-rule);
-  padding-bottom: 12px;
-  margin-bottom: 18px;
-}
-
-.title {
-  margin: 0;
-  font-size: 24px;
-  letter-spacing: 1px;
-}
-
-.subtitle {
-  font-size: 12px;
-  color: var(--wl-ink-muted);
-  margin-top: 4px;
-}
-
-.layout {
-  display: grid;
-  grid-template-columns: 1fr 280px;
-  gap: 20px;
-}
-
-.card {
-  background: var(--wl-card);
-  border: 1px solid var(--wl-card-line);
-  border-radius: 10px;
-  padding: 18px;
-  min-height: 280px;
-}
-
-.statusRow {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-  color: var(--wl-ink-soft);
-  margin-bottom: 10px;
-}
-
-.entries {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.empty {
-  color: var(--wl-ink-faint);
-}
-
-.entry {
-  border-left: 3px solid var(--wl-entry-line);
-  padding-left: 12px;
-}
-
-.entryMeta {
-  font-size: 12px;
-  color: var(--wl-meta);
-  margin-bottom: 6px;
-}
 
 .points {
   display: flex;
   flex-direction: column;
   gap: 10px;
-}
-
-.partText {
-  white-space: pre-wrap;
-  line-height: 1.9;
-  font-size: 16px;
-}
-
-.partSource {
-  font-size: 11px;
-  margin-top: 2px;
 }
 
 .partSourceModel {
@@ -129,25 +45,6 @@
   white-space: pre-wrap;
 }
 
-.ghostButton {
-  border: 1px solid var(--wl-button-line);
-  background: transparent;
-  padding: 2px 8px;
-  border-radius: 6px;
-  cursor: pointer;
-  color: var(--wl-button-ink);
-}
-
-.headerActions {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-
-.headerButton {
-  padding: 6px 10px;
-}
-
 .inlineButton {
   margin-left: 10px;
 }
@@ -172,40 +69,9 @@
   margin-top: 6px;
 }
 
-.composer {
-  margin-top: 16px;
-}
-
-.input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px;
-  font: inherit;
-  line-height: 1.6;
-  border: 1px solid var(--wl-input-line);
-  border-radius: 8px;
-  background: var(--wl-card);
-  resize: vertical;
-}
-
-.composerRow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 8px;
-}
-
 .hint {
   font-size: 12px;
   color: var(--wl-ink-faint);
-}
-
-.submit {
-  padding: 9px 20px;
-  border-radius: 7px;
-  border: 0;
-  color: var(--wl-on-accent);
-  font: inherit;
 }
 
 .submitReady {
@@ -218,22 +84,6 @@
   cursor: default;
 }
 
-.side {
-  font-size: 13px;
-  color: var(--wl-side-ink);
-}
-
-.sideCard {
-  background: var(--wl-card);
-  border: 1px solid var(--wl-card-line);
-  border-radius: 10px;
-  padding: 14px;
-}
-
-.sideCardSpaced {
-  margin-top: 12px;
-}
-
 .sideTitle {
   font-size: 15px;
   font-weight: 600;
@@ -241,19 +91,8 @@
   margin-bottom: 8px;
 }
 
-.sideLabelSpaced {
-  margin-top: 12px;
-  font-weight: 600;
-}
-
 .sideRow {
   margin-top: 4px;
-}
-
-.taskList {
-  padding-left: 18px;
-  margin: 6px 0 0;
-  line-height: 1.6;
 }
 
 .taskDone {
@@ -302,7 +141,450 @@
 }
 
 /* 手机：侧栏不显示（宽屏和验收 harness 不受影响） */
+
+/* Restore the original Jity console's black-and-gold scene chrome.
+   Scope the palette to the real local product; the paper-themed component
+   preview and legacy routes remain unchanged. Shared game tokens are the
+   same ones used by the original console. */
+
+.page {
+  color: var(--wl-ink);
+  --wl-ink: var(--color-fg);
+  --wl-page: var(--color-bg);
+  --wl-rule: var(--color-border);
+  --wl-ink-muted: var(--color-muted);
+  --wl-card: var(--surface-glass);
+  --wl-card-line: var(--color-border);
+  --wl-ink-soft: var(--color-muted);
+  --wl-ink-faint: var(--color-muted);
+  --wl-entry-line: color-mix(in srgb, var(--color-accent) 50%, transparent);
+  --wl-meta: var(--color-accent);
+  --wl-model: var(--color-accent-2-bright);
+  --wl-legacy: var(--color-accent);
+  --wl-notice: color-mix(in srgb, var(--color-accent) 12%, var(--color-panel));
+  --wl-notice-line: color-mix(in srgb, var(--color-accent) 42%, var(--color-border));
+  --wl-notice-ink: var(--color-check-gold);
+  --wl-error: color-mix(in srgb, var(--color-danger) 12%, var(--color-panel));
+  --wl-error-line: var(--color-danger);
+  --wl-error-ink: var(--color-danger-bright);
+  --wl-button-line: var(--color-border);
+  --wl-button-ink: var(--color-fg);
+  --wl-input-line: var(--color-border);
+  --wl-on-accent: var(--color-on-accent);
+  --wl-accent: var(--color-accent);
+  --wl-accent-busy: var(--color-panel-soft);
+  --wl-side-ink: var(--color-fg);
+  --wl-side-title: var(--color-accent);
+  --wl-task-done: var(--color-accent-2-bright);
+  /* Theme the shared history, narration and progress components as well. */
+  --wl-bg: var(--color-bg);
+  --wl-panel: var(--color-panel);
+  --wl-panel-soft: var(--color-panel-soft);
+  --wl-muted: var(--color-muted);
+  --wl-line: var(--color-border);
+  --wl-line-strong: color-mix(in srgb, var(--color-accent) 35%, var(--color-border));
+  --wl-accent-soft: color-mix(in srgb, var(--color-accent) 15%, var(--color-panel));
+  --wl-green: var(--color-accent-2-bright);
+  --wl-green-soft: color-mix(in srgb, var(--color-accent-2) 14%, var(--color-panel));
+  --wl-amber: var(--color-check-gold);
+  --wl-amber-soft: var(--wl-notice);
+  --wl-red: var(--color-danger-bright);
+  --wl-red-soft: var(--wl-error);
+  --wl-radius: var(--radius-md);
+  position: relative;
+  isolation: isolate;
+  max-width: none;
+  width: 100%;
+  min-height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: Arial, "Noto Sans SC", "PingFang SC", sans-serif;
+  background: radial-gradient(circle at 45% 18%, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 32%),
+    linear-gradient(135deg, var(--page-gradient-a) 0%, var(--page-gradient-b) 48%, var(--color-bg) 100%);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  flex: 0 0 auto;
+  align-items: center;
+  padding: var(--space-5) var(--space-8);
+  margin: 0;
+  gap: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-bg) 70%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.brandGroup {
+  min-width: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  font-size: var(--fs-brand);
+  font-weight: var(--fw-black);
+  letter-spacing: .03em;
+  line-height: var(--lh-heading);
+}
+
+.brand span {
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
+  font-weight: var(--fw-medium);
+  letter-spacing: .05em;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-heading);
+  color: var(--color-fg);
+  margin-top: var(--space-3);
+  letter-spacing: .02em;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: var(--wl-ink-muted);
+  margin-top: var(--space-2);
+}
+
+.headerActions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.ghostButton {
+  border: 1px solid var(--wl-button-line);
+  padding: 2px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--wl-button-ink);
+  min-height: var(--control-h-sm);
+  background: var(--surface-glass);
+  border-color: var(--wl-line-strong);
+}
+
+.headerButton {
+  padding: 6px 10px;
+}
+
+.ghostButton:hover:not(:disabled) {
+  border-color: var(--color-accent);
+}
+
+.ghostButton:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.layout {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 0;
+}
+
+.story {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--space-8) var(--space-6);
+  overflow: hidden;
+}
+
+.storyScroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  width: min(960px, 100%);
+  margin: 0 auto;
+  padding: var(--space-6) 0 var(--space-8);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+.card {
+  border-radius: 10px;
+  min-height: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  text-shadow: var(--text-shadow-story);
+}
+
+.statusRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--wl-ink-soft);
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: 0 0 var(--space-4);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 75%, transparent);
+}
+
+.statusRow > span:last-child {
+  text-align: right;
+}
+
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.entry {
+  border-left: 3px solid var(--wl-entry-line);
+  padding-left: var(--space-4);
+  border-left-width: 2px;
+}
+
+.entryMeta {
+  font-size: 12px;
+  color: var(--wl-meta);
+  margin-bottom: var(--space-4);
+  line-height: var(--lh-relaxed);
+}
+
+.partText {
+  white-space: pre-wrap;
+  font-family: "Noto Serif SC", "Songti SC", "STSong", SimSun, serif;
+  font-size: var(--fs-reading);
+  line-height: var(--lh-reading);
+}
+
+.partSource {
+  font-size: 11px;
+  opacity: .9;
+  margin-top: var(--space-3);
+}
+
+.empty {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", SimSun, serif;
+  color: var(--color-muted);
+  font-size: var(--fs-reading);
+  padding: var(--space-3) 0;
+}
+
+.composer {
+  margin-top: 16px;
+  flex: 0 0 auto;
+  width: min(960px, 100%);
+  margin: 0 auto;
+  padding: var(--space-5);
+  background: var(--surface-glass);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  box-shadow: var(--shadow-story-top);
+  backdrop-filter: blur(18px);
+}
+
+.composerLabel {
+  display: block;
+  color: var(--color-accent);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  letter-spacing: .04em;
+  margin-bottom: var(--space-3);
+}
+
+.composerControls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-3);
+}
+
+.input {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  line-height: 1.6;
+  border: 1px solid var(--wl-input-line);
+  min-width: 0;
+  min-height: 60px;
+  max-height: 140px;
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-sunken);
+  color: var(--color-fg);
+  border-radius: var(--radius-md);
+  resize: vertical;
+}
+
+.input:focus {
+  border-color: var(--color-accent);
+}
+
+.submit {
+  padding: 9px 20px;
+  color: var(--wl-on-accent);
+  font: inherit;
+  min-width: 142px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  font-weight: var(--fw-bold);
+}
+
+.submitReady:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-accent) 86%, white);
+}
+
+.submit:disabled {
+  background: var(--color-panel-soft);
+  color: var(--color-muted);
+  border-color: var(--color-border);
+  cursor: not-allowed;
+}
+
+.composerRow {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+  justify-content: flex-end;
+}
+
+.side {
+  font-size: 13px;
+  color: var(--wl-side-ink);
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-7);
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px);
+  border-left: 1px solid var(--color-border);
+  line-height: var(--lh-relaxed);
+}
+
+.contextTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  color: var(--color-accent);
+  font-weight: var(--fw-bold);
+  margin-bottom: var(--space-4);
+}
+
+.contextTitle span {
+  color: var(--color-muted);
+  font-size: var(--fs-xs);
+  font-weight: normal;
+}
+
+.sideCard {
+  border: 1px solid var(--wl-card-line);
+  border-color: var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-panel-soft);
+  padding: var(--space-4);
+}
+
+.sideCard > section[data-testid] {
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+.sideCardSpaced {
+  margin-top: var(--space-4);
+}
+
+.sideLabelSpaced {
+  margin-top: 12px;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.taskList {
+  margin: 6px 0 0;
+  line-height: 1.6;
+  padding-left: var(--space-5);
+}
+
+.taskList li + li {
+  margin-top: var(--space-2);
+}
+
 @media (max-width: 760px) {
-  .layout { grid-template-columns: 1fr; }
-  .side { display: none; }
+  .page {
+    min-height: 100dvh;
+    height: auto;
+    overflow: visible;
+  }
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-4);
+  }
+  .headerActions {
+    justify-content: flex-start;
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .story {
+    min-height: 68vh;
+    padding: 0 var(--space-4) var(--space-4);
+    overflow: visible;
+  }
+  .storyScroll {
+    overflow: visible;
+    flex: 1 0 auto;
+  }
+  .partText {
+    font-size: clamp(17px, 4.5vw, 22px);
+  }
+  .composer {
+    padding: var(--space-4);
+  }
+  .composerControls {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .submit {
+    min-width: 72px;
+    padding: 8px 12px;
+  }
+  .side {
+    display: block;
+    overflow: visible;
+    border-left: 0;
+    border-top: 1px solid var(--color-border);
+    padding: var(--space-4);
+  }
+}
+
+/* Local decorative artwork, shown only for its matching location. The
+   original gradient is the fallback everywhere else; no image API is used. */
+
+.page[data-scene="campus-service-alley"] {
+  background: linear-gradient(90deg, var(--scrim-scene-a), var(--scrim-scene-b) 34%, var(--scrim-scene-c) 68%, var(--scrim-scene-d)),
+    linear-gradient(180deg, var(--scrim-scene-top), var(--scrim-scene-bottom)),
+    url('/scene-backgrounds/campus-service-alley.webp') center / cover no-repeat,
+    var(--color-bg);
+}
+
+@media (max-width: 760px) {
+  .page[data-scene="campus-service-alley"] {
+    background-size: auto, auto, auto 100dvh, auto;
+    background-position: center top;
+    background-repeat: no-repeat;
+  }
 }
