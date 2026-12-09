@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="350" viewBox="0 0 1060 350" role="img" aria-label="Thesis latency comparisons: generative 264.4 seconds vs hybrid 61.9 seconds; hybrid 101.5 seconds vs no semantic LLM 22 seconds">
+<rect width="1060" height="350" rx="20" fill="#f5f3ec"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#27304d">
+<text x="33" y="40" font-size="22" font-weight="bold">Mean complete-turn latency</text>
+<text x="33" y="63" fill="#68718b" font-size="13">Two separate comparisons · Smaller is faster · Seconds per turn</text>
+<path d="M530 92V293" stroke="#d6d6df"/>
+<g font-size="16" font-weight="bold"><text x="33" y="105">8 fixed scenarios</text><text x="556" y="105">20 desktop inputs</text></g>
+<g font-size="13" fill="#56617d"><text x="33" y="139">Generative semantic model</text><text x="33" y="200">Hybrid semantics</text><text x="556" y="139">Hybrid semantics</text><text x="556" y="200">No semantic language model</text></g>
+<g fill="#dce0ea"><rect x="33" y="148" width="440" height="30" rx="5"/><rect x="33" y="209" width="440" height="30" rx="5"/><rect x="556" y="148" width="440" height="30" rx="5"/><rect x="556" y="209" width="440" height="30" rx="5"/></g>
+<rect x="33" y="148" width="416" height="30" rx="5" fill="#8992ae"/><rect x="33" y="209" width="97.3" height="30" rx="5" fill="#3b527e"/>
+<rect x="556" y="148" width="406" height="30" rx="5" fill="#8992ae"/><rect x="556" y="209" width="88" height="30" rx="5" fill="#3b527e"/>
+<g font-weight="bold" font-size="14" fill="#26304c"><text x="437" y="168" text-anchor="end" fill="#fff">264.4 s</text><text x="140" y="229">61.9 s</text><text x="952" y="168" text-anchor="end" fill="#fff">101.5 s</text><text x="654" y="229">22.0 s</text></g>
+<g font-size="13" fill="#56617d"><text x="33" y="268">State checks: 26/48 → 48/48</text><text x="556" y="268">Narration model retained in both configurations</text></g>
+<text x="33" y="321" font-size="13" fill="#68718b">Source: November 2026 FYP-I thesis, §§12.1 and 8.5.3. Independent workloads; not a single three-way benchmark.</text>
+</g></svg>
