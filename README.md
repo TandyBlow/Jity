@@ -48,32 +48,12 @@ In one recorded task scenario, a player picks up, wears and inspects a pair of g
 
 The research worlds provide predefined content for testing these interactions. Jity does not claim ownership of third-party fictional settings.
 
-### Interface
+### Narration sample
 
 <p align="center">
-  <img src="docs/assets/readme/world-local.jpg" alt="Current Jity browser-local interface after a real player action, showing narrative, current tasks, saved checkpoints and local persistence" width="100%">
+  <img src="docs/assets/readme/narration-harbor.png" alt="林鸥换电池，接线柱已经锈死，却没有成功。他鞋底全是泥，站在泵房中央，喘着粗气。备用电池就在泵房边上，把手被摸得发亮，却仍无法使用。老鲁也在泵房，肩上搭着毛巾，正低头拧手电。柴油机的震动传进门框，墙角的管道在响，仿佛在回应着失败的尝试。" width="100%">
 </p>
-<p align="center"><em>Jity /world-local · Campus service alley · Qwen3-1.7B narration · November 24 playtest replay.</em> <a href="https://github.com/TandyBlow/Jity/blob/agent/artifacts/goal/narration/run130-default-v13-5turn.json">Experiment record</a></p>
-<details>
-<summary>West corridor · Qwen3-4B narration</summary>
-
-<p align="center"><img src="docs/assets/readme/world-webllm-4b.jpg" alt="West corridor playtest replay showing Qwen3-4B model narration and the saved world state" width="100%"></p>
-<p align="center"><em>Qwen3-4B via WebLLM · Historical playtest replay.</em> <a href="https://github.com/TandyBlow/Jity/blob/agent/artifacts/goal/narration/run93-webllm-4b-10turn.json">Experiment record</a></p>
-
-</details>
-
-
-<details>
-<summary>Earlier server-backed prototype — repository acceptance screenshot</summary>
-
-
-
-<p align="center">
-  <img src="docs/assets/readme/legacy-world.png" alt="Actual earlier Jity world engine interface with narrative history, actions and state inspection" width="100%">
-</p>
-<p align="center"><em>Earlier playable prototype: screenshot from the /world acceptance run, not the current /world-local product.</em> <a href="https://github.com/TandyBlow/Jity/blob/agent/artifacts/next-acceptance/narration-model-r1/world-before-refresh.png">Original artifact</a></p>
-
-</details>
+<p align="center"><em>Harbor · Pump room · Qwen3-4B-Instruct</em> · <a href="https://github.com/TandyBlow/Jity/blob/agent/artifacts/goal/narration-teacher/teacher-checked.jsonl">Experiment record</a></p>
 
 ## How it works
 
